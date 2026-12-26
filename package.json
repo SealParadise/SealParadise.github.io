@@ -1,0 +1,25 @@
+{
+  "name": "sealparadise-blog",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "SealParadise · 个人博客",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/preview.mjs --watch",
+    "preview": "node scripts/preview.mjs",
+    "test": "node scripts/build.mjs --check && node scripts/check.mjs",
+    "new": "node scripts/new.mjs"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "devDependencies": {
+    "highlight.js": "^11.13.0",
+    "image-size": "^2.4.0",
+    "markdown-it": "^15.2.1",
+    "parse5": "^8.1.1",
+    "sirv": "^3.0.2",
+    "yaml": "^2.9.1"
+  }
+}

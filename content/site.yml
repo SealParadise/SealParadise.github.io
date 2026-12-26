@@ -1,0 +1,36 @@
+name: SealParadise
+author: Seal
+url: https://sealparadise.github.io
+description: 山中何事？松花酿酒，春水煎茶。
+daily: 我们日复一日度过的日常，其实可能是接连不断发生的奇迹~
+motto: 我不愿意做很多事，除了平庸。
+mottoEn: I don't want to do a lot of things except mediocrity.
+avatar: /medias/avatar.webp
+bio: 这个人很懒，懒到不想呼吸~
+status: 没学上的可怜人
+github: https://github.com/SealParadise
+email: 916662613@qq.com
+qq: '916662613'
+zhihu: https://www.zhihu.com/people/fei-xia-bu-hui-fei-50
+projects:
+  - name: MyBlog
+    url: https://github.com/SealParadise/SealParadise.github.io
+    description: 这是我的个人博客。
+  - name: S-DES
+    url: https://github.com/SealParadise/Andrade-S-DES
+    description: 这是我们小组开发的 S-DES 算法程序。
+  - name: S-AES
+    url: https://github.com/SealParadise/Andrade-S-AES
+    description: 这是我们小组开发的 S-AES 算法程序。
+skills:
+  Java: 85
+  JavaScript: 80
+  HTML5: 80
+  CSS: 70
+  SQL: 90
+  程序设计: 75
+friends:
+  - name: 茵符草
+    url: https://info-c.cn/
+    description: 大只佬
+    avatar: /medias/friends/yyds1.jpg

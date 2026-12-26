@@ -1,579 +1,78 @@
-<!DOCTYPE HTML>
-<html lang="zh-CN">
-
-
+<!doctype html>
+<html lang="zh-CN" id="top" class="no-js">
 <head>
-    <meta charset="utf-8">
-    <meta name="keywords" content="人工智能导论-复习, SealParadise">
-    <meta name="description" content="人工智能导论-复习[TOC]
-第一章 人工智能导论图灵（1912-1954，英国数学家）：人工智能之父，机器智能思想，1950 年在其著作 《 计算机与智能 》 中首次提出“机器也能思维”。
-图灵测试：通过让机器模仿人来回答某些问题，判断它">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <meta name="renderer" content="webkit|ie-stand|ie-comp">
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="format-detection" content="telephone=no">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="referrer" content="no-referrer-when-downgrade">
-    <!-- Global site tag (gtag.js) - Google Analytics -->
-
-
-    <title>人工智能导论-复习 | SealParadise</title>
-    <link rel="icon" type="image/png" href="/favicon.png">
-    
-
-
-    <!-- bg-cover style     -->
-
-
-
-<link rel="stylesheet" type="text/css" href="/libs/awesome/css/all.min.css">
-<link rel="stylesheet" type="text/css" href="/libs/materialize/materialize.min.css">
-<link rel="stylesheet" type="text/css" href="/libs/aos/aos.css">
-<link rel="stylesheet" type="text/css" href="/libs/animate/animate.min.css">
-<link rel="stylesheet" type="text/css" href="/libs/lightGallery/css/lightgallery.min.css">
-<link rel="stylesheet" type="text/css" href="/css/matery.css">
-<link rel="stylesheet" type="text/css" href="/css/my.css">
-<link rel="stylesheet" type="text/css" href="/css/dark.css" media="none" onload="if(media!='all')media='all'">
-
-
-
-
-    <link rel="stylesheet" href="/libs/tocbot/tocbot.css">
-    <link rel="stylesheet" href="/css/post.css">
-
-
-
-
-    
-
-
-
-    <script src="/libs/jquery/jquery-3.6.0.min.js"></script>
-
-<meta name="generator" content="Hexo 6.3.0">
-<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
-<link rel="alternate" href="/atom.xml" title="SealParadise" type="application/atom+xml">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>人工智能导论-复习 · SealParadise</title>
+  <meta name="description" content="从图灵测试、知识表示和搜索策略，到机器学习与神经网络，按章节整理人工智能导论的期末复习笔记。">
+  <meta name="generator" content="SealParadise">
+  <meta name="author" content="Seal">
+  <meta name="theme-color" content="#f5f9fc">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="SealParadise">
+  <meta property="og:title" content="人工智能导论-复习 · SealParadise">
+  <meta property="og:description" content="从图灵测试、知识表示和搜索策略，到机器学习与神经网络，按章节整理人工智能导论的期末复习笔记。">
+  <meta property="og:url" content="https://sealparadise.github.io/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/">
+  <meta property="og:image" content="https://sealparadise.github.io/assets/art/notebook.webp">
+  <link rel="canonical" href="https://sealparadise.github.io/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/">
+  <link rel="icon" type="image/svg+xml" href="/assets/seal.svg">
+  <link rel="alternate" type="application/atom+xml" title="SealParadise" href="/atom.xml">
+  <link rel="preload" href="/assets/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="/assets/theme.js"></script>
+  <link rel="stylesheet" href="/assets/style.css">
+  <link rel="stylesheet" href="/assets/article.css">
+  <script src="/assets/site.js" defer></script>
+  <script src="/assets/reader.js" defer></script>
 </head>
-
-
- 
-    <style type="text/css" lang="css">
-    #loading-container{
-        position: fixed;
-        top: 0;
-        left: 0;
-        min-height: 100vh;
-        width: 100vw;
-        z-index: 9999;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        background: #FFF;
-        text-align: center;
-        /* loader页面消失采用渐隐的方式*/
-        -webkit-transition: opacity 1s ease;
-        -moz-transition: opacity 1s ease;
-        -o-transition: opacity 1s ease;
-        transition: opacity 1s ease;
-    }
-    .loading-image{
-        width: 120px;
-        height: 50px;
-        transform: translate(-50%);
-    }
-
-    .loading-image div:nth-child(2) {
-        -webkit-animation: pacman-balls 1s linear 0s infinite;
-        animation: pacman-balls 1s linear 0s infinite
-    }
-
-    .loading-image div:nth-child(3) {
-        -webkit-animation: pacman-balls 1s linear .33s infinite;
-        animation: pacman-balls 1s linear .33s infinite
-    }
-
-    .loading-image div:nth-child(4) {
-        -webkit-animation: pacman-balls 1s linear .66s infinite;
-        animation: pacman-balls 1s linear .66s infinite
-    }
-
-    .loading-image div:nth-child(5) {
-        -webkit-animation: pacman-balls 1s linear .99s infinite;
-        animation: pacman-balls 1s linear .99s infinite
-    }
-
-   .loading-image div:first-of-type {
-        width: 0;
-        height: 0;
-        border: 25px solid #49b1f5;
-        border-right-color: transparent;
-        border-radius: 25px;
-        -webkit-animation: rotate_pacman_half_up .5s 0s infinite;
-        animation: rotate_pacman_half_up .5s 0s infinite;
-    }
-    .loading-image div:nth-child(2) {
-        width: 0;
-        height: 0;
-        border: 25px solid #49b1f5;
-        border-right-color: transparent;
-        border-radius: 25px;
-        -webkit-animation: rotate_pacman_half_down .5s 0s infinite;
-        animation: rotate_pacman_half_down .5s 0s infinite;
-        margin-top: -50px;
-    }
-    @-webkit-keyframes rotate_pacman_half_up {0% {transform: rotate(270deg)}50% {transform: rotate(1turn)}to {transform: rotate(270deg)}}
-
-    @keyframes rotate_pacman_half_up {0% {transform: rotate(270deg)}50% {transform: rotate(1turn)}to {transform: rotate(270deg)}}
-
-    @-webkit-keyframes rotate_pacman_half_down {0% {transform: rotate(90deg)}50% {transform: rotate(0deg)}to {transform: rotate(90deg)}}
-
-    @keyframes rotate_pacman_half_down {0% {transform: rotate(90deg)}50% {transform: rotate(0deg)}to {transform: rotate(90deg)}}
-
-    @-webkit-keyframes pacman-balls {75% {opacity: .7}to {transform: translate(-100px, -6.25px)}}
-
-    @keyframes pacman-balls {75% {opacity: .7}to {transform: translate(-100px, -6.25px)}}
-
-
-    .loading-image div:nth-child(3),
-    .loading-image div:nth-child(4),
-    .loading-image div:nth-child(5),
-    .loading-image div:nth-child(6){
-        background-color: #49b1f5;
-        width: 15px;
-        height: 15px;
-        border-radius: 100%;
-        margin: 2px;
-        width: 10px;
-        height: 10px;
-        position: absolute;
-        transform: translateY(-6.25px);
-        top: 25px;
-        left: 100px;
-    }
-    .loading-text{
-        margin-bottom: 20vh;
-        text-align: center;
-        color: #2c3e50;
-        font-size: 2rem;
-        box-sizing: border-box;
-        padding: 0 10px;
-        text-shadow: 0 2px 10px rgba(0,0,0,0.2);
-    }
-    @media only screen and (max-width: 500px) {
-         .loading-text{
-            font-size: 1.5rem;
-         }
-    }
-    .fadeout {
-        opacity: 0;
-        filter: alpha(opacity=0);
-    }
-    /* logo出现动画 */
-    @-webkit-keyframes fadeInDown{0%{opacity:0;-webkit-transform:translate3d(0,-100%,0);transform:translate3d(0,-100%,0)}100%{opacity:1;-webkit-transform:none;transform:none}}
-    @keyframes fadeInDown{0%{opacity:0;-webkit-transform:translate3d(0,-100%,0);}}
- </style>
- <script>
-(function () {
-    const loaded = function(){
-       setTimeout(function(){
-            const loader = document.getElementById("loading-container");
-            loader.className="fadeout" ;//使用渐隐的方法淡出loading page
-            // document.getElementById("body-wrap").style.display="flex";
-            setTimeout(function(){
-                loader.style.display="none";
-            },2500);
-        },1000);//强制显示loading page 1s
-    };
-    loaded();
-})()
-</script>
-
- 
-<body>
-    
-        <div id="loading-container">
-             <p class="loading-text">嘘~  听雨落的声音 . . . </p>
-             <div class="loading-image">
-                 <div></div>
-                 <div></div>
-                 <div></div>
-                 <div></div>
-                 <div></div>
-             </div>
-        </div>
-    
-
-    <header class="navbar-fixed">
-    <nav id="headNav" class="bg-color nav-transparent">
-        <div id="navContainer" class="nav-wrapper container">
-            <div class="brand-logo">
-                <a href="/" class="waves-effect waves-light">
-                    
-                    <img src="/medias/logo.png" class="logo-img" alt="LOGO">
-                    
-                    <span class="logo-span">SealParadise</span>
-                </a>
-            </div>
-            
-
-<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
-<ul class="right nav-menu">
-  
-  <li class="hide-on-med-and-down nav-item">
-    
-    <a href="/" class="waves-effect waves-light">
-      
-      <i class="fas fa-home" style="zoom: 0.6;"></i>
-      
-      <span>首页</span>
-    </a>
-    
-  </li>
-  
-  <li class="hide-on-med-and-down nav-item">
-    
-    <a href="/tags" class="waves-effect waves-light">
-      
-      <i class="fas fa-tags" style="zoom: 0.6;"></i>
-      
-      <span>标签</span>
-    </a>
-    
-  </li>
-  
-  <li class="hide-on-med-and-down nav-item">
-    
-    <a href="/categories" class="waves-effect waves-light">
-      
-      <i class="fas fa-bookmark" style="zoom: 0.6;"></i>
-      
-      <span>分类</span>
-    </a>
-    
-  </li>
-  
-  <li class="hide-on-med-and-down nav-item">
-    
-    <a href="/archives" class="waves-effect waves-light">
-      
-      <i class="fas fa-archive" style="zoom: 0.6;"></i>
-      
-      <span>归档</span>
-    </a>
-    
-  </li>
-  
-  <li class="hide-on-med-and-down nav-item">
-    
-    <a href="/about" class="waves-effect waves-light">
-      
-      <i class="fas fa-user-circle" style="zoom: 0.6;"></i>
-      
-      <span>关于</span>
-    </a>
-    
-  </li>
-  
-  <li class="hide-on-med-and-down nav-item">
-    
-    <a href="/friends" class="waves-effect waves-light">
-      
-      <i class="fas fa-address-book" style="zoom: 0.6;"></i>
-      
-      <span>友情链接</span>
-    </a>
-    
-  </li>
-  
-  <li>
-    <a href="#searchModal" class="modal-trigger waves-effect waves-light">
-      <i id="searchIcon" class="fas fa-search" title="搜索" style="zoom: 0.85;"></i>
-    </a>
-  </li>
-  <li>
-    <a href="javascript:;" class="waves-effect waves-light" onclick="switchNightMode()" title="深色/浅色模式" >
-      <i id="sum-moon-icon" class="fas fa-sun" style="zoom: 0.85;"></i>
-    </a>
-  </li>
-</ul>
-
-
-<div id="mobile-nav" class="side-nav sidenav">
-
-    <div class="mobile-head bg-color">
-        
-        <img src="/medias/logo.png" class="logo-img circle responsive-img">
-        
-        <div class="logo-name">SealParadise</div>
-        <div class="logo-desc">
-            
-            山中何事？ 松花酿酒，春水煎茶。
-            
-        </div>
+<body class="post">
+  <a href="#main" class="skip">跳到正文</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="SealParadise 首页"><img src="/assets/seal.svg" alt="" width="46" height="43">SealParadise</a>
+      <nav id="navigation" aria-label="主导航"><a href="/">首页</a><a href="/archives/">归档</a><a href="/categories/">分类</a><a href="/tags/">标签</a><a href="/friends/">友链</a><a href="/about/">关于</a></nav>
+      <div class="tools">
+        <button class="icon-button chapter-button" data-chapters aria-label="全文目录" aria-haspopup="dialog" title="全文目录"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#list"></use></svg></button>
+        <button class="search-button" data-search aria-keyshortcuts="Meta+k Control+k" aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#search"></use></svg><span>搜索文章</span><kbd>⌘ K</kbd></button>
+        <button id="theme" class="icon-button" aria-label="切换深色模式" title="切换深色模式"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#moon"></use></svg><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#sun"></use></svg></button>
+        <button id="menu" class="icon-button" aria-expanded="false" aria-controls="navigation" aria-label="打开导航"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#menu"></use></svg><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#close"></use></svg></button>
+      </div>
     </div>
-
-    <ul class="menu-list mobile-menu-list">
-        
-        <li class="m-nav-item">
-	  
-		<a href="/" class="waves-effect waves-light">
-			
-			    <i class="fa-fw fas fa-home"></i>
-			
-			首页
-		</a>
-          
-        </li>
-        
-        <li class="m-nav-item">
-	  
-		<a href="/tags" class="waves-effect waves-light">
-			
-			    <i class="fa-fw fas fa-tags"></i>
-			
-			标签
-		</a>
-          
-        </li>
-        
-        <li class="m-nav-item">
-	  
-		<a href="/categories" class="waves-effect waves-light">
-			
-			    <i class="fa-fw fas fa-bookmark"></i>
-			
-			分类
-		</a>
-          
-        </li>
-        
-        <li class="m-nav-item">
-	  
-		<a href="/archives" class="waves-effect waves-light">
-			
-			    <i class="fa-fw fas fa-archive"></i>
-			
-			归档
-		</a>
-          
-        </li>
-        
-        <li class="m-nav-item">
-	  
-		<a href="/about" class="waves-effect waves-light">
-			
-			    <i class="fa-fw fas fa-user-circle"></i>
-			
-			关于
-		</a>
-          
-        </li>
-        
-        <li class="m-nav-item">
-	  
-		<a href="/friends" class="waves-effect waves-light">
-			
-			    <i class="fa-fw fas fa-address-book"></i>
-			
-			友情链接
-		</a>
-          
-        </li>
-        
-        
-        <li><div class="divider"></div></li>
-        <li>
-            <a href="https://github.com/SealParadise/SealParadise.github.io" class="waves-effect waves-light" target="_blank">
-                <i class="fab fa-github-square fa-fw"></i>Fork Me
-            </a>
-        </li>
-        
-    </ul>
-</div>
-
-
-        </div>
-
-        
-            <style>
-    .nav-transparent .github-corner {
-        display: none !important;
-    }
-
-    .github-corner {
-        position: absolute;
-        z-index: 10;
-        top: 0;
-        right: 0;
-        border: 0;
-        transform: scale(1.1);
-    }
-
-    .github-corner svg {
-        color: #0f9d58;
-        fill: #fff;
-        height: 64px;
-        width: 64px;
-    }
-
-    .github-corner:hover .octo-arm {
-        animation: a 0.56s ease-in-out;
-    }
-
-    .github-corner .octo-arm {
-        animation: none;
-    }
-
-    @keyframes a {
-        0%,
-        to {
-            transform: rotate(0);
-        }
-        20%,
-        60% {
-            transform: rotate(-25deg);
-        }
-        40%,
-        80% {
-            transform: rotate(10deg);
-        }
-    }
-</style>
-
-<a href="https://github.com/SealParadise/SealParadise.github.io" class="github-corner tooltipped hide-on-med-and-down" target="_blank"
-   data-tooltip="Fork Me" data-position="left" data-delay="50">
-    <svg viewBox="0 0 250 250" aria-hidden="true">
-        <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path>
-        <path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2"
-              fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path>
-        <path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z"
-              fill="currentColor" class="octo-body"></path>
-    </svg>
-</a>
-        
-    </nav>
-
-</header>
-
-    
-
-
-
-<div class="bg-cover pd-header post-cover" style="background-image: url('/medias/featureimages/2.webp')">
-    <div class="container" style="right: 0px;left: 0px;">
-        <div class="row">
-            <div class="col s12 m12 l12">
-                <div class="brand">
-                    <h1 class="description center-align post-title">人工智能导论-复习</h1>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-
-
-
-<main class="post-container content">
-
-    
-    <div class="row">
-    <div id="main-content" class="col s12 m12 l9">
-        <!-- 文章内容详情 -->
-<div id="artDetail">
-    <div class="card">
-        <div class="card-content article-info">
-            <div class="row tag-cate">
-                <div class="col s7">
-                    
-                    <div class="article-tag">
-                        
-                            <a href="/tags/%E5%A4%A7%E4%B8%89%E4%B8%8A/">
-                                <span class="chip bg-color">大三上</span>
-                            </a>
-                        
-                            <a href="/tags/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E5%AF%BC%E8%AE%BA/">
-                                <span class="chip bg-color">人工智能导论</span>
-                            </a>
-                        
-                            <a href="/tags/%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0/">
-                                <span class="chip bg-color">期末复习</span>
-                            </a>
-                        
-                    </div>
-                    
-                </div>
-                <div class="col s5 right-align">
-                    
-                    <div class="post-cate">
-                        <i class="fas fa-bookmark fa-fw icon-category"></i>
-                        
-                            <a href="/categories/%E5%A4%A7%E4%B8%89%E4%B8%8A/" class="post-category">
-                                大三上
-                            </a>
-                        
-                    </div>
-                    
-                </div>
-            </div>
-
-            <div class="post-info">
-                
-                <div class="post-date info-break-policy">
-                    <i class="far fa-calendar-minus fa-fw"></i>发布日期:&nbsp;&nbsp;
-                    2023-12-28
-                </div>
-                
-
-                
-
-                
-                <div class="info-break-policy">
-                    <i class="far fa-file-word fa-fw"></i>文章字数:&nbsp;&nbsp;
-                    4.4k
-                </div>
-                
-
-                
-                <div class="info-break-policy">
-                    <i class="far fa-clock fa-fw"></i>阅读时长:&nbsp;&nbsp;
-                    15 分
-                </div>
-                
-
-                
-                    <div id="busuanzi_container_page_pv" class="info-break-policy">
-                        <i class="far fa-eye fa-fw"></i>阅读次数:&nbsp;&nbsp;
-                        <span id="busuanzi_value_page_pv"></span>
-                    </div>
-				
-            </div>
-        </div>
-        <hr class="clearfix">
-
-        
-        <!-- 是否加载使用自带的 prismjs. -->
-        <link rel="stylesheet" href="/libs/prism/prism.min.css">
-        
-
-        
-
-        <div class="card-content article-card-content">
-            <div id="articleContent">
-                <h1 id="人工智能导论-复习"><a href="#人工智能导论-复习" class="headerlink" title="人工智能导论-复习"></a>人工智能导论-复习</h1><p>[TOC]</p>
-<h2 id="第一章-人工智能导论"><a href="#第一章-人工智能导论" class="headerlink" title="第一章 人工智能导论"></a>第一章 人工智能导论</h2><p>图灵（1912-1954，英国数学家）：人工智能之父，机器智能思想，1950 年在其著作 《 计算机与智能 》 中首次提出“机器也能思维”。</p>
+  </header>
+  <main id="main"><div id="progress" aria-hidden="true"></div>
+  <div class="wrap two-columns article-layout">
+    <div>
+      <nav aria-label="面包屑" class="breadcrumbs"><a href="/">首页</a><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#right"></use></svg>
+        <a href="/categories/大三上/">大三上</a><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#right"></use></svg>
+        <span>人工智能导论-复习</span>
+      </nav>
+      <article class="reader panel">
+        <header>
+          <h1 id="人工智能导论-复习"><span class="title-part">人工智能导论</span><wbr><span class="title-part">-复习</span></h1>
+          <div class="byline"><div class="meta">
+    <time datetime="2023-12-28"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#calendar-small"></use></svg>2023-12-28</time>
+    <a href="/categories/大三上/"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#folder"></use></svg>大三上</a>
+  </div><a class="author" href="/about/"><img alt="" src="/medias/avatar.webp" width="24" height="24">Seal</a></div>
+          <div class="chips"><a class="chip" href="/tags/大三上/"><span aria-hidden="true">#</span>大三上</a><a class="chip" href="/tags/人工智能导论/"><span aria-hidden="true">#</span>人工智能导论</a><a class="chip" href="/tags/期末复习/"><span aria-hidden="true">#</span>期末复习</a></div>
+        </header>
+        <details class="compact-toc"><summary>文章目录</summary><nav class="toc" aria-label="本文目录">
+    <a href="#%E7%AC%AC%E4%B8%80%E7%AB%A0-%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E5%AF%BC%E8%AE%BA">第一章 人工智能导论</a><a href="#%E7%AC%AC%E4%BA%8C%E7%AB%A0-%E7%9F%A5%E8%AF%86%E8%A1%A8%E7%A4%BA">第二章 知识表示</a><a href="#%E7%AC%AC%E4%B8%89%E7%AB%A0-%E6%90%9C%E7%B4%A2%E6%B1%82%E8%A7%A3%E7%AD%96%E7%95%A5%E2%80%94%E2%80%94%E5%9B%BE%E6%90%9C%E7%B4%A2%E7%AD%96%E7%95%A5">第三章 搜索求解策略——图搜索策略</a><a href="#%E7%AC%AC%E5%9B%9B%E7%AB%A0-%E6%99%BA%E8%83%BD%E8%AE%A1%E7%AE%97%E5%8F%8A%E5%85%B6%E5%BA%94%E7%94%A8">第四章 智能计算及其应用</a><a href="#%E7%AC%AC%E4%BA%94%E7%AB%A0-%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0">第五章 机器学习</a><a href="#%E7%AC%AC%E5%85%AD%E7%AB%A0-%E4%BA%BA%E5%B7%A5%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C">第六章 人工神经网络</a>
+  </nav></details>
+        <div id="articleContent" class="prose"><h2 id="第一章-人工智能导论">第一章 人工智能导论</h2>
+<p>图灵（1912-1954，英国数学家）：人工智能之父，机器智能思想，1950 年在其著作 《 计算机与智能 》 中首次提出“机器也能思维”。</p>
 <p><strong>图灵测试：通过让机器模仿人来回答某些问题，判断它是否具备智能。</strong></p>
-<h3 id="人工智能的定义"><a href="#人工智能的定义" class="headerlink" title="人工智能的定义"></a>人工智能的定义</h3><p><strong>人工智能就是研究如何使一个计算机系统具有像人一样的智能特征，使其能模拟、延伸和扩展人类智能。</strong></p>
+
+<h3 id="人工智能的定义">人工智能的定义</h3>
+<p><strong>人工智能就是研究如何使一个计算机系统具有像人一样的智能特征，使其能模拟、延伸和扩展人类智能。</strong></p>
 <p>通俗地讲，人工智能就是研究如何使得计算机会<strong>听、说、读、写、学习、推理</strong>，能够适应环境变化，能够模拟出人脑思维活动。</p>
 <p>会听（语音识别、机器翻译等）<br>会看（图像识别、文字识别等）<br>会说（语音合成、人机对话等）<br>会思考（人机对弈 、定理证明等）<br>会学习（机器学习、知识表示等）</p>
 <p>会行动（机器人、自动驾驶汽车等）</p>
 <p>①<strong>专用人工智能</strong>（有了突破性进展）：让人工智能专门去做一件事，比如下围棋、爬楼梯、组装设备等。</p>
 <p>人工智能目前仅适用于特定的、专用的问题。</p>
 <p>②<strong>通用人工智能</strong>（尚处于起步阶段）：能实现包含人类水平的任务，涉及机器的持续学习；</p>
-<h3 id="人工智能的三大学派"><a href="#人工智能的三大学派" class="headerlink" title="人工智能的三大学派"></a><strong>人工智能的三大学派</strong></h3><p>①<strong>符号主义</strong>（Symbolicism）</p>
+
+<h3 id="人工智能的三大学派"><strong>人工智能的三大学派</strong></h3>
+<p>①<strong>符号主义</strong>（Symbolicism）</p>
 <p>又称逻辑主义、心理学派或计算机学派</p>
 <p>其原理主要为物理符号系统（即符号操作系统）假设和有限合理性原理</p>
 <p>②<strong>连接主义</strong>（Connectionism）</p>
@@ -582,20 +81,19 @@
 <p>③<strong>行为主义</strong>（Actionism）</p>
 <p>又称进化主义或控制论学派</p>
 <p>其原理为控制论及感知 动作型控制系统</p>
-<h2 id="第二章-知识表示"><a href="#第二章-知识表示" class="headerlink" title="第二章 知识表示"></a>第二章 知识表示</h2><p>什么是知识：</p>
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227142641018.png" class="" title="image-20231227142641018">
 
-
+<h2 id="第二章-知识表示">第二章 知识表示</h2>
+<p>什么是知识：</p>
+<img src="image-20231227142641018.png" width="1951" height="1161" alt="第二章 知识表示 · 图 1" loading="lazy" decoding="async">
 
 <p>知识表示的过程：非形式化的自然语言描述➡形式化的易于被计算机理解</p>
 <p>将人类知识形式化或模型化</p>
 <p>知识的特性：①相对正确性 ②不确定性 ③可表示性和可利用性</p>
 <p>几种知识表示的方法</p>
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227143253812.png" class="" title="image-20231227143253812">
+<img src="image-20231227143253812.png" width="647" height="993" alt="第二章 知识表示 · 图 2" loading="lazy" decoding="async">
 
-
-
-<h3 id="知识表示方法的三大流派："><a href="#知识表示方法的三大流派：" class="headerlink" title="知识表示方法的三大流派："></a>知识表示方法的三大流派：</h3><img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227143011471.png" class="" title="image-20231227143011471">
+<h3 id="知识表示方法的三大流派：">知识表示方法的三大流派：</h3>
+<img src="image-20231227143011471.png" width="636" height="861" alt="知识表示方法的三大流派： · 图 3" loading="lazy" decoding="async">
 
 <p>①<strong>符号主义</strong></p>
 <p>早期的人工智能研究，主要采用符号主义；</p>
@@ -606,585 +104,525 @@
 <p>③<strong>连接主义</strong></p>
 <p>在连接主义中，知识的表示更加抽象。连接主义的核心就是要模拟人类大脑神经元连接的结构；</p>
 <p>在这种情况下，从样本数据中获得的知识，就变为神经网络中的语义向量、网络权重。</p>
-<h4 id="谓词逻辑表示法"><a href="#谓词逻辑表示法" class="headerlink" title="谓词逻辑表示法"></a>谓词逻辑表示法</h4><p>经典人工智能技术主要以<strong>符号表示，符号处理</strong>为实现智能的主要手段，<strong>推理和搜索</strong>是其中的核心技术</p>
+
+<h4 id="谓词逻辑表示法">谓词逻辑表示法</h4>
+<p>经典人工智能技术主要以<strong>符号表示，符号处理</strong>为实现智能的主要手段，<strong>推理和搜索</strong>是其中的核心技术</p>
 <p><strong>命题</strong>（ proposition）：一个非真（T）即假（F）的陈述句；</p>
 <p>一个命题可以在一种情况下为真，在另一种条件下为假。</p>
 <p>例如：</p>
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227143554290.png" class="" title="image-20231227143554290">
+<img src="image-20231227143554290.png" width="1967" height="504" alt="谓词逻辑表示法 · 图 4" loading="lazy" decoding="async">
 
+<h5 id="命题逻辑（-Propositional-Logic-）：研究命题和命题之间关系的符号逻辑系统。"><strong>命题逻辑</strong>（ Propositional Logic ）：研究命题和命题之间关系的符号逻辑系统。</h5>
+<img src="image-20231227143802650.png" width="2247" height="795" alt="命题逻辑（ Propositional Logic ）：研究命题和命题之间关系的符号逻辑系统。 · 图 5" loading="lazy" decoding="async">
 
-
-<h5 id="命题逻辑（-Propositional-Logic-）：研究命题和命题之间关系的符号逻辑系统。"><a href="#命题逻辑（-Propositional-Logic-）：研究命题和命题之间关系的符号逻辑系统。" class="headerlink" title="命题逻辑（ Propositional Logic ）：研究命题和命题之间关系的符号逻辑系统。"></a><strong>命题逻辑</strong>（ Propositional Logic ）：研究命题和命题之间关系的符号逻辑系统。</h5><img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227143802650.png" class="" title="image-20231227143802650">
-
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227143923582.png" class="" title="image-20231227143923582">
+<img src="image-20231227143923582.png" width="1856" height="981" alt="命题逻辑（ Propositional Logic ）：研究命题和命题之间关系的符号逻辑系统。 · 图 6" loading="lazy" decoding="async">
 
 <p>蕴含式：p→q 读作p蕴含q，称为p对q的蕴含式，p称为蕴含式的前件，q称为后件，→称为蕴含联结词</p>
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227144042751.png" class="" title="image-20231227144042751">
+<img src="image-20231227144042751.png" width="1995" height="847" alt="命题逻辑（ Propositional Logic ）：研究命题和命题之间关系的符号逻辑系统。 · 图 7" loading="lazy" decoding="async">
 
 <p>需要注意的是：<strong>真的推不出假的</strong>！所以p→q，只有p为T、q为F时才为F，别的均为真</p>
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227144401663.png" class="" title="image-20231227144401663">
-
-
+<img src="image-20231227144401663.png" width="2095" height="548" alt="命题逻辑（ Propositional Logic ）：研究命题和命题之间关系的符号逻辑系统。 · 图 8" loading="lazy" decoding="async">
 
 <p>例如：</p>
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227144450724.png" class="" title="image-20231227144450724">
-
-
+<img src="image-20231227144450724.png" width="1724" height="1196" alt="命题逻辑（ Propositional Logic ）：研究命题和命题之间关系的符号逻辑系统。 · 图 9" loading="lazy" decoding="async">
 
 <p>例1.P ：你努力 Q ：你失败。“如果你不努力，那么你将失败”可表示为 ：（非P→Q）“虽然你努力了，但还是失败了”可表示为：（P且Q）</p>
 <p>例2.命题“如果明天不下雨，并且没有其他事情，我就去爬山”。使用 P 代表“明天下雨”， Q 代表“有其他事情”， R 代表“去爬山”。则命题可以符号化为（非P且非Q→R）</p>
 <p><strong>逻辑等价</strong></p>
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227144851880.png" class="" title="image-20231227144851880">
+<img src="image-20231227144851880.png" width="1817" height="698" alt="命题逻辑（ Propositional Logic ）：研究命题和命题之间关系的符号逻辑系统。 · 图 10" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227144936338.png" class="" title="image-20231227144936338">
+<img src="image-20231227144936338.png" width="1978" height="903" alt="命题逻辑（ Propositional Logic ）：研究命题和命题之间关系的符号逻辑系统。 · 图 11" loading="lazy" decoding="async">
 
-
-
-<h5 id="谓词逻辑（Predicate-Logic）"><a href="#谓词逻辑（Predicate-Logic）" class="headerlink" title="谓词逻辑（Predicate Logic）"></a><strong>谓词逻辑</strong>（Predicate Logic）</h5><p>命题逻辑虽然能够把客观世界的各种事实表示为逻辑命题，但具有很大局限性，不适合表达比较复杂的问题。</p>
+<h5 id="谓词逻辑（Predicate-Logic）"><strong>谓词逻辑</strong>（Predicate Logic）</h5>
+<p>命题逻辑虽然能够把客观世界的各种事实表示为逻辑命题，但具有很大局限性，不适合表达比较复杂的问题。</p>
 <p>而谓词逻辑允许我们表达那些无法用命题逻辑表达的事情。</p>
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227145125271.png" class="" title="image-20231227145125271">
+<img src="image-20231227145125271.png" width="2061" height="921" alt="谓词逻辑（Predicate Logic） · 图 12" loading="lazy" decoding="async">
 
+<img src="image-20231227145153000.png" width="2106" height="1083" alt="谓词逻辑（Predicate Logic） · 图 13" loading="lazy" decoding="async">
 
-
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227145153000.png" class="" title="image-20231227145153000">
-
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227145239091.png" class="" title="image-20231227145239091">
+<img src="image-20231227145239091.png" width="2144" height="933" alt="谓词逻辑（Predicate Logic） · 图 14" loading="lazy" decoding="async">
 
 <p>连词：</p>
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227145315052.png" class="" title="image-20231227145315052">
+<img src="image-20231227145315052.png" width="1338" height="1040" alt="谓词逻辑（Predicate Logic） · 图 15" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227145325266.png" class="" title="image-20231227145325266">
-
-
+<img src="image-20231227145325266.png" width="1596" height="870" alt="谓词逻辑（Predicate Logic） · 图 16" loading="lazy" decoding="async">
 
 <p>量词：</p>
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227145409452.png" class="" title="image-20231227145409452">
+<img src="image-20231227145409452.png" width="2241" height="1165" alt="谓词逻辑（Predicate Logic） · 图 17" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227145417287.png" class="" title="image-20231227145417287">
+<img src="image-20231227145417287.png" width="2259" height="1052" alt="谓词逻辑（Predicate Logic） · 图 18" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227145509133.png" class="" title="image-20231227145509133">
+<img src="image-20231227145509133.png" width="894" height="570" alt="谓词逻辑（Predicate Logic） · 图 19" loading="lazy" decoding="async">
 
 <p><strong>函数与谓词的区别</strong></p>
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227145601751.png" class="" title="image-20231227145601751">
-
-
+<img src="image-20231227145601751.png" width="2037" height="662" alt="谓词逻辑（Predicate Logic） · 图 20" loading="lazy" decoding="async">
 
 <p>推理规则：</p>
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227145720647.png" class="" title="image-20231227145720647">
+<img src="image-20231227145720647.png" width="1324" height="1075" alt="谓词逻辑（Predicate Logic） · 图 21" loading="lazy" decoding="async">
 
 <p>例如：</p>
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227145732566.png" class="" title="image-20231227145732566">
-
-
+<img src="image-20231227145732566.png" width="1995" height="855" alt="谓词逻辑（Predicate Logic） · 图 22" loading="lazy" decoding="async">
 
 <p>谓词逻辑的表示方法：</p>
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227145945850.png" class="" title="image-20231227145945850">
+<img src="image-20231227145945850.png" width="1873" height="1168" alt="谓词逻辑（Predicate Logic） · 图 23" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227145953731.png" class="" title="image-20231227145953731">
+<img src="image-20231227145953731.png" width="2159" height="1180" alt="谓词逻辑（Predicate Logic） · 图 24" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227150039702.png" class="" title="image-20231227150039702">
+<img src="image-20231227150039702.png" width="1307" height="587" alt="谓词逻辑（Predicate Logic） · 图 25" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227150122134.png" class="" title="image-20231227150122134">
+<img src="image-20231227150122134.png" width="2119" height="1031" alt="谓词逻辑（Predicate Logic） · 图 26" loading="lazy" decoding="async">
 
-
-
-<h6 id="谓词逻辑小结"><a href="#谓词逻辑小结" class="headerlink" title="谓词逻辑小结"></a>谓词逻辑小结</h6><p><strong>优点：自然性、精确性、容易实现</strong></p>
+<h6 id="谓词逻辑小结">谓词逻辑小结</h6>
+<p><strong>优点：自然性、精确性、容易实现</strong></p>
 <p><strong>缺点、不足：①不能表示不确定性知识 ②形式过于自由、兼容性差</strong></p>
-<p>应用：<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227150332101.png" class="" title="image-20231227150332101"></p>
-<h4 id="产生式表示法"><a href="#产生式表示法" class="headerlink" title="产生式表示法"></a>产生式表示法</h4><img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227150554580.png" class="" title="image-20231227150554580">
+<p>应用：<img src="image-20231227150332101.png" width="1261" height="343" alt="谓词逻辑小结 · 图 27" loading="lazy" decoding="async"></p>
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227150529449.png" class="" title="image-20231227150529449">
+<h4 id="产生式表示法">产生式表示法</h4>
+<img src="image-20231227150554580.png" width="2058" height="1044" alt="产生式表示法 · 图 28" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227150625841.png" class="" title="image-20231227150625841">
+<img src="image-20231227150529449.png" width="2248" height="1273" alt="产生式表示法 · 图 29" loading="lazy" decoding="async">
 
-
+<img src="image-20231227150625841.png" width="1918" height="1080" alt="产生式表示法 · 图 30" loading="lazy" decoding="async">
 
 <p>产生式和谓词逻辑中的蕴含式的区别：</p>
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227150724873.png" class="" title="image-20231227150724873">
+<img src="image-20231227150724873.png" width="2052" height="828" alt="产生式表示法 · 图 31" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227151625843.png" class="" title="image-20231227151625843">
+<img src="image-20231227151625843.png" width="2269" height="1209" alt="产生式表示法 · 图 32" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227151644783.png" class="" title="image-20231227151644783">
+<img src="image-20231227151644783.png" width="2174" height="930" alt="产生式表示法 · 图 33" loading="lazy" decoding="async">
 
 <p>例子：</p>
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227151732237.png" class="" title="image-20231227151732237">
+<img src="image-20231227151732237.png" width="2169" height="1206" alt="产生式表示法 · 图 34" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227151739672.png" class="" title="image-20231227151739672">
+<img src="image-20231227151739672.png" width="2192" height="996" alt="产生式表示法 · 图 35" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227151754842.png" class="" title="image-20231227151754842">
+<img src="image-20231227151754842.png" width="1989" height="1073" alt="产生式表示法 · 图 36" loading="lazy" decoding="async">
 
-
-
-<h6 id="产生式系统小结"><a href="#产生式系统小结" class="headerlink" title="产生式系统小结"></a>产生式系统小结</h6><p>优点：自然性、模块性、有效性、清晰性</p>
+<h6 id="产生式系统小结" aria-level="5">产生式系统小结</h6>
+<p>优点：自然性、模块性、有效性、清晰性</p>
 <p>缺点：效率不高、不能表达结构性知识</p>
 <p>适合领域：<br>①自然性领域知识间关系不密切不存在结构关系；<br>②经验性及不确定性的知识，且相关领域中对这些知识没有严格 、统一的理论；<br>③领域问题的求解 过程可被 表示为一系列相对独立的操作 且每个操作可被表示为一条或多条产生式规则。</p>
 <p>对人工智能发展的贡献：</p>
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227152056254.png" class="" title="image-20231227152056254">
-
-
-
-
+<img src="image-20231227152056254.png" width="2077" height="828" alt="产生式系统小结 · 图 37" loading="lazy" decoding="async">
 
 <p><strong>专家系统</strong></p>
 <p>（专家系统奠基人 斯坦福大学的费根鲍尔）定义：一种智能的计算机程序，运用知识和推理来解决只有专家才能解决的复杂问题。</p>
 <p>即： <strong>专家系统可以模拟某个领域专家的决策能力。</strong> 如医生的诊断能力、数据分析解释能力、预测能力、判断能力等。</p>
 <p>专家系统的局限性：</p>
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227152320026.png" class="" title="image-20231227152320026">
+<img src="image-20231227152320026.png" width="826" height="369" alt="产生式系统小结 · 图 38" loading="lazy" decoding="async">
 
 <p>随着时代发展，人工建设专家系统的效率低、成本高，逐渐成为历史，但基于知识的人工智能方法仍然在不断进步。<br>近几年来成为研究热点的知识图谱，某种程度上就可以看作是大规模的知识集合。</p>
-<h4 id="框架表示法"><a href="#框架表示法" class="headerlink" title="框架表示法"></a>框架表示法</h4><p>框架表示法：一种结构化的知识表示方法，已在多种系统中得到应用。</p>
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227152555553.png" class="" title="image-20231227152555553">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227152629248.png" class="" title="image-20231227152629248">
+<h4 id="框架表示法">框架表示法</h4>
+<p>框架表示法：一种结构化的知识表示方法，已在多种系统中得到应用。</p>
+<img src="image-20231227152555553.png" width="2103" height="655" alt="框架表示法 · 图 39" loading="lazy" decoding="async">
+
+<img src="image-20231227152629248.png" width="1681" height="1215" alt="框架表示法 · 图 40" loading="lazy" decoding="async">
 
 <p>例如：</p>
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227152616662.png" class="" title="image-20231227152616662">
+<img src="image-20231227152616662.png" width="1699" height="1205" alt="框架表示法 · 图 41" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227152810190.png" class="" title="image-20231227152810190">
+<img src="image-20231227152810190.png" width="2087" height="1155" alt="框架表示法 · 图 42" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227152800624.png" class="" title="image-20231227152800624">
+<img src="image-20231227152800624.png" width="2265" height="1177" alt="框架表示法 · 图 43" loading="lazy" decoding="async">
+
+<h6 id="框架表示法特点：" aria-level="5">框架表示法特点：</h6>
+<img src="image-20231227152739017.png" width="2045" height="770" alt="框架表示法特点： · 图 44" loading="lazy" decoding="async">
+
+<h4 id="语义网络表示法">语义网络表示法</h4>
+<img src="image-20231227153109985.png" width="1788" height="1122" alt="语义网络表示法 · 图 45" loading="lazy" decoding="async">
+
+<img src="image-20231227153120118.png" width="1780" height="971" alt="语义网络表示法 · 图 46" loading="lazy" decoding="async">
+
+<img src="image-20231227153212318.png" width="1771" height="1167" alt="语义网络表示法 · 图 47" loading="lazy" decoding="async">
+
+<img src="image-20231227153220638.png" width="2090" height="1076" alt="语义网络表示法 · 图 48" loading="lazy" decoding="async">
 
 
-
-
-
-<h6 id="框架表示法特点："><a href="#框架表示法特点：" class="headerlink" title="框架表示法特点："></a>框架表示法特点：</h6><img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227152739017.png" class="" title="image-20231227152739017">
-
-
-
-<h4 id="语义网络表示法"><a href="#语义网络表示法" class="headerlink" title="语义网络表示法"></a>语义网络表示法</h4><img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227153109985.png" class="" title="image-20231227153109985">
-
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227153120118.png" class="" title="image-20231227153120118">
-
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227153212318.png" class="" title="image-20231227153212318">
-
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227153220638.png" class="" title="image-20231227153220638">
-
-<h6 id="语义网络的特点"><a href="#语义网络的特点" class="headerlink" title="语义网络的特点"></a>语义网络的特点</h6><p>优点：结构性、联想性、自索引性、自然性；</p>
+<h6 id="语义网络的特点" aria-level="5">语义网络的特点</h6>
+<p>优点：结构性、联想性、自索引性、自然性；</p>
 <p>缺点：非严格性、复杂性</p>
-<h4 id="状态空间表示法"><a href="#状态空间表示法" class="headerlink" title="状态空间表示法"></a>状态空间表示法</h4><p>状态空间表示法： 用来表示问题及其搜索过程的一种方法，它是以状态和算符为基础来表示和求解问题的。</p>
+
+<h4 id="状态空间表示法">状态空间表示法</h4>
+<p>状态空间表示法： 用来表示问题及其搜索过程的一种方法，它是以状态和算符为基础来表示和求解问题的。</p>
 <p>主要包括：</p>
 <p>①状态</p>
 <p>②操作</p>
 <p>③状态空间</p>
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227153751890.png" class="" title="image-20231227153751890">
+<img src="image-20231227153751890.png" width="2106" height="856" alt="状态空间表示法 · 图 49" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227153840939.png" class="" title="image-20231227153840939">
+<img src="image-20231227153840939.png" width="2296" height="1165" alt="状态空间表示法 · 图 50" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227153908978.png" class="" title="image-20231227153908978">
+<img src="image-20231227153908978.png" width="2151" height="1022" alt="状态空间表示法 · 图 51" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227153935930.png" class="" title="image-20231227153935930">
+<img src="image-20231227153935930.png" width="2076" height="1095" alt="状态空间表示法 · 图 52" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227154002437.png" class="" title="image-20231227154002437">
+<img src="image-20231227154002437.png" width="1970" height="1086" alt="状态空间表示法 · 图 53" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227154029374.png" class="" title="image-20231227154029374">
+<img src="image-20231227154029374.png" width="2087" height="1150" alt="状态空间表示法 · 图 54" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227154112752.png" class="" title="image-20231227154112752">
+<img src="image-20231227154112752.png" width="2285" height="1207" alt="状态空间表示法 · 图 55" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227154152711.png" class="" title="image-20231227154152711">
-
-
+<img src="image-20231227154152711.png" width="2225" height="1155" alt="状态空间表示法 · 图 56" loading="lazy" decoding="async">
 
 <p>二阶梵塔难题</p>
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227154930471.png" class="" title="image-20231227154930471">
+<img src="image-20231227154930471.png" width="2080" height="1120" alt="状态空间表示法 · 图 57" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227154939379.png" class="" title="image-20231227154939379">
+<img src="image-20231227154939379.png" width="1586" height="974" alt="状态空间表示法 · 图 58" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227154945732.png" class="" title="image-20231227154945732">
+<img src="image-20231227154945732.png" width="1548" height="896" alt="状态空间表示法 · 图 59" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227155055964.png" class="" title="image-20231227155055964">
-
-
+<img src="image-20231227155055964.png" width="2304" height="1088" alt="状态空间表示法 · 图 60" loading="lazy" decoding="async">
 
 <p>猴子与香蕉问题</p>
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227155109941.png" class="" title="image-20231227155109941">
+<img src="image-20231227155109941.png" width="2123" height="1181" alt="状态空间表示法 · 图 61" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227160756484.png" class="" title="image-20231227160756484">
+<img src="image-20231227160756484.png" width="2195" height="982" alt="状态空间表示法 · 图 62" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227160851866.png" class="" title="image-20231227160851866">
+<img src="image-20231227160851866.png" width="2187" height="1083" alt="状态空间表示法 · 图 63" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227160945084.png" class="" title="image-20231227160945084">
-
-
+<img src="image-20231227160945084.png" width="2281" height="1271" alt="状态空间表示法 · 图 64" loading="lazy" decoding="async">
 
 <p>传教士问题</p>
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227161017419.png" class="" title="image-20231227161017419">
+<img src="image-20231227161017419.png" width="2043" height="1050" alt="状态空间表示法 · 图 65" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227161113874.png" class="" title="image-20231227161113874">
+<img src="image-20231227161113874.png" width="2232" height="1160" alt="状态空间表示法 · 图 66" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227161627989.png" class="" title="image-20231227161627989">
+<img src="image-20231227161627989.png" width="2167" height="1003" alt="状态空间表示法 · 图 67" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227161654953.png" class="" title="image-20231227161654953">
+<img src="image-20231227161654953.png" width="1858" height="1002" alt="状态空间表示法 · 图 68" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227161732092.png" class="" title="image-20231227161732092">
+<img src="image-20231227161732092.png" width="2000" height="1145" alt="状态空间表示法 · 图 69" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227161754222.png" class="" title="image-20231227161754222">
+<img src="image-20231227161754222.png" width="2157" height="1264" alt="状态空间表示法 · 图 70" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227161817696.png" class="" title="image-20231227161817696">
-
-
+<img src="image-20231227161817696.png" width="699" height="458" alt="状态空间表示法 · 图 71" loading="lazy" decoding="async">
 
 <p>小结一下：第一步规定好状态，用什么符号来表示什么状况，确定好起始状态和目标状态，第二步确定操作/算符，第三步再根据状态和操作来画状态空间图。</p>
-<h2 id="第三章-搜索求解策略——图搜索策略"><a href="#第三章-搜索求解策略——图搜索策略" class="headerlink" title="第三章 搜索求解策略——图搜索策略"></a>第三章 搜索求解策略——图搜索策略</h2><h3 id="什么是搜索（AI的基本技术之一）？"><a href="#什么是搜索（AI的基本技术之一）？" class="headerlink" title="什么是搜索（AI的基本技术之一）？"></a>什么是搜索（AI的基本技术之一）？</h3><img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227162038737.png" class="" title="image-20231227162038737">
+
+<h2 id="第三章-搜索求解策略——图搜索策略">第三章 搜索求解策略——图搜索策略</h2>
+
+<h3 id="什么是搜索（AI的基本技术之一）？">什么是搜索（AI的基本技术之一）？</h3>
+<img src="image-20231227162038737.png" width="1989" height="782" alt="什么是搜索（AI的基本技术之一）？ · 图 72" loading="lazy" decoding="async">
 
 <p>内容： </p>
 <p>①早期搜索技术，如图搜索、盲目搜索、启发式搜索<br>②高级搜索技术，如规则演绎系统、产生式系统</p>
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227162155754.png" class="" title="image-20231227162155754">
+<img src="image-20231227162155754.png" width="954" height="348" alt="什么是搜索（AI的基本技术之一）？ · 图 73" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227162214058.png" class="" title="image-20231227162214058">
-
-<h3 id="图搜索策略分类："><a href="#图搜索策略分类：" class="headerlink" title="图搜索策略分类："></a>图搜索策略分类：</h3><img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227162231561.png" class="" title="image-20231227162231561">
+<img src="image-20231227162214058.png" width="1018" height="895" alt="什么是搜索（AI的基本技术之一）？ · 图 74" loading="lazy" decoding="async">
 
 
+<h3 id="图搜索策略分类：">图搜索策略分类：</h3>
+<img src="image-20231227162231561.png" width="1513" height="984" alt="图搜索策略分类： · 图 75" loading="lazy" decoding="async">
 
 <p>图的搜索过程：必须记住从目标返回的路径与站点；</p>
 <p>必须记住下一步还可以走哪些点： OPEN 表 （存放待扩展的节点表）<br>必须记住哪些点走过了： CLOSED 表 （存放已扩展的节点）</p>
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227162450006.png" class="" title="image-20231227162450006">
+<img src="image-20231227162450006.png" width="2022" height="1064" alt="图搜索策略分类： · 图 76" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227162838481.png" class="" title="image-20231227162838481">
+<img src="image-20231227162838481.png" width="2247" height="989" alt="图搜索策略分类： · 图 77" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227162934934.png" class="" title="image-20231227162934934">
+<img src="image-20231227162934934.png" width="1458" height="1221" alt="图搜索策略分类： · 图 78" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227163053161.png" class="" title="image-20231227163053161">
+<img src="image-20231227163053161.png" width="2281" height="1240" alt="图搜索策略分类： · 图 79" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227163134864.png" class="" title="image-20231227163134864">
-
-
+<img src="image-20231227163134864.png" width="2149" height="1022" alt="图搜索策略分类： · 图 80" loading="lazy" decoding="async">
 
 <p>简单示例1：</p>
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227163227380.png" class="" title="image-20231227163227380">
+<img src="image-20231227163227380.png" width="1988" height="1061" alt="图搜索策略分类： · 图 81" loading="lazy" decoding="async">
 
 <p>一开始，open表中只有S（row1），将S放入close表中（row2），判断S不是目标节点，然后将S的后继节点1、2、3放入open表中（row3），重排open表（row4），将open表中第一个节点2放入close表中（row5），将2的后继节点4、5放入open表中（row6），重排open表（row7），将open表中第一个节点3放入close表中（row8），将3的后继节点放入open表中（row9）。</p>
 <p>图搜索分类依据：open表重排的准则不同；</p>
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227163942593.png" class="" title="image-20231227163942593">
+<img src="image-20231227163942593.png" width="1982" height="626" alt="图搜索策略分类： · 图 82" loading="lazy" decoding="async">
 
-
-
-<h3 id="盲目式搜索（Blind-Search）"><a href="#盲目式搜索（Blind-Search）" class="headerlink" title="盲目式搜索（Blind Search）"></a>盲目式搜索（Blind Search）</h3><p>概念、定义：对特定问题不具有任何相关信息的条件下， 按照固定的步骤 （依次或者随机）进行搜索，搜索过程中获得的中间信息不用来改进控制策略。一般只适用于 求解比较简单的问题</p>
+<h3 id="盲目式搜索（Blind-Search）">盲目式搜索（Blind Search）</h3>
+<p>概念、定义：对特定问题不具有任何相关信息的条件下， 按照固定的步骤 （依次或者随机）进行搜索，搜索过程中获得的中间信息不用来改进控制策略。一般只适用于 求解比较简单的问题</p>
 <p>种类：</p>
 <p>①宽度优先（Breadth first search，BFS）</p>
 <p>②深度优先（Depth first search，DFS）</p>
 <p>③等代价（代价优先，Uniform cost search）</p>
 <p>特点：</p>
 <p>①搜索过程中不使用与问题有关的经验信息<br>②搜索效率低<br>③不适合大空间的实际问题求解</p>
-<h4 id="宽度优先搜索，BFS"><a href="#宽度优先搜索，BFS" class="headerlink" title="宽度优先搜索，BFS"></a>宽度优先搜索，BFS</h4><p>open表采用先进先出的队列结构。</p>
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227164321798.png" class="" title="image-20231227164321798">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227164343449.png" class="" title="image-20231227164343449">
+<h4 id="宽度优先搜索，BFS">宽度优先搜索，BFS</h4>
+<p>open表采用先进先出的队列结构。</p>
+<img src="image-20231227164321798.png" width="2166" height="1231" alt="宽度优先搜索，BFS · 图 83" loading="lazy" decoding="async">
 
-
-
-<p>例如：</p>
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227164532334.png" class="" title="image-20231227164532334">
-
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227164702316.png" class="" title="image-20231227164702316">
-
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227164712113.png" class="" title="image-20231227164712113">
-
-
-
-<h5 id="BFS的性质："><a href="#BFS的性质：" class="headerlink" title="BFS的性质："></a>BFS的性质：</h5><img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227164737737.png" class="" title="image-20231227164737737">
-
-
-
-<h4 id="深度优先搜索，DFS"><a href="#深度优先搜索，DFS" class="headerlink" title="深度优先搜索，DFS"></a>深度优先搜索，DFS</h4><p>open表采用先进后出的堆栈结构。</p>
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227164830389.png" class="" title="image-20231227164830389">
-
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227164953913.png" class="" title="image-20231227164953913">
-
-
+<img src="image-20231227164343449.png" width="2260" height="1222" alt="宽度优先搜索，BFS · 图 84" loading="lazy" decoding="async">
 
 <p>例如：</p>
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227165302183.png" class="" title="image-20231227165302183">
+<img src="image-20231227164532334.png" width="2120" height="1156" alt="宽度优先搜索，BFS · 图 85" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227165431223.png" class="" title="image-20231227165431223">
+<img src="image-20231227164702316.png" width="2116" height="1098" alt="宽度优先搜索，BFS · 图 86" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227181944708.png" class="" title="image-20231227181944708">
+<img src="image-20231227164712113.png" width="2106" height="1236" alt="宽度优先搜索，BFS · 图 87" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227181949517.png" class="" title="image-20231227181949517">
+<h5 id="BFS的性质：">BFS的性质：</h5>
+<img src="image-20231227164737737.png" width="1086" height="793" alt="BFS的性质： · 图 88" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227182008631.png" class="" title="image-20231227182008631">
+<h4 id="深度优先搜索，DFS">深度优先搜索，DFS</h4>
+<p>open表采用先进后出的堆栈结构。</p>
+<img src="image-20231227164830389.png" width="2215" height="1250" alt="深度优先搜索，DFS · 图 89" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227182048306.png" class="" title="image-20231227182048306">
+<img src="image-20231227164953913.png" width="2225" height="1214" alt="深度优先搜索，DFS · 图 90" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227182307813.png" class="" title="image-20231227182307813">
+<p>例如：</p>
+<img src="image-20231227165302183.png" width="2053" height="1172" alt="深度优先搜索，DFS · 图 91" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227182436247.png" class="" title="image-20231227182436247">
+<img src="image-20231227165431223.png" width="2031" height="1121" alt="深度优先搜索，DFS · 图 92" loading="lazy" decoding="async">
 
+<img src="image-20231227181944708.png" width="2134" height="885" alt="深度优先搜索，DFS · 图 93" loading="lazy" decoding="async">
 
+<img src="image-20231227181949517.png" width="1116" height="637" alt="深度优先搜索，DFS · 图 94" loading="lazy" decoding="async">
 
-<h4 id="盲目式搜索小结："><a href="#盲目式搜索小结：" class="headerlink" title="盲目式搜索小结："></a>盲目式搜索小结：</h4><img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227182912860.png" class="" title="image-20231227182912860">
+<img src="image-20231227182008631.png" width="2148" height="1262" alt="深度优先搜索，DFS · 图 95" loading="lazy" decoding="async">
 
+<img src="image-20231227182048306.png" width="2154" height="1173" alt="深度优先搜索，DFS · 图 96" loading="lazy" decoding="async">
 
+<img src="image-20231227182307813.png" width="1748" height="1251" alt="深度优先搜索，DFS · 图 97" loading="lazy" decoding="async">
 
-<h3 id="启发式搜索"><a href="#启发式搜索" class="headerlink" title="启发式搜索"></a>启发式搜索</h3><p>为什么需要启发式搜索：</p>
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227183129393.png" class="" title="image-20231227183129393">
+<img src="image-20231227182436247.png" width="2119" height="1152" alt="深度优先搜索，DFS · 图 98" loading="lazy" decoding="async">
 
+<h4 id="盲目式搜索小结：">盲目式搜索小结：</h4>
+<img src="image-20231227182912860.png" width="2124" height="954" alt="盲目式搜索小结： · 图 99" loading="lazy" decoding="async">
 
+<h3 id="启发式搜索">启发式搜索</h3>
+<p>为什么需要启发式搜索：</p>
+<img src="image-20231227183129393.png" width="2140" height="1084" alt="启发式搜索 · 图 100" loading="lazy" decoding="async">
 
-<h4 id="启发性信息定义："><a href="#启发性信息定义：" class="headerlink" title="启发性信息定义："></a>启发性信息定义：</h4><p>启发性信息是指那种与具体问题求解过程有关的，并可指导搜索过程朝着最有希望方向前进的控制信息。</p>
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227183310842.png" class="" title="image-20231227183310842">
+<h4 id="启发性信息定义：">启发性信息定义：</h4>
+<p>启发性信息是指那种与具体问题求解过程有关的，并可指导搜索过程朝着最有希望方向前进的控制信息。</p>
+<img src="image-20231227183310842.png" width="1975" height="356" alt="启发性信息定义： · 图 101" loading="lazy" decoding="async">
 
-
-
-<h4 id="启发式搜索定义："><a href="#启发式搜索定义：" class="headerlink" title="启发式搜索定义："></a>启发式搜索定义：</h4><p>启发式搜索是利用与问题有关的启发性信息，并以这些启发性信息指导的搜索的问题求解过程。</p>
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227183440143.png" class="" title="image-20231227183440143">
-
-
+<h4 id="启发式搜索定义：">启发式搜索定义：</h4>
+<p>启发式搜索是利用与问题有关的启发性信息，并以这些启发性信息指导的搜索的问题求解过程。</p>
+<img src="image-20231227183440143.png" width="1926" height="322" alt="启发式搜索定义： · 图 102" loading="lazy" decoding="async">
 
 <p>种类：</p>
 <p>①A算法</p>
 <p>②A*算法</p>
-<h4 id="A算法"><a href="#A算法" class="headerlink" title="A算法"></a>A算法</h4><img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227183554047.png" class="" title="image-20231227183554047">
+
+<h4 id="A算法">A算法</h4>
+<img src="image-20231227183554047.png" width="1887" height="1067" alt="A算法 · 图 103" loading="lazy" decoding="async">
 
 <p>例如：</p>
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227184421915.png" class="" title="image-20231227184421915">
+<img src="image-20231227184421915.png" width="1927" height="1045" alt="A算法 · 图 104" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227184427361.png" class="" title="image-20231227184427361">
+<img src="image-20231227184427361.png" width="697" height="576" alt="A算法 · 图 105" loading="lazy" decoding="async">
 
 <p>注：看位置正确的数字数目即可，用8-位置正确的数字数目再加上相应的深度即可得到f。</p>
 <p>A算法和BFS、DFS作比较：</p>
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227184647959.png" class="" title="image-20231227184647959">
+<img src="image-20231227184647959.png" width="1769" height="906" alt="A算法 · 图 106" loading="lazy" decoding="async">
+
+<h5 id="有序搜索（A算法）">有序搜索（A算法）</h5>
+<img src="image-20231227184741152.png" width="2147" height="1259" alt="有序搜索（A算法） · 图 107" loading="lazy" decoding="async">
 
 
+<h5 id="A算法小结">A算法小结</h5>
+<img src="image-20231227184850831.png" width="2153" height="1117" alt="A算法小结 · 图 108" loading="lazy" decoding="async">
 
-<h5 id="有序搜索（A算法）"><a href="#有序搜索（A算法）" class="headerlink" title="有序搜索（A算法）"></a>有序搜索（A算法）</h5><img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227184741152.png" class="" title="image-20231227184741152">
+<h4 id="A-算法">A*算法</h4>
+<p>估价函数满足一定限制条件的A算法被称为A*算法。</p>
+<img src="image-20231227185017829.png" width="2146" height="1153" alt="A*算法 · 图 109" loading="lazy" decoding="async">
 
-<h5 id="A算法小结"><a href="#A算法小结" class="headerlink" title="A算法小结"></a>A算法小结</h5><img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227184850831.png" class="" title="image-20231227184850831">
+<img src="image-20231227185218100.png" width="2280" height="1210" alt="A*算法 · 图 110" loading="lazy" decoding="async">
 
-
-
-<h4 id="A-算法"><a href="#A-算法" class="headerlink" title="A*算法"></a>A*算法</h4><p>估价函数满足一定限制条件的A算法被称为A*算法。</p>
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227185017829.png" class="" title="image-20231227185017829">
-
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227185218100.png" class="" title="image-20231227185218100">
-
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227185352501.png" class="" title="image-20231227185352501">
-
-
+<img src="image-20231227185352501.png" width="2009" height="937" alt="A*算法 · 图 111" loading="lazy" decoding="async">
 
 <p>例如：</p>
 <p>方案1：</p>
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227185638497.png" class="" title="image-20231227185638497">
+<img src="image-20231227185638497.png" width="2132" height="1140" alt="A*算法 · 图 112" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227185712202.png" class="" title="image-20231227185712202">
-
-
+<img src="image-20231227185712202.png" width="2214" height="1307" alt="A*算法 · 图 113" loading="lazy" decoding="async">
 
 <p>方案2：</p>
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227185728095.png" class="" title="image-20231227185728095">
+<img src="image-20231227185728095.png" width="1645" height="1001" alt="A*算法 · 图 114" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227185738395.png" class="" title="image-20231227185738395">
+<img src="image-20231227185738395.png" width="2301" height="1063" alt="A*算法 · 图 115" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227185746850.png" class="" title="image-20231227185746850">
-
-
+<img src="image-20231227185746850.png" width="2212" height="1291" alt="A*算法 · 图 116" loading="lazy" decoding="async">
 
 <p>等代价搜索、方案1和方案2对比：</p>
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227185818241.png" class="" title="image-20231227185818241">
+<img src="image-20231227185818241.png" width="1946" height="859" alt="A*算法 · 图 117" loading="lazy" decoding="async">
 
+<h4 id="启发式搜索小结">启发式搜索小结</h4>
+<img src="image-20231227190029360.png" width="2005" height="806" alt="启发式搜索小结 · 图 118" loading="lazy" decoding="async">
 
+<img src="image-20231227190103096.png" width="2078" height="721" alt="启发式搜索小结 · 图 119" loading="lazy" decoding="async">
 
-<h4 id="启发式搜索小结"><a href="#启发式搜索小结" class="headerlink" title="启发式搜索小结"></a>启发式搜索小结</h4><img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227190029360.png" class="" title="image-20231227190029360">
+<img src="image-20231227190145409.png" width="2207" height="904" alt="启发式搜索小结 · 图 120" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227190103096.png" class="" title="image-20231227190103096">
+<h2 id="第四章-智能计算及其应用">第四章 智能计算及其应用</h2>
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227190145409.png" class="" title="image-20231227190145409">
-
-
-
-<h2 id="第四章-智能计算及其应用"><a href="#第四章-智能计算及其应用" class="headerlink" title="第四章 智能计算及其应用"></a>第四章 智能计算及其应用</h2><h3 id="智能计算的定义"><a href="#智能计算的定义" class="headerlink" title="智能计算的定义"></a>智能计算的定义</h3><p>受自然界和生物界规律启迪，模仿其原理设计求解问题的算法。</p>
+<h3 id="智能计算的定义">智能计算的定义</h3>
+<p>受自然界和生物界规律启迪，模仿其原理设计求解问题的算法。</p>
 <p>如：遗传 基因 免疫 蚁群 粒子群 蜂群 鱼群 细菌群 退火 模糊 神经网络……</p>
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227190936311.png" class="" title="image-20231227190936311">
+<img src="image-20231227190936311.png" width="2055" height="627" alt="智能计算的定义 · 图 121" loading="lazy" decoding="async">
 
+<h3 id="群智能算法产生背景">群智能算法产生背景</h3>
+<img src="image-20231227191050601.png" width="2076" height="1112" alt="群智能算法产生背景 · 图 122" loading="lazy" decoding="async">
 
+<h3 id="对物种适者生存的解读、进化智能和群体智能的定义">对物种适者生存的解读、进化智能和群体智能的定义</h3>
+<img src="image-20231227191127514.png" width="2225" height="890" alt="对物种适者生存的解读、进化智能和群体智能的定义 · 图 123" loading="lazy" decoding="async">
 
-<h3 id="群智能算法产生背景"><a href="#群智能算法产生背景" class="headerlink" title="群智能算法产生背景"></a>群智能算法产生背景</h3><img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227191050601.png" class="" title="image-20231227191050601">
+<img src="image-20231227191222469.png" width="1956" height="979" alt="对物种适者生存的解读、进化智能和群体智能的定义 · 图 124" loading="lazy" decoding="async">
 
+<h3 id="典型的进化智能算法和群体智能算法">典型的进化智能算法和群体智能算法</h3>
+<img src="image-20231227191246797.png" width="821" height="687" alt="典型的进化智能算法和群体智能算法 · 图 125" loading="lazy" decoding="async">
 
-
-<h3 id="对物种适者生存的解读、进化智能和群体智能的定义"><a href="#对物种适者生存的解读、进化智能和群体智能的定义" class="headerlink" title="对物种适者生存的解读、进化智能和群体智能的定义"></a>对物种适者生存的解读、进化智能和群体智能的定义</h3><img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227191127514.png" class="" title="image-20231227191127514">
-
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227191222469.png" class="" title="image-20231227191222469">
-
-
-
-<h3 id="典型的进化智能算法和群体智能算法"><a href="#典型的进化智能算法和群体智能算法" class="headerlink" title="典型的进化智能算法和群体智能算法"></a>典型的进化智能算法和群体智能算法</h3><img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227191246797.png" class="" title="image-20231227191246797">
-
-
-
-<h3 id="遗传算法"><a href="#遗传算法" class="headerlink" title="遗传算法"></a>遗传算法</h3><p>引言</p>
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227191335558.png" class="" title="image-20231227191335558">
-
-
+<h3 id="遗传算法">遗传算法</h3>
+<p>引言</p>
+<img src="image-20231227191335558.png" width="2077" height="430" alt="遗传算法 · 图 126" loading="lazy" decoding="async">
 
 <p>生物学基础</p>
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227191413861.png" class="" title="image-20231227191413861">
-
-
+<img src="image-20231227191413861.png" width="2216" height="1196" alt="遗传算法 · 图 127" loading="lazy" decoding="async">
 
 <p>20 世纪 80 年代以后：遗传算法兴盛发展时期，广泛应用于自动控制、生产计划、图像处理、机器人等领域</p>
-<h4 id="遗传算法的概念"><a href="#遗传算法的概念" class="headerlink" title="遗传算法的概念"></a>遗传算法的概念</h4><img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227191619902.png" class="" title="image-20231227191619902">
+
+<h4 id="遗传算法的概念">遗传算法的概念</h4>
+<img src="image-20231227191619902.png" width="2119" height="876" alt="遗传算法的概念 · 图 128" loading="lazy" decoding="async">
 
 <p>遗传算法（Genetic Algorithm ）：通过生物遗传和进化过程中选择、交叉、变异机理的模仿，完成对问题求解的 自适应搜索过程。</p>
 <p>抽象模型</p>
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227191915207.png" class="" title="image-20231227191915207">
-
-
+<img src="image-20231227191915207.png" width="2276" height="1203" alt="遗传算法的概念 · 图 129" loading="lazy" decoding="async">
 
 <p>遗传算法和生物进化的对比</p>
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227192001738.png" class="" title="image-20231227192001738">
+<img src="image-20231227192001738.png" width="1917" height="1055" alt="遗传算法的概念 · 图 130" loading="lazy" decoding="async">
 
+<h4 id="遗传算法的基本思想">遗传算法的基本思想</h4>
+<img src="image-20231227192104652.png" width="2147" height="1126" alt="遗传算法的基本思想 · 图 131" loading="lazy" decoding="async">
 
+<img src="image-20231227192110566.png" width="708" height="548" alt="遗传算法的基本思想 · 图 132" loading="lazy" decoding="async">
 
-<h4 id="遗传算法的基本思想"><a href="#遗传算法的基本思想" class="headerlink" title="遗传算法的基本思想"></a>遗传算法的基本思想</h4><img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227192104652.png" class="" title="image-20231227192104652">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227192110566.png" class="" title="image-20231227192110566">
+<h5 id="1-编码">1.编码</h5>
+<img src="image-20231227192211266.png" width="2135" height="571" alt="1.编码 · 图 133" loading="lazy" decoding="async">
 
-<h5 id="1-编码"><a href="#1-编码" class="headerlink" title="1.编码"></a>1.编码</h5><img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227192211266.png" class="" title="image-20231227192211266">
+<img src="image-20231227192259893.png" width="2052" height="837" alt="1.编码 · 图 134" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227192259893.png" class="" title="image-20231227192259893">
+<h5 id="2-群体设定">2.群体设定</h5>
+<img src="image-20231227192352745.png" width="2075" height="964" alt="2.群体设定 · 图 135" loading="lazy" decoding="async">
 
+<h5 id="3-适应度函数">3.适应度函数</h5>
+<img src="image-20231227192421558.png" width="1540" height="1065" alt="3.适应度函数 · 图 136" loading="lazy" decoding="async">
 
+<img src="image-20231227192514791.png" width="2087" height="850" alt="3.适应度函数 · 图 137" loading="lazy" decoding="async">
 
-<h5 id="2-群体设定"><a href="#2-群体设定" class="headerlink" title="2.群体设定"></a>2.群体设定</h5><img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227192352745.png" class="" title="image-20231227192352745">
+<h5 id="4-选择">4.选择</h5>
+<img src="image-20231227192551535.png" width="1969" height="592" alt="4.选择 · 图 138" loading="lazy" decoding="async">
 
+<img src="image-20231227192830917.png" width="1905" height="991" alt="4.选择 · 图 139" loading="lazy" decoding="async">
 
+<img src="image-20231227192915349.png" width="2113" height="931" alt="4.选择 · 图 140" loading="lazy" decoding="async">
 
-<h5 id="3-适应度函数"><a href="#3-适应度函数" class="headerlink" title="3.适应度函数"></a>3.适应度函数</h5><img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227192421558.png" class="" title="image-20231227192421558">
+<img src="image-20231227192929928.png" width="2216" height="1194" alt="4.选择 · 图 141" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227192514791.png" class="" title="image-20231227192514791">
+<img src="image-20231227192941843.png" width="2164" height="905" alt="4.选择 · 图 142" loading="lazy" decoding="async">
 
+<h5 id="5-交叉">5.交叉</h5>
+<img src="image-20231227193011798.png" width="2057" height="917" alt="5.交叉 · 图 143" loading="lazy" decoding="async">
 
+<img src="image-20231227193032880.png" width="1674" height="851" alt="5.交叉 · 图 144" loading="lazy" decoding="async">
 
-<h5 id="4-选择"><a href="#4-选择" class="headerlink" title="4.选择"></a>4.选择</h5><img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227192551535.png" class="" title="image-20231227192551535">
+<h5 id="6-变异">6.变异</h5>
+<img src="image-20231227193106281.png" width="2236" height="1180" alt="6.变异 · 图 145" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227192830917.png" class="" title="image-20231227192830917">
+<img src="image-20231227193139560.png" width="2095" height="999" alt="6.变异 · 图 146" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227192915349.png" class="" title="image-20231227192915349">
+<h5 id="一般步骤">一般步骤</h5>
+<img src="image-20231227193205853.png" width="2235" height="1185" alt="一般步骤 · 图 147" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227192929928.png" class="" title="image-20231227192929928">
+<img src="image-20231227193605761.png" width="862" height="698" alt="一般步骤 · 图 148" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227192941843.png" class="" title="image-20231227192941843">
+<h4 id="遗传算法与搜索技术的比较">遗传算法与搜索技术的比较</h4>
+<img src="image-20231227193622732.png" width="2102" height="833" alt="遗传算法与搜索技术的比较 · 图 149" loading="lazy" decoding="async">
 
+<h3 id="粒子群算法">粒子群算法</h3>
 
+<h4 id="思路">思路</h4>
+<img src="image-20231227210156329.png" width="1910" height="1164" alt="思路 · 图 150" loading="lazy" decoding="async">
 
-<h5 id="5-交叉"><a href="#5-交叉" class="headerlink" title="5.交叉"></a>5.交叉</h5><img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227193011798.png" class="" title="image-20231227193011798">
+<img src="image-20231227210236167.png" width="2083" height="1137" alt="思路 · 图 151" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227193032880.png" class="" title="image-20231227193032880">
+<img src="image-20231227210243097.png" width="2064" height="784" alt="思路 · 图 152" loading="lazy" decoding="async">
 
+<img src="image-20231227210255643.png" width="1958" height="986" alt="思路 · 图 153" loading="lazy" decoding="async">
 
+<h4 id="流程图">流程图</h4>
+<img src="image-20231227210316167.png" width="1975" height="1200" alt="流程图 · 图 154" loading="lazy" decoding="async">
 
-<h5 id="6-变异"><a href="#6-变异" class="headerlink" title="6.变异"></a>6.变异</h5><img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227193106281.png" class="" title="image-20231227193106281">
+<h4 id="参数分析">参数分析</h4>
+<img src="image-20231227210446510.png" width="2016" height="435" alt="参数分析 · 图 155" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227193139560.png" class="" title="image-20231227193139560">
+<img src="image-20231227210455614.png" width="1904" height="749" alt="参数分析 · 图 156" loading="lazy" decoding="async">
 
+<img src="image-20231227210505024.png" width="1618" height="367" alt="参数分析 · 图 157" loading="lazy" decoding="async">
 
+<img src="image-20231227210604540.png" width="2058" height="757" alt="参数分析 · 图 158" loading="lazy" decoding="async">
 
-<h5 id="一般步骤"><a href="#一般步骤" class="headerlink" title="一般步骤"></a>一般步骤</h5><img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227193205853.png" class="" title="image-20231227193205853">
+<h4 id="特点">特点</h4>
+<img src="image-20231227210631763.png" width="1679" height="807" alt="特点 · 图 159" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227193605761.png" class="" title="image-20231227193605761">
+<img src="image-20231227210713577.png" width="2181" height="548" alt="特点 · 图 160" loading="lazy" decoding="async">
 
+<h3 id="蚁群算法">蚁群算法</h3>
+<img src="image-20231227210925766.png" width="1366" height="312" alt="蚁群算法 · 图 161" loading="lazy" decoding="async">
 
+<h4 id="基本原理">基本原理</h4>
+<img src="image-20231227210902153.png" width="2128" height="883" alt="基本原理 · 图 162" loading="lazy" decoding="async">
 
-<h4 id="遗传算法与搜索技术的比较"><a href="#遗传算法与搜索技术的比较" class="headerlink" title="遗传算法与搜索技术的比较"></a>遗传算法与搜索技术的比较</h4><img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227193622732.png" class="" title="image-20231227193622732">
+<h4 id="参数选择">参数选择</h4>
+<img src="image-20231227211113993.png" width="2088" height="1115" alt="参数选择 · 图 163" loading="lazy" decoding="async">
 
-
-
-
-
-<h3 id="粒子群算法"><a href="#粒子群算法" class="headerlink" title="粒子群算法"></a>粒子群算法</h3><h4 id="思路"><a href="#思路" class="headerlink" title="思路"></a>思路</h4><img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227210156329.png" class="" title="image-20231227210156329">
-
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227210236167.png" class="" title="image-20231227210236167">
-
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227210243097.png" class="" title="image-20231227210243097">
-
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227210255643.png" class="" title="image-20231227210255643">
-
-
-
-<h4 id="流程图"><a href="#流程图" class="headerlink" title="流程图"></a>流程图</h4><img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227210316167.png" class="" title="image-20231227210316167">
-
-
-
-
-
-<h4 id="参数分析"><a href="#参数分析" class="headerlink" title="参数分析"></a>参数分析</h4><img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227210446510.png" class="" title="image-20231227210446510">
-
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227210455614.png" class="" title="image-20231227210455614">
-
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227210505024.png" class="" title="image-20231227210505024">
-
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227210604540.png" class="" title="image-20231227210604540">
-
-
-
-<h4 id="特点"><a href="#特点" class="headerlink" title="特点"></a>特点</h4><img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227210631763.png" class="" title="image-20231227210631763">
-
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227210713577.png" class="" title="image-20231227210713577">
-
-
-
-<h3 id="蚁群算法"><a href="#蚁群算法" class="headerlink" title="蚁群算法"></a>蚁群算法</h3><img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227210925766.png" class="" title="image-20231227210925766">
-
-
-
-<h4 id="基本原理"><a href="#基本原理" class="headerlink" title="基本原理"></a>基本原理</h4><img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227210902153.png" class="" title="image-20231227210902153">
-
-
-
-<h4 id="参数选择"><a href="#参数选择" class="headerlink" title="参数选择"></a>参数选择</h4><img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227211113993.png" class="" title="image-20231227211113993">
-
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227211202553.png" class="" title="image-20231227211202553">
-
-
+<img src="image-20231227211202553.png" width="2092" height="707" alt="参数选择 · 图 164" loading="lazy" decoding="async">
 
 <p>解决旅行商问题（Traveling Salesman Problem, TSP）</p>
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227211305217.png" class="" title="image-20231227211305217">
+<img src="image-20231227211305217.png" width="1967" height="1016" alt="参数选择 · 图 165" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227211334271.png" class="" title="image-20231227211334271">
+<img src="image-20231227211334271.png" width="1878" height="862" alt="参数选择 · 图 166" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227211340987.png" class="" title="image-20231227211340987">
+<img src="image-20231227211340987.png" width="1832" height="1033" alt="参数选择 · 图 167" loading="lazy" decoding="async">
 
+<h4 id="特点-1">特点</h4>
+<img src="image-20231227211418819.png" width="1999" height="969" alt="特点 · 图 168" loading="lazy" decoding="async">
 
+<h2 id="第五章-机器学习">第五章 机器学习</h2>
 
-<h4 id="特点-1"><a href="#特点-1" class="headerlink" title="特点"></a>特点</h4><img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227211418819.png" class="" title="image-20231227211418819">
+<h3 id="案例理解">案例理解</h3>
 
+<h4 id="场景">场景</h4>
+<img src="image-20231227212141208.png" width="1945" height="974" alt="场景 · 图 169" loading="lazy" decoding="async">
 
+<h4 id="数据预处理">数据预处理</h4>
+<img src="image-20231227212157373.png" width="2177" height="1182" alt="数据预处理 · 图 170" loading="lazy" decoding="async">
 
+<img src="image-20231227212210628.png" width="1888" height="682" alt="数据预处理 · 图 171" loading="lazy" decoding="async">
 
+<h4 id="距离度量（距离越近的越相似，两人就越好越般配）">距离度量（距离越近的越相似，两人就越好越般配）</h4>
+<img src="image-20231227212240961.png" width="2173" height="969" alt="距离度量（距离越近的越相似，两人就越好越般配） · 图 172" loading="lazy" decoding="async">
 
-<h2 id="第五章-机器学习"><a href="#第五章-机器学习" class="headerlink" title="第五章 机器学习"></a>第五章 机器学习</h2><h3 id="案例理解"><a href="#案例理解" class="headerlink" title="案例理解"></a>案例理解</h3><h4 id="场景"><a href="#场景" class="headerlink" title="场景"></a>场景</h4><img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227212141208.png" class="" title="image-20231227212141208">
-
-
-
-<h4 id="数据预处理"><a href="#数据预处理" class="headerlink" title="数据预处理"></a>数据预处理</h4><img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227212157373.png" class="" title="image-20231227212157373">
-
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227212210628.png" class="" title="image-20231227212210628">
-
-
-
-<h4 id="距离度量（距离越近的越相似，两人就越好越般配）"><a href="#距离度量（距离越近的越相似，两人就越好越般配）" class="headerlink" title="距离度量（距离越近的越相似，两人就越好越般配）"></a>距离度量（距离越近的越相似，两人就越好越般配）</h4><img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227212240961.png" class="" title="image-20231227212240961">
-
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227212351572.png" class="" title="image-20231227212351572">
+<img src="image-20231227212351572.png" width="2063" height="1195" alt="距离度量（距离越近的越相似，两人就越好越般配） · 图 173" loading="lazy" decoding="async">
 
 <p>妈的，有演员！别的人的计算没什么问题，但是美美的计算全部出错，应该为2.5、4.5、2才对，这样下来美美才是最佳人选！吐了啊。</p>
-<h3 id="什么是学习？"><a href="#什么是学习？" class="headerlink" title="什么是学习？"></a>什么是学习？</h3><img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227212509926.png" class="" title="image-20231227212509926">
 
+<h3 id="什么是学习？">什么是学习？</h3>
+<img src="image-20231227212509926.png" width="2058" height="825" alt="什么是学习？ · 图 174" loading="lazy" decoding="async">
 
+<h3 id="什么是机器学习？">什么是机器学习？</h3>
+<p>无公认的统一定义，一般认为： <strong>研究如何使用机器来模拟人类学习活动</strong>。</p>
+<img src="image-20231227212622146.png" width="1765" height="328" alt="什么是机器学习？ · 图 175" loading="lazy" decoding="async">
 
-<h3 id="什么是机器学习？"><a href="#什么是机器学习？" class="headerlink" title="什么是机器学习？"></a>什么是机器学习？</h3><p>无公认的统一定义，一般认为： <strong>研究如何使用机器来模拟人类学习活动</strong>。</p>
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227212622146.png" class="" title="image-20231227212622146">
-
-
-
-<h4 id="机器学习研究内容"><a href="#机器学习研究内容" class="headerlink" title="机器学习研究内容"></a>机器学习研究内容</h4><img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227212740676.png" class="" title="image-20231227212740676">
+<h4 id="机器学习研究内容">机器学习研究内容</h4>
+<img src="image-20231227212740676.png" width="1441" height="1103" alt="机器学习研究内容 · 图 176" loading="lazy" decoding="async">
 
 <p>例如：</p>
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227212751465.png" class="" title="image-20231227212751465">
+<img src="image-20231227212751465.png" width="965" height="1032" alt="机器学习研究内容 · 图 177" loading="lazy" decoding="async">
 
-<h4 id="机器学习的基本过程："><a href="#机器学习的基本过程：" class="headerlink" title="机器学习的基本过程："></a>机器学习的基本过程：</h4><p>计算机从给定的数据中学习规律，即从观测数据（样本）中寻找规律、建立模型，并利用学习到的规律（模型）对未知或无法观测的数据进行预测。</p>
-<h4 id="机器学习的分类"><a href="#机器学习的分类" class="headerlink" title="机器学习的分类"></a>机器学习的分类</h4><p>①监督学习 (supervised learning）</p>
+
+<h4 id="机器学习的基本过程：">机器学习的基本过程：</h4>
+<p>计算机从给定的数据中学习规律，即从观测数据（样本）中寻找规律、建立模型，并利用学习到的规律（模型）对未知或无法观测的数据进行预测。</p>
+
+<h4 id="机器学习的分类">机器学习的分类</h4>
+<p>①监督学习 (supervised learning）</p>
 <p><strong>数据都有明确的标签</strong>，根据机器学习产生的模型可以将新数据分到一个明确的类或得到一个预测值；</p>
 <p>一般为回归或分类等任务。</p>
 <p>②无监督学习 (unsupervised leaning）</p>
@@ -1196,167 +634,148 @@
 <p>④强化学习 (reinforcement learning）</p>
 <p>外部环境对输入只给出评价信息而非正确答案（标签），学习机通过强化受奖励的动作来改善自身的性能；</p>
 <p>常见的应用场景包括动态系统以及机器人控制等。</p>
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227213341625.png" class="" title="image-20231227213341625">
+<img src="image-20231227213341625.png" width="422" height="235" alt="机器学习的分类 · 图 178" loading="lazy" decoding="async">
 
+<img src="image-20231227213410754.png" width="1639" height="1019" alt="机器学习的分类 · 图 179" loading="lazy" decoding="async">
 
-
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227213410754.png" class="" title="image-20231227213410754">
-
-
-
-<h4 id="数据划分"><a href="#数据划分" class="headerlink" title="数据划分"></a>数据划分</h4><img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227213459152.png" class="" title="image-20231227213459152">
-
-
+<h4 id="数据划分">数据划分</h4>
+<img src="image-20231227213459152.png" width="1651" height="697" alt="数据划分 · 图 180" loading="lazy" decoding="async">
 
 <p>验证集和测试集的区别：</p>
 <p>在机器学习中，我们不仅需要作模型与模型之间类的比较，对于某一类模型内部，也要不断进行筛选，<strong>涉及到模型自身的评估以及超参数的调整，我们就需要从训练集中再次划分出验证集。</strong></p>
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227213922071.png" class="" title="image-20231227213922071">
+<img src="image-20231227213922071.png" width="712" height="327" alt="数据划分 · 图 181" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227214005764.png" class="" title="image-20231227214005764">
+<img src="image-20231227214005764.png" width="595" height="207" alt="数据划分 · 图 182" loading="lazy" decoding="async">
 
+<h4 id="误差与精度">误差与精度</h4>
+<img src="image-20231227214046546.png" width="2085" height="901" alt="误差与精度 · 图 183" loading="lazy" decoding="async">
 
+<h3 id="监督学习和无监督学习的区别">监督学习和无监督学习的区别</h3>
+<img src="image-20231227214157393.png" width="2119" height="1154" alt="监督学习和无监督学习的区别 · 图 184" loading="lazy" decoding="async">
 
-<h4 id="误差与精度"><a href="#误差与精度" class="headerlink" title="误差与精度"></a>误差与精度</h4><img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227214046546.png" class="" title="image-20231227214046546">
+<img src="image-20231227214843088.png" width="1457" height="1069" alt="监督学习和无监督学习的区别 · 图 185" loading="lazy" decoding="async">
 
+<img src="image-20231227214923588.png" width="1986" height="661" alt="监督学习和无监督学习的区别 · 图 186" loading="lazy" decoding="async">
 
+<img src="image-20231227214930705.png" width="1750" height="935" alt="监督学习和无监督学习的区别 · 图 187" loading="lazy" decoding="async">
 
-<h3 id="监督学习和无监督学习的区别"><a href="#监督学习和无监督学习的区别" class="headerlink" title="监督学习和无监督学习的区别"></a>监督学习和无监督学习的区别</h3><img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227214157393.png" class="" title="image-20231227214157393">
+<h3 id="监督学习（分类）">监督学习（分类）</h3>
 
+<h4 id="K最近邻算法（KNN）">K最近邻算法（KNN）</h4>
 
+<h5 id="定义：">定义：</h5>
+<img src="image-20231227215127320.png" width="2149" height="1203" alt="定义： · 图 188" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227214843088.png" class="" title="image-20231227214843088">
+<h5 id="举例">举例</h5>
+<img src="image-20231227215233927.png" width="2233" height="1231" alt="举例 · 图 189" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227214923588.png" class="" title="image-20231227214923588">
+<img src="image-20231227215303551.png" width="2219" height="1205" alt="举例 · 图 190" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227214930705.png" class="" title="image-20231227214930705">
+<img src="image-20231227215345058.png" width="2029" height="665" alt="举例 · 图 191" loading="lazy" decoding="async">
 
+<img src="image-20231227215408732.png" width="2149" height="1181" alt="举例 · 图 192" loading="lazy" decoding="async">
 
+<h6 id="特征属性归一化的必要性">特征属性归一化的必要性</h6>
+<img src="image-20231227215713541.png" width="2279" height="1290" alt="特征属性归一化的必要性 · 图 193" loading="lazy" decoding="async">
 
-<h3 id="监督学习（分类）"><a href="#监督学习（分类）" class="headerlink" title="监督学习（分类）"></a>监督学习（分类）</h3><h4 id="K最近邻算法（KNN）"><a href="#K最近邻算法（KNN）" class="headerlink" title="K最近邻算法（KNN）"></a>K最近邻算法（KNN）</h4><h5 id="定义："><a href="#定义：" class="headerlink" title="定义："></a>定义：</h5><img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227215127320.png" class="" title="image-20231227215127320">
+<img src="image-20231227215749187.png" width="2025" height="1162" alt="特征属性归一化的必要性 · 图 194" loading="lazy" decoding="async">
 
+<h5 id="优缺点">优缺点</h5>
+<img src="image-20231227215816458.png" width="2082" height="1181" alt="优缺点 · 图 195" loading="lazy" decoding="async">
 
+<h4 id="决策树-Decision-Tree">决策树 Decision Tree</h4>
 
-<h5 id="举例"><a href="#举例" class="headerlink" title="举例"></a>举例</h5><img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227215233927.png" class="" title="image-20231227215233927">
+<h5 id="定义">定义</h5>
+ <img src="image-20231227220152930.png" width="2117" height="1034" alt="定义 · 图 196" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227215303551.png" class="" title="image-20231227215303551">
+<img src="image-20231227223744021.png" width="1957" height="1197" alt="定义 · 图 197" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227215345058.png" class="" title="image-20231227215345058">
+<img src="image-20231227223802333.png" width="1902" height="961" alt="定义 · 图 198" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227215408732.png" class="" title="image-20231227215408732">
+<img src="image-20231227223833440.png" width="1765" height="1030" alt="定义 · 图 199" loading="lazy" decoding="async">
 
+<h5 id="ID3算法（Iterative-Dichotomiser-3-迭代二叉树-3-代）">ID3算法（Iterative Dichotomiser 3 迭代二叉树 3 代）</h5>
+<img src="image-20231227223943324.png" width="2131" height="897" alt="ID3算法（Iterative Dichotomiser 3 迭代二叉树 3 代） · 图 200" loading="lazy" decoding="async">
 
+<h6 id="信息熵（Information-Entropy）">信息熵（Information Entropy）</h6>
+<img src="image-20231227230056921.png" width="2149" height="1100" alt="信息熵（Information Entropy） · 图 201" loading="lazy" decoding="async">
 
-<h6 id="特征属性归一化的必要性"><a href="#特征属性归一化的必要性" class="headerlink" title="特征属性归一化的必要性"></a>特征属性归一化的必要性</h6><img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227215713541.png" class="" title="image-20231227215713541">
+<img src="image-20231227230138525.png" width="1768" height="681" alt="信息熵（Information Entropy） · 图 202" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227215749187.png" class="" title="image-20231227215749187">
+<h6 id="信息增益（Information-Gain）">信息增益（Information Gain）</h6>
+<img src="image-20231227230322632.png" width="2131" height="1173" alt="信息增益（Information Gain） · 图 203" loading="lazy" decoding="async">
 
+<h6 id="例如：">例如：</h6>
+<img src="image-20231227230436065.png" width="2120" height="1218" alt="例如： · 图 204" loading="lazy" decoding="async">
 
+<img src="image-20231227230451557.png" width="2004" height="1204" alt="例如： · 图 205" loading="lazy" decoding="async">
 
-<h5 id="优缺点"><a href="#优缺点" class="headerlink" title="优缺点"></a>优缺点</h5><img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227215816458.png" class="" title="image-20231227215816458">
+<img src="image-20231227230612261.png" width="2078" height="1195" alt="例如： · 图 206" loading="lazy" decoding="async">
 
-
-
-<h4 id="决策树-Decision-Tree"><a href="#决策树-Decision-Tree" class="headerlink" title="决策树 Decision Tree"></a>决策树 Decision Tree</h4><h5 id="定义"><a href="#定义" class="headerlink" title="定义"></a>定义</h5> <img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227220152930.png" class="" title="image-20231227220152930">
-
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227223744021.png" class="" title="image-20231227223744021">
-
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227223802333.png" class="" title="image-20231227223802333">
-
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227223833440.png" class="" title="image-20231227223833440">
-
-
-
-<h5 id="ID3算法（Iterative-Dichotomiser-3-迭代二叉树-3-代）"><a href="#ID3算法（Iterative-Dichotomiser-3-迭代二叉树-3-代）" class="headerlink" title="ID3算法（Iterative Dichotomiser 3 迭代二叉树 3 代）"></a>ID3算法（Iterative Dichotomiser 3 迭代二叉树 3 代）</h5><img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227223943324.png" class="" title="image-20231227223943324">
-
-
-
-<h6 id="信息熵（Information-Entropy）"><a href="#信息熵（Information-Entropy）" class="headerlink" title="信息熵（Information Entropy）"></a>信息熵（Information Entropy）</h6><img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227230056921.png" class="" title="image-20231227230056921">
-
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227230138525.png" class="" title="image-20231227230138525">
-
-
-
-<h6 id="信息增益（Information-Gain）"><a href="#信息增益（Information-Gain）" class="headerlink" title="信息增益（Information Gain）"></a>信息增益（Information Gain）</h6><img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227230322632.png" class="" title="image-20231227230322632">
-
-
-
-<h6 id="例如："><a href="#例如：" class="headerlink" title="例如："></a>例如：</h6><img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227230436065.png" class="" title="image-20231227230436065">
-
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227230451557.png" class="" title="image-20231227230451557">
-
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227230612261.png" class="" title="image-20231227230612261">
-
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227230717268.png" class="" title="image-20231227230717268">
+<img src="image-20231227230717268.png" width="1666" height="1144" alt="例如： · 图 207" loading="lazy" decoding="async">
 
 <p>选择信息增益最大的属性来分裂！</p>
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227230906654.png" class="" title="image-20231227230906654">
+<img src="image-20231227230906654.png" width="2242" height="1011" alt="例如： · 图 208" loading="lazy" decoding="async">
 
 <p>最终生成的决策树：</p>
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227230920446.png" class="" title="image-20231227230920446">
+<img src="image-20231227230920446.png" width="875" height="516" alt="例如： · 图 209" loading="lazy" decoding="async">
 
+<h6 id="ID3算法小结">ID3算法小结</h6>
+<img src="image-20231227231009188.png" width="2103" height="1009" alt="ID3算法小结 · 图 210" loading="lazy" decoding="async">
 
+<img src="image-20231227231255211.png" width="2107" height="1004" alt="ID3算法小结 · 图 211" loading="lazy" decoding="async">
 
-<h6 id="ID3算法小结"><a href="#ID3算法小结" class="headerlink" title="ID3算法小结"></a>ID3算法小结</h6><img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227231009188.png" class="" title="image-20231227231009188">
+<img src="image-20231227231358030.png" width="2031" height="852" alt="ID3算法小结 · 图 212" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227231255211.png" class="" title="image-20231227231255211">
+<img src="image-20231227231410531.png" width="2102" height="344" alt="ID3算法小结 · 图 213" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227231358030.png" class="" title="image-20231227231358030">
+<h3 id="监督学习（线性回归，Linear-Regression）">监督学习（线性回归，Linear Regression）</h3>
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227231410531.png" class="" title="image-20231227231410531">
-
-
-
-
-
-<h3 id="监督学习（线性回归，Linear-Regression）"><a href="#监督学习（线性回归，Linear-Regression）" class="headerlink" title="监督学习（线性回归，Linear Regression）"></a>监督学习（线性回归，Linear Regression）</h3><h4 id="回归与分类的区别"><a href="#回归与分类的区别" class="headerlink" title="回归与分类的区别"></a>回归与分类的区别</h4><img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227231654826.png" class="" title="image-20231227231654826">
+<h4 id="回归与分类的区别">回归与分类的区别</h4>
+<img src="image-20231227231654826.png" width="2076" height="998" alt="回归与分类的区别 · 图 214" loading="lazy" decoding="async">
 
 <p>分类：值域是离散空间；</p>
 <p>回归：值域是连续空间。</p>
-<h4 id="线性回归：参数学习"><a href="#线性回归：参数学习" class="headerlink" title="线性回归：参数学习"></a>线性回归：参数学习</h4><img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227231949245.png" class="" title="image-20231227231949245">
 
+<h4 id="线性回归：参数学习">线性回归：参数学习</h4>
+<img src="image-20231227231949245.png" width="2082" height="1063" alt="线性回归：参数学习 · 图 215" loading="lazy" decoding="async">
 
+<h3 id="无监督学习">无监督学习</h3>
+<img src="image-20231227232023470.png" width="2220" height="1163" alt="无监督学习 · 图 216" loading="lazy" decoding="async">
 
-<h3 id="无监督学习"><a href="#无监督学习" class="headerlink" title="无监督学习"></a>无监督学习</h3><img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227232023470.png" class="" title="image-20231227232023470">
+<img src="image-20231227232040891.png" width="1971" height="1228" alt="无监督学习 · 图 217" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227232040891.png" class="" title="image-20231227232040891">
+<img src="image-20231227232101046.png" width="2262" height="558" alt="无监督学习 · 图 218" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227232101046.png" class="" title="image-20231227232101046">
+<img src="image-20231227232116466.png" width="2017" height="1213" alt="无监督学习 · 图 219" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227232116466.png" class="" title="image-20231227232116466">
+<h4 id="K均值聚类（K-means）">K均值聚类（K-means）</h4>
+<img src="image-20231227232159258.png" width="1340" height="582" alt="K均值聚类（K-means） · 图 220" loading="lazy" decoding="async">
 
+<h5 id="K-means算法描述：">K-means算法描述：</h5>
+<img src="image-20231227232242830.png" width="2081" height="1219" alt="K-means算法描述： · 图 221" loading="lazy" decoding="async">
 
+<h5 id="K-means算法步骤">K-means算法步骤</h5>
+<img src="image-20231227232338784.png" width="1924" height="745" alt="K-means算法步骤 · 图 222" loading="lazy" decoding="async">
 
-<h4 id="K均值聚类（K-means）"><a href="#K均值聚类（K-means）" class="headerlink" title="K均值聚类（K-means）"></a>K均值聚类（K-means）</h4><img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227232159258.png" class="" title="image-20231227232159258">
+<h5 id="举例说明">举例说明</h5>
+<img src="image-20231227232423125.png" width="2053" height="993" alt="举例说明 · 图 223" loading="lazy" decoding="async">
 
+<img src="image-20231227232707506.png" width="2073" height="1058" alt="举例说明 · 图 224" loading="lazy" decoding="async">
 
+<img src="image-20231227233212565.png" width="2193" height="927" alt="举例说明 · 图 225" loading="lazy" decoding="async">
 
-<h5 id="K-means算法描述："><a href="#K-means算法描述：" class="headerlink" title="K-means算法描述："></a>K-means算法描述：</h5><img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227232242830.png" class="" title="image-20231227232242830">
+<h5 id="K均值聚类-K-means小结">K均值聚类/K-means小结</h5>
+<img src="image-20231227233458732.png" width="1867" height="451" alt="K均值聚类/K-means小结 · 图 226" loading="lazy" decoding="async">
 
-
-
-<h5 id="K-means算法步骤"><a href="#K-means算法步骤" class="headerlink" title="K-means算法步骤"></a>K-means算法步骤</h5><img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227232338784.png" class="" title="image-20231227232338784">
-
-
-
-<h5 id="举例说明"><a href="#举例说明" class="headerlink" title="举例说明"></a>举例说明</h5><img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227232423125.png" class="" title="image-20231227232423125">
-
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227232707506.png" class="" title="image-20231227232707506">
-
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227233212565.png" class="" title="image-20231227233212565">
-
-
-
-<h5 id="K均值聚类-K-means小结"><a href="#K均值聚类-K-means小结" class="headerlink" title="K均值聚类/K-means小结"></a>K均值聚类/K-means小结</h5><img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227233458732.png" class="" title="image-20231227233458732">
-
-
-
-<h5 id="K近邻与K均值的区别"><a href="#K近邻与K均值的区别" class="headerlink" title="K近邻与K均值的区别"></a>K近邻与K均值的区别</h5><img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227233704288.png" class="" title="image-20231227233704288">
+<h5 id="K近邻与K均值的区别">K近邻与K均值的区别</h5>
+<img src="image-20231227233704288.png" width="1422" height="659" alt="K近邻与K均值的区别 · 图 227" loading="lazy" decoding="async">
 
 <p>①K近邻是有监督学习算法，K均值是无监督学习算法；</p>
 <p>②略；</p>
 <p>③K近邻无聚类中心，K均值有聚类中心；</p>
 <p>④K近邻吧？</p>
-<table>
+<div class="table-wrap" tabindex="0" role="region" aria-label="数据表格"><table>
 <thead>
 <tr>
 <th>KNN</th>
@@ -1399,809 +818,177 @@
 <td>相似点：都包含这样的过程，给定一个点，在数据集中找离它最近的点。即二者都用到了NN(Nears Neighbor)算法，一般用KD树来实现NN。</td>
 <td align="left"></td>
 </tr>
-</tbody></table>
-<h2 id="第六章-人工神经网络"><a href="#第六章-人工神经网络" class="headerlink" title="第六章 人工神经网络"></a>第六章 人工神经网络</h2><p>人类大脑工作机制</p>
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227234431642.png" class="" title="image-20231227234431642">
+</tbody></table></div>
 
+<h2 id="第六章-人工神经网络">第六章 人工神经网络</h2>
+<p>人类大脑工作机制</p>
+<img src="image-20231227234431642.png" width="2311" height="1113" alt="第六章 人工神经网络 · 图 228" loading="lazy" decoding="async">
 
-
-<h3 id="人工神经网络（ANN）的特性"><a href="#人工神经网络（ANN）的特性" class="headerlink" title="人工神经网络（ANN）的特性"></a>人工神经网络（ANN）的特性</h3><img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227234518421.png" class="" title="image-20231227234518421">
+<h3 id="人工神经网络（ANN）的特性">人工神经网络（ANN）的特性</h3>
+<img src="image-20231227234518421.png" width="2125" height="1102" alt="人工神经网络（ANN）的特性 · 图 229" loading="lazy" decoding="async">
 
 <p>①并行分布处理；</p>
 <p>②非线性映射；</p>
 <p>③通过训练进行学习；</p>
 <p>④适应与集成；</p>
 <p>⑤硬件实现。</p>
-<h3 id="第一个神经元模型（M-P模型）"><a href="#第一个神经元模型（M-P模型）" class="headerlink" title="第一个神经元模型（M-P模型）"></a>第一个神经元模型（M-P模型）</h3><img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227234756812.png" class="" title="image-20231227234756812">
 
-
+<h3 id="第一个神经元模型（M-P模型）">第一个神经元模型（M-P模型）</h3>
+<img src="image-20231227234756812.png" width="2262" height="1173" alt="第一个神经元模型（M-P模型） · 图 230" loading="lazy" decoding="async">
 
 <p>缺点：</p>
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227234808199.png" class="" title="image-20231227234808199">
-
-
+<img src="image-20231227234808199.png" width="2164" height="958" alt="第一个神经元模型（M-P模型） · 图 231" loading="lazy" decoding="async">
 
 <p>赫布学习规则：</p>
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227235214309.png" class="" title="image-20231227235214309">
+<img src="image-20231227235214309.png" width="2079" height="551" alt="第一个神经元模型（M-P模型） · 图 232" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227235240603.png" class="" title="image-20231227235240603">
+<img src="image-20231227235240603.png" width="1976" height="1091" alt="第一个神经元模型（M-P模型） · 图 233" loading="lazy" decoding="async">
 
-
-
-<h3 id="感知机（Perceptron）"><a href="#感知机（Perceptron）" class="headerlink" title="感知机（Perceptron）"></a>感知机（Perceptron）</h3><img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227235346355.png" class="" title="image-20231227235346355">
+<h3 id="感知机（Perceptron）">感知机（Perceptron）</h3>
+<img src="image-20231227235346355.png" width="2265" height="1077" alt="感知机（Perceptron） · 图 234" loading="lazy" decoding="async">
 
 <p>感知机由两层神经元（输入层神经元、输出层神经元）组成，是最简单的神经网络。</p>
-<h4 id="激活函数"><a href="#激活函数" class="headerlink" title="激活函数"></a>激活函数</h4><p><strong>在神经元中，输入的input经过一系列加权求和后作用于另一个函数，这个函数就是这里的激活函数</strong>。</p>
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227235507517.png" class="" title="image-20231227235507517">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227235617246.png" class="" title="image-20231227235617246">
+<h4 id="激活函数">激活函数</h4>
+<p><strong>在神经元中，输入的input经过一系列加权求和后作用于另一个函数，这个函数就是这里的激活函数</strong>。</p>
+<img src="image-20231227235507517.png" width="1936" height="1200" alt="激活函数 · 图 235" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231227235628347.png" class="" title="image-20231227235628347">
+<img src="image-20231227235617246.png" width="1697" height="1038" alt="激活函数 · 图 236" loading="lazy" decoding="async">
 
+<img src="image-20231227235628347.png" width="1915" height="800" alt="激活函数 · 图 237" loading="lazy" decoding="async">
 
-
-<h4 id="单层感知机模型"><a href="#单层感知机模型" class="headerlink" title="单层感知机模型"></a>单层感知机模型</h4><img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231228000018277.png" class="" title="image-20231228000018277">
+<h4 id="单层感知机模型">单层感知机模型</h4>
+<img src="image-20231228000018277.png" width="2240" height="1183" alt="单层感知机模型 · 图 238" loading="lazy" decoding="async">
 
 <p>注意：sign（0）=1。</p>
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231228080800211.png" class="" title="image-20231228080800211">
+<img src="image-20231228080800211.png" width="2075" height="1186" alt="单层感知机模型 · 图 239" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231228080832770.png" class="" title="image-20231228080832770">
+<img src="image-20231228080832770.png" width="1469" height="1033" alt="单层感知机模型 · 图 240" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231228080906977.png" class="" title="image-20231228080906977">
+<img src="image-20231228080906977.png" width="2152" height="1087" alt="单层感知机模型 · 图 241" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231228080955040.png" class="" title="image-20231228080955040">
+<img src="image-20231228080955040.png" width="1707" height="1057" alt="单层感知机模型 · 图 242" loading="lazy" decoding="async">
 
+<h5 id="例子">例子</h5>
+<img src="image-20231228081017233.png" width="1586" height="978" alt="例子 · 图 243" loading="lazy" decoding="async">
 
-
-<h5 id="例子"><a href="#例子" class="headerlink" title="例子"></a>例子</h5><img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231228081017233.png" class="" title="image-20231228081017233">
-
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231228081128307.png" class="" title="image-20231228081128307">
+<img src="image-20231228081128307.png" width="1394" height="910" alt="例子 · 图 244" loading="lazy" decoding="async">
 
 <p>仅对于yi×（w×xi+bi）≤0的点进行w和b的更新，若yi×（w×xi+bi）＞0则不更新，直到没有误分类点为止。</p>
 <p>yi是题目中一来就给出了的，比如这一道题，因为x1、x2为正实例点，所以y1、y2=1，x3为负实例点，所以y3=-1。</p>
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231228081531161.png" class="" title="image-20231228081531161">
+<img src="image-20231228081531161.png" width="1592" height="718" alt="例子 · 图 245" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231228082118453.png" class="" title="image-20231228082118453">
+<img src="image-20231228082118453.png" width="2215" height="1174" alt="例子 · 图 246" loading="lazy" decoding="async">
 
-
-
-<h5 id="单层感知机模型的缺点"><a href="#单层感知机模型的缺点" class="headerlink" title="单层感知机模型的缺点"></a>单层感知机模型的缺点</h5><img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231228082213030.png" class="" title="image-20231228082213030">
+<h5 id="单层感知机模型的缺点">单层感知机模型的缺点</h5>
+<img src="image-20231228082213030.png" width="2190" height="1223" alt="单层感知机模型的缺点 · 图 247" loading="lazy" decoding="async">
 
 <p>单层感知机处理不了异或问题。</p>
-<h4 id="多层感知机"><a href="#多层感知机" class="headerlink" title="多层感知机"></a>多层感知机</h4><img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231228085730253.png" class="" title="image-20231228085730253">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231228085746137.png" class="" title="image-20231228085746137">
+<h4 id="多层感知机">多层感知机</h4>
+<img src="image-20231228085730253.png" width="2118" height="1240" alt="多层感知机 · 图 248" loading="lazy" decoding="async">
 
+<img src="image-20231228085746137.png" width="2165" height="811" alt="多层感知机 · 图 249" loading="lazy" decoding="async">
 
+<h4 id="感知机小结">感知机小结</h4>
+<img src="image-20231228085822765.png" width="2272" height="1193" alt="感知机小结 · 图 250" loading="lazy" decoding="async">
 
-<h4 id="感知机小结"><a href="#感知机小结" class="headerlink" title="感知机小结"></a>感知机小结</h4><img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231228085822765.png" class="" title="image-20231228085822765">
+<h3 id="BP神经网络（供了解）">BP神经网络（供了解）</h3>
+<p>BP（Back Propagation）网络是 1986 年由 Rumelhart 和 McCelland 为首的科学家小组提出，是一种按<strong>误差逆传播算法训练</strong>的<strong>多层前馈神经网络</strong>，是目前应用最广泛的神经网络模型之一。</p>
+<img src="image-20231228090147793.png" width="2114" height="1014" alt="BP神经网络（供了解） · 图 251" loading="lazy" decoding="async">
 
+<img src="image-20231228090203478.png" width="2197" height="1199" alt="BP神经网络（供了解） · 图 252" loading="lazy" decoding="async">
 
+<img src="image-20231228090221448.png" width="1874" height="720" alt="BP神经网络（供了解） · 图 253" loading="lazy" decoding="async">
 
-<h3 id="BP神经网络（供了解）"><a href="#BP神经网络（供了解）" class="headerlink" title="BP神经网络（供了解）"></a>BP神经网络（供了解）</h3><p>BP（Back Propagation）网络是 1986 年由 Rumelhart 和 McCelland 为首的科学家小组提出，是一种按<strong>误差逆传播算法训练</strong>的<strong>多层前馈神经网络</strong>，是目前应用最广泛的神经网络模型之一。</p>
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231228090147793.png" class="" title="image-20231228090147793">
+<img src="image-20231228090236934.png" width="2192" height="1204" alt="BP神经网络（供了解） · 图 254" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231228090203478.png" class="" title="image-20231228090203478">
+<img src="image-20231228090249786.png" width="2164" height="951" alt="BP神经网络（供了解） · 图 255" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231228090221448.png" class="" title="image-20231228090221448">
+<img src="image-20231228090311678.png" width="2131" height="1173" alt="BP神经网络（供了解） · 图 256" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231228090236934.png" class="" title="image-20231228090236934">
+<img src="image-20231228090320991.png" width="975" height="609" alt="BP神经网络（供了解） · 图 257" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231228090249786.png" class="" title="image-20231228090249786">
+<h4 id="BP算法小结">BP算法小结</h4>
+<img src="image-20231228090347537.png" width="2046" height="771" alt="BP算法小结 · 图 258" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231228090311678.png" class="" title="image-20231228090311678">
+<img src="image-20231228090433321.png" width="2225" height="1250" alt="BP算法小结 · 图 259" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231228090320991.png" class="" title="image-20231228090320991">
+<h3 id="深度学习">深度学习</h3>
 
+<h4 id="什么是深度学习？">什么是深度学习？</h4>
+<img src="image-20231228090548019.png" width="2215" height="1192" alt="什么是深度学习？ · 图 260" loading="lazy" decoding="async">
 
+<img src="image-20231228090743941.png" width="2125" height="957" alt="什么是深度学习？ · 图 261" loading="lazy" decoding="async">
 
-<h4 id="BP算法小结"><a href="#BP算法小结" class="headerlink" title="BP算法小结"></a>BP算法小结</h4><img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231228090347537.png" class="" title="image-20231228090347537">
+<h4 id="深度学习中的两大问题">深度学习中的两大问题</h4>
+<img src="image-20231228090819980.png" width="2055" height="1078" alt="深度学习中的两大问题 · 图 262" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231228090433321.png" class="" title="image-20231228090433321">
+<img src="image-20231228090847093.png" width="2193" height="1100" alt="深度学习中的两大问题 · 图 263" loading="lazy" decoding="async">
 
+<img src="image-20231228090907464.png" width="2073" height="1068" alt="深度学习中的两大问题 · 图 264" loading="lazy" decoding="async">
 
+<img src="image-20231228090921539.png" width="2179" height="1068" alt="深度学习中的两大问题 · 图 265" loading="lazy" decoding="async">
 
-<h3 id="深度学习"><a href="#深度学习" class="headerlink" title="深度学习"></a>深度学习</h3><h4 id="什么是深度学习？"><a href="#什么是深度学习？" class="headerlink" title="什么是深度学习？"></a>什么是深度学习？</h4><img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231228090548019.png" class="" title="image-20231228090548019">
+<img src="image-20231228091001009.png" width="2278" height="1220" alt="深度学习中的两大问题 · 图 266" loading="lazy" decoding="async">
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231228090743941.png" class="" title="image-20231228090743941">
+<img src="image-20231228091010279.png" width="2028" height="1113" alt="深度学习中的两大问题 · 图 267" loading="lazy" decoding="async">
 
+<h3 id="卷积神经网络（CNN）">卷积神经网络（CNN）</h3>
+<img src="image-20231228091101185.png" width="1970" height="437" alt="卷积神经网络（CNN） · 图 268" loading="lazy" decoding="async">
 
+<img src="image-20231228091109507.png" width="2141" height="1041" alt="卷积神经网络（CNN） · 图 269" loading="lazy" decoding="async">
 
-<h4 id="深度学习中的两大问题"><a href="#深度学习中的两大问题" class="headerlink" title="深度学习中的两大问题"></a>深度学习中的两大问题</h4><img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231228090819980.png" class="" title="image-20231228090819980">
+<img src="image-20231228091535459.png" width="1227" height="503" alt="卷积神经网络（CNN） · 图 270" loading="lazy" decoding="async"></div>
 
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231228090847093.png" class="" title="image-20231228090847093">
-
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231228090907464.png" class="" title="image-20231228090907464">
-
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231228090921539.png" class="" title="image-20231228090921539">
-
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231228091001009.png" class="" title="image-20231228091001009">
-
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231228091010279.png" class="" title="image-20231228091010279">
-
-
-
-<h3 id="卷积神经网络（CNN）"><a href="#卷积神经网络（CNN）" class="headerlink" title="卷积神经网络（CNN）"></a>卷积神经网络（CNN）</h3><img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231228091101185.png" class="" title="image-20231228091101185">
-
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231228091109507.png" class="" title="image-20231228091109507">
-
-<img src="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/image-20231228091535459.png" class="" title="image-20231228091535459">
-
-                
-            </div>
-            <hr/>
-
-            
-
-    <div class="reprint" id="reprint-statement">
-        
-            <div class="reprint__author">
-                <span class="reprint-meta" style="font-weight: bold;">
-                    <i class="fas fa-user">
-                        文章作者:
-                    </i>
-                </span>
-                <span class="reprint-info">
-                    <a href="/about" rel="external nofollow noreferrer">Seal</a>
-                </span>
-            </div>
-            <div class="reprint__type">
-                <span class="reprint-meta" style="font-weight: bold;">
-                    <i class="fas fa-link">
-                        文章链接:
-                    </i>
-                </span>
-                <span class="reprint-info">
-                    <a href="http://SealParadise.github.io/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/">http://SealParadise.github.io/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/</a>
-                </span>
-            </div>
-            <div class="reprint__notice">
-                <span class="reprint-meta" style="font-weight: bold;">
-                    <i class="fas fa-copyright">
-                        版权声明:
-                    </i>
-                </span>
-                <span class="reprint-info">
-                    本博客所有文章除特別声明外，均采用
-                    <a href="https://creativecommons.org/licenses/by/4.0/deed.zh" rel="external nofollow noreferrer" target="_blank">CC BY 4.0</a>
-                    许可协议。转载请注明来源
-                    <a href="/about" target="_blank">Seal</a>
-                    !
-                </span>
-            </div>
-        
-    </div>
-
-    <script async defer>
-      document.addEventListener("copy", function (e) {
-        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
-        M.toast({html: toastHTML})
-      });
-
-      function navToReprintStatement() {
-        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
-      }
-    </script>
-
-
-
-            <div class="tag_share" style="display: block;">
-                <div class="post-meta__tag-list" style="display: inline-block;">
-                    
-                        <div class="article-tag">
-                            
-                                <a href="/tags/%E5%A4%A7%E4%B8%89%E4%B8%8A/">
-                                    <span class="chip bg-color">大三上</span>
-                                </a>
-                            
-                                <a href="/tags/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E5%AF%BC%E8%AE%BA/">
-                                    <span class="chip bg-color">人工智能导论</span>
-                                </a>
-                            
-                                <a href="/tags/%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0/">
-                                    <span class="chip bg-color">期末复习</span>
-                                </a>
-                            
-                        </div>
-                    
-                </div>
-                <div class="post_share" style="zoom: 80%; width: fit-content; display: inline-block; float: right; margin: -0.15rem 0;">
-                    <link rel="stylesheet" type="text/css" href="/libs/share/css/share.min.css">
-<div id="article-share">
-
-    
-    <div class="social-share" data-sites="twitter,facebook,google,qq,qzone,wechat,weibo,douban,linkedin" data-wechat-qrcode-helper="<p>微信扫一扫即可分享！</p>"></div>
-    <script src="/libs/share/js/social-share.min.js"></script>
-    
-
-    
-
-</div>
-
-                </div>
-            </div>
-            
+        <div id="reprint-statement" class="attribution">
+          <p>作者 <a href="/about/">Seal</a> · 除特别声明外，本文采用 <a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> 许可协议，转载请注明来源。</p>
+          <button class="copy-link" data-link><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#link"></use></svg><span>复制链接</span></button>
         </div>
+      </article>
+      <nav class="siblings" aria-label="前后文章"><a href="/2024/02/25/web-kai-fa-ji-zhu-shi-yan-yi/"><span><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#left"></use></svg>上一篇</span>Web开发技术实验一</a><a href="/2023/11/03/ji-suan-ji-wang-luo-zuo-ye-er/"><span>下一篇<svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#right"></use></svg></span>计算机网络作业二</a></nav>
     </div>
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-<article id="prenext-posts" class="prev-next articles">
-    <div class="row article-row">
-        
-        <div class="article col s12 m6" data-aos="fade-up">
-            <div class="article-badge left-badge text-color">
-                <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
-            <div class="card">
-                <a href="/2024/02/25/web-kai-fa-ji-zhu-shi-yan-yi/">
-                    <div class="card-image">
-                        
-                        
-                        <img src="/medias/featureimages/2.webp" class="responsive-img" alt="Web开发技术实验一" loading="lazy" decoding="async">
-                        
-                        <span class="card-title">Web开发技术实验一</span>
-                    </div>
-                </a>
-                <div class="card-content article-content">
-                    <div class="summary block-with-text">
-                        
-                            
-                        
-                    </div>
-                    <div class="publish-info">
-                        <span class="publish-date">
-                            <i class="far fa-clock fa-fw icon-date"></i>2024-02-25
-                        </span>
-                        <span class="publish-author">
-                            
-                            <i class="fas fa-bookmark fa-fw icon-category"></i>
-                            
-                            <a href="/categories/%E5%A4%A7%E4%B8%89%E4%B8%8A/" class="post-category">
-                                    大三上
-                                </a>
-                            
-                            
-                        </span>
-                    </div>
-                </div>
-                
-                <div class="card-action article-tags">
-                    
-                    <a href="/tags/%E5%AE%9E%E9%AA%8C%E6%8A%A5%E5%91%8A/">
-                        <span class="chip bg-color">实验报告</span>
-                    </a>
-                    
-                    <a href="/tags/%E5%A4%A7%E4%B8%89%E4%B8%8A/">
-                        <span class="chip bg-color">大三上</span>
-                    </a>
-                    
-                    <a href="/tags/Web%E5%BC%80%E5%8F%91%E6%8A%80%E6%9C%AF/">
-                        <span class="chip bg-color">Web开发技术</span>
-                    </a>
-                    
-                </div>
-                
-            </div>
-        </div>
-        
-        
-        <div class="article col s12 m6" data-aos="fade-up">
-            <div class="article-badge right-badge text-color">
-                下一篇&nbsp;<i class="fas fa-chevron-right"></i>
-            </div>
-            <div class="card">
-                <a href="/2023/11/03/ji-suan-ji-wang-luo-zuo-ye-er/">
-                    <div class="card-image">
-                        
-                        
-                        <img src="/medias/featureimages/1.webp" class="responsive-img" alt="计算机网络作业二" loading="lazy" decoding="async">
-                        
-                        <span class="card-title">计算机网络作业二</span>
-                    </div>
-                </a>
-                <div class="card-content article-content">
-                    <div class="summary block-with-text">
-                        
-                            
-                        
-                    </div>
-                    <div class="publish-info">
-                            <span class="publish-date">
-                                <i class="far fa-clock fa-fw icon-date"></i>2023-11-03
-                            </span>
-                        <span class="publish-author">
-                            
-                            <i class="fas fa-bookmark fa-fw icon-category"></i>
-                            
-                            <a href="/categories/%E5%A4%A7%E4%BA%8C%E4%B8%8B/" class="post-category">
-                                    大二下
-                                </a>
-                            
-                            
-                        </span>
-                    </div>
-                </div>
-                
-                <div class="card-action article-tags">
-                    
-                    <a href="/tags/%E5%A4%A7%E4%BA%8C%E4%B8%8B/">
-                        <span class="chip bg-color">大二下</span>
-                    </a>
-                    
-                    <a href="/tags/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/">
-                        <span class="chip bg-color">计算机网络</span>
-                    </a>
-                    
-                    <a href="/tags/%E8%AF%BE%E7%A8%8B%E4%BD%9C%E4%B8%9A/">
-                        <span class="chip bg-color">课程作业</span>
-                    </a>
-                    
-                </div>
-                
-            </div>
-        </div>
-        
+    <aside class="sidebar reading-sidebar">
+      <section class="side-panel panel desktop-toc"><h2 class="side-title"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#list"></use></svg>文章目录</h2><nav class="toc" aria-label="本文目录">
+    <a href="#%E7%AC%AC%E4%B8%80%E7%AB%A0-%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E5%AF%BC%E8%AE%BA">第一章 人工智能导论</a><a href="#%E7%AC%AC%E4%BA%8C%E7%AB%A0-%E7%9F%A5%E8%AF%86%E8%A1%A8%E7%A4%BA">第二章 知识表示</a><a href="#%E7%AC%AC%E4%B8%89%E7%AB%A0-%E6%90%9C%E7%B4%A2%E6%B1%82%E8%A7%A3%E7%AD%96%E7%95%A5%E2%80%94%E2%80%94%E5%9B%BE%E6%90%9C%E7%B4%A2%E7%AD%96%E7%95%A5">第三章 搜索求解策略——图搜索策略</a><a href="#%E7%AC%AC%E5%9B%9B%E7%AB%A0-%E6%99%BA%E8%83%BD%E8%AE%A1%E7%AE%97%E5%8F%8A%E5%85%B6%E5%BA%94%E7%94%A8">第四章 智能计算及其应用</a><a href="#%E7%AC%AC%E4%BA%94%E7%AB%A0-%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0">第五章 机器学习</a><a href="#%E7%AC%AC%E5%85%AD%E7%AB%A0-%E4%BA%BA%E5%B7%A5%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C">第六章 人工神经网络</a>
+  </nav>
+        <button class="toc-more" data-chapters aria-haspopup="dialog">查看全部小节</button></section>
+      <section class="side-panel panel related">
+    <h2 class="side-title"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#book"></use></svg>更多文章</h2>
+    <a href="/2024/02/25/ren-gong-zhi-neng-dao-lun-shi-yan-si/"><img src="/assets/art/penguins.webp" loading="lazy" width="70" height="53" alt="">
+      <span><span class="title-part">人工智能导论</span><wbr><span class="title-part">实验四</span></span></a><a href="/2024/02/25/ren-gong-zhi-neng-dao-lun-shi-yan-san/"><img src="/assets/art/road.webp" loading="lazy" width="70" height="53" alt="">
+      <span><span class="title-part">人工智能导论</span><wbr><span class="title-part">实验三</span></span></a><a href="/2024/02/25/ren-gong-zhi-neng-dao-lun-shi-yan-er/"><img src="/assets/art/camera.webp" loading="lazy" width="70" height="53" alt="">
+      <span><span class="title-part">人工智能导论</span><wbr><span class="title-part">实验二</span></span></a><a href="/2024/02/25/ren-gong-zhi-neng-dao-lun-shi-yan-yi/"><img src="/assets/art/map.webp" loading="lazy" width="70" height="53" alt="">
+      <span><span class="title-part">人工智能导论</span><wbr><span class="title-part">实验一</span></span></a>
+  </section>
+    </aside>
+  </div>
+  <dialog id="chapters" aria-label="全文目录">
+    <div class="chapter-title"><h2>全文目录</h2><button class="icon-button" aria-label="关闭目录" data-close><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#close"></use></svg></button></div>
+    <nav class="toc" aria-label="本文目录">
+    <a href="#%E7%AC%AC%E4%B8%80%E7%AB%A0-%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E5%AF%BC%E8%AE%BA">第一章 人工智能导论</a><a class="subheading" href="#%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E7%9A%84%E5%AE%9A%E4%B9%89">人工智能的定义</a><a class="subheading" href="#%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E7%9A%84%E4%B8%89%E5%A4%A7%E5%AD%A6%E6%B4%BE">人工智能的三大学派</a><a href="#%E7%AC%AC%E4%BA%8C%E7%AB%A0-%E7%9F%A5%E8%AF%86%E8%A1%A8%E7%A4%BA">第二章 知识表示</a><a class="subheading" href="#%E7%9F%A5%E8%AF%86%E8%A1%A8%E7%A4%BA%E6%96%B9%E6%B3%95%E7%9A%84%E4%B8%89%E5%A4%A7%E6%B5%81%E6%B4%BE%EF%BC%9A">知识表示方法的三大流派：</a><a href="#%E7%AC%AC%E4%B8%89%E7%AB%A0-%E6%90%9C%E7%B4%A2%E6%B1%82%E8%A7%A3%E7%AD%96%E7%95%A5%E2%80%94%E2%80%94%E5%9B%BE%E6%90%9C%E7%B4%A2%E7%AD%96%E7%95%A5">第三章 搜索求解策略——图搜索策略</a><a class="subheading" href="#%E4%BB%80%E4%B9%88%E6%98%AF%E6%90%9C%E7%B4%A2%EF%BC%88AI%E7%9A%84%E5%9F%BA%E6%9C%AC%E6%8A%80%E6%9C%AF%E4%B9%8B%E4%B8%80%EF%BC%89%EF%BC%9F">什么是搜索（AI的基本技术之一）？</a><a class="subheading" href="#%E5%9B%BE%E6%90%9C%E7%B4%A2%E7%AD%96%E7%95%A5%E5%88%86%E7%B1%BB%EF%BC%9A">图搜索策略分类：</a><a class="subheading" href="#%E7%9B%B2%E7%9B%AE%E5%BC%8F%E6%90%9C%E7%B4%A2%EF%BC%88Blind-Search%EF%BC%89">盲目式搜索（Blind Search）</a><a class="subheading" href="#%E5%90%AF%E5%8F%91%E5%BC%8F%E6%90%9C%E7%B4%A2">启发式搜索</a><a href="#%E7%AC%AC%E5%9B%9B%E7%AB%A0-%E6%99%BA%E8%83%BD%E8%AE%A1%E7%AE%97%E5%8F%8A%E5%85%B6%E5%BA%94%E7%94%A8">第四章 智能计算及其应用</a><a class="subheading" href="#%E6%99%BA%E8%83%BD%E8%AE%A1%E7%AE%97%E7%9A%84%E5%AE%9A%E4%B9%89">智能计算的定义</a><a class="subheading" href="#%E7%BE%A4%E6%99%BA%E8%83%BD%E7%AE%97%E6%B3%95%E4%BA%A7%E7%94%9F%E8%83%8C%E6%99%AF">群智能算法产生背景</a><a class="subheading" href="#%E5%AF%B9%E7%89%A9%E7%A7%8D%E9%80%82%E8%80%85%E7%94%9F%E5%AD%98%E7%9A%84%E8%A7%A3%E8%AF%BB%E3%80%81%E8%BF%9B%E5%8C%96%E6%99%BA%E8%83%BD%E5%92%8C%E7%BE%A4%E4%BD%93%E6%99%BA%E8%83%BD%E7%9A%84%E5%AE%9A%E4%B9%89">对物种适者生存的解读、进化智能和群体智能的定义</a><a class="subheading" href="#%E5%85%B8%E5%9E%8B%E7%9A%84%E8%BF%9B%E5%8C%96%E6%99%BA%E8%83%BD%E7%AE%97%E6%B3%95%E5%92%8C%E7%BE%A4%E4%BD%93%E6%99%BA%E8%83%BD%E7%AE%97%E6%B3%95">典型的进化智能算法和群体智能算法</a><a class="subheading" href="#%E9%81%97%E4%BC%A0%E7%AE%97%E6%B3%95">遗传算法</a><a class="subheading" href="#%E7%B2%92%E5%AD%90%E7%BE%A4%E7%AE%97%E6%B3%95">粒子群算法</a><a class="subheading" href="#%E8%9A%81%E7%BE%A4%E7%AE%97%E6%B3%95">蚁群算法</a><a href="#%E7%AC%AC%E4%BA%94%E7%AB%A0-%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0">第五章 机器学习</a><a class="subheading" href="#%E6%A1%88%E4%BE%8B%E7%90%86%E8%A7%A3">案例理解</a><a class="subheading" href="#%E4%BB%80%E4%B9%88%E6%98%AF%E5%AD%A6%E4%B9%A0%EF%BC%9F">什么是学习？</a><a class="subheading" href="#%E4%BB%80%E4%B9%88%E6%98%AF%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%EF%BC%9F">什么是机器学习？</a><a class="subheading" href="#%E7%9B%91%E7%9D%A3%E5%AD%A6%E4%B9%A0%E5%92%8C%E6%97%A0%E7%9B%91%E7%9D%A3%E5%AD%A6%E4%B9%A0%E7%9A%84%E5%8C%BA%E5%88%AB">监督学习和无监督学习的区别</a><a class="subheading" href="#%E7%9B%91%E7%9D%A3%E5%AD%A6%E4%B9%A0%EF%BC%88%E5%88%86%E7%B1%BB%EF%BC%89">监督学习（分类）</a><a class="subheading" href="#%E7%9B%91%E7%9D%A3%E5%AD%A6%E4%B9%A0%EF%BC%88%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92%EF%BC%8CLinear-Regression%EF%BC%89">监督学习（线性回归，Linear Regression）</a><a class="subheading" href="#%E6%97%A0%E7%9B%91%E7%9D%A3%E5%AD%A6%E4%B9%A0">无监督学习</a><a href="#%E7%AC%AC%E5%85%AD%E7%AB%A0-%E4%BA%BA%E5%B7%A5%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C">第六章 人工神经网络</a><a class="subheading" href="#%E4%BA%BA%E5%B7%A5%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88ANN%EF%BC%89%E7%9A%84%E7%89%B9%E6%80%A7">人工神经网络（ANN）的特性</a><a class="subheading" href="#%E7%AC%AC%E4%B8%80%E4%B8%AA%E7%A5%9E%E7%BB%8F%E5%85%83%E6%A8%A1%E5%9E%8B%EF%BC%88M-P%E6%A8%A1%E5%9E%8B%EF%BC%89">第一个神经元模型（M-P模型）</a><a class="subheading" href="#%E6%84%9F%E7%9F%A5%E6%9C%BA%EF%BC%88Perceptron%EF%BC%89">感知机（Perceptron）</a><a class="subheading" href="#BP%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88%E4%BE%9B%E4%BA%86%E8%A7%A3%EF%BC%89">BP神经网络（供了解）</a><a class="subheading" href="#%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0">深度学习</a><a class="subheading" href="#%E5%8D%B7%E7%A7%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88CNN%EF%BC%89">卷积神经网络（CNN）</a>
+  </nav>
+  </dialog>
+  <dialog class="lightbox" aria-label="查看大图">
+    <button aria-label="关闭大图" class="icon-button" data-close><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#close"></use></svg></button>
+    <img alt="">
+  </dialog></main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>© 2023–2026 <a href="/about/">Seal</a></span>
+      <a href="/" aria-label="回到首页" class="watermark"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#waves"></use></svg></a>
+      <div><a href="https://github.com/SealParadise" target="_blank" rel="noopener noreferrer">GitHub</a><a href="/atom.xml"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#rss"></use></svg>RSS</a></div>
     </div>
-</article>
-
-</div>
-
-
-
-<!-- 代码块功能依赖 -->
-<script type="text/javascript" src="/libs/codeBlock/codeBlockFuction.js"></script>
-
-
-  <!-- 是否加载使用自带的 prismjs. -->
-  <script type="text/javascript" src="/libs/prism/prism.min.js"></script>
-
-
-<!-- 代码语言 -->
-
-<script type="text/javascript" src="/libs/codeBlock/codeLang.js"></script>
-
-
-<!-- 代码块复制 -->
-
-<script type="text/javascript" src="/libs/codeBlock/codeCopy.js"></script>
-
-
-<!-- 代码块收缩 -->
-
-<script type="text/javascript" src="/libs/codeBlock/codeShrink.js"></script>
-
-
-
+  </footer>
+  <a href="#top" class="to-top icon-button" aria-label="回到顶部" title="回到顶部" hidden><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#up"></use></svg></a>
+  <dialog id="search" aria-label="搜索文章">
+    <div class="search-line">
+      <svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#search"></use></svg><input type="search" aria-label="搜索关键词" placeholder="搜索文章、标签或正文…" autocomplete="off" autofocus>
+      <button aria-label="关闭搜索" class="icon-button" data-close><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#close"></use></svg></button>
     </div>
-    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
-        <div class="toc-widget card" style="background-color: white;">
-            <div class="toc-title"><i class="far fa-list-alt"></i>&nbsp;&nbsp;目录</div>
-            <div id="toc-content"></div>
-        </div>
-    </div>
-</div>
-
-<!-- TOC 悬浮按钮. -->
-
-<div id="floating-toc-btn" class="hide-on-med-and-down">
-    <a class="btn-floating btn-large bg-color">
-        <i class="fas fa-list-ul"></i>
-    </a>
-</div>
-
-
-<script src="/libs/tocbot/tocbot.min.js"></script>
-<script>
-    $(function () {
-        tocbot.init({
-            tocSelector: '#toc-content',
-            contentSelector: '#articleContent',
-            headingsOffset: -($(window).height() * 0.4 - 45),
-            collapseDepth: Number('0'),
-            headingSelector: 'h2, h3, h4'
-        });
-
-        // Set scroll toc fixed.
-        let tocHeight = parseInt($(window).height() * 0.4 - 64);
-        let $tocWidget = $('.toc-widget');
-        $(window).scroll(function () {
-            let scroll = $(window).scrollTop();
-            /* add post toc fixed. */
-            if (scroll > tocHeight) {
-                $tocWidget.addClass('toc-fixed');
-            } else {
-                $tocWidget.removeClass('toc-fixed');
-            }
-        });
-
-        
-        /* 修复文章卡片 div 的宽度. */
-        let fixPostCardWidth = function (srcId, targetId) {
-            let srcDiv = $('#' + srcId);
-            if (srcDiv.length === 0) {
-                return;
-            }
-
-            let w = srcDiv.width();
-            if (w >= 450) {
-                w = w + 21;
-            } else if (w >= 350 && w < 450) {
-                w = w + 18;
-            } else if (w >= 300 && w < 350) {
-                w = w + 16;
-            } else {
-                w = w + 14;
-            }
-            $('#' + targetId).width(w);
-        };
-
-        // 切换TOC目录展开收缩的相关操作.
-        const expandedClass = 'expanded';
-        let $tocAside = $('#toc-aside');
-        let $mainContent = $('#main-content');
-        $('#floating-toc-btn .btn-floating').click(function () {
-            if ($tocAside.hasClass(expandedClass)) {
-                $tocAside.removeClass(expandedClass).hide();
-                $mainContent.removeClass('l9');
-            } else {
-                $tocAside.addClass(expandedClass).show();
-                $mainContent.addClass('l9');
-            }
-            fixPostCardWidth('artDetail', 'prenext-posts');
-        });
-        
-    });
-</script>
-
-    
-
-</main>
-
-
-
-
-    <footer class="page-footer bg-color">
-    
-
-    <div class="container row center-align"
-         style="margin-bottom: 0px !important;">
-        <div class="col s12 m8 l8 copy-right">
-            Copyright&nbsp;&copy;
-            
-                <span id="year">2023-2026</span>
-            
-            <a href="/about" target="_blank">Seal</a>
-            |&nbsp;Powered by&nbsp;<a href="https://hexo.io/" target="_blank">Hexo</a>
-            |&nbsp;Theme&nbsp;<a href="https://github.com/blinkfox/hexo-theme-matery" target="_blank">Matery</a>
-            
-            <br>
-            <br>
-            
-                &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
-                        class="white-color">58.4k</span>
-            
-            
-            
-                
-            
-            
-                <span id="busuanzi_container_site_pv">
-                &nbsp;|&nbsp;<i class="far fa-eye"></i>&nbsp;总访问量:&nbsp;
-                    <span id="busuanzi_value_site_pv" class="white-color"></span>
-            </span>
-            
-            
-                <span id="busuanzi_container_site_uv">
-                &nbsp;|&nbsp;<i class="fas fa-users"></i>&nbsp;总访问人数:&nbsp;
-                    <span id="busuanzi_value_site_uv" class="white-color"></span>
-            </span>
-            
-            <br>
-
-            <!-- 运行天数提醒. -->
-            
-            <br>
-            
-        </div>
-        <div class="col s12 m4 l4 social-link social-statis">
-    <a href="https://github.com/SealParadise" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
-        <i class="fab fa-github"></i>
-    </a>
-
-
-
-    <a href="mailto:916662613@qq.com" class="tooltipped" target="_blank" data-tooltip="邮件联系我" data-position="top" data-delay="50">
-        <i class="fas fa-envelope-open"></i>
-    </a>
-
-
-
-
-
-
-
-    <a href="tencent://AddContact/?fromId=50&fromSubId=1&subcmd=all&uin=916662613" class="tooltipped" target="_blank" data-tooltip="QQ联系我: 916662613" data-position="top" data-delay="50">
-        <i class="fab fa-qq"></i>
-    </a>
-
-
-
-
-
-    <a href="https://www.zhihu.com/people/fei-xia-bu-hui-fei-50" class="tooltipped" target="_blank" data-tooltip="关注我的知乎: https://www.zhihu.com/people/fei-xia-bu-hui-fei-50" data-position="top" data-delay="50">
-        <i class="fab fa-zhihu1">知</i>
-    </a>
-
-
-
-    <a href="/atom.xml" class="tooltipped" target="_blank" data-tooltip="RSS 订阅" data-position="top" data-delay="50">
-        <i class="fas fa-rss"></i>
-    </a>
-
-</div>
-    </div>
-</footer>
-
-<div class="progress-bar"></div>
-
-
-    <!-- 搜索遮罩框 -->
-<div id="searchModal" class="modal">
-    <div class="modal-content">
-        <div class="search-header">
-            <span class="title"><i class="fas fa-search"></i>&nbsp;&nbsp;搜索</span>
-            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
-                   class="search-input">
-        </div>
-        <div id="searchResult"></div>
-    </div>
-</div>
-
-<script type="text/javascript">
-$(function () {
-    var searchPath = '/search.xml';
-    var $input = $('#searchInput');
-    var $resultContent = $('#searchResult');
-    var searchData = null;
-    var searchLoading = null;
-
-    function renderSearchResults() {
-        var keywordText = $input.val().trim().toLowerCase();
-        if (keywordText.length <= 0 || !searchData) {
-            $resultContent.empty();
-            return;
-        }
-
-        var str = '<ul class="search-result-list">';
-        var keywords = keywordText.split(/[\s\-]+/);
-
-        searchData.forEach(function (data) {
-            var isMatch = true;
-            var data_title = data.title.trim().toLowerCase();
-            var content = data.content.trim().replace(/<[^>]+>/g, "");
-            var data_content = content.toLowerCase();
-            var data_url = data.url;
-            data_url = data_url.indexOf('/') === 0 ? data.url : '/' + data_url;
-            var index_title = -1;
-            var index_content = -1;
-            var first_occur = -1;
-
-            if (data_title === '') {
-                isMatch = false;
-            } else {
-                keywords.forEach(function (keyword, i) {
-                    index_title = data_title.indexOf(keyword);
-                    index_content = data_content.indexOf(keyword);
-                    if (index_title < 0 && index_content < 0) {
-                        isMatch = false;
-                    } else if (i === 0 && index_content >= 0) {
-                        first_occur = index_content;
-                    }
-                });
-            }
-
-            if (isMatch) {
-                str += "<li><a href='" + data_url + "' class='search-result-title'>" + data_title + "</a>";
-                if (first_occur >= 0) {
-                    var start = first_occur - 20;
-                    var end = first_occur + 80;
-                    if (start < 0) {
-                        start = 0;
-                    }
-                    if (start === 0) {
-                        end = 100;
-                    }
-                    if (end > content.length) {
-                        end = content.length;
-                    }
-                    var match_content = content.substr(start, end);
-                    keywords.forEach(function (keyword) {
-                        var regS = new RegExp(keyword, "gi");
-                        match_content = match_content.replace(regS, "<em class=\"search-keyword\">" + keyword + "</em>");
-                    });
-
-                    str += "<p class=\"search-result\">" + match_content + "...</p>";
-                }
-                str += "</li>";
-            }
-        });
-
-        str += "</ul>";
-        $resultContent.html(str);
-    }
-
-    function loadSearchData(callback) {
-        if (searchData) {
-            if (typeof callback === 'function') {
-                callback();
-            }
-            return;
-        }
-
-        if (searchLoading) {
-            if (typeof callback === 'function') {
-                searchLoading.done(callback);
-            }
-            return;
-        }
-
-        $resultContent.html('<p class="search-result">正在加载搜索索引...</p>');
-        searchLoading = $.ajax({
-            url: searchPath,
-            dataType: 'xml'
-        }).done(function (xmlResponse) {
-            searchData = $("entry", xmlResponse).map(function () {
-                return {
-                    title: $("title", this).text(),
-                    content: $("content", this).text(),
-                    url: $("url", this).text()
-                };
-            }).get();
-        }).fail(function () {
-            $resultContent.html('<p class="search-result">搜索索引加载失败，请稍后重试。</p>');
-        }).always(function () {
-            searchLoading = null;
-            if (searchData && typeof callback === 'function') {
-                callback();
-            }
-        });
-    }
-
-    function openSearch() {
-        loadSearchData(function () {
-            if ($input.val().trim().length > 0) {
-                renderSearchResults();
-            } else {
-                $resultContent.empty();
-            }
-        });
-    }
-
-    $('a.modal-trigger[href="#searchModal"], a[href="#searchModal"]').on('click', function () {
-        openSearch();
-    });
-
-    $input.on('focus', function () {
-        openSearch();
-    });
-
-    $input.on('input', function () {
-        if (searchData) {
-            renderSearchResults();
-            return;
-        }
-
-        loadSearchData(renderSearchResults);
-    });
-});
-</script>
-
-    <!-- 白天和黑夜主题 -->
-<div class="stars-con">
-    <div id="stars"></div>
-    <div id="stars2"></div>
-    <div id="stars3"></div>  
-</div>
-
-<script>
-    function switchNightMode() {
-        $('<div class="Cuteen_DarkSky"><div class="Cuteen_DarkPlanet"></div></div>').appendTo($('body')),
-        setTimeout(function () {
-            $('body').hasClass('DarkMode') 
-            ? ($('body').removeClass('DarkMode'), localStorage.setItem('isDark', '0'), $('#sum-moon-icon').removeClass("fa-sun").addClass('fa-moon')) 
-            : ($('body').addClass('DarkMode'), localStorage.setItem('isDark', '1'), $('#sum-moon-icon').addClass("fa-sun").removeClass('fa-moon')),
-            
-            setTimeout(function () {
-            $('.Cuteen_DarkSky').fadeOut(1e3, function () {
-                $(this).remove()
-            })
-            }, 2e3)
-        })
-    }
-</script>
-
-    <!-- 回到顶部按钮 -->
-<div id="backTop" class="top-scroll">
-    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
-        <i class="fas fa-arrow-up"></i>
-    </a>
-</div>
-
-
-    <script src="/libs/materialize/materialize.min.js"></script>
-    <script src="/libs/masonry/masonry.pkgd.min.js"></script>
-    <script src="/libs/aos/aos.js"></script>
-    <script src="/libs/scrollprogress/scrollProgress.min.js"></script>
-    <script src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
-    <script src="/js/matery.js"></script>
-
-    
-
-    
-    
-    
-
-    <!-- 雪花特效 -->
-    
-
-    <!-- 鼠标星星特效 -->
-    
-
-    
-
-    <!-- Baidu Analytics -->
-
-    <!-- Baidu Push -->
-
-<script>
-    (function () {
-        var bp = document.createElement('script');
-        var curProtocol = window.location.protocol.split(':')[0];
-        if (curProtocol === 'https') {
-            bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
-        } else {
-            bp.src = 'http://push.zhanzhang.baidu.com/push.js';
-        }
-        var s = document.getElementsByTagName("script")[0];
-        s.parentNode.insertBefore(bp, s);
-    })();
-</script>
-
-    
-    
-    <script async src="/libs/others/busuanzi.pure.mini.js"></script>
-    
-
-    
-
-    
-
-    <!--腾讯兔小巢-->
-    
-    
-
-    
-
-    
-
-    
-    <script src="/libs/instantpage/instantpage.js" type="module"></script>
-    
-
+    <p class="search-info" role="status"></p>
+    <div class="results"></div>
+    <div class="shortcuts"><span><kbd>↑</kbd> <kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span></div>
+  </dialog>
 </body>
-
 </html>

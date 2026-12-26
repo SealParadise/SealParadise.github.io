@@ -1,0 +1,75 @@
+# SealParadise
+
+Seal 的个人博客，使用 Markdown 和本地脚本生成静态网页。站点直接从仓库根目录提供服务。阅读、搜索、切换主题和打开附件都使用站内资源。
+
+## 在本地预览
+
+需要 Node.js 22.12 或更高版本。第一次使用或更新依赖后，在仓库根目录执行以下命令。
+
+```sh
+npm ci
+npm run dev
+```
+
+浏览器打开 [本地博客](http://127.0.0.1:4173/)。修改 `content/` 或 `scripts/` 并保存后，脚本会重新构建，刷新浏览器即可查看。按 `Ctrl+C` 停止服务。需要更换端口时可运行 `PORT=4174 npm run dev`。
+
+如果只想查看已经生成的网页，可运行 `npm run preview`。站内链接以 `/` 开头，预览时请通过本地服务访问。
+
+## 写文章
+
+1. 运行 `npm run new -- spring-walk "春日散步"`，在 `content/drafts/` 创建带当天日期的 Markdown 草稿。这里的文件不会被构建或纳入 Git。
+2. 编辑草稿。文件头填写标题、分类和标签，正文从二级标题开始。`summary` 是首页导读，留空时自动取正文开头。`cover` 填写 `assets/art/` 中的 WebP 文件名，省略扩展名。
+3. 写好后把文件移到 [content/posts](content/posts/)。在运行 `npm run dev` 时，刷新首页就能看到新文。其他情况下可运行 `npm run build`。
+4. 运行 `npm test`，检查页面是否与源码同步，核对站内链接、锚点、图片和附件。
+
+举例来说，`2026-03-21-spring-walk.md` 对应的地址是 `/2026/03/21/spring-walk/`。保持文件名的日期与文章头部的日期一致。发表后修改标题不会改变链接，重命名文件则会改变链接。
+
+```markdown
+---
+title: 春日散步
+date: "2026-03-21T10:00:00+08:00"
+category: 随笔
+tags: [生活, 春天]
+cover: tree
+summary: 路过山坡，发现第一朵开花的玉兰。
+---
+
+## 山路
+
+午后沿着树荫走到山顶。
+```
+
+**图片和附件** 可以放进同名的文章网址目录。例如在 `2026/03/21/spring-walk/` 放入 `tree.jpg` 后，正文中使用 `![山坡上的玉兰](tree.jpg)`。在头部加入 `pdf: notes.pdf`，即可展示同目录的 PDF。可选的 `pages: 8` 标记总页数，文件大小由构建脚本计算。预览使用浏览器的 PDF 阅读器，也可直接打开或下载。
+
+## 修改站点
+
+| 文件 | 用途 |
+| --- | --- |
+| [content/site.yml](content/site.yml) | 站名、首页诗句、作者资料、项目、技能、联系方式和友链 |
+| [content/posts](content/posts/) | 文章源文件。7 篇旧长文保留 `format: html`，以便完整保存原有代码、表格和标题锚点 |
+| [assets/art](assets/art/) | 站点插画、日夜背景和文章封面。[插画清单与生成提示词](content/illustrations.md) |
+| [assets/style.css](assets/style.css) 和 [assets/article.css](assets/article.css) | 整站排版、配色与文章阅读样式 |
+| [scripts](scripts/) | 内容解析、模板、构建、预览与检查脚本 |
+| `2023/`、`2024/` 等年份目录 | 文章的网页、插图和 PDF 原件，请保留附件文件 |
+
+生成器会更新根目录首页、各级 `index.html`、`404.html`、`search.xml`、`atom.xml`、`sitemap.xml` 和 `robots.txt`。应修改文章源文件及模板，手工改动生成的网页会在下次构建时被覆盖。若删除或移动文章源文件，重新构建会清理旧站点地图中对应的生成页面，保留图片和附件。
+
+搜索可按 `⌘ K`、`Ctrl K` 或 `/` 打开，支持标题、日期、分类、标签、导读和文章正文。多个关键词用空格分隔，按方向键选择，回车打开，`Esc` 关闭。PDF 文件内部文字不在索引中。
+
+## 发布到 GitHub Pages
+
+本地构建、检查和预览都不会推送或发布。准备上线时，先运行以下命令并核对改动。
+
+```sh
+npm run build
+npm test
+git status --short
+```
+
+发布时应把源文件、生成的静态网页、附件和空文件 `.nojekyll` 一同提交到仓库的 `main` 分支。只有决定更新公开网站后再推送。此站沿用 `main` 根目录的布局，目标地址为 [sealparadise.github.io](https://sealparadise.github.io/)。使用 [从分支发布](https://docs.github.com/zh/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) 时选择 `main` 和 `/ (root)`。根目录的 [`.nojekyll`](https://docs.github.com/zh/pages/getting-started-with-github-pages/creating-a-github-pages-site#static-site-generators) 让 Pages 直接使用本地生成的网页。
+
+推送前检查公开信息，尤其是个人介绍、联系方式、图片和 PDF。仓库内的源文件也可能被访问，敏感信息请保留在仓库之外。旧 Hexo 部署工具可能整目录替换发布分支，维护本版本时应使用上述构建流程。
+
+## 来源与许可
+
+旧站来自本仓库的 `f77d821`。本版沿用文章地址、原有署名和 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hans) 声明，单独声明的内容除外。Nunito 字体随站点提供，授权见 [OFL](assets/fonts/OFL.txt)。
