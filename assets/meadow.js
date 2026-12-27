@@ -7,6 +7,9 @@ const poem = greeting.textContent
 const lines = [poem, ...JSON.parse(meadow.dataset.daisies)]
 const labels = ['摸摸小海豹的头', '再摸一下，给小海豹添朵花', '再摸一下，编好花环', '摘下花环，重新摸摸头']
 const calm = matchMedia('(prefers-reduced-motion: reduce)')
+const gift = new Image()
+gift.alt = ''
+gift.className = 'gift'
 let count = root.hasAttribute('data-daisy') ? flowers.length : 0
 let timer
 let flight
@@ -27,17 +30,20 @@ function particle(kind, x, y) {
   return node
 }
 
+function land() {
+  if (!flight) return
+  flight.onfinish = null
+  flight.cancel()
+  gift.remove()
+  flight = null
+  root.dataset.daisy = ''
+}
+
 function settle() {
+  land()
   for (const speck of meadow.querySelectorAll('.pat-heart, .wind-petal')) {
     for (const animation of speck.getAnimations()) animation.cancel()
     speck.remove()
-  }
-  if (flight) {
-    flight.onfinish = null
-    flight.cancel()
-    flight.effect.target.remove()
-    flight = null
-    root.dataset.daisy = ''
   }
 }
 
@@ -96,7 +102,8 @@ function sendFlower(x, y) {
   const size = brand.height * .46
   const dx = brand.left + 2 + size / 2 - x
   const dy = brand.top + brand.height * .14 - y
-  const gift = particle('gift', x, y)
+  gift.style.left = x + 'px'
+  gift.style.top = y + 'px'
   document.body.append(gift)
   const scale = size / gift.offsetWidth
   flight = gift.animate([
@@ -105,11 +112,7 @@ function sendFlower(x, y) {
     { transform: `translate(${dx * .64}px, ${dy * .74}px) rotate(132deg) scale(1)`, offset: .61 },
     { transform: `translate(${dx}px, ${dy}px) rotate(360deg) scale(${scale})` }
   ], { duration: 1320, delay: 240, easing: 'ease-in-out', fill: 'both' })
-  flight.onfinish = () => {
-    gift.remove()
-    flight = null
-    root.dataset.daisy = ''
-  }
+  flight.onfinish = land
 }
 
 function pet(next) {
@@ -138,6 +141,8 @@ function rest() {
 
 function followTheme() {
   meadow.hidden = root.dataset.theme !== 'light'
+  // Let the tiny badge load with the daytime scene, before its flight begins.
+  if (!meadow.hidden && !gift.src) gift.src = '/assets/art/daisy.svg'
   if (meadow.hidden) {
     const url = new URL(location.href)
     if (url.searchParams.has('daisy')) {
@@ -162,7 +167,7 @@ calm.addEventListener('change', () => {
   settle()
 })
 window.addEventListener('resize', settle)
-window.addEventListener('scroll', () => { if (flight) settle() }, { passive: true })
+window.addEventListener('scroll', land, { passive: true })
 window.addEventListener('pagehide', rest)
 window.addEventListener('pageshow', event => {
   if (!event.persisted) return

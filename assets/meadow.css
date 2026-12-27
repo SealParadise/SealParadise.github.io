@@ -77,7 +77,6 @@
   z-index: 21;
   width: clamp(24px, 3vw, 54px);
   aspect-ratio: 1;
-  background: url('/assets/art/daisy.svg') center / contain no-repeat;
 }
 
 @media (max-width: 980px) {
