@@ -142,7 +142,7 @@ git status --short
 
 发布时应把源文件、生成的静态网页、附件和空文件 `.nojekyll` 一同提交到仓库的 `main` 分支。只有决定更新公开网站后再推送。此站沿用 `main` 根目录的布局，目标地址为 [sealparadise.github.io](https://sealparadise.github.io/)。使用 [从分支发布](https://docs.github.com/zh/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) 时选择 `main` 和 `/ (root)`。根目录的 [`.nojekyll`](https://docs.github.com/zh/pages/getting-started-with-github-pages/creating-a-github-pages-site#static-site-generators) 让 Pages 直接使用本地生成的网页。
 
-推送前检查公开信息，尤其是个人介绍、联系方式、图片和 PDF。仓库内的源文件也可能被访问，敏感信息请保留在仓库之外。旧 Hexo 部署工具可能整目录替换发布分支，维护本版本时应使用上述构建流程。
+推送前检查公开信息，尤其是个人介绍、联系方式、图片和 PDF。仓库内的源文件也可能被访问，敏感信息请保留在仓库之外。
 
 ## 来源与许可
 
