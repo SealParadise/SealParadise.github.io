@@ -2,13 +2,24 @@ import { parse } from 'yaml'
 import { esc, read } from './content.mjs'
 import { icon } from './layout.mjs'
 
-export const festivals = parse(read('content/festivals.yml'))
+export const books = parse(read('content/festivals.yml'))
+export const festivals = books.flatMap(book => book.stamps)
 export const stampPath = id => '/assets/art/festivals/' + id + '.svg'
+
+export function stampBooks(render, grid) {
+  return `<div class="book-picker" role="group" aria-label="选择邮册">
+          ${books.map(({ id, name }, i) => `<button type="button" data-book="${id}" aria-pressed="${i === 0}" aria-controls="volume-${id}">${esc(name)}<span></span></button>`).join('\n          ')}
+        </div>
+        ${books.map(({ id, name, line, stamps }, i) => `<div id="volume-${id}" data-volume="${id}" data-name="${esc(name)}" data-line="${esc(line)}" class="${grid}"${i ? ' hidden' : ''}>
+        ${stamps.map(render).join('\n        ')}
+        </div>`).join('\n        ')}`
+}
 
 function souvenir({ id, name, title, hint, action, note }) {
   return `<button type="button" data-festival="${esc(id)}" data-title="${esc(title)}" data-hint="${esc(hint)}" data-action="${esc(action)}" data-note="${esc(note)}">
         <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="${esc(stampPath(id))}">${icon('check')}</span>
-        <span>${esc(name)}</span>
+        <span class="stamp-name">${esc(name)}</span>
+        <span class="stamp-date"></span>
       </button>`
 }
 
@@ -36,10 +47,13 @@ export function festivalDialog() {
       </section>
       <section class="festival-album" hidden>
         <h2 id="album-title" tabindex="-1">海风岬的节日邮册</h2>
-        <p>点一枚邮票，就能回到那天的海边。</p>
-        <div class="album-grid">${festivals.map(souvenir).join('\n        ')}</div>
+        <p>票下是下次靠岸的日期，点邮票就能提前玩。</p>
+        ${stampBooks(souvenir, 'album-grid')}
         <p class="album-status" role="status"></p>
-        <button type="button" class="save-album" hidden>${icon('download')}保存整版纪念邮票</button>
+        <div class="album-downloads" hidden>
+          <button type="button" class="save-album" hidden>${icon('download')}保存本册</button>
+          <button type="button" class="save-all" hidden>${icon('download')}保存四册合辑</button>
+        </div>
       </section>
     </div>
   </dialog>`

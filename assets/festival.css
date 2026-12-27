@@ -134,14 +134,15 @@
   text-wrap: pretty;
 }
 .festival-line { margin: 7px auto 14px; min-height: 3.3em; display: grid; align-content: center; max-width: 24em; }
-.festival-controls, .festival-prize, .festival-nav, .festival-nav button, .festival-prize > *, .save-album {
+.festival-controls, .festival-prize, .festival-nav, .festival-nav button, .festival-prize > *,
+.album-downloads, .album-downloads button {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
 }
 .festival-controls, .festival-prize { min-height: 46px; }
-.fest-action, .fest-choice, .festival-prize > *, .save-album {
+.fest-action, .fest-choice, .festival-prize > *, .album-downloads button {
   padding: 10px 22px;
   border-radius: 26px;
   color: white;
@@ -155,12 +156,12 @@
 }
 .fest-action { min-width: 166px; user-select: none; -webkit-touch-callout: none; }
 .fest-action span { font: 700 14px Nunito, sans-serif; margin-left: 12px; color: #d5fff4; }
-.fest-action:hover, .fest-choice:hover, .festival-prize a:hover, .save-album:hover { color: white; background: #07555e; }
+.fest-action:hover, .fest-choice:hover, .festival-prize a:hover, .album-downloads button:hover { color: white; background: #07555e; }
 .fest-action:active, .fest-choice:active { transform: translateY(2px); }
 .fest-choice { min-width: 23%; }
 .fest-choice.tried, .festival-prize button { color: var(--small); background: transparent; box-shadow: inset 0 0 0 1px var(--fold); }
 .festival-prize button:hover { color: var(--sea); box-shadow: inset 0 0 0 1px currentColor; }
-.festival-prize .icon, .save-album .icon { font-size: 18px; }
+.festival-prize .icon, .album-downloads button .icon { font-size: 18px; }
 .festival-controls input {
   --moonlight: linear-gradient(90deg, #284574, #7494bf 49%, #fbe4a1 94%);
   --disc: radial-gradient(circle at 68% 38%, #f9d28a 11%, transparent 13%),
@@ -230,10 +231,14 @@
   margin-right: 3px;
 }
 .open-album img + .icon { display: none; }
-.festival-album { padding: 42px 24px 24px; }
+.festival-album { padding: 35px 24px 24px; }
 .festival-album > p { margin-top: 10px; }
-.album-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 15px 10px; margin: 24px 0; }
+.album-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 15px 10px; margin: 20px 0; }
 .album-grid button { font-size: 14px; font-weight: 600; color: var(--print); }
+.stamp-name { display: block; }
+.stamp-date { display: block; color: var(--small); font: 700 12px/1.4 Nunito, sans-serif; }
+.today .stamp-date { color: var(--sea); }
+.today .stamp-name { text-decoration: underline wavy #e39455; text-underline-offset: 2px; }
 .stamp-edge {
   position: relative;
   display: block;
@@ -262,7 +267,9 @@
 }
 .collected .icon { display: block; }
 .album-grid button:hover { transform: translateY(-4px) rotate(-3deg); color: var(--sea); }
-.save-album { margin: 14px auto 0; }
+.album-downloads { margin-top: 14px; flex-wrap: wrap; }
+.album-downloads .save-all { background: #a34656; }
+.album-downloads .save-all:hover { background: #853344; }
 @media (max-width: 490px) {
   #festivals { border-radius: 19px; }
   .festival-caption { padding: 16px 14px 19px; }
@@ -270,13 +277,20 @@
   .festival-close { top: 10px; right: 10px; width: 32px; height: 32px; }
   .festival-date { top: 10px; left: 10px; padding: 4px 10px; font-size: 12px; }
   .festival-nav { padding: 2px 10px 4px; }
-  .fest-choice, .festival-prize > * { padding-inline: 13px; font-size: 14px; }
+  .fest-choice, .festival-prize > *, .album-downloads button { padding-inline: 13px; font-size: 14px; }
   .festival-album { padding: 48px 20px 21px; }
   .album-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); margin: 19px 0; gap: 11px 8px; }
   .album-grid button { grid-column: span 2; font-size: 13px; }
   .album-grid button:is(:first-child, :nth-child(8)) { grid-column: 2 / span 2; }
   .stamp-edge { padding: 5px; }
   .festival-album p { font-size: 14px; }
+}
+@media (max-height: 670px) and (max-width: 490px) {
+  .festival-album { padding: 36px 16px 14px; }
+  .album-grid { gap: 7px; margin: 13px 0; }
+  .stamp-edge { max-width: 66px; margin: 0 auto 3px; }
+  .festival-album p { margin-top: 5px; font-size: 13px; }
+  .album-downloads { margin-top: 9px; }
 }
 @media (max-height: 590px) and (min-width: 540px) {
   #festivals { width: min(95vw, 800px); }
@@ -382,4 +396,86 @@
   @keyframes cloud-drift { from { transform: translateX(32px); } }
   @keyframes water-drop { from { transform: translateY(-15px); } to { transform: translate(-14px,24px); } }
   @keyframes spark-on { from { opacity: .15; } 45% { filter: drop-shadow(0 0 7px #fff6b2); } }
+}
+
+/* New books use the same controls for targets, ordered steps and choices. */
+.festival-stage.choose { cursor: default; }
+.festival-stage :is(.after-1, .after-2, .after-3, .then-0, .then-1, .then-2, .wrong-0, .wrong-1, .wrong-2) {
+  opacity: 0;
+}
+.festival-stage :is(.after-1, .after-2, .after-3, .then-0, .then-1, .then-2,
+  .until-1, .until-2, .until-3, .first-0, .first-1, .first-2, .wrong-0, .wrong-1, .wrong-2) {
+  transition: opacity .3s;
+}
+.festival-stage.step-1 .after-1, .festival-stage.step-2 .after-2, .festival-stage.step-3 .after-3,
+.festival-stage.picked-0 .then-0, .festival-stage.picked-1 .then-1, .festival-stage.picked-2 .then-2,
+.festival-stage.miss-0 .wrong-0, .festival-stage.miss-1 .wrong-1, .festival-stage.miss-2 .wrong-2 {
+  opacity: 1;
+}
+.festival-stage.step-1 .until-1, .festival-stage.step-2 .until-2, .festival-stage.step-3 .until-3,
+.festival-stage.picked-0 .first-0, .festival-stage.picked-1 .first-1, .festival-stage.picked-2 .first-2 {
+  opacity: 0;
+}
+.festival-stage .fest-hotspot { z-index: 1; }
+.festival-stage .fest-hotspot:focus-visible { z-index: 2; }
+.festival-stage :is(.melting, .dragon-rise, .parasol, .floating-lamps, .hiker) { transition: transform .58s ease-out; }
+.festival-stage.step-1 .melting { transform: translateY(43px); }
+.festival-stage.step-2 .melting { transform: translateY(77px); }
+.festival-stage.complete .melting { transform: translateY(133px); }
+.complete .dragon-rise { transform: translateY(-21px); }
+.peach-boat { transform: translate(calc(var(--travel, 0) * 308px), calc(var(--travel, 0) * 92px)); }
+.kite-string {
+  transform-origin: 355px 236px;
+  transform: scale(calc(.35 + .65 * var(--travel, 0)));
+}
+.kite-flight { transform: translate(calc((1 - var(--travel, 0)) * 146px), calc((1 - var(--travel, 0)) * 92px)); }
+.parasol { transform: scaleX(.19); }
+.step-1 .parasol { transform: scaleX(.46); }
+.step-2 .parasol { transform: scaleX(.73); }
+.complete .parasol { transform: none; }
+.complete .floating-lamps { transform: translate(22px, -25px); }
+.step-1 .hiker { transform: translate(101px, -53px); }
+.step-2 .hiker { transform: translate(202px, -106px); }
+.complete .hiker { transform: translate(279px, -159px); }
+
+/* Letters. The props meet at the centre only after both halves are found. */
+.sweet-0, .sweet-1, .mail-boat, .paper-flight, .cheers-0, .cheers-1 { transition: transform .62s ease-in-out; }
+.picked-0 .sweet-0 { transform: translate(109px, -15px); }
+.picked-1 .sweet-1 { transform: translate(-109px, -15px); }
+.mail-boat { transform-origin: 277px 119px; transform: translateX(75px) scale(.77); }
+.step-1 .mail-boat { transform: translateX(6px) scale(.83); }
+.step-2 .mail-boat { transform: translateX(-67px) scale(.9); }
+.complete .mail-boat { transform: translateX(-142px); }
+.paper-flight { transform-origin: 217px 190px; }
+.complete .paper-flight { transform: translate(94px, -103px) rotate(23deg) scale(.64); }
+.rod-string {
+  transform-origin: 153px 80px;
+  transform: scaleY(calc(1 - .64 * var(--travel, 0)));
+}
+.catch-boot { transform: translateY(calc(-161px * var(--travel, 0))); }
+.cheers-0 { transform-origin: 158px 211px; }
+.cheers-1 { transform-origin: 442px 211px; }
+.complete .cheers-0 { transform: translate(92px, -32px) rotate(16deg); }
+.complete .cheers-1 { transform: translate(-92px, -32px) rotate(-16deg); }
+.complete .empty-radical { opacity: 0; }
+
+/* The final book, from the ice floes to the Christmas hearth. */
+.swimmer, .roommate, .address-card, .festival-stage .prompt { transition: transform .7s ease-in-out, opacity .25s; }
+.complete .swimmer { transform: translate(14px,-163px); }
+.cat-watches { transform: translateY(calc(-94px * var(--travel, 0))); }
+.rolling-yarn {
+  transform-origin: 242px 272px;
+  transform: translateX(calc(298px * var(--travel, 0))) rotate(calc(400deg * var(--travel, 0)));
+}
+.complete .roommate { transform: translate(-309px, -52px); }
+.complete :is(.cat-watches, .address-card, .prompt) { opacity: 0; }
+.complete .address-card { transform: translateY(110px) scale(.62); transform-origin: 312px 95px; }
+[data-story=code] .fest-choice { font: 700 22px/1.1 monospace; }
+@media (prefers-reduced-motion: no-preference) {
+  .peach-boat, .kite-string, .kite-flight, .rod-string, .catch-boot, .cat-watches, .rolling-yarn { transition: transform .09s linear; }
+  .complete :is(.swimmer, .hiker, .floating-lamps) { transition-delay: .15s; }
+  [data-story=cat] .complete .fest-reveal { transition-delay: .47s; }
+  [data-story=seal] .fest-hotspot[aria-pressed=true] { pointer-events: none; }
+  [data-story=seal] .festival-stage :is(.then-0,.then-1,.then-2) { transform: translateY(20px); transition: transform .41s, opacity .31s; }
+  [data-story=seal] :is(.picked-0 .then-0, .picked-1 .then-1, .picked-2 .then-2) { transform: none; }
 }

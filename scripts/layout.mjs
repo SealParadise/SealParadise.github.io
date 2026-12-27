@@ -128,7 +128,7 @@ export function page({ url, title, description, body, active, post, cover, type 
   const summary = description || site.description
   const canonical = absolute(url)
   const features = url === '/' ? ['lighthouse', 'meadow', 'festival'] : ['fishing', 'postcards'].includes(type) ? [type] : []
-  const styles = post ? ['article'] : features
+  const styles = post ? ['article'] : features.concat(features.some(f => f === 'festival' || f === 'postcards') ? ['festival-books'] : [])
   return `<!doctype html>
 <html lang="zh-CN" id="top" class="no-js">
 <head>

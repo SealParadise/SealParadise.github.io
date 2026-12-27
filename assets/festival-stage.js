@@ -1,5 +1,3 @@
-import { festivalScene } from './festival-art.js'
-
 const riddles = [
   ['白天躲起来，夜里照海面。有时像小船，有时像圆盘。', '月亮', '抬头望望，今晚它正好是圆的。'],
   ['红纸糊肚皮，里面藏颗星。风来摇摇头，挂在屋檐下。', '灯笼', '抬头看看屋檐下，什么东西在发光？'],
@@ -39,15 +37,32 @@ const targets = {
   national: [[100, 168, '左边的画片'], [500, 168, '右边的画片']]
 }
 
-export function play(game, { id, hint, action }, attempt, finish) {
+// Fetch just the book opened by the reader. A scene describes its own
+// clickable objects, so their coordinates stay with the drawing.
+export async function prepare(book, id, attempt = 0) {
+  if (book === 'seasons') return (await import('./festival-seasons.js')).story(id, attempt)
+  if (book === 'letters') return (await import('./festival-letters.js')).story(id, attempt)
+  if (book === 'wonders') return (await import('./festival-wonders.js')).story(id, attempt)
+  const { festivalScene } = await import('./festival-art.js')
+  const story = { art: festivalScene(id), spots: targets[id], goal: id === 'spring' ? 1 : 3,
+    slide: id === 'moon', hold: id === 'tree' }
+  if (id === 'lantern') {
+    const [question, answer, clue] = riddles[attempt % riddles.length]
+    story.choices = ['灯笼', '汤圆', '月亮']
+    Object.assign(story, { question, answer, clue })
+  }
+  return story
+}
+
+export function play(game, { id, hint, action }, story, finish) {
   const stage = game.querySelector('.festival-stage')
   const controls = game.querySelector('.festival-controls')
   const line = game.querySelector('.festival-line')
   const calm = matchMedia('(prefers-reduced-motion: reduce)')
   const controller = new AbortController()
   const listen = (node, type, fn) => node.addEventListener(type, fn, { signal: controller.signal })
-  const spots = targets[id]
-  const goal = spots ? spots.length : id === 'spring' ? 1 : 3
+  const { spots, choices, correct } = story
+  const goal = correct != null ? 1 : spots?.length ?? story.goal ?? 3
   const touched = new Set()
   let progress = 0
   let timer
@@ -65,12 +80,16 @@ export function play(game, { id, hint, action }, attempt, finish) {
     }
   }
 
+  // Escape can dismiss the dialog while the pointer is still captured.
+  // Cancel now, before the release click and the queued close event.
+  listen(game.closest('dialog'), 'cancel', dispose)
   stage.className = 'festival-stage'
   stage.style.removeProperty('--moon')
+  stage.style.removeProperty('--travel')
   stage.dataset.progress = 0
   game.dataset.story = id
-  stage.innerHTML = festivalScene(id)
-  line.textContent = hint
+  stage.innerHTML = story.art
+  line.textContent = story.question || hint
   controls.replaceChildren()
   const makeButton = (parent, label, type, trigger) => {
     const button = document.createElement('button')
@@ -90,20 +109,22 @@ export function play(game, { id, hint, action }, attempt, finish) {
     finish()
   }
 
-  if (id === 'lantern') {
-    const [question, answer, clue] = riddles[attempt % riddles.length]
-    line.textContent = question
-    for (const label of ['灯笼', '汤圆', '月亮']) {
+  if (choices) {
+    stage.classList.add('choose')
+    for (const [i, label] of choices.entries()) {
       const choice = makeButton(controls, label, 'fest-choice', () => {
-        if (label === answer) return complete()
-        line.textContent = clue
+        if (!story.answer || label === story.answer) {
+          stage.classList.add('picked-' + i)
+          return complete()
+        }
+        line.textContent = story.clue
         choice.classList.add('tried')
       })
     }
     return dispose
   }
 
-  if (id === 'moon') {
+  if (story.slide) {
     const slider = document.createElement('input')
     slider.type = 'range'
     slider.min = 0
@@ -113,8 +134,8 @@ export function play(game, { id, hint, action }, attempt, finish) {
     controls.append(slider)
     const turn = value => {
       slider.value = value
-      const shade = Math.round(Number(slider.value) * 1.76)
-      stage.style.setProperty('--moon', -shade + 'px')
+      if (id === 'moon') stage.style.setProperty('--moon', -Math.round(Number(slider.value) * 1.76) + 'px')
+      else stage.style.setProperty('--travel', Number(slider.value) / 100)
       if (Number(slider.value) === 100) complete()
     }
     listen(slider, 'input', () => turn(slider.value))
@@ -137,7 +158,12 @@ export function play(game, { id, hint, action }, attempt, finish) {
   function advance(index, event) {
     if (progress === goal) return
     if (spots) {
-      index ??= spots.findIndex((_, i) => !touched.has(i))
+      index ??= correct ?? spots.findIndex((_, i) => !touched.has(i))
+      if (correct != null && index !== correct) {
+        line.textContent = story.clue
+        stage.classList.add('miss-' + index)
+        return
+      }
       if (touched.has(index)) return
       touched.add(index)
       stage.classList.add('picked-' + index)
@@ -150,6 +176,7 @@ export function play(game, { id, hint, action }, attempt, finish) {
       ], { duration: 420, easing: 'ease-out' })
     }
     progress++
+    stage.classList.add('step-' + progress)
     update()
     if (progress === goal) complete()
   }
@@ -165,7 +192,7 @@ export function play(game, { id, hint, action }, attempt, finish) {
   } else {
     listen(stage, 'click', e => advance(null, e))
   }
-  if (id === 'tree') {
+  if (story.hold) {
     listen(button, 'pointerdown', event => {
       if (!event.isPrimary || event.button !== 0) return
       stop()

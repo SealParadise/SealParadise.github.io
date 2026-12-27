@@ -22,6 +22,7 @@
   <script src="/assets/theme.js"></script>
   <link rel="stylesheet" href="/assets/style.css">
   <link rel="stylesheet" href="/assets/postcards.css">
+  <link rel="stylesheet" href="/assets/festival-books.css">
   <script src="/assets/site.js" defer></script>
   <script type="module" src="/assets/postcards.js"></script>
 </head>
@@ -223,56 +224,220 @@
         <button class="icon-button" type="button" data-close aria-label="收起节日票"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#close"></use></svg></button>
         <h2 id="season-title">节日纪念邮票</h2>
         <p>玩过节日漂流瓶，就能把那天的海寄给朋友。</p>
-        <div class="catch-list"><button type="button" data-holiday="newyear" data-note="新年的第一束光，落在你手心。
+        <div class="book-picker" role="group" aria-label="选择邮册">
+          <button type="button" data-book="coast" aria-pressed="true" aria-controls="volume-coast">四季初遇<span></span></button>
+          <button type="button" data-book="seasons" aria-pressed="false" aria-controls="volume-seasons">岁时风物<span></span></button>
+          <button type="button" data-book="letters" aria-pressed="false" aria-controls="volume-letters">写给你<span></span></button>
+          <button type="button" data-book="wonders" aria-pressed="false" aria-controls="volume-wonders">海风奇遇<span></span></button>
+        </div>
+        <div id="volume-coast" data-volume="coast" data-name="四季初遇" data-line="春天种的树，冬天挂满了星星。" class="catch-list">
+        <button type="button" data-holiday="newyear" data-note="新年的第一束光，落在你手心。
 还有一束，偷偷长出了胡须。" data-place="stars" aria-pressed="false">
     <img width="252" height="222" loading="lazy" src="/assets/art/festivals/newyear.svg" alt="元旦纪念邮票">
     <span>元旦</span>
   </button>
-<button type="button" data-holiday="spring" data-note="门口的福到了，锅里的饺子也浮起来了。
+        <button type="button" data-holiday="spring" data-note="门口的福到了，锅里的饺子也浮起来了。
 回来吃饭吧，给你留了靠窗的位子。" data-place="cape" aria-pressed="false">
     <img width="252" height="222" loading="lazy" src="/assets/art/festivals/spring.svg" alt="春节纪念邮票">
     <span>春节</span>
   </button>
-<button type="button" data-holiday="lantern" data-note="猜中灯谜的人，有一碗热汤圆。
+        <button type="button" data-holiday="lantern" data-note="猜中灯谜的人，有一碗热汤圆。
 没猜中的也有，今晚人人都要团圆。" data-place="library" aria-pressed="false">
     <img width="252" height="222" loading="lazy" src="/assets/art/festivals/lantern.svg" alt="元宵节纪念邮票">
     <span>元宵节</span>
   </button>
-<button type="button" data-holiday="tree" data-note="我在海边种下一棵树。
+        <button type="button" data-holiday="tree" data-note="我在海边种下一棵树。
 等你来的时候，刚好够两个人乘凉。" data-place="huxi" aria-pressed="false">
     <img width="252" height="222" loading="lazy" src="/assets/art/festivals/tree.svg" alt="植树节纪念邮票">
     <span>植树节</span>
   </button>
-<button type="button" data-holiday="kids" data-note="今天不用装大人。
+        <button type="button" data-holiday="kids" data-note="今天不用装大人。
 我带了两瓶泡泡水，还有一整片海。" data-place="cape" aria-pressed="false">
     <img width="252" height="222" loading="lazy" src="/assets/art/festivals/kids.svg" alt="儿童节纪念邮票">
     <span>儿童节</span>
   </button>
-<button type="button" data-holiday="dragon" data-note="划到对岸才发现，粽子一直在船上。
+        <button type="button" data-holiday="dragon" data-note="划到对岸才发现，粽子一直在船上。
 拆开两只，甜的咸的都给你尝。" data-place="huxi" aria-pressed="false">
     <img width="252" height="222" loading="lazy" src="/assets/art/festivals/dragon.svg" alt="端午节纪念邮票">
     <span>端午节</span>
   </button>
-<button type="button" data-holiday="qixi" data-note="银河这么宽，幸好你也往前挪了一点。
+        <button type="button" data-holiday="qixi" data-note="银河这么宽，幸好你也往前挪了一点。
 碰碰鼻尖，就算见过面啦。" data-place="stars" aria-pressed="false">
     <img width="252" height="222" loading="lazy" src="/assets/art/festivals/qixi.svg" alt="七夕纪念邮票">
     <span>七夕</span>
   </button>
-<button type="button" data-holiday="moon" data-note="你那边的月亮圆了吗？
+        <button type="button" data-holiday="moon" data-note="你那边的月亮圆了吗？
 要是还差一小口，就从我这边补上。" data-place="stars" aria-pressed="false">
     <img width="252" height="222" loading="lazy" src="/assets/art/festivals/moon.svg" alt="中秋节纪念邮票">
     <span>中秋节</span>
   </button>
-<button type="button" data-holiday="national" data-note="走过山，也看过海。
+        <button type="button" data-holiday="national" data-note="走过山，也看过海。
 想把路上见到的万家灯火，寄一盏给你。" data-place="cape" aria-pressed="false">
     <img width="252" height="222" loading="lazy" src="/assets/art/festivals/national.svg" alt="国庆节纪念邮票">
     <span>国庆节</span>
   </button>
-<button type="button" data-holiday="christmas" data-note="雪把脚印藏起来了。
+        <button type="button" data-holiday="christmas" data-note="雪把脚印藏起来了。
 我点亮了整棵树，等你找到回来的路。" data-place="library" aria-pressed="false">
     <img width="252" height="222" loading="lazy" src="/assets/art/festivals/christmas.svg" alt="圣诞季纪念邮票">
     <span>圣诞季</span>
-  </button></div>
+  </button>
+        </div>
+        <div id="volume-seasons" data-volume="seasons" data-name="岁时风物" data-line="风里有时令，碗里有团圆。" class="catch-list" hidden>
+        <button type="button" data-holiday="laba" data-note="灶上的粥咕嘟响了八遍。
+第九遍，是在替我喊你起床。" data-place="library" aria-pressed="false">
+    <img width="252" height="222" loading="lazy" src="/assets/art/festivals/laba.svg" alt="腊八节纪念邮票">
+    <span>腊八节</span>
+  </button>
+        <button type="button" data-holiday="xiaonian" data-note="窗子擦亮了，屋里也收拾好了。
+还差一阵敲门声，年就到了。" data-place="library" aria-pressed="false">
+    <img width="252" height="222" loading="lazy" src="/assets/art/festivals/xiaonian.svg" alt="小年纪念邮票">
+    <span>小年</span>
+  </button>
+        <button type="button" data-holiday="lichun" data-note="春天只探出了一点点头。
+我怕你错过，赶紧写信告诉你。" data-place="huxi" aria-pressed="false">
+    <img width="252" height="222" loading="lazy" src="/assets/art/festivals/lichun.svg" alt="立春纪念邮票">
+    <span>立春</span>
+  </button>
+        <button type="button" data-holiday="longtaitou" data-note="小龙睡得太久，醒来伸了个懒腰。
+这一伸，刚好够到春天。" data-place="cape" aria-pressed="false">
+    <img width="252" height="222" loading="lazy" src="/assets/art/festivals/longtaitou.svg" alt="龙抬头纪念邮票">
+    <span>龙抬头</span>
+  </button>
+        <button type="button" data-holiday="shangsi" data-note="我在上游放了一枝桃花。
+水知道你坐在哪块石头上。" data-place="huxi" aria-pressed="false">
+    <img width="252" height="222" loading="lazy" src="/assets/art/festivals/shangsi.svg" alt="上巳节纪念邮票">
+    <span>上巳节</span>
+  </button>
+        <button type="button" data-holiday="qingming" data-note="又走过那条长满新草的小路。
+风筝飞得很高，有些想念也跟着去了。" data-place="huxi" aria-pressed="false">
+    <img width="252" height="222" loading="lazy" src="/assets/art/festivals/qingming.svg" alt="清明节纪念邮票">
+    <span>清明节</span>
+  </button>
+        <button type="button" data-holiday="summer" data-note="今天的白昼很长。
+刚好够我们睡一个不用定闹钟的午觉。" data-place="cape" aria-pressed="false">
+    <img width="252" height="222" loading="lazy" src="/assets/art/festivals/summer.svg" alt="夏至纪念邮票">
+    <span>夏至</span>
+  </button>
+        <button type="button" data-holiday="zhongyuan" data-note="今晚的水面很静。
+没说完的话，托一盏小灯慢慢带去。" data-place="stars" aria-pressed="false">
+    <img width="252" height="222" loading="lazy" src="/assets/art/festivals/zhongyuan.svg" alt="中元节纪念邮票">
+    <span>中元节</span>
+  </button>
+        <button type="button" data-holiday="chongyang" data-note="小时候你等我爬上最后一级台阶。
+今天换我慢慢等你。" data-place="huxi" aria-pressed="false">
+    <img width="252" height="222" loading="lazy" src="/assets/art/festivals/chongyang.svg" alt="重阳节纪念邮票">
+    <span>重阳节</span>
+  </button>
+        <button type="button" data-holiday="winter" data-note="一年里最长的夜，被我们包进了饺子。
+咬开的时候，热气扑了一脸。" data-place="library" aria-pressed="false">
+    <img width="252" height="222" loading="lazy" src="/assets/art/festivals/winter.svg" alt="冬至纪念邮票">
+    <span>冬至</span>
+  </button>
+        </div>
+        <div id="volume-letters" data-volume="letters" data-name="写给你" data-line="写在纸上的话，终于落到了你手心。" class="catch-list" hidden>
+        <button type="button" data-holiday="valentine" data-note="本来只想分你半块巧克力。
+想了一会儿，还是把整颗心给你。" data-place="cape" aria-pressed="false">
+    <img width="252" height="222" loading="lazy" src="/assets/art/festivals/valentine.svg" alt="情人节纪念邮票">
+    <span>情人节</span>
+  </button>
+        <button type="button" data-holiday="women" data-note="她在观测日志的第一页写下自己的名字。
+往后每一页，都有她找到的光。" data-place="stars" aria-pressed="false">
+    <img width="252" height="222" loading="lazy" src="/assets/art/festivals/women.svg" alt="妇女节纪念邮票">
+    <span>妇女节</span>
+  </button>
+        <button type="button" data-holiday="april" data-note="我练了一整天，想扮成一团雪。
+忘了把胡须收起来。好吧，算你赢。" data-place="cape" aria-pressed="false">
+    <img width="252" height="222" loading="lazy" src="/assets/art/festivals/april.svg" alt="愚人节纪念邮票">
+    <span>愚人节</span>
+  </button>
+        <button type="button" data-holiday="labor" data-note="你铺的最后一块木板，今天派上了用场。
+第一封走过栈桥的信，寄给你。" data-place="cape" aria-pressed="false">
+    <img width="252" height="222" loading="lazy" src="/assets/art/festivals/labor.svg" alt="劳动节纪念邮票">
+    <span>劳动节</span>
+  </button>
+        <button type="button" data-holiday="youth" data-note="那张写满打算的草稿纸，我没舍得扔。
+折成飞机，居然也飞过了山。" data-place="stars" aria-pressed="false">
+    <img width="252" height="222" loading="lazy" src="/assets/art/festivals/youth.svg" alt="青年节纪念邮票">
+    <span>青年节</span>
+  </button>
+        <button type="button" data-holiday="mother" data-note="小时候从路边摘的小花，你总要找只瓶子装。
+今天给你带来了一整束。" data-place="library" aria-pressed="false">
+    <img width="252" height="222" loading="lazy" src="/assets/art/festivals/mother.svg" alt="母亲节纪念邮票">
+    <span>母亲节</span>
+  </button>
+        <button type="button" data-holiday="father" data-note="我们说好今天要钓一条大鱼。
+最后，还是听你讲故事最有意思。" data-place="huxi" aria-pressed="false">
+    <img width="252" height="222" loading="lazy" src="/assets/art/festivals/father.svg" alt="父亲节纪念邮票">
+    <span>父亲节</span>
+  </button>
+        <button type="button" data-holiday="friendship" data-note="你那边的汽水开瓶了吗？
+我数到三，隔着海也要碰个杯。" data-place="cape" aria-pressed="false">
+    <img width="252" height="222" loading="lazy" src="/assets/art/festivals/friendship.svg" alt="友谊日纪念邮票">
+    <span>友谊日</span>
+  </button>
+        <button type="button" data-holiday="teacher" data-note="您在黑板上添了三点水。
+后来，我真的去看了海。" data-place="library" aria-pressed="false">
+    <img width="252" height="222" loading="lazy" src="/assets/art/festivals/teacher.svg" alt="教师节纪念邮票">
+    <span>教师节</span>
+  </button>
+        <button type="button" data-holiday="thanks" data-note="这页书我折了个角。
+翻到这里，就记得有人陪我走过这一段。" data-place="library" aria-pressed="false">
+    <img width="252" height="222" loading="lazy" src="/assets/art/festivals/thanks.svg" alt="感恩节纪念邮票">
+    <span>感恩节</span>
+  </button>
+        </div>
+        <div id="volume-wonders" data-volume="wonders" data-name="海风奇遇" data-line="海风岬很小，装得下许多好奇心。" class="catch-list" hidden>
+        <button type="button" data-holiday="seal" data-note="点名前，浮冰上只有三颗小黑点。
+点名后，三颗小黑点都朝你挥了挥鳍。" data-place="cape" aria-pressed="false">
+    <img width="252" height="222" loading="lazy" src="/assets/art/festivals/seal.svg" alt="海豹日纪念邮票">
+    <span>海豹日</span>
+  </button>
+        <button type="button" data-holiday="earth" data-note="我关掉了窗边的灯。
+原来整座山，都盖着同一条银河。" data-place="stars" aria-pressed="false">
+    <img width="252" height="222" loading="lazy" src="/assets/art/festivals/earth.svg" alt="地球日纪念邮票">
+    <span>地球日</span>
+  </button>
+        <button type="button" data-holiday="books" data-note="书签露在外面的一小截蓝色，
+是我给你留的海岸线。" data-place="library" aria-pressed="false">
+    <img width="252" height="222" loading="lazy" src="/assets/art/festivals/books.svg" alt="读书日纪念邮票">
+    <span>读书日</span>
+  </button>
+        <button type="button" data-holiday="museum" data-note="石头把一条鱼的样子，记了好久好久。
+今天它隔着玻璃，和我打了个照面。" data-place="library" aria-pressed="false">
+    <img width="252" height="222" loading="lazy" src="/assets/art/festivals/museum.svg" alt="博物馆日纪念邮票">
+    <span>博物馆日</span>
+  </button>
+        <button type="button" data-holiday="ocean" data-note="小海龟下水前，回头看了一眼。
+岸上只剩下它自己的脚印。" data-place="cape" aria-pressed="false">
+    <img width="252" height="222" loading="lazy" src="/assets/art/festivals/ocean.svg" alt="海洋日纪念邮票">
+    <span>海洋日</span>
+  </button>
+        <button type="button" data-holiday="cat" data-note="说好纸箱归它，软垫归我。
+现在它睡在软垫上，我睡在纸箱里。" data-place="library" aria-pressed="false">
+    <img width="252" height="222" loading="lazy" src="/assets/art/festivals/cat.svg" alt="猫咪日纪念邮票">
+    <span>猫咪日</span>
+  </button>
+        <button type="button" data-holiday="post" data-note="第一天当邮差，我多跑了两趟。
+路过你家时，想再看看你拆信的样子。" data-place="cape" aria-pressed="false">
+    <img width="252" height="222" loading="lazy" src="/assets/art/festivals/post.svg" alt="邮政日纪念邮票">
+    <span>邮政日</span>
+  </button>
+        <button type="button" data-holiday="code" data-note="程序终于跑通了。
+屏幕里冒出一只海豹，第一声招呼给你。" data-place="stars" aria-pressed="false">
+    <img width="252" height="222" loading="lazy" src="/assets/art/festivals/code.svg" alt="程序员节纪念邮票">
+    <span>程序员节</span>
+  </button>
+        <button type="button" data-holiday="halloween" data-note="门外的幽灵排着队领糖。
+最矮的那一只，床单底下露出了一对鳍。" data-place="library" aria-pressed="false">
+    <img width="252" height="222" loading="lazy" src="/assets/art/festivals/halloween.svg" alt="万圣夜纪念邮票">
+    <span>万圣夜</span>
+  </button>
+        <button type="button" data-holiday="eve" data-note="拆礼物的事，留给明早。
+今晚只管把脚缩进被子里，睡个好觉。" data-place="library" aria-pressed="false">
+    <img width="252" height="222" loading="lazy" src="/assets/art/festivals/eve.svg" alt="平安夜纪念邮票">
+    <span>平安夜</span>
+  </button>
+        </div>
         <a class="btn" href="/?festival" target="_blank" rel="noopener"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#stamp"></use></svg>去捡节日漂流瓶<svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#external"></use></svg></a>
       </div>
     </dialog>

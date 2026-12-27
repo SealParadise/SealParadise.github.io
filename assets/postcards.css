@@ -198,6 +198,7 @@
 .catch-list button:is([aria-pressed=true], :enabled:hover) { box-shadow: 0 0 0 2px var(--accent); }
 #season-stamps .catch-list { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 #season-stamps img { width: 100%; aspect-ratio: 252/222; margin-bottom: 4px; }
+#season-stamps .catch-list button { padding-inline: 4px; font-size: 13px; }
 #season-stamps :disabled img { opacity: .55; filter: grayscale(1); }
 @media (max-width: 450px) {
   #season-stamps .catch-list { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 7px; }
@@ -354,4 +355,9 @@
   .landscapes { gap: 6px; }
   .catch-list { gap: 6px; }
   :is(#fish-stamps, #season-stamps) > div { padding: 18px; }
+  #season-stamps > div { padding: 14px; }
+  #season-stamps .catch-list { margin: 10px 0; }
+  #season-stamps .catch-list button { font-size: 12px; padding: 6px 3px; }
+  #season-stamps > div > p { font-size: 13px; }
+  #season-stamps img { max-width: 56px; margin-inline: auto; }
 }

@@ -1,0 +1,35 @@
+.book-picker {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  margin-top: 16px;
+  background: #527a9515;
+  border-radius: 15px;
+}
+.book-picker button {
+  border-radius: 11px;
+  color: var(--print, var(--ink));
+  font-size: 14px;
+  font-weight: 640;
+  line-height: 1.4;
+  padding: 7px 0;
+}
+.book-picker span {
+  display: block;
+  margin-top: 2px;
+  font: 700 12px/1.25 Nunito, sans-serif;
+}
+.book-picker button:hover { background: #50a59a25; }
+.book-picker button[aria-pressed=true] {
+  color: #fff;
+  background: #086e79;
+  box-shadow: 0 2px 6px #113b5326;
+}
+[data-book=seasons][aria-pressed=true] { background: #32674a; }
+[data-book=letters][aria-pressed=true] { background: #a34656; }
+[data-book=wonders][aria-pressed=true] { background: #555295; }
+@media (max-width: 400px) {
+  .book-picker { gap: 2px; margin: 12px -5px 0; }
+  .book-picker button { font-size: 12px; }
+}

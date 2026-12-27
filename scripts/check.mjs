@@ -4,10 +4,10 @@ import { parse } from 'parse5'
 import { attribute as attr, elements, textOf } from './html.mjs'
 import { read, readPosts, site } from './content.mjs'
 import { fish } from './fishing.mjs'
-import { festivals, stampPath } from './festivals.mjs'
+import { books, festivals, stampPath } from './festivals.mjs'
 import { scenes } from './postcards.mjs'
-import { festivalScene } from '../assets/festival-art.js'
-import { festivalsOn, untilMidnight } from '../assets/festival-calendar.js'
+import { prepare } from '../assets/festival-stage.js'
+import { festivalsOn, nextDates, untilMidnight } from '../assets/festival-calendar.js'
 import { decodeCard, encodeCard, limits } from '../assets/postcard-data.js'
 
 const posts = readPosts()
@@ -68,6 +68,12 @@ for (const path of paths) {
       titles++
     }
     if (tag === 'img') assert.notEqual(attr(node, 'alt'), undefined, path)
+    if (attr(node, 'data-volume')) {
+      const volume = books.find(b => b.id === attr(node, 'data-volume'))
+      assert(volume && attr(node, 'data-name') === volume.name)
+      const key = path === '/' ? 'data-festival' : 'data-holiday'
+      assert.deepEqual([...elements(node)].map(n => attr(n, key)).filter(Boolean), volume.stamps.map(s => s.id))
+    }
     for (const [field, list] of [['data-festival', album], ['data-holiday', holidayStamps]]) {
       const holiday = attr(node, field)
       if (!holiday) continue
@@ -127,7 +133,7 @@ assert(Array.isArray(site.goodnights) && site.goodnights.length > 0, '请给晚�
 for (const pair of site.goodnights) {
   assert(Array.isArray(pair) && pair.length === 2 && pair.every(s => typeof s === 'string' && s.trim()), '灯塔回信需包含问候和正文')
 }
-for (const file of ['style.css', 'article.css', 'fishing.css', 'postcards.css', 'lighthouse.css', 'meadow.css', 'festival.css']) {
+for (const file of ['style.css', 'article.css', 'fishing.css', 'postcards.css', 'lighthouse.css', 'meadow.css', 'festival.css', 'festival-books.css']) {
   for (const [, src] of read('assets/' + file).matchAll(/url\(['"]?([^'")]+)['"]?\)/g)) {
     const url = new URL(src, site.url + '/assets/' + file)
     assert.equal(url.origin, site.url, src)
@@ -145,7 +151,8 @@ for (const item of fish) {
   assert(posts.some(post => post.url === item.post), `请更新 ${item.name} 的文章路径 ${item.post}`)
   assert(links.get('/fishing/').includes(new URL(item.post, site.url).pathname), item.name)
 }
-for (const file of ['fishing.js', 'postcards.js', 'lighthouse.js', 'meadow.js', 'festival.js', 'festival-stage.js', 'festival-album.js']) {
+const seasonalScripts = readdirSync('assets').filter(file => /^festival.*\.js$/.test(file))
+for (const file of ['fishing.js', 'postcards.js', 'lighthouse.js', 'meadow.js', ...seasonalScripts]) {
   for (const [, src] of read('assets/' + file).matchAll(/(?:from |import\()['"](.+?)['"]/g)) {
     const url = new URL(src, site.url + '/assets/' + file)
     assert.equal(url.origin, site.url, src)
@@ -170,11 +177,30 @@ for (const item of scenes) {
 const sample = { scene: 'huxi', stamp: 'dragon', to: '海边的你', from: 'Seal', date: '2024-02-29', note: '你好 🦭\n# / ? & < >', post: '' }
 assert.deepEqual(album, festivals.map(f => f.id), '节日邮册与配置不一致')
 assert.deepEqual(holidayStamps, album, '邮局缺少节日纪念邮票')
+assert.deepEqual(books.map(b => b.id), ['coast', 'seasons', 'letters', 'wonders'])
+assert.deepEqual(books[0].stamps.map(s => s.id),
+  ['newyear', 'spring', 'lantern', 'tree', 'kids', 'dragon', 'qixi', 'moon', 'national', 'christmas'])
+for (const volume of books) {
+  assert(!album.includes(volume.id), '邮册与节日不能使用同一分享参数')
+  assert.equal(volume.stamps.length, 10, volume.name)
+  assert(volume.name && volume.line)
+  for (const { id } of volume.stamps) {
+    const attempts = ['lantern', 'april', 'post'].includes(id) ? 3 : 1
+    for (let i = 0; i < attempts; i++) {
+      const { art, spots, correct, choices, answer } = await prepare(volume.id, id, i)
+      assert.match(art, /viewBox="0 0 600 336"/)
+      assert.doesNotMatch(art, /undefined|NaN|<script|<image/, id)
+      if (answer) assert(choices.includes(answer), id)
+      if (correct != null) assert(spots[correct], id)
+      if (spots) for (const [x, y, label] of spots) assert(x > 0 && x < 600 && y > 0 && y < 336 && label, id)
+    }
+    if (volume.id !== 'coast') assert.match(read('.' + stampPath(id)), /id="charm"/)
+  }
+}
 for (const { id, name, title, hint, action, scene, note } of festivals) {
   assert.match(id, /^[a-z0-9-]+$/)
   assert(name && title && hint && action && note.trim().split('\n').length === 2, id)
   assert(landscapes.has(scene), name)
-  assert.match(festivalScene(id), /viewBox="0 0 600 336"/)
   const svg = read('.' + stampPath(id))
   assert.match(svg, /width="252" height="222"/)
   assert.doesNotMatch(svg, /<image|<script|(?:href="|url\()[^#]/, '节日邮票需可独立绘制')
@@ -182,26 +208,42 @@ for (const { id, name, title, hint, action, scene, note } of festivals) {
   assert.deepEqual(decodeCard(encodeCard(card)), card)
 }
 
-// Check the China-time boundary, a leap fifth month and two double holidays.
+// Check the Beijing boundary, regular vs leap months and coincident holidays.
 const midnight = Date.parse('2026-12-30T16:00:00Z')
 assert.equal(untilMidnight(midnight - 1), 1)
 assert.equal(untilMidnight(midnight), 86400000)
 assert.deepEqual(festivalsOn(midnight - 1), ['christmas'])
 assert.deepEqual(festivalsOn(midnight), ['newyear'])
 for (const [date, ...expected] of [
-  ['2027-01-02', 'newyear'], ['2027-01-03'], ['2027-02-04'], ['2027-02-05', 'spring'],
+  ['2022-01-10', 'laba'], ['2022-12-30', 'laba', 'christmas'],
+  ['2027-01-02', 'newyear'], ['2027-01-03'], ['2027-01-15', 'laba'],
+  ['2027-01-30', 'xiaonian'], ['2027-01-31', 'xiaonian'], ['2027-02-04', 'lichun'], ['2027-02-05', 'spring'],
   ['2027-02-06', 'spring'], ['2027-02-11', 'spring'], ['2027-02-12'], ['2027-02-20', 'lantern'],
-  ['2027-03-12', 'tree'], ['2027-06-01', 'kids'], ['2027-06-09', 'dragon'], ['2027-08-08', 'qixi'],
-  ['2027-09-15', 'moon'], ['2027-10-07', 'national'], ['2027-12-24', 'christmas'],
+  ['2027-02-14', 'valentine'], ['2027-03-01', 'seal'], ['2027-03-08', 'women'], ['2027-03-09', 'longtaitou'],
+  ['2027-03-12', 'tree'], ['2027-04-01', 'april'], ['2027-04-05', 'qingming'], ['2027-04-09', 'shangsi'],
+  ['2027-04-22', 'earth'], ['2027-04-23', 'books'], ['2027-05-01', 'labor'], ['2027-05-04', 'youth'],
+  ['2027-05-09', 'mother'], ['2027-05-18', 'museum'], ['2027-06-01', 'kids'], ['2027-06-08', 'ocean'],
+  ['2027-06-09', 'dragon'], ['2027-06-20', 'father'], ['2027-06-21', 'summer'], ['2027-07-30', 'friendship'],
+  ['2027-08-08', 'qixi', 'cat'], ['2027-08-16', 'zhongyuan'], ['2027-09-10', 'teacher'],
+  ['2027-09-15', 'moon'], ['2027-10-07', 'national'], ['2027-10-08', 'chongyang'], ['2027-10-09', 'post'],
+  ['2027-10-24', 'code'], ['2027-10-31', 'halloween'], ['2027-11-25', 'thanks'], ['2027-12-22', 'winter'],
+  ['2027-12-24', 'christmas', 'eve'], ['2027-12-25', 'christmas'],
   ['2028-05-28', 'dragon'], ['2028-06-27'], ['2031-10-01', 'moon', 'national'], ['2033-06-01', 'dragon', 'kids']
 ]) assert.deepEqual(festivalsOn(Date.parse(date + 'T00:00:00+08:00')), expected, date)
+assert.equal(nextDates(Date.parse('2023-01-01')).get('laba'), '2024-01-18')
+assert.equal(nextDates(midnight).get('newyear'), '今天')
+const typical = Object.fromEntries(album.map(id => [id, 1]))
+Object.assign(typical, { newyear: 3, spring: 7, national: 7, christmas: 7, xiaonian: 2 })
 for (let year = 2020; year <= 2100; year++) {
   const count = Object.fromEntries(album.map(id => [id, 0]))
   for (let t = Date.UTC(year, 0, 1); t < Date.UTC(year + 1, 0, 1); t += 86400000) {
-    for (const id of festivalsOn(t)) count[id]++
+    const today = festivalsOn(t)
+    assert(today.length <= 2 && new Set(today).size === today.length)
+    for (const id of today) count[id]++
   }
-  assert.deepEqual(count, { newyear: 3, spring: 7, lantern: 1, tree: 1, kids: 1, dragon: 1, qixi: 1,
-    moon: 1, national: 7, christmas: 7 }, String(year))
+  const double = [2022, 2041, 2060, 2068, 2079, 2098]
+  const laba = double.includes(year) ? 2 : double.includes(year - 1) ? 0 : 1
+  assert.deepEqual(count, { ...typical, laba }, String(year))
 }
 
 for (const note of [sample.note, ...scenes.flatMap(p => p.notes), ...fish.map(f => f.note)]) {

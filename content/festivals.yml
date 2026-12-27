@@ -1,91 +1,381 @@
 # id 也用于日历、插画、收藏记录和旧信件，请保留。scene 是海豹邮局已有的风景。
-- id: newyear
-  name: 元旦
-  title: 海上的第一束烟花
-  hint: 点三下夜空，最后一束由小海豹来画。
-  action: 放烟花
-  scene: stars
-  note: |-
-    新年的第一束光，落在你手心。
-    还有一束，偷偷长出了胡须。
-- id: spring
-  name: 春节
-  title: 谁把福字贴正了？
-  hint: 小海豹踮了半天脚，等你帮它把福倒过来。
-  action: 翻个福
-  scene: cape
-  note: |-
-    门口的福到了，锅里的饺子也浮起来了。
-    回来吃饭吧，给你留了靠窗的位子。
-- id: lantern
-  name: 元宵节
-  title: 海风岬灯谜会
-  hint: 选中谜底，小海豹就会点亮整条街。
-  action: 猜灯谜
-  scene: library
-  note: |-
-    猜中灯谜的人，有一碗热汤圆。
-    没猜中的也有，今晚人人都要团圆。
-- id: tree
-  name: 植树节
-  title: 借你一小片树荫
-  hint: 按住水壶，浇一场小小的春雨。也可以轻点三次。
-  action: 浇浇水
-  scene: huxi
-  note: |-
-    我在海边种下一棵树。
-    等你来的时候，刚好够两个人乘凉。
-- id: kids
-  name: 儿童节
-  title: 谁把彩虹吹进了泡泡？
-  hint: 戳破三个泡泡，把藏在里面的颜色放回天空。
-  action: 戳泡泡
-  scene: cape
-  note: |-
-    今天不用装大人。
-    我带了两瓶泡泡水，还有一整片海。
-- id: dragon
-  name: 端午节
-  title: 一只海豹的龙舟队
-  hint: 你掌鼓，小海豹划桨。三声鼓响，去对岸吃粽子。
-  action: 敲鼓
-  scene: huxi
-  note: |-
-    划到对岸才发现，粽子一直在船上。
-    拆开两只，甜的咸的都给你尝。
-- id: qixi
-  name: 七夕
-  title: 把银河的两岸缝起来
-  hint: 依次点亮两颗大星星，让小海豹们在桥上碰个鼻尖。
-  action: 牵星星
-  scene: stars
-  note: |-
-    银河这么宽，幸好你也往前挪了一点。
-    碰碰鼻尖，就算见过面啦。
-- id: moon
-  name: 中秋节
-  title: 分你一半月亮
-  hint: 把月亮慢慢推圆，猜猜谁住在月光里？
-  action: 推圆月亮
-  scene: stars
-  note: |-
-    你那边的月亮圆了吗？
-    要是还差一小口，就从我这边补上。
-- id: national
-  name: 国庆节
-  title: 拼一张山海合照
-  hint: 点一下倒着的画片，把海风岬的山和海接起来。
-  action: 转正画片
-  scene: cape
-  note: |-
-    走过山，也看过海。
-    想把路上见到的万家灯火，寄一盏给你。
-- id: christmas
-  name: 圣诞季
-  title: 一棵等星星的树
-  hint: 从树梢到雪地，点亮三串彩灯。树下还有一位客人。
-  action: 点亮彩灯
-  scene: library
-  note: |-
-    雪把脚印藏起来了。
-    我点亮了整棵树，等你找到回来的路。
+# 每一册恰好十枚。首次出版后保留所属册和顺序，读者可以继续下载原先的邮票版张。
+- id: coast
+  name: 四季初遇
+  line: 春天种的树，冬天挂满了星星。
+  stamps:
+    - id: newyear
+      name: 元旦
+      title: 海上的第一束烟花
+      hint: 点三下夜空，最后一束由小海豹来画。
+      action: 放烟花
+      scene: stars
+      note: |-
+        新年的第一束光，落在你手心。
+        还有一束，偷偷长出了胡须。
+    - id: spring
+      name: 春节
+      title: 谁把福字贴正了？
+      hint: 小海豹踮了半天脚，等你帮它把福倒过来。
+      action: 翻个福
+      scene: cape
+      note: |-
+        门口的福到了，锅里的饺子也浮起来了。
+        回来吃饭吧，给你留了靠窗的位子。
+    - id: lantern
+      name: 元宵节
+      title: 海风岬灯谜会
+      hint: 选中谜底，小海豹就会点亮整条街。
+      action: 猜灯谜
+      scene: library
+      note: |-
+        猜中灯谜的人，有一碗热汤圆。
+        没猜中的也有，今晚人人都要团圆。
+    - id: tree
+      name: 植树节
+      title: 借你一小片树荫
+      hint: 按住水壶，浇一场小小的春雨。也可以轻点三次。
+      action: 浇浇水
+      scene: huxi
+      note: |-
+        我在海边种下一棵树。
+        等你来的时候，刚好够两个人乘凉。
+    - id: kids
+      name: 儿童节
+      title: 谁把彩虹吹进了泡泡？
+      hint: 戳破三个泡泡，把藏在里面的颜色放回天空。
+      action: 戳泡泡
+      scene: cape
+      note: |-
+        今天不用装大人。
+        我带了两瓶泡泡水，还有一整片海。
+    - id: dragon
+      name: 端午节
+      title: 一只海豹的龙舟队
+      hint: 你掌鼓，小海豹划桨。三声鼓响，去对岸吃粽子。
+      action: 敲鼓
+      scene: huxi
+      note: |-
+        划到对岸才发现，粽子一直在船上。
+        拆开两只，甜的咸的都给你尝。
+    - id: qixi
+      name: 七夕
+      title: 把银河的两岸缝起来
+      hint: 依次点亮两颗大星星，让小海豹们在桥上碰个鼻尖。
+      action: 牵星星
+      scene: stars
+      note: |-
+        银河这么宽，幸好你也往前挪了一点。
+        碰碰鼻尖，就算见过面啦。
+    - id: moon
+      name: 中秋节
+      title: 分你一半月亮
+      hint: 把月亮慢慢推圆，猜猜谁住在月光里？
+      action: 推圆月亮
+      scene: stars
+      note: |-
+        你那边的月亮圆了吗？
+        要是还差一小口，就从我这边补上。
+    - id: national
+      name: 国庆节
+      title: 拼一张山海合照
+      hint: 点一下倒着的画片，把海风岬的山和海接起来。
+      action: 转正画片
+      scene: cape
+      note: |-
+        走过山，也看过海。
+        想把路上见到的万家灯火，寄一盏给你。
+    - id: christmas
+      name: 圣诞季
+      title: 一棵等星星的树
+      hint: 从树梢到雪地，点亮三串彩灯。树下还有一位客人。
+      action: 点亮彩灯
+      scene: library
+      note: |-
+        雪把脚印藏起来了。
+        我点亮了整棵树，等你找到回来的路。
+
+- id: seasons
+  name: 岁时风物
+  line: 风里有时令，碗里有团圆。
+  stamps:
+    - id: laba
+      name: 腊八节
+      title: 一碗粥里的小雪天
+      hint: 粥还差三样。点点红豆、莲子和枣，看看锅里冒出什么。
+      action: 添一勺
+      scene: library
+      note: |-
+        灶上的粥咕嘟响了八遍。
+        第九遍，是在替我喊你起床。
+    - id: xiaonian
+      name: 小年
+      title: 窗花藏在哪儿
+      hint: 擦去窗上的三团雾气，小海豹剪了张特别的窗花。
+      action: 擦窗子
+      scene: library
+      note: |-
+        窗子擦亮了，屋里也收拾好了。
+        还差一阵敲门声，年就到了。
+    - id: lichun
+      name: 立春
+      title: 借一点掌心的暖
+      hint: 按住按钮暖一暖雪地，或轻点三次，等第一枝花开。
+      action: 捂一捂
+      scene: huxi
+      note: |-
+        春天只探出了一点点头。
+        我怕你错过，赶紧写信告诉你。
+    - id: longtaitou
+      name: 龙抬头
+      title: 春雷打了个哈欠
+      hint: 给云里的小龙点上两只眼睛，听听春天的动静。
+      action: 点睛
+      scene: cape
+      note: |-
+        小龙睡得太久，醒来伸了个懒腰。
+        这一伸，刚好够到春天。
+    - id: shangsi
+      name: 上巳节
+      title: 顺水捎来一枝桃花
+      hint: 慢慢拨动溪水，把桃花小舟送到下游的小海豹身边。
+      action: 送花顺流而下
+      scene: huxi
+      note: |-
+        我在上游放了一枝桃花。
+        水知道你坐在哪块石头上。
+    - id: qingming
+      name: 清明节
+      title: 一线春风
+      hint: 慢慢放长风筝线，让小燕子飞过远山。
+      action: 放长风筝线
+      scene: huxi
+      note: |-
+        又走过那条长满新草的小路。
+        风筝飞得很高，有些想念也跟着去了。
+    - id: summer
+      name: 夏至
+      title: 把白昼撑成一把伞
+      hint: 按住按钮或轻点三次，给午睡的小海豹撑开遮阳伞。
+      action: 撑开伞
+      scene: cape
+      note: |-
+        今天的白昼很长。
+        刚好够我们睡一个不用定闹钟的午觉。
+    - id: zhongyuan
+      name: 中元节
+      title: 水面上的思念
+      hint: 轻点三盏莲花灯，让它们载着思念顺水而去。
+      action: 点一盏灯
+      scene: stars
+      note: |-
+        今晚的水面很静。
+        没说完的话，托一盏小灯慢慢带去。
+    - id: chongyang
+      name: 重阳节
+      title: 山顶还有谁在等
+      hint: 沿着山路走三段，去山顶赴一场约。
+      action: 再往上走
+      scene: huxi
+      note: |-
+        小时候你等我爬上最后一级台阶。
+        今天换我慢慢等你。
+    - id: winter
+      name: 冬至
+      title: 包住最长的夜
+      hint: 捏三下饺子边，最后一道褶子留给小海豹。
+      action: 捏一道褶
+      scene: library
+      note: |-
+        一年里最长的夜，被我们包进了饺子。
+        咬开的时候，热气扑了一脸。
+
+- id: letters
+  name: 写给你
+  line: 写在纸上的话，终于落到了你手心。
+  stamps:
+    - id: valentine
+      name: 情人节
+      title: 两半巧克力
+      hint: 点一下两块巧克力，让它们在礼盒里拼成一颗心。
+      action: 拼上半颗心
+      scene: cape
+      note: |-
+        本来只想分你半块巧克力。
+        想了一会儿，还是把整颗心给你。
+    - id: women
+      name: 妇女节
+      title: 她给星星起名字
+      hint: 海豹天文学家发现了一颗新星。和她一起给星星取个名字吧。
+      action: 为新星命名
+      scene: stars
+      note: |-
+        她在观测日志的第一页写下自己的名字。
+        往后每一页，都有她找到的光。
+    - id: april
+      name: 愚人节
+      title: 谁在假扮雪球
+      hint: 三团雪球里，有一团没藏好胡须。找找看？
+      action: 找有胡须的雪球
+      scene: cape
+      note: |-
+        我练了一整天，想扮成一团雪。
+        忘了把胡须收起来。好吧，算你赢。
+    - id: labor
+      name: 劳动节
+      title: 把栈桥接到海上
+      hint: 给栈桥补上三块木板，等送信的小船靠岸。
+      action: 铺一块木板
+      scene: cape
+      note: |-
+        你铺的最后一块木板，今天派上了用场。
+        第一封走过栈桥的信，寄给你。
+    - id: youth
+      name: 青年节
+      title: 写给明天的纸飞机
+      hint: 把纸对折，再折出两片翅膀，看看它能飞多远。
+      action: 折纸飞机
+      scene: stars
+      note: |-
+        那张写满打算的草稿纸，我没舍得扔。
+        折成飞机，居然也飞过了山。
+    - id: mother
+      name: 母亲节
+      title: 把春天扎成一束
+      hint: 选中三朵康乃馨，小海豹会替你系好丝带。
+      action: 摘一朵花
+      scene: library
+      note: |-
+        小时候从路边摘的小花，你总要找只瓶子装。
+        今天给你带来了一整束。
+    - id: father
+      name: 父亲节
+      title: 钓上来的旧故事
+      hint: 慢慢收起钓线，看看爸爸那根旧鱼竿钓到了什么。
+      action: 把钓线收上来
+      scene: huxi
+      note: |-
+        我们说好今天要钓一条大鱼。
+        最后，还是听你讲故事最有意思。
+    - id: friendship
+      name: 友谊日
+      title: 隔着海也要碰杯
+      hint: 点点两杯汽水，加上冰块。准备好，一起碰杯！
+      action: 加一块冰
+      scene: cape
+      note: |-
+        你那边的汽水开瓶了吗？
+        我数到三，隔着海也要碰个杯。
+    - id: teacher
+      name: 教师节
+      title: 黑板上的一片海
+      hint: 黑板上只剩一个「每」。给它添个偏旁，把大海写回来。
+      action: 选一个偏旁
+      scene: library
+      note: |-
+        您在黑板上添了三点水。
+        后来，我真的去看了海。
+    - id: thanks
+      name: 感恩节
+      title: 落在书页里的谢谢
+      hint: 收起三片枫叶，夹进书里，留给想道谢的人。
+      action: 收一片叶子
+      scene: library
+      note: |-
+        这页书我折了个角。
+        翻到这里，就记得有人陪我走过这一段。
+
+- id: wonders
+  name: 海风奇遇
+  line: 海风岬很小，装得下许多好奇心。
+  stamps:
+    - id: seal
+      name: 海豹日
+      title: 浮冰上的点名册
+      hint: 轻点三块浮冰上露出来的小鼻尖。今天谁来报到了？
+      action: 叫一只海豹
+      scene: cape
+      note: |-
+        点名前，浮冰上只有三颗小黑点。
+        点名后，三颗小黑点都朝你挥了挥鳍。
+    - id: earth
+      name: 地球日
+      title: 把灯光还给星星
+      hint: 熄掉三扇窗里的灯，看看夜空原来的样子。
+      action: 关一盏灯
+      scene: stars
+      note: |-
+        我关掉了窗边的灯。
+        原来整座山，都盖着同一条银河。
+    - id: books
+      name: 读书日
+      title: 书里有一座海风岬
+      hint: 翻开三层立体书，看看哪一页藏着熟悉的海岸。
+      action: 翻开一页
+      scene: library
+      note: |-
+        书签露在外面的一小截蓝色，
+        是我给你留的海岸线。
+    - id: museum
+      name: 博物馆日
+      title: 石头里的海
+      hint: 拂掉化石上的三片浮沙，认一认这位远古的邻居。
+      action: 轻轻刷掉沙子
+      scene: library
+      note: |-
+        石头把一条鱼的样子，记了好久好久。
+        今天它隔着玻璃，和我打了个照面。
+    - id: ocean
+      name: 海洋日
+      title: 给小海龟让条路
+      hint: 捡走塑料瓶、吸管和袋子，送小海龟回到海里。
+      action: 捡走一件垃圾
+      scene: cape
+      note: |-
+        小海龟下水前，回头看了一眼。
+        岸上只剩下它自己的脚印。
+    - id: cat
+      name: 猫咪日
+      title: 纸箱里的新室友
+      hint: 慢慢牵动毛线球，看看纸箱里是谁在动耳朵。
+      action: 拉动毛线球
+      scene: library
+      note: |-
+        说好纸箱归它，软垫归我。
+        现在它睡在软垫上，我睡在纸箱里。
+    - id: post
+      name: 邮政日
+      title: 邮差第一天上班
+      hint: 信封上画着目的地的记号。选对邮筒，替小海豹盖个邮戳。
+      action: 选择邮筒
+      scene: cape
+      note: |-
+        第一天当邮差，我多跑了两趟。
+        路过你家时，想再看看你拆信的样子。
+    - id: code
+      name: 程序员节
+      title: 少了一半的括号
+      hint: 帮小海豹补上最后一个符号，让屏幕里的朋友醒过来。
+      action: 补全这行代码
+      scene: stars
+      note: |-
+        程序终于跑通了。
+        屏幕里冒出一只海豹，第一声招呼给你。
+    - id: halloween
+      name: 万圣夜
+      title: 南瓜灯表情铺
+      hint: 给南瓜挑个表情，窗外有几个小客人等着要糖。
+      action: 选个表情
+      scene: library
+      note: |-
+        门外的幽灵排着队领糖。
+        最矮的那一只，床单底下露出了一对鳍。
+    - id: eve
+      name: 平安夜
+      title: 袜子里装得下海吗
+      hint: 小海豹睡着了。悄悄选一件礼物，放进壁炉边的袜子。
+      action: 放一件礼物
+      scene: library
+      note: |-
+        拆礼物的事，留给明早。
+        今晚只管把脚缩进被子里，睡个好觉。

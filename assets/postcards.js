@@ -1,5 +1,6 @@
 import { encodeCard, decodeCard, limits, localDate } from './postcard-data.js'
 import { printCard, saveCard } from './postcard-print.js'
+import { stampBooks } from './festival-books.js'
 
 const find = selector => document.querySelector(selector)
 const office = find('.post-office')
@@ -17,6 +18,7 @@ const status = find('#mail-status')
 const manual = find('#share-url')
 const picker = find('#fish-stamps')
 const seasons = find('#season-stamps')
+const books = stampBooks(seasons, linkToBook)
 const envelope = find('.envelope')
 const blank = find('#office-note').textContent
 const scenes = new Map(all('[data-scene]').map(button => [button.dataset.scene, {
@@ -151,18 +153,27 @@ find('#choose-fish').addEventListener('click', () => {
   picker.showModal()
 })
 
+function linkToBook(id) {
+  seasons.querySelector('a').href = '/?festival' + (id === 'coast' ? '' : '=' + id)
+}
 function updateSeasons() {
   for (const button of holidays.values()) {
     const id = button.dataset.holiday
     let earned = false
     try { earned = localStorage.getItem('seal.festival.' + id) === '1' } catch { /* The direct link works too. */ }
     button.disabled = !earned && query.get('festival') !== id
+    button.classList.toggle('collected', earned)
     button.setAttribute('aria-label', button.textContent.trim() + (button.disabled ? '，待收集' : '纪念邮票'))
   }
+  books.count(b => b.classList.contains('collected'))
 }
 find('#choose-season').addEventListener('click', () => {
   updateSeasons()
+  const chosen = holidays.get(chosenStamp)
+  if (chosen) books.select(chosen.closest('[data-volume]').dataset.volume)
+  linkToBook(books.current)
   seasons.showModal()
+  seasons.scrollTop = 0
 })
 window.addEventListener('storage', () => {
   if (picker.open) updateCollection()

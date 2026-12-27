@@ -2,7 +2,7 @@ import { parse } from 'yaml'
 import { encode } from 'uqr'
 import { absolute, coverPath, esc, read } from './content.mjs'
 import { fish } from './fishing.mjs'
-import { festivals, stampPath } from './festivals.mjs'
+import { stampBooks, stampPath } from './festivals.mjs'
 import { icon } from './layout.mjs'
 import { limits } from '../assets/postcard-data.js'
 
@@ -154,7 +154,7 @@ export function postcards({ posts, categories }) {
         <button class="icon-button" type="button" data-close aria-label="收起节日票">${icon('close')}</button>
         <h2 id="season-title">节日纪念邮票</h2>
         <p>玩过节日漂流瓶，就能把那天的海寄给朋友。</p>
-        <div class="catch-list">${festivals.map(seasonStamp).join('\n')}</div>
+        ${stampBooks(seasonStamp, 'catch-list')}
         <a class="btn" href="/?festival" target="_blank" rel="noopener">${icon('stamp')}去捡节日漂流瓶${icon('external')}</a>
       </div>
     </dialog>

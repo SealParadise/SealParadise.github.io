@@ -17,7 +17,20 @@ npm run dev
 
 ## 节日漂流瓶
 
-节日里，首页海面会漂来装着纪念邮票的玻璃瓶。白天和夜里都能捡，遇到双节就有两只。平日也能从海豹邮局的「节日票」打开邮册。试试[本地节日邮册](http://127.0.0.1:4173/?festival)、[推圆中秋的月亮](http://127.0.0.1:4173/?festival=moon)或[点亮圣诞树](http://127.0.0.1:4173/?festival=christmas)。分享地址栏里的链接就能邀请朋友玩同一个彩蛋。
+节日里，首页海面会漂来装着纪念邮票的玻璃瓶。白天和夜里都能捡，遇到双节就有两只。平日也能从海豹邮局的「节日票」打开邮册。票下标着下一次靠岸的日期，随时点邮票都能玩。分享地址栏里的链接就能邀请朋友打开同一册或同一个彩蛋。
+
+| 邮册 | 收录的节日 | 拆一只瓶子 |
+| --- | --- | --- |
+| [四季初遇](https://sealparadise.github.io/?festival) | 元旦、春节、元宵节、植树节、儿童节、端午节、七夕、中秋节、国庆节、圣诞季 | [推圆中秋的月亮](https://sealparadise.github.io/?festival=moon) |
+| [岁时风物](https://sealparadise.github.io/?festival=seasons) | 腊八节、小年、立春、龙抬头、上巳节、清明节、夏至、中元节、重阳节、冬至 | [擦开小年的窗花](https://sealparadise.github.io/?festival=xiaonian) |
+| [写给你](https://sealparadise.github.io/?festival=letters) | 情人节、妇女节、愚人节、劳动节、青年节、母亲节、父亲节、友谊日、教师节、感恩节 | [找出假扮雪球的海豹](https://sealparadise.github.io/?festival=april) |
+| [海风奇遇](https://sealparadise.github.io/?festival=wonders) | 海豹日、地球日、读书日、博物馆日、海洋日、猫咪日、邮政日、程序员节、万圣夜、平安夜 | [给浮冰上的海豹点名](https://sealparadise.github.io/?festival=seal) |
+
+每完成一项就能收藏一枚邮票。点「贴邮票寄信」会带上邮票、风景和两行可改写的祝福。集齐一册的十枚可保存整版 PNG，集齐四十枚还可以保存四册合辑。旧版十枚归入「四季初遇」，原有收藏和信件继续有效。进度保存在当前浏览器的 `localStorage`，键名为 `seal.festival.<id>`。禁用存储时，本页仍能玩、集邮和进入邮局。收信人无需集邮就能拆信。
+
+### 靠岸日历
+
+第一册保留原有的节日时段和分享链接。
 
 | 北京时间 | 漂流瓶 | 分享参数 |
 | --- | --- | --- |
@@ -32,11 +45,15 @@ npm run dev
 | 10 月 1 日至 7 日 | 国庆拼山海 | `?festival=national` |
 | 12 月 24 日至 30 日 | 圣诞季点彩灯 | `?festival=christmas` |
 
-每完成一项就能收藏一枚邮票。点「贴邮票寄信」会带上邮票、风景和两行可改写的祝福。邮册进度保存在当前浏览器的 `localStorage`，键名为 `seal.festival.<id>`。禁用存储时，本页仍能玩、集邮和进入邮局。收信人无需集邮就能拆信。集齐十枚可在邮册保存整版 PNG。
+小年在腊月廿三、廿四都会出现。母亲节和父亲节分别取五月第二个、六月第三个星期日，感恩节取十一月第四个星期四。海豹日采用[中国科普网介绍的 3 月 1 日](https://www.zgkpw.org.cn/newspaper/content_306185.html)，程序员节定在 10 月 24 日。平安夜和圣诞季在 12 月 24 日一起靠岸。
 
-在 [content/festivals.yml](content/festivals.yml) 修改标题、提示、祝福及关联风景。请保留已有的 `id`，旧信件和收藏记录靠它找到邮票。[日历](assets/festival-calendar.js)按北京时间零点更新，农历日期已按[香港天文台公历与农历对照表](https://www.hko.gov.hk/tc/gts/time/conversion.htm)核对，覆盖 2020 至 2100 年，闰月不重复触发。范围外仍显示公历节日。站点运行时无需请求外部日历。
+[日历](assets/festival-calendar.js)按北京时间零点更新。农历和节气已按[香港天文台公历与农历对照表](https://www.hko.gov.hk/tc/gts/time/conversion.htm)核对，覆盖 2020 至 2100 年，闰月不重复触发。范围外仍显示公历节日。站点运行时无需请求外部日历。
 
-[场景插画和邮票](assets/festival-art.js)共用一组 SVG 图形，打开漂流瓶时才加载[互动代码](assets/festival-stage.js)。修改插画后运行 `npm run build` 更新 [assets/art/festivals/](assets/art/festivals/) 下的邮票，再用 `npm test` 检查日历、插画和旧信件兼容性。
+### 修改漂流瓶
+
+在 [content/festivals.yml](content/festivals.yml) 修改标题、提示、祝福和关联风景。请保留已有的 `id`、所属册和顺序。用 `?festival=<id>` 分享单个节日或整册。在本地可从[节日邮册](http://127.0.0.1:4173/?festival)开始预览。
+
+打开漂流瓶时，[互动代码](assets/festival-stage.js)才会加载对应的插画。四册场景分别在[四季初遇](assets/festival-art.js)、[岁时风物](assets/festival-seasons.js)、[写给你](assets/festival-letters.js)和[海风奇遇](assets/festival-wonders.js)中，共用[基础图形](assets/festival-drawing.js)与[道具](assets/festival-props.js)。修改插画后运行 `npm run build` 更新 [assets/art/festivals/](assets/art/festivals/) 下的邮票，再用 `npm test` 检查日历、插画和旧信件兼容性。
 
 ## 雏菊花环
 

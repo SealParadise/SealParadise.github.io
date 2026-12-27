@@ -1,14 +1,27 @@
 // A full sheet of perforated commemoratives, ready to keep as a PNG.
-export async function saveAlbum(records) {
+const colours = {
+  coast: ['#357790', '#c35343', '#fffaeb'],
+  seasons: ['#34725f', '#bc5d35', '#f6fae9'],
+  letters: ['#96516f', '#bf534b', '#fff5ed'],
+  wonders: ['#535996', '#af4b66', '#f3f4ff'],
+  all: ['#206e7b', '#b44841', '#fffbef']
+}
+
+export async function saveAlbum(records, { volume, name, line, volumes }) {
   await Promise.all([document.fonts.ready, ...records.map(({ picture }) => {
     picture.loading = 'eager'
     return picture.decode()
   })])
   const sheet = document.createElement('canvas')
-  sheet.width = 1800
-  sheet.height = 1170
+  const all = volume === 'all'
+  const cols = all ? 10 : 5
+  sheet.width = all ? 3336 : 1800
+  sheet.height = all ? 1900 : 1170
   const c = sheet.getContext('2d')
-  const ink = '#204861', blue = '#357790', red = '#c35343', paper = '#fffaeb'
+  const ink = '#204861'
+  const [blue, red, paper] = colours[volume]
+  const original = volume === 'coast'
+  const title = all ? '海风岬的四十枚邮票' : original ? '海风岬的节日邮册' : '海风岬·' + name
   const song = '"Songti SC", "Noto Serif CJK SC", SimSun, serif'
   const sans = 'Nunito, "PingFang SC", sans-serif'
 
@@ -32,9 +45,9 @@ export async function saveAlbum(records) {
 
   c.fillStyle = paper
   c.fillRect(0, 0, sheet.width, sheet.height)
-  for (let x = -24; x < 1800; x += 48) {
+  for (let x = -24; x < sheet.width; x += 48) {
     c.fillStyle = x % 96 === 24 ? red : blue
-    for (const y of [0, 1156]) {
+    for (const y of [0, sheet.height - 14]) {
       c.beginPath()
       c.moveTo(x, y)
       c.lineTo(x+24, y)
@@ -45,13 +58,15 @@ export async function saveAlbum(records) {
   }
   c.lineWidth = 2
   c.strokeStyle = '#c4bda6'
-  c.strokeRect(36,42,1728,1086)
-  label('海 风 岬 的 节 日 邮 册',900,158,'900 76px '+song)
-  label('S E A L P A R A D I S E     ·     1 0   S T A M P S',900,210,'800 24px '+sans,blue)
-  waves(107,139,3,11,blue)
-  waves(1363,139,3,11,blue)
+  c.strokeRect(36,42,sheet.width-72,sheet.height-84)
+  label([...title].join(' '),sheet.width/2,158,'900 76px '+song)
+  const count = String(records.length).split('').join(' ')
+  label('S E A L P A R A D I S E     ·     '+count+'   S T A M P S',sheet.width/2,210,'800 24px '+sans,blue)
+  const crests = all ? 31 : 11
+  waves(107,139,3,crests,blue)
+  waves(sheet.width-107-crests*30,139,3,crests,blue)
   c.save()
-  c.translate(1542,154)
+  c.translate(sheet.width-258,154)
   c.rotate(.2)
   c.fillStyle = paper
   c.strokeStyle = red
@@ -63,12 +78,28 @@ export async function saveAlbum(records) {
   }
   label('海豹邮局',0,-12,'800 26px '+song,red)
   waves(-44,-2,1,3,red)
-  label('四季留念',0,31,'800 24px '+song,red)
+  label(original ? '四季留念' : name,0,31,'800 24px '+song,red)
   c.restore()
+
+  // The complete print keeps the stamps in their original book order.
+  volumes?.forEach(({ volume, name }, row) => {
+    const center = 279 + row * 365 + 160
+    const color = colours[volume][0]
+    const first = center - (name.length-1)*25
+    for (const [i, char] of [...name].entries()) {
+      label(char,110,first+i*50+12,'900 34px '+song,color)
+    }
+    for (const offset of [-124,124]) {
+      c.fillStyle = color
+      c.beginPath()
+      c.arc(110,center+offset,5,0,2*Math.PI)
+      c.fill()
+    }
+  })
 
   function stamp(item, i) {
     c.save()
-    c.translate(99 + i%5*330, 279 + Math.floor(i/5)*365)
+    c.translate((all ? 184 : 99) + i%cols*(all ? 304 : 330), 279 + Math.floor(i/cols)*365)
     c.beginPath()
     c.rect(0,0,282,320)
     function hole(x, y) {
@@ -94,14 +125,15 @@ export async function saveAlbum(records) {
     c.restore()
   }
   records.forEach(stamp)
-  label('SealParadise',105,1074,'900 36px '+sans,ink,'left')
-  label('春天种的树，冬天挂满了星星。',900,1074,'600 33px '+song,blue)
-  label('10  /  10',1695,1074,'800 33px '+sans,red,'right')
+  const foot = sheet.height - 96
+  label('SealParadise',105,foot,'900 36px '+sans,ink,'left')
+  label(line,sheet.width/2,foot,'600 33px '+song,blue)
+  label(records.length+'  /  '+records.length,sheet.width-105,foot,'800 33px '+sans,red,'right')
 
   const blob = await new Promise(resolve => sheet.toBlob(resolve,'image/png'))
   if (!blob) throw Error('无法生成邮册')
   const link = document.createElement('a')
-  link.download = '海风岬的节日邮册.png'
+  link.download = title + '.png'
   link.href = URL.createObjectURL(blob)
   link.click()
   setTimeout(() => URL.revokeObjectURL(link.href), 60000)
