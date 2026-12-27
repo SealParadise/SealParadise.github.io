@@ -4,9 +4,18 @@
   <subtitle>山中何事？松花酿酒，春水煎茶。</subtitle>
   <link href="https://sealparadise.github.io/atom.xml" rel="self"/>
   <link href="https://sealparadise.github.io/"/>
-  <updated>2024-07-12T14:11:00.466Z</updated>
+  <updated>2026-12-27T16:59:24.000Z</updated>
   <id>http://sealparadise.github.io/</id>
   <author><name>Seal</name></author>
+  <entry>
+    <title>基于大语言模型的多智能体系统工作流程与原理</title>
+    <link href="https://sealparadise.github.io/2026/12/28/llm-multi-agent-systems/"/>
+    <id>http://sealparadise.github.io/2026/12/28/llm-multi-agent-systems/</id>
+    <published>2026-12-27T16:59:24.000Z</published>
+    <updated>2026-12-27T16:59:24.000Z</updated>
+    <summary>东岸三只，西岸三只。两个智能体都数对了，海豹邮局该印几张明信片？翻过照片，看看它们漏掉了什么。</summary>
+    <category term="人工智能"/><category term="大语言模型"/><category term="多智能体系统"/>
+  </entry>
   <entry>
     <title>数字动画与游戏设计游戏策划书</title>
     <link href="https://sealparadise.github.io/2024/07/12/shu-zi-dong-hua-yu-you-xi-she-ji-you-xi-ce-hua-shu/"/>
@@ -176,15 +185,6 @@
     <published>2024-02-25T06:38:53.000Z</published>
     <updated>2024-02-25T06:43:32.175Z</updated>
     <summary>用 C# 编写一个数字排序服务，再从 ASP.NET 网页发送一组数字，接收并显示排序结果。</summary>
-    <category term="大三上"/><category term="实验报告"/><category term="Web开发技术"/>
-  </entry>
-  <entry>
-    <title>Web开发技术实验三</title>
-    <link href="https://sealparadise.github.io/2024/02/25/web-kai-fa-ji-zhu-shi-yan-san/"/>
-    <id>http://sealparadise.github.io/2024/02/25/web-kai-fa-ji-zhu-shi-yan-san/</id>
-    <published>2024-02-25T06:38:40.000Z</published>
-    <updated>2024-02-25T06:43:03.578Z</updated>
-    <summary>为网页相册搭建上传和查询功能，把照片的拍摄时间和地点存入数据库，方便按条件筛选和翻看。</summary>
     <category term="大三上"/><category term="实验报告"/><category term="Web开发技术"/>
   </entry>
 </feed>

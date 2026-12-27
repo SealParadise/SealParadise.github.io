@@ -113,6 +113,8 @@ summary: 路过山坡，发现第一朵开花的玉兰。
 
 **图片和附件** 可以放进同名的文章网址目录。例如在 `2026/03/21/spring-walk/` 放入 `tree.jpg` 后，正文中使用 `![山坡上的玉兰](tree.jpg)`。在头部加入 `pdf: notes.pdf`，即可展示同目录的 PDF。可选的 `pages: 8` 标记总页数，文件大小由构建脚本计算。预览使用浏览器的 PDF 阅读器，也可直接打开或下载。
 
+**长标题与互动示例** 可用 `titleParts` 列出希望在窄屏上保持完整的词组，拼起来应与标题一致。设置 `demo: true` 后，只有这篇文章会加载同目录的 `demo.css` 和 `demo.js`。例如[多智能体系统一文](content/posts/2026-12-28-llm-multi-agent-systems.md)用[值班台](2026/12/28/llm-multi-agent-systems/demo.js)把开头的两张合影变成实验，按[候选名单](2026/12/28/llm-multi-agent-systems/rosters.js)判断任务是否完成。末尾的引用是 07 号的回信。关闭 JavaScript 后仍可阅读图片、推导和回信。
+
 ## 修改站点
 
 | 文件 | 用途 |

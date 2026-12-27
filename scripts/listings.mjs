@@ -33,6 +33,9 @@ export function chips(post, all = false) {
 
 // Let Chinese course names and assignment names wrap as units on narrow displays.
 export function readableTitle(post, title = post.title) {
+  if (post.titleParts?.join('') === title) {
+    return post.titleParts.map(part => `<span class="title-part">${esc(part)}</span>`).join('<wbr>')
+  }
   const prefix = post.tags.find(t => t.length >= 4 && title.startsWith(t) && t !== title)
   if (!prefix) return esc(title)
   return `<span class="title-part">${esc(prefix)}</span><wbr><span class="title-part">${esc(title.slice(prefix.length))}</span>`

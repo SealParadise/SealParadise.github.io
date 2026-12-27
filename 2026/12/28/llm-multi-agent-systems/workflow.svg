@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 656 474" width="656" height="474"
+     role="img" aria-labelledby="title desc" lang="zh-CN">
+  <title id="title">海豹邮局的多智能体工作流</title>
+  <desc id="desc">协调员明确目标，两岸助手并行查询，汇入共享记录。程序去重并核对结果。缺少西岸信息且仍可查询时，只请西岸补查。满足目标则交付，预算耗尽仍有疑问则交给人核对。</desc>
+  <defs>
+    <marker id="go" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0 0 7 3.5 0 7Z" fill="#467491"/>
+    </marker>
+    <marker id="back" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0 0 7 3.5 0 7Z" fill="#b55a2a"/>
+    </marker>
+    <style>
+      text { font: 600 23px "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif; fill: #153954; text-anchor: middle }
+      .note { font-size: 19px; font-weight: 500; fill: #3b5d74 }
+      .again { fill: #a54d1a }
+      .ids { font: bold 21px ui-monospace,monospace; fill: #285776 }
+      .edge { stroke: #467491; stroke-width: 2.4; stroke-linejoin: round; fill: none; marker-end: url(#go) }
+      @media (prefers-color-scheme:dark) {
+        .base { fill: #f1f7fa }
+      }
+    </style>
+  </defs>
+  <rect class="base" width="656" height="474" rx="22" fill="#f3f8fc"/>
+  <g class="edge">
+    <path d="M280 76V95H144Q132 95 132 107V120"/>
+    <path d="M280 76V95H416Q428 95 428 107V120"/>
+    <path d="M132 209V224Q132 236 144 236H280V259" style="marker-end:none"/>
+    <path d="M428 209V224Q428 236 416 236H280V259"/>
+    <path d="M208 346V379Q208 389 198 389H132V405"/>
+    <path d="M352 346V379Q352 389 362 389H428V405"/>
+  </g>
+  <rect x="122" y="18" width="316" height="58" rx="16" fill="#d4eefe" stroke="#8abfdc" stroke-width="1.6"/>
+  <g transform="translate(150,36)" fill="none" stroke="#136d9b" stroke-width="2.5" stroke-linejoin="round">
+    <rect width="32" height="22" rx="4" fill="#fff"/>
+    <path d="m2 3 14 11L30 3"/>
+  </g>
+  <text x="300" y="55">协调员分派任务</text>
+  <g fill="#fff" stroke="#b4d0e1" stroke-width="1.6">
+    <rect x="20" y="124" width="224" height="85" rx="15"/>
+    <rect x="316" y="124" width="224" height="85" rx="15"/>
+  </g>
+  <g stroke="#df852c" stroke-width="2.5" stroke-linecap="round" transform="translate(60,151)">
+    <circle r="8" fill="#ffcf65"/>
+    <path d="M0-15v2M0 13v2M-15 0h2M13 0h2M-11-11l2 2M9 9l2 2M-11 11l2-2M9-9l2-2"/>
+  </g>
+  <path d="M352 139a13 13 0 1 0 16 16 13 13 0 0 1-16-16Z" fill="#fec958" stroke="#c9782a" stroke-width="2.3"/>
+  <text x="143" y="160">东岸助手</text>
+  <text x="439" y="160">西岸助手</text>
+  <text class="ids" x="132" y="192">01 · 03 · 07</text>
+  <text class="ids" x="428" y="192">07 · 12 · ?</text>
+  <rect x="107" y="263" width="346" height="83" rx="16" fill="#e0f0fc" stroke="#8abfdc" stroke-width="1.6"/>
+  <text x="280" y="297">合并两岸的记录</text>
+  <text class="note" x="280" y="328">程序按编号去重，检查目标</text>
+  <path d="M453 304H596Q610 304 610 290V181Q610 167 596 167H545"
+        fill="none" stroke="#b55a2a" stroke-width="2.6" stroke-dasharray="7 4" marker-end="url(#back)"/>
+  <g class="note">
+    <text class="note again" x="540" y="246">有疑问</text>
+    <text class="note again" x="540" y="272">请西岸补查</text>
+    <text class="note" x="128" y="378">已满足目标</text>
+    <text class="note" x="467" y="378">仍存疑且预算耗尽</text>
+  </g>
+  <rect x="20" y="409" width="224" height="48" rx="24" fill="#d3f3e8" stroke="#78bfa9" stroke-width="1.6"/>
+  <rect x="316" y="409" width="224" height="48" rx="24" fill="#fff1db" stroke="#e7b77e" stroke-width="1.6"/>
+  <text x="132" y="441">交付结果</text>
+  <text x="428" y="441">交给人核对</text>
+</svg>

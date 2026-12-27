@@ -127,6 +127,9 @@ export function page({ url, title, description, body, active, post, cover, type 
   const full = title ? `${title} · ${site.name}` : site.name
   const summary = description || site.description
   const canonical = absolute(url)
+  const demo = post?.demo ? `
+  <link rel="stylesheet" href="${post.url}demo.css">
+  <script type="module" src="${post.url}demo.js"></script>` : ''
   const features = url === '/' ? ['lighthouse', 'meadow', 'festival'] : ['fishing', 'postcards'].includes(type) ? [type] : []
   const styles = post ? ['article'] : features.concat(features.some(f => f === 'festival' || f === 'postcards') ? ['festival-books'] : [])
   return `<!doctype html>
@@ -152,7 +155,7 @@ export function page({ url, title, description, body, active, post, cover, type 
   <link rel="preload" href="/assets/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
   <script src="/assets/theme.js"></script>
   <link rel="stylesheet" href="/assets/style.css">
-  ${styles.map(style => `<link rel="stylesheet" href="/assets/${style}.css">`).join('\n  ')}
+  ${styles.map(style => `<link rel="stylesheet" href="/assets/${style}.css">`).join('\n  ')}${demo}
   <script src="/assets/site.js" defer></script>
   ${post ? '<script src="/assets/reader.js" defer></script>' : features.map(feature => `<script type="module" src="/assets/${feature}.js"></script>`).join('\n  ')}
 </head>

@@ -1,6 +1,6 @@
 # SealParadise 插画清单
 
-素材由内置 ImageGen 生成，成品集中在 [assets/art](../assets/art/)。桌面和移动端分别使用日间与夜间背景。文章封面由三组插画按从左到右、从上到下的顺序拆分并压缩为 WebP。站点标志和界面图标为本地 SVG。
+素材由内置 ImageGen 生成，成品集中在 [assets/art](../assets/art/)，正文配图放在各篇文章的网址目录。桌面和移动端分别使用日间与夜间背景。旧文封面由三组插画按从左到右、从上到下的顺序拆分并压缩为 WebP。站点标志和界面图标为本地 SVG。
 
 夜景、手机构图和友链图以日间原画为参考，手机夜景以手机构图为参考。第三组先生成构图底稿，再统一为手绘风格。
 
@@ -267,4 +267,42 @@ Image 1 is a character and hand painted style reference. Image 2 is a reference 
 Composition: ULTRAWIDE cinematic panoramic landscape. Across the lower half is the adorable seal on the RIGHT with face at x68%, y56%, the lantern at x55%, the magical observatory on the LEFT at x22%. Seal is a major focal point. Sky occupies the upper 58% with a dramatic bright Milky Way. Keep main details within middle 80% of height.
 Style/medium: very high quality hand painted Japanese animated film background art, beautiful children's book character drawing, rich painterly gouache and watercolor, charming expressive brushwork, paper grain, glowing warm golden lights against the cool night, strong silhouette.
 Constraints: One seal character, no people. No wording, lettering, numbers, text, stamps, logos, borders or watermarks anywhere. No 3D render, no photography, no split screen.
+```
+
+## 海豹邮局的两张合影
+
+[《基于大语言模型的多智能体系统工作流程与原理》](posts/2026-12-28-llm-multi-agent-systems.md) 的三张插画分别用内置 ImageGen 生成，西岸以东岸为参考。封面保留 960 × 640 像素，合影按比例缩到宽 880 像素，均转为 WebP。编号由文章的值班台显示。另有一张[工作流程图](../2026/12/28/llm-multi-agent-systems/workflow.svg)，用 SVG 绘制。
+
+### [文章封面](../assets/art/seal-agents.webp)
+
+```text
+Use case: illustration-story
+Asset type: A single full-bleed 3:2 landscape cover painting for a Chinese personal blog post on cooperative AI agents. No typography.
+Primary request: Inside a breezy seaside post office, a cheerful fluffy white baby harp seal postmaster in a slightly tilted navy postman's peaked cap with a little gold envelope badge is leaning over a warm wooden counter, looking very curiously down at TWO overlapping instant photos of seals on the counter, one front flipper touching a white photo border. On either side lean in exactly two SMALL helpful round ceramic camera robots, one on the left with tangerine trim and the other on the right with sea-green trim. Each has a charming simple single dark lens with a glint, tiny side fins. All three are engrossed in comparing the two photos together. The little seal pup is the main character with black shiny oval eyes, shy smile, tiny black nose and fine thin whiskers. A red wooden-handled ink stamp and a few airmail envelopes in one corner of the counter, sunlight falling across the paper. The open window behind them looks over sparkling turquoise sea, a distant red-capped white lighthouse on a grassy headland and white clouds against soft blue sky.
+Style/medium: Polished hand-painted Japanese storybook illustration, luminous summer light and cool blue shadow shapes, confident colorful gouache brushwork, gentle grain, charmingly drawn characters with believable proportions. Clear readable silhouettes with a calm uncluttered background. A small narrative moment full of warmth and curiosity.
+Composition: eye level with the seal, close medium shot, clean triangular arrangement around the two photo prints. Keep all three faces large and inside the central 75% of the canvas, readable at thumbnail size, photos just below the center, landscape 3:2.
+Constraints: one scene, one real white seal, two tiny camera robots, no humans, no writing, no letters or numbers, no watermarks, no decorative frame, no logos, no collage, no 3D, no hard outlines.
+```
+
+### [清晨的东岸](../2026/12/28/llm-multi-agent-systems/east.webp)
+
+```text
+Use case: illustration-story
+Asset type: one panoramic illustrated snapshot on a blog about a seaside post office, landscape 2.2:1. The picture itself, full bleed, no printed border.
+Primary request: A sunlit group portrait of exactly THREE adorable white fluffy baby harp seals in a neat single horizontal row, all facing the viewer, with three distinct separated faces at x 17%, 50%, 83%. The left pup has laughing closed eyes and an open smiling mouth; the middle pup looks straight ahead with black bead eyes and whiskers, both with plain white heads. ONLY the rightmost pup wears one small recognizable white daisy with a golden yellow centre tucked by the top of its head and tilts its head. Three pups, same size, side by side, large, resting front flippers on one warm flat shore rock. Close and low angle, like a cheerful school photo.
+Background: an east-facing shore on a summer morning; bright clear cerulean blue sky, a few soft luminous white cloud towers, sparkling turquoise ocean and, in the distance at the far left edge, a tiny red-capped lighthouse. Blue cool shadows offset by warm light. The seal faces fill the middle of the painting.
+Style: beautifully hand-painted Japanese storybook artwork, watercolor and gouache, confident colorful brushstrokes, soft paper texture, crisp and charming, a fine children's book printed illustration. Reads very clearly in small size.
+Constraints: exactly three white seal pups, all three faces entirely inside frame, no extra characters, no humans, no writing or numerals, no tags or nameplates, no collars, no border, no watermark, no collage, no 3D or photorealism.
+```
+
+### [黄昏的西岸](../2026/12/28/llm-multi-agent-systems/west.webp)
+
+```text
+Use case: illustration-story
+Asset type: the matching second illustrated snapshot of the west shore at sunset for the seaside post office blog, full bleed.
+Input image 1 is the reference for this companion picture. Preserve the same wide aspect ratio, the same painterly style, the size and positions of the three seals. Recompose this painting as a new scene later in the day on the opposite side of the bay.
+Primary request: The tiny white seal with a white daisy with golden centre in its fur from the right side has swum around the cape and is now the LEFTMOST pup in this group portrait of three. Only the left pup wears a daisy, and it gently tilts its head towards the centre. Its two new friends have plain heads. The middle pup is laughing with closed eyes and an open happy mouth, and the rightmost pup has large curious dark eyes and a quiet little smile. This time the pups are peeking out of gentle ripples in the sea with their flippers barely above the water. Keep their three heads clearly separated, horizontally aligned, each in its own third of the picture. All faces large and completely inside the frame.
+Background: a calm peach and apricot sunset over the sea casting sparkles of orange light on luminous lavender blue ripples, tiny far-off white sailboat by the right edge, no lighthouse, soft clouds tinged with rosy evening light, warm pink highlights on white fur.
+Style: the same beautiful hand-painted Japanese storybook illustration in watercolor and gouache as image 1. Bright and comforting with glowing warm color but keep the fur white with cool lavender shadows.
+Constraints: only THREE white seal pups total. One single daisy on LEFT pup only. No rock, no human, no other animals, no writing, numbers or nameplates, no collars, no border, no watermark, no collage, no 3D or photorealism.
 ```
