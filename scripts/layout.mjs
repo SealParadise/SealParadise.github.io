@@ -42,15 +42,62 @@ export function hero() {
   return `<div class="coast">
     <div class="wrap">
       <div class="greeting">
-        <h1>你好，我是 <span>${esc(site.author)}<svg aria-hidden="true" viewBox="0 0 120 18" preserveAspectRatio="none"><path d="M3 14C30 4 79 1 116 7M53 14Q84 9 104 12" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></span></h1>
-        <p>${esc(site.description)}</p>
-        ${socials()}
+        <div class="introduction">
+          <h1>你好，我是 <span>${esc(site.author)}<svg aria-hidden="true" viewBox="0 0 120 18" preserveAspectRatio="none"><path d="M3 14C30 4 79 1 116 7M53 14Q84 9 104 12" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></span></h1>
+          <p>${esc(site.description)}</p>
+        </div>
+        <div class="night-message" role="status" aria-atomic="true">
+          <div class="night-letter" hidden>
+            <span>${icon('mail')}海风岬的回信</span>
+            <strong></strong>
+            <p></p>
+          </div>
+          <div class="night-stars" hidden>
+            ${constellation()}
+            <p>你那声晚安，变成了海豹座。</p>
+          </div>
+        </div>
+        <div class="coast-links">
+          ${socials()}
+          <a class="fish-invite" href="/fishing/" aria-label="去钓鱼吗？和海豹一起去虎溪小钓">
+            ${icon('fish')}去钓鱼吗？${icon('right')}
+          </a>
+        </div>
       </div>
-      <a class="fish-invite" href="/fishing/" aria-label="去钓鱼吗？和海豹一起去虎溪小钓">
-        ${icon('fish')}去钓鱼吗？${icon('right')}
-      </a>
+    </div>
+    <div class="lighthouse" data-letters="${esc(JSON.stringify(site.goodnights))}" hidden>
+      <div class="night-sky" aria-hidden="true"></div>
+      <div class="signal-plane">
+        <i class="beam" aria-hidden="true"></i>
+        <i class="lamp" aria-hidden="true"></i>
+        <i class="boat" aria-hidden="true"></i>
+        <i class="reflection" aria-hidden="true"></i>
+        <button type="button" class="signal">
+          <span class="signal-bubble">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 2Q9 9 15 10Q9 11 8 18Q7 11 1 10Q7 9 8 2ZM16 1Q16.5 4 19 5Q16.5 5.5 16 9Q15.5 5.5 13 5Q15.5 4 16 1Z" fill="currentColor"/></svg>
+            <span>点亮灯塔</span>
+          </span>
+          <span class="signal-ring" aria-hidden="true"></span>
+        </button>
+      </div>
+      <button type="button" class="signal-close" aria-label="收起晚安，回到首页问候" hidden>${icon('close')}收起</button>
     </div>
   </div>`
+}
+
+function constellation() {
+  return `<svg class="seal-stars" viewBox="0 0 252 143" fill="none" aria-hidden="true">
+      <g class="star-lines" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="45 86 54 59 72 36 97 23 127 21 151 30 170 50 178 68 198 57 221 55 214 75 197 91 186 94 171 107"/>
+        <polyline points="126 100 109 109 90 112 70 105 64 96 84 92 98 93"/>
+        <polyline points="69 103 47 100 29 89 19 72 32 71 46 79 53 87"/>
+        <polyline points="30 108 51 114 76 112 105 117 137 110 165 115 196 107 220 113"/>
+        <polyline points="67 124 95 130 122 124 145 127 167 124"/>
+        <path class="star-face" d="M72 62 77 67 84 65 M122 60 128 63 134 57 M97 75 101 80 106 74 Z M101 80 96 85 88 82 M101 80 108 84 115 80 M74 77 56 74 M74 82 57 84 M127 76 146 70 M128 81 147 81"/>
+      </g>
+      <g class="star-points"></g>
+      <path class="star-heart" d="M214 32C202 24 199 15 207 13C212 12 215 16 215 19C218 13 224 11 228 15C234 21 224 28 214 32Z"/>
+    </svg>`
 }
 
 function footer() {
@@ -77,8 +124,8 @@ export function page({ url, title, description, body, active, post, cover, type 
   const full = title ? `${title} · ${site.name}` : site.name
   const summary = description || site.description
   const canonical = absolute(url)
-  const interactive = ['fishing', 'postcards'].includes(type)
-  const style = post ? 'article' : interactive ? type : ''
+  const feature = url === '/' ? 'lighthouse' : ['fishing', 'postcards'].includes(type) ? type : ''
+  const style = post ? 'article' : feature
   return `<!doctype html>
 <html lang="zh-CN" id="top" class="no-js">
 <head>
@@ -104,7 +151,7 @@ export function page({ url, title, description, body, active, post, cover, type 
   <link rel="stylesheet" href="/assets/style.css">
   ${style ? `<link rel="stylesheet" href="/assets/${style}.css">` : ''}
   <script src="/assets/site.js" defer></script>
-  ${post ? '<script src="/assets/reader.js" defer></script>' : interactive ? `<script type="module" src="/assets/${type}.js"></script>` : ''}
+  ${post ? '<script src="/assets/reader.js" defer></script>' : feature ? `<script type="module" src="/assets/${feature}.js"></script>` : ''}
 </head>
 <body class="${type}">
   ${header(active, post)}

@@ -2,6 +2,11 @@ name: SealParadise
 author: Seal
 url: https://sealparadise.github.io
 description: 山中何事？松花酿酒，春水煎茶。
+goodnights:
+  - [晚安，岸上的你。, 没看完的海，明天还在。]
+  - [今晚就到这里吧。, 我替你夹了一页月光。]
+  - [今天辛苦啦。, 剩下的夜班，交给我和小海豹。]
+  - [又见面啦。, 海鸥睡了，我替它说晚安。]
 daily: 我们日复一日度过的日常，其实可能是接连不断发生的奇迹~
 motto: 我不愿意做很多事，除了平庸。
 mottoEn: I don't want to do a lot of things except mediocrity.

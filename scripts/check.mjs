@@ -26,6 +26,7 @@ const anchors = []
 const links = new Map()
 const enclosures = new Map()
 const invitations = new Map()
+const nightPages = []
 let checked = 0
 function checkPath(from, url) {
   let path = decodeURIComponent(url.pathname)
@@ -61,6 +62,11 @@ for (const path of paths) {
       titles++
     }
     if (tag === 'img') assert.notEqual(attr(node, 'alt'), undefined, path)
+    const letters = attr(node, 'data-letters')
+    if (letters) {
+      nightPages.push(path)
+      assert.deepEqual(JSON.parse(letters), site.goodnights, '晚安灯塔的回信与配置不一致')
+    }
     if (path === '/postcards/' && tag === 'option' && attr(node, 'value')) {
       const qr = Buffer.from(attr(node, 'data-qr'), 'base64')
       assert(qr[0] && qr.length === 1 + Math.ceil(qr[0] ** 2 / 8), '随信二维码数据不完整')
@@ -91,7 +97,12 @@ for (const [file, fragment, from] of anchors) {
   assert(ids.get(file)?.has(fragment), `${from} → ${file}#${fragment} 的目标不存在`)
 }
 
-for (const file of ['style.css', 'article.css', 'fishing.css', 'postcards.css']) {
+assert.deepEqual(nightPages, ['/'], '晚安灯塔应只出现在首页')
+assert(Array.isArray(site.goodnights) && site.goodnights.length > 0, '请给晚安灯塔留一封回信')
+for (const pair of site.goodnights) {
+  assert(Array.isArray(pair) && pair.length === 2 && pair.every(s => typeof s === 'string' && s.trim()), '灯塔回信需包含问候和正文')
+}
+for (const file of ['style.css', 'article.css', 'fishing.css', 'postcards.css', 'lighthouse.css']) {
   for (const [, src] of read('assets/' + file).matchAll(/url\(['"]?([^'")]+)['"]?\)/g)) {
     const url = new URL(src, site.url + '/assets/' + file)
     assert.equal(url.origin, site.url, src)
@@ -109,7 +120,7 @@ for (const item of fish) {
   assert(posts.some(post => post.url === item.post), `请更新 ${item.name} 的文章路径 ${item.post}`)
   assert(links.get('/fishing/').includes(new URL(item.post, site.url).pathname), item.name)
 }
-for (const file of ['fishing.js', 'postcards.js']) {
+for (const file of ['fishing.js', 'postcards.js', 'lighthouse.js']) {
   for (const [, src] of read('assets/' + file).matchAll(/from ['"](.+?)['"]/g)) {
     const url = new URL(src, site.url + '/assets/' + file)
     assert.equal(url.origin, site.url, src)
