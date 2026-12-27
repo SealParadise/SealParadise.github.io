@@ -4,6 +4,7 @@ import { absolute, esc, groupBy, read, readPosts, site, taxonomy } from './conte
 import { page } from './layout.mjs'
 import { home, listing, topics, pageSize, paged } from './listings.mjs'
 import { article, about, friends, notFound } from './pages.mjs'
+import { fishing } from './fishing.mjs'
 
 const posts = readPosts()
 const years = groupBy(posts, 'year')
@@ -49,6 +50,7 @@ posts.forEach((post, index) => {
 })
 add('/about/', { active: '/about/', title: '关于我', body: about(data) })
 add('/friends/', { active: '/friends/', title: '友情链接', body: friends() })
+add('/fishing/', fishing(posts))
 add('/404.html', { title: '找不到页面', type: 'missing', body: notFound() })
 
 // Preserve the original Atom IDs so feed readers recognise earlier subscriptions.

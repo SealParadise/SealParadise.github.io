@@ -23,6 +23,9 @@
 .prose p { margin-block: .9em; }
 .prose strong { color: var(--ink); }
 .prose a, .attribution a, .copy-link { color: var(--accent); }
+.try-fishing { display: inline-flex; align-items: center; gap: 9px; padding: 9px 16px; margin-top: 6px; background: var(--tint); color: var(--accent); border-radius: 20px; font-weight: 550; font-size: 15px; }
+.try-fishing .icon:first-child { color: #ed7949; font-size: 22px; }
+.try-fishing:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
 .prose a { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 .prose ol, .prose ul { padding-left: 1.65em; }
 .prose li { padding-left: .28em; margin: .45em 0; }

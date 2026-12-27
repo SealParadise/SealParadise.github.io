@@ -46,6 +46,9 @@ export function hero() {
         <p>${esc(site.description)}</p>
         ${socials()}
       </div>
+      <a class="fish-invite" href="/fishing/" aria-label="去钓鱼吗？和海豹一起去虎溪小钓">
+        ${icon('fish')}去钓鱼吗？${icon('right')}
+      </a>
     </div>
   </div>`
 }
@@ -74,6 +77,7 @@ export function page({ url, title, description, body, active, post, cover, type 
   const full = title ? `${title} · ${site.name}` : site.name
   const summary = description || site.description
   const canonical = absolute(url)
+  const style = post ? 'article' : type === 'fishing' ? 'fishing' : ''
   return `<!doctype html>
 <html lang="zh-CN" id="top" class="no-js">
 <head>
@@ -97,9 +101,9 @@ export function page({ url, title, description, body, active, post, cover, type 
   <link rel="preload" href="/assets/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
   <script src="/assets/theme.js"></script>
   <link rel="stylesheet" href="/assets/style.css">
-  ${post ? '<link rel="stylesheet" href="/assets/article.css">' : ''}
+  ${style ? `<link rel="stylesheet" href="/assets/${style}.css">` : ''}
   <script src="/assets/site.js" defer></script>
-  ${post ? '<script src="/assets/reader.js" defer></script>' : ''}
+  ${post ? '<script src="/assets/reader.js" defer></script>' : type === 'fishing' ? '<script type="module" src="/assets/fishing.js"></script>' : ''}
 </head>
 <body class="${type}">
   ${header(active, post)}

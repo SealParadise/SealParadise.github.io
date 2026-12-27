@@ -3,6 +3,7 @@ import { readFileSync, readdirSync } from 'node:fs'
 import { parse } from 'parse5'
 import { attribute as attr, elements, textOf } from './html.mjs'
 import { read, readPosts, site } from './content.mjs'
+import { fish } from './fishing.mjs'
 
 const posts = readPosts()
 const search = read('search.xml')
@@ -76,12 +77,28 @@ for (const [file, fragment, from] of anchors) {
   assert(ids.get(file)?.has(fragment), `${from} → ${file}#${fragment} 的目标不存在`)
 }
 
-for (const file of ['style.css', 'article.css']) {
+for (const file of ['style.css', 'article.css', 'fishing.css']) {
   for (const [, src] of read('assets/' + file).matchAll(/url\(['"]?([^'")]+)['"]?\)/g)) {
     const url = new URL(src, site.url + '/assets/' + file)
     assert.equal(url.origin, site.url, src)
     checkPath(file, url)
   }
+}
+
+// The printable plate has nine places. IDs also identify the reader's
+// discoveries, so a duplicated ID would unlock two cards at once.
+assert.equal(fish.length, 9, '九鱼图需要九封鱼笺')
+assert.equal(new Set(fish.map(item => item.id)).size, fish.length, '鱼笺 id 重复')
+for (const item of fish) {
+  assert.match(item.id, /^[a-z0-9-]+$/)
+  assert(item.name && item.alt && item.note.trim().split('\n').length === 2, `请检查 ${item.id} 的鱼名、插画描述和两行短笺`)
+  assert(posts.some(post => post.url === item.post), `请更新 ${item.name} 的文章路径 ${item.post}`)
+  assert(links.get('/fishing/').includes(new URL(item.post, site.url).pathname), item.name)
+}
+for (const [, src] of read('assets/fishing.js').matchAll(/from ['"](.+?)['"]/g)) {
+  const url = new URL(src, site.url + '/assets/fishing.js')
+  assert.equal(url.origin, site.url, src)
+  checkPath('fishing.js', url)
 }
 
 const reachable = new Set(['/'])

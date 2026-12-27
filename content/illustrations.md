@@ -127,3 +127,85 @@ BOTTOM ROW, MIDDLE: A close-up of a flowering mature green tree, sinuous branche
 BOTTOM ROW, RIGHT: A deep indigo night sky with bright little stars, moon, sweeping Milky Way, mountain silhouette, a warmly lit white observatory dome on a grassy hilltop, orange glow, beautiful tranquility.
 This is an edit of the supplied contact sheet. Preserve its grid, all nine subjects, viewpoints and settings. Transform the style of every single image into hand-painted Japanese animation storybook background art with visible magical gouache brushstrokes, highlights in blocks of color, bold shapes and slim hand-drawn outlines. NO photography, no lens blur, no photographic effects. Emphasize a cohesive charming editorial illustration style for a warm summer reading blog. The final 3-by-3 grid should have zero margin or gap between the pictures.
 ```
+
+## 虎溪小钓
+
+以下四幅湖景和一张鱼类插画原图由内置 ImageGen 生成。网页只使用 [assets/art/fishing](../assets/art/fishing/) 中的 WebP 文件。鱼竿、浮漂、水纹与收竿动作由 [fishing-scene.js](../assets/fishing-scene.js) 绘制，鱼笺和九鱼图由 [fishing-card.js](../assets/fishing-card.js) 在读者的浏览器里排版。
+
+### 桌面日景
+
+[day.webp](../assets/art/fishing/day.webp) · 1774 × 887。参考 [coast-small.webp](../assets/art/coast-small.webp) 的海豹与 [farm.webp](../assets/art/farm.webp) 的农舍。
+
+```text
+Use case: compositing
+Asset type: original ultra-wide hand-painted landscape backdrop for a quiet fishing spot on a personal blog, edge to edge, 2:1 horizontal panorama, no text or interface.
+Input images: image 1 is the reference and edit target for the white seal character, colors, and illustration style. Image 2 supplies its countryside setting. Re-imagine the same seal at the water's edge of this farm in a peaceful Chinese mountain valley in early summer. This is a NEW composition.
+Primary request: On the RIGHT a very charming plump snow-white baby seal is lying on its belly on the end of a honey-brown weathered wooden jetty over the lake. It wears a little woven straw sunhat with a tomato-red ribbon, two tiny daisies tucked in. Flippers resting at the edge, body stretches back to the right. Face turned slightly left toward the lake. It has the same irresistible curious smile, gentle glossy dark eyes, short whiskers and soft fur as the reference, beautifully observed anatomy. A small woven fishing creel beside it to the right, with a cream paper envelope poking out. Warm light. The seal is the protagonist: place its face at (76% of width, 53% of height) and its hat at 35% down. Jetty comes from the right edge, with its very leftmost corner near (62% across, 72% down). No pier in the left or center.
+Scene: Looking across a broad luminous clear turquoise lake at a small cluster of white farmhouses with warm tiled roofs among rice terraces, a tiny graceful arched stone bridge and layered blue-green hills receding into soft haze. Far lakeshore is at 37% of the height. A few sweeping branches of softly rustling bamboo at the upper RIGHT corner. Heroic billowing white clouds above distant mountains at CENTER RIGHT. Quiet empty pale powder-blue sunlit sky in the upper LEFT third, wisps of clouds, no branches or objects there. The bottom 60 percent is glorious sparkling aquamarine water, soft horizontal brushstrokes, dappled reflections. A little group of lily pads with two pale pink lotus flowers in the very bottom LEFT corner, some tall golden grasses at the very bottom right. Leave the water in the middle and left-middle OPEN for playing, unbroken by objects, especially 25%-58% across, 50-88% down. Very few glints there.
+Style/medium: richly detailed, breezy, uplifting summer hand-painted Japanese animation background in watercolor and gouache. Confident broken brushwork, expressive drawing, subtle paper grain, luminous warm sun, fresh blue sky, verdant green, creamy white, red and gold. Painterly as the references. Full bleed, gorgeous landscape composition.
+Constraints: NO fishing rod, NO line, NO float (these will be added later), no fish, no text or symbols, no UI, no watermark, no borders or framing, no people, no extra animals, no photorealism, no 3D. One seal only.
+```
+
+### 桌面夜景
+
+[night.webp](../assets/art/fishing/night.webp) · 1774 × 887。以桌面日景为底稿。
+
+```text
+Use case: lighting-weather
+Asset type: The night version of an interactive illustration, exact 2:1 horizontal landscape.
+Input: The supplied sunny lake scene is the edit target. Please ONLY change lighting, atmosphere and time of day to a beautiful luminous clear summer NIGHT under the stars, hand painted in the same expressive gouache and watercolor. Keep strictly identical composition, exact size, angles, features, pose and placement of every element. This is critical for a later overlay.
+Primary request: Deep midnight ultramarine sky with tiny sparkling stars, a soft thin band of Milky Way above the mountain, and a small glowing ivory crescent moon at around x=44% width, y=11% height. The upper LEFT corner remains clean dark blue with only a few faint stars. Mountains and trees in graduated indigo and teal, a few warmly golden lit cottage windows and little fireflies near the shore. Lake is dark luminous peacock blue, soft silver flecks of moonlight, painterly golden reflections near the bank. Keep the central lake quiet and empty. The lovely straw-hatted white baby seal is luminous with cool silver-blue highlights and a warm gentle glow reflecting on its belly from fireflies around the little letter basket. Keep recognizable bright friendly face and exactly the same front flippers and position with the left flipper resting on the edge of the same dock. A dreamy sense of midsummer night and quiet magic.
+Constraints: keep all positions, character, identity, jetty planks, hat, daisy details, basket, bamboo, distant arched bridge, cottages and lotus flowers as in reference. No rod, line, hook, float, people, extra objects, fish, text, interface, labels, borders or watermark.
+```
+
+### 手机日景
+
+[day-small.webp](../assets/art/fishing/day-small.webp) · 960 × 960。以桌面日景为底稿。
+
+```text
+Use case: precise-object-edit
+Asset type: SQUARE 1:1 mobile version of this hand-painted background.
+Input: supplied original wide scene at the lake. Recompose this painting as a SQUARE scene to fit a narrow mobile screen, keep the same summer atmosphere, colors, gouache technique and details. Keep the exact seal character, straw hat with two daisies and red ribbon, honey-colored jetty with envelope basket, farmhouses with red clay tile roofs, hills and ancient arched bridge, bamboo and two lotus flowers.
+Composition: The entire upper left and upper middle of the image must be clean, plain, quiet pale powder-blue sky for a later heading. The top 27% must be only bright sky and wisps of white cloud. A few bamboo leaves may hang over upper RIGHT corner. The horizon is at 46% down. Small red-roofed farm and arched bridge on the distant shore LEFT of the seal. Pose the smiling fluffy white seal on the RIGHT at the dock edge, gazing slightly to the left. Its black nose should be at x=78%, y=51%, the top of the straw hat at y=34%. Its leftmost front flipper should be at x=63% y=65%. The pier comes from the right edge, the leftmost tip of the pier at x=55% of frame, y=68%. The majority of the lower half is open aquamarine lake water with beautiful reflections. Two pink lotus flowers and a few lily pads only in the very bottom LEFT, golden grasses in very bottom RIGHT. Leave the left and center water EMPTY and quiet, from 50 to 85 percent down and 0 to 53% across. No framing.
+Constraints: No fishing rod, line, float, fish, people, extra objects, text, UI, panels, symbols, borders or watermarks. One seal only. Full bleed full SQUARE.
+```
+
+### 手机夜景
+
+[night-small.webp](../assets/art/fishing/night-small.webp) · 960 × 960。以手机日景为底稿，参考桌面夜景的光影。
+
+```text
+Use case: lighting-weather
+Asset type: The night version of the supplied square fishing scene for an interactive illustration, exact 1:1 square.
+Input: image 1 is the square sunny lake scene and is the edit target. Image 2 is the wide one only as lighting and palette reference. Change ONLY the time of day, atmosphere and lighting of image 1 to match the luminous summer NIGHT of image 2, keeping the exact SQUARE placement of all elements as in image 1. Every detail and subject must be in the exact same spot, especially the seal's front flippers. No zoom or crop.
+Deep dark blue sky, tiny stars, a few faint streaks of Milky Way, a small crescent moon in the empty sky at about x=72%, y=26%. The upper LEFT corner remains plain very dark navy, for text that will be added later. A few golden windows glowing in the cottages with reflections in the indigo lake. Moonlit white seal with its red ribbon straw hat and daisy details exactly as is, with fireflies near the letter basket. Preserve its round smiling face, the dock, mountains, farm, bamboo and lily pads. Expressive hand-painted watercolour and gouache. No rod, line, bobber or fish. No text, UI, labels or frames.
+```
+
+### 九尾鱼
+
+透明底原图为 1536 × 1024。每列宽 512 像素，三行分别从第 0、338、662 像素开始，按行拆成带透明通道的 WebP。文件按图中从左到右、从上到下的顺序排列。
+
+| 左 | 中 | 右 |
+| --- | --- | --- |
+| [稻花鲤](../assets/art/fishing/koi.webp) | [竹影青](../assets/art/fishing/bamboo.webp) | [日晷鲫](../assets/art/fishing/sun.webp) |
+| [桃花尾](../assets/art/fishing/blossom.webp) | [墨点鳟](../assets/art/fishing/ink.webp) | [蓝信鲈](../assets/art/fishing/perch.webp) |
+| [月白纱](../assets/art/fishing/moon.webp) | [星河斗鱼](../assets/art/fishing/stars.webp) | [虎溪龙鲤](../assets/art/fishing/dragon.webp) |
+
+```text
+Use case: illustration-story
+Asset type: ONE transparent sprite atlas, 3 columns × 3 rows, landscape 3:2 aspect, precisely regular grid. Nine trophy fish for the journal of an original idyllic mountain-lake fishing game. No text, numbers, labels, decoration or grid lines.
+Primary request: illustrate nine different adorable elegant freshwater fantasy fish, painted individually in finely detailed luminous watercolor and opaque gouache, as in a high-end Japanese illustrated naturalist's sketchbook. Each one has personality, a small expressive glossy eye with white glints, delicately highlighted scales and translucent colorful fins, painterly edges. Slightly plump silhouettes, readable and vibrant even when tiny, lovely and believable not flat cartoons. True side views swimming LEFT (nose left, tail right), all fish horizontal, centered, isolated, no bubbles, no water, no splashes or shadow. They are all roughly the same visual size.
+Top row left to right:
+1. White and scarlet red Japanese koi with brilliant vermilion spots across creamy body, tiny whiskers and soft orange-tipped fins.
+2. Sleek leaf-green and turquoise stream fish with dark bamboo-like vertical bars and lemon yellow fins.
+3. Plump buttercup golden yellow sunfish with tangerine fins, a small red cheek and dapples.
+Middle row left to right:
+4. Elegant long-finned rosy pale peach and cherry pink fish, billowy tail like translucent cherry blossom petals.
+5. Lovely blue and silvery white trout with dark navy ink spots and delicate flowing ink-black fins.
+6. Plump vivid teal and ultramarine blue striped perch with orange-red pectoral fins and a spiky dorsal crest.
+Bottom row left to right:
+7. Silver-white pearl fish, flowing moonlike icy light blue fins with iridescent ultra pale violet edges.
+8. Deep indigo and violet night sky betta fish, with delicate tiny golden star speckles on its huge flowing tail.
+9. Majestic rare golden orange long-finned Chinese dragon carp, red flowing tail, arched high back, radiant intricate golden scales and elegant golden whiskers.
+Composition constraints: Exactly NINE complete fish, one centered in each cell of an invisible equally sized three by three grid (centers at x=16.67%,50%,83.33% and y=16.67%,50%,83.33%). Each fish fits comfortably within its cell, leave at least 9% inner padding on each edge of every cell. There must be empty transparent gutters between fish, all tails and fins fully visible inside their own cells. No overlap. No rectangular background, no outline stickers, no borders, no extra objects. Real transparent alpha background.
+```

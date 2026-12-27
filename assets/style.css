@@ -115,6 +115,7 @@ kbd { border-radius: 5px; border: 1px solid var(--line); padding: 2px 5px; backg
 
 /* Morning and evening on the headland */
 .coast {
+  position: relative;
   background: var(--sky) var(--coast) center 51% / cover no-repeat;
   color: var(--sky-text);
 }
@@ -147,6 +148,47 @@ kbd { border-radius: 5px; border: 1px solid var(--line); padding: 2px 5px; backg
 .greeting .socials a { background: color-mix(in srgb, var(--surface) 86%, transparent); border-color: #ffffff70; color: var(--sky-text); box-shadow: 0 2px 9px #1440670d; }
 .socials a:hover { transform: translateY(-3px); background: var(--surface); color: var(--accent); box-shadow: var(--hover-shadow); }
 .socials a:last-child .icon { font-size: 20px; }
+
+/* The callout points to the seal in each of the two masthead compositions. */
+.fish-invite {
+  position: absolute;
+  right: 41%;
+  top: 40%;
+  display: flex;
+  align-items: center;
+  padding: 9px 12px 9px 16px;
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 22px;
+  font-size: 15px;
+  font-weight: 600;
+  box-shadow: 0 4px 18px #13416924;
+  rotate: -4deg;
+}
+.fish-invite::after {
+  content: "";
+  position: absolute;
+  width: 17px;
+  height: 14px;
+  bottom: -5px;
+  right: 8px;
+  background: inherit;
+  clip-path: polygon(0 0, 74% 0, 100% 100%, 30% 60%);
+}
+.fish-invite .icon:first-child { margin-right: 8px; font-size: 23px; color: #ed7949; rotate: -12deg; }
+.fish-invite .icon:last-child { color: var(--accent); }
+.fish-invite:is(:hover, :focus-visible) { transform: translateY(-4px) rotate(4deg); box-shadow: 0 6px 22px #13416936; }
+@media (max-width: 980px) {
+  .fish-invite { right: 40%; top: 46%; font-size: 14px; padding: 8px 10px 8px 13px; }
+}
+@media (min-width: 621px) and (max-width: 720px) {
+  .fish-invite { right: 37%; top: 61%; }
+}
+@media (max-width: 620px) {
+  .fish-invite { left: max(48%, 161px); right: auto; top: 45%; font-size: 13px; padding-block: 7px; }
+  .fish-invite::after { right: 34%; }
+  .fish-invite .icon:first-child { font-size: 20px; margin-right: 6px; }
+}
 
 /* Article index */
 .two-columns { display: grid; grid-template-columns: minmax(0, 1fr) 288px; align-items: start; gap: 30px; margin-block: 42px 72px; }

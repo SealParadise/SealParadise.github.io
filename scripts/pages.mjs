@@ -1,6 +1,7 @@
 import { site, esc, taxonomy } from './content.mjs'
 import { icon, external, socials } from './layout.mjs'
 import { posted, chips, titleBlock, readableTitle } from './listings.mjs'
+import { fishingSource } from './fishing.mjs'
 
 function attachment(post) {
   const href = encodeURIComponent(post.pdf)
@@ -62,7 +63,9 @@ export function article(post, index, data) {
         </header>
         ${hasContents ? `<details class="compact-toc"><summary>文章目录</summary>${contents(post)}</details>` : ''}
         <div id="articleContent" class="prose">${post.html}</div>
-        ${post.pdf ? attachment(post) : ''}
+        ${post.url === fishingSource ? `<a class="try-fishing" href="/fishing/">
+          ${icon('fish')}和海豹去虎溪钓鱼${icon('arrow')}
+        </a>` : ''}${post.pdf ? attachment(post) : ''}
         <div id="reprint-statement" class="attribution">
           <p>作者 <a href="/about/">${esc(site.author)}</a> · 除特别声明外，本文采用 <a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans" ${external}>CC BY 4.0</a> 许可协议，转载请注明来源。</p>
           <button class="copy-link" data-link>${icon('link')}<span>复制链接</span></button>

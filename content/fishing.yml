@@ -1,0 +1,64 @@
+# 每张鱼笺对应 assets/art/fishing/ 中的同名插画。第一尾引路，最后一尾压轴。
+- id: koi
+  name: 稻花鲤
+  alt: 白鲤披着朱红的斑纹，嘴边垂着两根短须。
+  note: |-
+    策划书翻到第 27 页，
+    一尾红鲤游了出来。
+  post: /2024/07/12/shu-zi-dong-hua-yu-you-xi-she-ji-you-xi-ce-hua-shu/
+- id: bamboo
+  name: 竹影青
+  alt: 青绿色的鱼身映着几道深色竹影，尾鳍泛黄。
+  note: |-
+    每逢岔路，它留一片竹叶，
+    免得把同一个春天走两遍。
+  post: /2023/10/30/shu-ju-jie-gou-yu-suan-fa-shi-yan-wu/
+- id: sun
+  name: 日晷鲫
+  alt: 一条圆鼓鼓的金色小鱼，背鳍像展开的橙色折扇。
+  note: |-
+    阳光从鱼头走到鱼尾，
+    刚好一个下午。
+  post: /2024/02/25/web-kai-fa-ji-zhu-shi-yan-yi/
+- id: blossom
+  name: 桃花尾
+  alt: 粉色的小鱼拖着长尾，尾鳍层层叠叠，像盛开的桃花。
+  note: |-
+    春天游得太快了。
+    还好，按下快门时它回了头。
+  post: /2024/02/25/web-kai-fa-ji-zhu-shi-yan-san/
+- id: ink
+  name: 墨点鳟
+  alt: 银蓝色的鳟鱼，背上洒满深蓝色的小墨点。
+  note: |-
+    奚书馆丢了一枚书签。
+    下游有条小鱼，正读到那一页。
+  post: /2023/10/30/ruan-jian-zong-he-shi-jian-she-ji-bao-gao/
+- id: perch
+  name: 蓝信鲈
+  alt: 蓝绿相间的条纹鲈鱼，橘红色的胸鳍向后张开。
+  note: |-
+    顺流寄出一串水泡，
+    在桥下等一声「收到」。
+  post: /2023/10/30/ji-suan-ji-wang-luo-shi-yan-er/
+- id: moon
+  name: 月白纱
+  alt: 珍珠白的小鱼，薄纱般的长鳍泛出淡紫色的光。
+  note: |-
+    天上的卫星绕着月亮，
+    水里的小鱼也有自己的轨道。
+  post: /2023/10/30/shu-xue-shi-yan-di-liu-zhou-zuo-ye/
+- id: stars
+  name: 星河斗鱼
+  alt: 靛蓝色的斗鱼，宽大的紫色尾鳍上闪着点点金星。
+  note: |-
+    金星离我们有多远？
+    它量了量两片鳞之间的夜空。
+  post: /2023/10/30/shu-xue-shi-yan-di-san-zhou-zuo-ye/
+- id: dragon
+  name: 虎溪龙鲤
+  alt: 一条金鳞红尾的龙鲤，两条长须向外卷曲。
+  note: |-
+    它知道回家的捷径，
+    却绕了远路来送最后一封信。
+  post: /2024/02/25/ren-gong-zhi-neng-dao-lun-shi-yan-yi/

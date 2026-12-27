@@ -32,7 +32,7 @@ createServer((req, res) => {
   try {
     const url = new URL(req.url, 'http://localhost')
     const path = decodeURIComponent(url.pathname)
-    if (!/^\/(?:(?:assets|medias|archives|categories|tags|about|friends|page|\d{4})(?:\/|$)|(?:404\.html|index\.html|atom\.xml|robots\.txt|sitemap\.xml|search\.xml|favicon\.png)?$)/.test(path)
+    if (!/^\/(?:(?:assets|medias|archives|categories|tags|about|friends|fishing|page|\d{4})(?:\/|$)|(?:404\.html|index\.html|atom\.xml|robots\.txt|sitemap\.xml|search\.xml|favicon\.png)?$)/.test(path)
         || path.includes('\\') || path.includes('\0') || path.split('/').some(part => part.startsWith('.'))) return missing(res)
     if (!path.endsWith('/') && statSync('.' + path, {throwIfNoEntry: false})?.isDirectory()) {
       res.writeHead(301, { Location: url.pathname + '/' + url.search })

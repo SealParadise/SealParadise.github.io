@@ -1,0 +1,251 @@
+/* The painted lake has a separate square composition on small displays. */
+.fishery {
+  --song: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
+  width: min(var(--width), 92%, max(620px, 200svh - 432px));
+  margin-block: clamp(20px, 3.4vh, 36px) 38px;
+}
+.pond {
+  overflow: hidden;
+  background: var(--surface);
+  border-radius: 24px;
+  box-shadow: 0 10px 40px #1539530e, 0 0 0 1px var(--line);
+}
+.lake {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  aspect-ratio: 2;
+  background: var(--sky) url("/assets/art/fishing/day.webp") center / cover no-repeat;
+  color: var(--sky-text);
+  user-select: none;
+}
+[data-theme="dark"] .lake { background-image: url("/assets/art/fishing/night.webp"); }
+.lake-title { position: absolute; top: 7.5%; left: 5.1%; }
+.lake-title h1 {
+  display: flex;
+  align-items: center;
+  gap: .16em;
+  color: inherit;
+  font: 900 clamp(30px, 4.35cqw, 50px)/1.25 var(--song);
+  letter-spacing: .08em;
+  text-shadow: 0 2px 12px var(--sky);
+}
+.lake-title h1 span {
+  display: grid;
+  place-items: center;
+  color: #fff9ee;
+  background: #c74f39;
+  font-size: .41em;
+  width: 1.34em;
+  height: 1.34em;
+  outline-offset: -3px;
+  outline: 1px solid #ffedcfa8;
+  border-radius: 5px 4px 6px 4px;
+  rotate: 6deg;
+}
+.lake-title p { margin: .4em 0 0 .12em; font-size: clamp(14px, 1.6cqw, 18px); letter-spacing: .09em; font-weight: 500; }
+#water { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: manipulation; }
+.pond:has(.pond-controls:not([hidden])) #water { cursor: pointer; }
+.pond:is([data-state="cast"], [data-state="wait"], [data-state="reel"]) #water { cursor: wait; }
+.album-button, .cast, .auto-reel, .pond-controls, .letter-actions, .fish-story { display: flex; align-items: center; }
+.album-button {
+  position: absolute;
+  top: 6.5%;
+  right: 3.6%;
+  gap: 9px;
+  font-size: 15px;
+  padding: 10px 16px;
+  font-weight: 600;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  border: 1px solid #ffffff50;
+  border-radius: 24px;
+  box-shadow: 0 3px 14px #0c365628;
+}
+.album-button .icon { font-size: 20px; color: var(--accent); }
+.album-button span, .specimen small { font: 800 14px/1.4 Nunito, sans-serif; color: var(--accent); }
+.album-button:hover { transform: translateY(-2px); background: var(--surface); }
+.pond-controls { gap: clamp(16px, 3vw, 40px); padding: 20px 3.8%; }
+.pond-status { display: grid; margin-right: auto; gap: 2px; }
+.pond-status strong { color: var(--ink); font-size: 18px; font-weight: 630; }
+.pond-status span, .pond-origin, .journal-info, .save-info { font-size: 14px; color: var(--secondary); }
+.auto-reel { gap: 9px; cursor: pointer; font-size: 14px; user-select: none; min-height: 44px; }
+.auto-reel input {
+  appearance: none;
+  margin: 0;
+  width: 36px;
+  height: 21px;
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--muted) 79%, var(--surface));
+  cursor: pointer;
+  transition: background .18s;
+}
+.auto-reel input::before { content: ""; display: block; border-radius: 50%; width: 15px; height: 15px; margin: 3px; background: white; transition: transform .18s; }
+.auto-reel input:checked { background: var(--accent); }
+.auto-reel input:checked::before { transform: translateX(15px); background: var(--surface); }
+.cast {
+  position: relative;
+  overflow: hidden;
+  border-radius: 26px;
+  min-width: 172px;
+  height: 50px;
+  gap: 10px;
+  padding: 0 22px;
+  justify-content: center;
+  background: var(--accent);
+  color: var(--surface);
+  font-size: 17px;
+  font-weight: 650;
+  touch-action: manipulation;
+}
+.cast .icon { font-size: 23px; }
+.cast kbd { background: transparent; border-color: currentColor; font: 500 12px/1.4 sans-serif; }
+.cast:hover { color: var(--surface); transform: translateY(-2px); box-shadow: 0 4px 15px #106e9c33; }
+.cast:active { transform: translateY(1px); }
+.cast[aria-disabled="true"] { cursor: wait; color: var(--accent); background: var(--tint); transform: none; box-shadow: none; }
+[data-state="bite"] .cast { color: white; background: #bd4423; }
+[data-state="bite"] .cast::after { content: ""; position: absolute; inset: auto 0 0; background: #ffbe6a; height: 5px; transform: scaleX(var(--time)); transform-origin: left; }
+.pond-origin { text-align: center; margin-top: 22px; }
+.pond-origin a { color: var(--accent); }
+.pond-origin a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.pond-origin .icon { margin-left: 5px; vertical-align: -.15em; }
+
+/* The journal is an ordinary reading list until the fishing controls load. */
+.fishery dialog { width: min(94vw, 570px); max-width: none; max-height: 92dvh; overscroll-behavior: contain; }
+.album-inner, .letter-inner { position: relative; }
+.album-inner { padding: 27px 30px 30px; }
+[data-plate] { margin-top: 18px; width: 100%; }
+.dismiss { position: absolute; right: 13px; top: 13px; z-index: 1; background: var(--quiet); }
+#journal-title { display: flex; align-items: center; gap: 14px; font-size: 22px; }
+#journal-title span { color: var(--accent); font: 800 18px/1 Nunito, sans-serif; }
+.journal-info { margin: 7px 0 18px; }
+.specimens { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; list-style: none; padding: 0; margin: 0; }
+.specimen { position: relative; display: grid; justify-items: center; width: 100%; border-radius: 13px; padding: 12px 8px 10px; background: var(--quiet); }
+.specimen img { width: 88%; height: auto; aspect-ratio: 1.54; object-fit: contain; }
+.specimen span { font-size: 15px; font-weight: 570; }
+.specimen small { position: absolute; left: 10px; top: 6px; opacity: .86; font-size: 12px; }
+#album li > :not(button) { display: none; }
+#album .specimen:disabled { cursor: default; color: var(--muted); }
+#album .specimen:disabled img { filter: brightness(0); opacity: .13; }
+[data-theme="dark"] #album .specimen:disabled img { filter: brightness(0) invert(1); }
+#album .specimen:enabled { background: var(--tint); }
+#album .specimen:enabled:hover { box-shadow: var(--hover-shadow); transform: translateY(-3px); }
+.fishery > #journal { margin: 40px 0; }
+.fishery > #journal li { background: var(--surface); padding: 15px; border-radius: 18px; }
+.fishery > #journal p { margin: 1em 0; }
+.fishery > #journal .specimen { cursor: default; color: inherit; }
+.fishery > #journal img { width: 58%; }
+
+/* A warm paper keeps the illustration true to its colours even after sunset. */
+#letter { width: min(94vw, 442px); }
+.letter-inner { padding: 14px; }
+#letter .dismiss { background: #fffaf2; color: #294456; top: 22px; right: 22px; }
+#letter .dismiss:hover { background: #efe5d6; }
+.paper {
+  position: relative;
+  padding: 22px 8% 24px;
+  color: #394f5d;
+  background: radial-gradient(ellipse at 45% 35%, #fffefa 10%, #fcf6e8);
+  border: 1px solid #e8dfca;
+  border-radius: 12px;
+  text-align: center;
+}
+.letter-index { display: block; text-align: left; letter-spacing: .08em; color: #6e604b; font-size: 13px; font-weight: 600; }
+.portrait { width: 74%; margin: 7px auto 12px; aspect-ratio: 1.5; object-fit: contain; }
+#fish-name { font: 900 30px/1.4 var(--song); letter-spacing: .08em; color: #15394e; }
+.note { margin-top: 9px; line-height: 1.85; white-space: pre-line; text-wrap: balance; }
+.postmark {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  top: 51px;
+  right: 6%;
+  width: 74px;
+  aspect-ratio: 1;
+  padding: 7px 2px 6px;
+  border: 3px double currentColor;
+  color: #b6492d;
+  background: #fffdf65c;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 700;
+  transform: rotate(13deg);
+}
+.postmark time { font: 800 10px/1.6 Nunito, sans-serif; letter-spacing: .01em; border-block: 1px solid; }
+.postmark .icon { font-size: 16px; }
+.fish-story { gap: 12px; padding: 13px 14px; font-size: 15px; color: var(--accent); font-weight: 560; border-radius: 10px; }
+.fish-story:hover { background: var(--tint); }
+.fish-story .icon { font-size: 19px; }
+.fish-story .icon:last-child { margin-left: auto; }
+.enclosure { margin-block: 6px; }
+.letter-actions { gap: 12px; }
+.letter-actions button { flex: 1; min-height: 46px; }
+.save-info:not(:empty) { text-align: center; margin-top: 10px; }
+@media (prefers-reduced-motion: no-preference) {
+  .fishery dialog[open] { animation: unfold .24s ease-out; }
+  @keyframes unfold { from { opacity: 0; transform: translateY(12px); } }
+}
+
+@media (max-width: 930px) {
+  .pond-controls { padding: 16px 3%; gap: 4%; }
+  .pond-status strong { font-size: 16px; }
+  .cast { min-width: 132px; padding-inline: 20px; }
+  .cast kbd { display: none; }
+  .album-button { font-size: 14px; padding: 8px 13px; }
+}
+@media (max-width: 680px) and (min-height: 526px), (max-width: 539px) {
+  .fishery { margin-block: 18px 30px; width: min(92%, max(380px, 100svh - 250px)); }
+  .pond { border-radius: var(--radius); }
+  .lake { aspect-ratio: 1; background-image: url("/assets/art/fishing/day-small.webp"); }
+  [data-theme="dark"] .lake { background-image: url("/assets/art/fishing/night-small.webp"); }
+  .lake-title { top: 6%; }
+  .lake-title h1 { font-size: clamp(26px, 7.2vw, 38px); letter-spacing: .04em; }
+  .lake-title p { font-size: clamp(13px, 3.4vw, 16px); letter-spacing: .03em; }
+  .album-button { top: 5.5%; gap: 6px; padding: 8px 11px; font-size: 13px; }
+  .album-button span { font-size: 13px; }
+  .album-button .icon { font-size: 17px; }
+  .pond-controls { padding: 15px 5% 17px; flex-wrap: wrap; justify-content: space-between; gap: 13px; }
+  .pond-status { width: 100%; }
+  .pond-status span { font-size: 13px; }
+  .cast { height: 46px; min-width: 42%; font-size: 16px; }
+  .pond-origin { margin-top: 17px; font-size: 13px; }
+  .fishery > #journal .specimens { grid-template-columns: 1fr; }
+  .album-inner { padding: 22px 15px 15px; }
+  .specimens { gap: 8px; }
+  .specimen { padding: 17px 4px 7px; }
+  .specimen img { width: 100%; }
+  .specimen span { font-size: 13px; }
+  .specimen small { left: 7px; top: 3px; font-size: 11px; }
+  .journal-info { font-size: 13px; margin-block: 12px; }
+}
+/* Keep the float and the reel button visible together on a horizontal phone. */
+@media (min-width: 540px) and (max-height: 525px) {
+  .fishery { width: min(94%, (100svh - var(--bar) - 24px) * 2 + 192px); margin-block: 12px 20px; }
+  .pond:has(.pond-controls:not([hidden])) { display: grid; grid-template-columns: minmax(0, 1fr) 192px; align-items: center; border-radius: 16px; }
+  .lake-title h1 { font-size: clamp(20px, 4.3cqw, 30px); }
+  .lake-title p { display: none; }
+  .album-button { padding: 6px 10px; font-size: 13px; gap: 6px; }
+  .album-button .icon { font-size: 16px; }
+  .pond-controls { flex-direction: column; justify-content: center; gap: 7px; padding: 8px 12px; }
+  .pond-status { text-align: center; text-wrap: balance; min-height: 68px; margin-right: 0; align-content: start; }
+  .pond-status strong { font-size: 16px; }
+  .pond-status span { font-size: 13px; line-height: 1.45; }
+  .auto-reel { min-height: 32px; }
+  .cast { height: 42px; width: 100%; min-width: 0; }
+  .cast kbd { display: none; }
+  .pond-origin { margin-top: 12px; }
+}
+@media (max-width: 420px), (max-height: 680px) {
+  .letter-inner { padding: 10px; }
+  .letter-actions button { padding-inline: 6px; font-size: 14px; }
+  .paper { padding: 18px 5%; }
+  #fish-name { font-size: 25px; }
+  .postmark { top: 52px; right: 2%; scale: .85; }
+  .note, .fish-story { font-size: 14px; }
+  .portrait { max-height: 25svh; }
+}
+@media (max-width: 360px) {
+  .album-button .icon { display: none; }
+  .cast { min-width: 44%; padding-inline: 12px; }
+  .pond-status span { font-size: 12px; }
+}

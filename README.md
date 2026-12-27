@@ -15,6 +15,14 @@ npm run dev
 
 如果只想查看已经生成的网页，可运行 `npm run preview`。站内链接以 `/` 开头，预览时请通过本地服务访问。
 
+## 虎溪小钓
+
+点首页海豹的「去钓鱼吗？」或打开[本地钓场](http://127.0.0.1:4173/fishing/)。点一下水面选位置，看到浮漂下沉、出现感叹号时再点一下。也可以用空格键、抛竿按钮，或开启自动收竿。右上角切换博客主题就能夜钓。
+
+每条鱼都会带来一篇旧文。第一次遇见它的日期会印在鱼笺上，记录只保存在当前浏览器的 `seal.fishing.` 前缀下。前九次成功收竿不会重复，集齐后可以在鱼笺册里保存整张《虎溪九鱼图》。不启用 JavaScript 时，页面直接展示鱼笺和文章链接。
+
+在 [content/fishing.yml](content/fishing.yml) 中编辑鱼名、两行短笺和文章路径。`id` 对应[鱼的插画](assets/art/fishing/)和读者的收藏记录。第一条鱼指向《虎溪谷物语》策划书，最后一条在集齐其余八条后出现。修改后运行构建和检查，打开钓场试一次抛竿、查看鱼笺并下载图片。
+
 ## 写文章
 
 1. 运行 `npm run new -- spring-walk "春日散步"`，在 `content/drafts/` 创建带当天日期的 Markdown 草稿。这里的文件不会被构建或纳入 Git。
@@ -47,6 +55,7 @@ summary: 路过山坡，发现第一朵开花的玉兰。
 | --- | --- |
 | [content/site.yml](content/site.yml) | 站名、首页诗句、作者资料、项目、技能、联系方式和友链 |
 | [content/posts](content/posts/) | 文章源文件。7 篇旧长文保留 `format: html`，以便完整保存原有代码、表格和标题锚点 |
+| [scripts/fishing.mjs](scripts/fishing.mjs)、[assets/fishing.js](assets/fishing.js) 和 [assets/fishing.css](assets/fishing.css) | 虎溪小钓的页面、交互和样式。湖面动画和图片导出分别见 [fishing-scene.js](assets/fishing-scene.js) 和 [fishing-card.js](assets/fishing-card.js) |
 | [assets/art](assets/art/) | 站点插画、日夜背景和文章封面。[插画清单与生成提示词](content/illustrations.md) |
 | [assets/style.css](assets/style.css) 和 [assets/article.css](assets/article.css) | 整站排版、配色与文章阅读样式 |
 | [scripts](scripts/) | 内容解析、模板、构建、预览与检查脚本 |
