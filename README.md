@@ -17,7 +17,7 @@ npm run dev
 
 ## 节日漂流瓶
 
-节日里，首页海面会漂来装着纪念邮票的玻璃瓶。白天和夜里都能捡，遇到双节就有两只。平日也能从海豹邮局的「节日票」打开邮册。票下标着下一次靠岸的日期，随时点邮票都能玩。分享地址栏里的链接就能邀请朋友打开同一册或同一个彩蛋。
+节日和节气当天，首页海面会漂来装着纪念邮票的玻璃瓶。白天和夜里都能捡，遇上同一天的节日就一起来。比如 2027 年 8 月 8 日会有七夕、猫咪日和立秋三只瓶子。平日也能从海豹邮局的「节日票」打开邮册。票下标着下一次靠岸的日期，随时点邮票都能玩。分享地址栏里的链接就能邀请朋友打开同一册或同一个彩蛋。
 
 | 邮册 | 收录的节日 | 拆一只瓶子 |
 | --- | --- | --- |
@@ -25,8 +25,23 @@ npm run dev
 | [岁时风物](https://sealparadise.github.io/?festival=seasons) | 腊八节、小年、立春、龙抬头、上巳节、清明节、夏至、中元节、重阳节、冬至 | [擦开小年的窗花](https://sealparadise.github.io/?festival=xiaonian) |
 | [写给你](https://sealparadise.github.io/?festival=letters) | 情人节、妇女节、愚人节、劳动节、青年节、母亲节、父亲节、友谊日、教师节、感恩节 | [找出假扮雪球的海豹](https://sealparadise.github.io/?festival=april) |
 | [海风奇遇](https://sealparadise.github.io/?festival=wonders) | 海豹日、地球日、读书日、博物馆日、海洋日、猫咪日、邮政日、程序员节、万圣夜、平安夜 | [给浮冰上的海豹点名](https://sealparadise.github.io/?festival=seal) |
+| [二十四节气](https://sealparadise.github.io/?festival=terms) | 从立春到大寒，每一季一行，左右箭头按节气顺序翻页 | [称一称春分的昼夜](https://sealparadise.github.io/?festival=chunfen) |
 
-每完成一项就能收藏一枚邮票。点「贴邮票寄信」会带上邮票、风景和两行可改写的祝福。集齐一册的十枚可保存整版 PNG，集齐四十枚还可以保存四册合辑。旧版十枚归入「四季初遇」，原有收藏和信件继续有效。进度保存在当前浏览器的 `localStorage`，键名为 `seal.festival.<id>`。禁用存储时，本页仍能玩、集邮和进入邮局。收信人无需集邮就能拆信。
+每完成一项就能收藏一枚邮票。点「贴邮票寄信」会带上邮票、风景和两行可改写的祝福。进度保存在当前浏览器的 `localStorage`，键名为 `seal.festival.<id>`。禁用存储时，本页仍能玩、集邮和进入邮局。收信人无需集邮就能拆信。
+
+### 节气册与收藏奖励
+
+在[节气册](https://sealparadise.github.io/?festival=terms)点「翻看邮票背面」，每收一枚就能多读到一个字。「岁时风物」中的立春、清明、夏至、冬至与节气册共用原来的邮票和记录。全站共有 60 枚不同的邮票。
+
+| 季节 | 一 | 二 | 三 | 四 | 五 | 六 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 春 | [立春](https://sealparadise.github.io/?festival=lichun) | [雨水](https://sealparadise.github.io/?festival=yushui) | [惊蛰](https://sealparadise.github.io/?festival=jingzhe) | [春分](https://sealparadise.github.io/?festival=chunfen) | [清明](https://sealparadise.github.io/?festival=qingming) | [谷雨](https://sealparadise.github.io/?festival=guyu) |
+| 夏 | [立夏](https://sealparadise.github.io/?festival=lixia) | [小满](https://sealparadise.github.io/?festival=xiaoman) | [芒种](https://sealparadise.github.io/?festival=mangzhong) | [夏至](https://sealparadise.github.io/?festival=summer) | [小暑](https://sealparadise.github.io/?festival=xiaoshu) | [大暑](https://sealparadise.github.io/?festival=dashu) |
+| 秋 | [立秋](https://sealparadise.github.io/?festival=liqiu) | [处暑](https://sealparadise.github.io/?festival=chushu) | [白露](https://sealparadise.github.io/?festival=bailu) | [秋分](https://sealparadise.github.io/?festival=qiufen) | [寒露](https://sealparadise.github.io/?festival=hanlu) | [霜降](https://sealparadise.github.io/?festival=shuangjiang) |
+| 冬 | [立冬](https://sealparadise.github.io/?festival=lidong) | [小雪](https://sealparadise.github.io/?festival=xiaoxue) | [大雪](https://sealparadise.github.io/?festival=daxue) | [冬至](https://sealparadise.github.io/?festival=winter) | [小寒](https://sealparadise.github.io/?festival=xiaohan) | [大寒](https://sealparadise.github.io/?festival=dahan) |
+
+- 集齐 24 枚节气票，即可在节气册选择年份，保存一张 2480 × 3508 像素的 PNG 年历。每年冬至过后默认选下一年。日期按公历从一月排到十二月，彩色圆点标出节气。
+- 原来四册各集齐十枚可保存当册版张，集齐这四册可保存四十枚合辑。集齐全站 60 枚还可以保存完整合辑。
 
 ### 靠岸日历
 
@@ -53,7 +68,7 @@ npm run dev
 
 在 [content/festivals.yml](content/festivals.yml) 修改标题、提示、祝福和关联风景。请保留已有的 `id`、所属册和顺序。用 `?festival=<id>` 分享单个节日或整册。在本地可从[节日邮册](http://127.0.0.1:4173/?festival)开始预览。
 
-打开漂流瓶时，[互动代码](assets/festival-stage.js)才会加载对应的插画。四册场景分别在[四季初遇](assets/festival-art.js)、[岁时风物](assets/festival-seasons.js)、[写给你](assets/festival-letters.js)和[海风奇遇](assets/festival-wonders.js)中，共用[基础图形](assets/festival-drawing.js)与[道具](assets/festival-props.js)。修改插画后运行 `npm run build` 更新 [assets/art/festivals/](assets/art/festivals/) 下的邮票，再用 `npm test` 检查日历、插画和旧信件兼容性。
+打开漂流瓶时，[互动代码](assets/festival-stage.js)才会加载对应的插画。四册原有场景分别在[四季初遇](assets/festival-art.js)、[岁时风物](assets/festival-seasons.js)、[写给你](assets/festival-letters.js)和[海风奇遇](assets/festival-wonders.js)中，共用[基础图形](assets/festival-drawing.js)与[道具](assets/festival-props.js)。新增的[节气场景](assets/festival-terms.js)与[邮票](assets/festival-term-art.js)共用服饰和挂饰。[年历](assets/festival-year.js)只在保存时加载。修改插画后运行 `npm run build` 更新 [assets/art/festivals/](assets/art/festivals/) 下的邮票，再用 `npm test` 检查日历、插画和旧信件兼容性。
 
 ## 雏菊花环
 

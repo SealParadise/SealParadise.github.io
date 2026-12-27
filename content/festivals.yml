@@ -1,5 +1,5 @@
 # id 也用于日历、插画、收藏记录和旧信件，请保留。scene 是海豹邮局已有的风景。
-# 每一册恰好十枚。首次出版后保留所属册和顺序，读者可以继续下载原先的邮票版张。
+# 原有四册各十枚。保留所属册和顺序，读者可以继续下载原先的邮票版张。
 - id: coast
   name: 四季初遇
   line: 春天种的树，冬天挂满了星星。
@@ -379,3 +379,189 @@
       note: |-
         拆礼物的事，留给明早。
         今晚只管把脚缩进被子里，睡个好觉。
+
+# 这一册还会按节气顺序放入「岁时风物」中的立春、清明、夏至与冬至。
+- id: terms
+  name: 二十四节气
+  line: 春风替你捎信，夏夜借你星光，秋雁陪你远行，冬灯等你回家。
+  stamps:
+    - id: yushui
+      name: 雨水
+      title: 屋檐下的三声滴答
+      hint: 点点檐下的三滴雨，让它们落进小海豹的瓷碗。
+      action: 接一滴雨
+      scene: library
+      note: |-
+        青碗叮，白碗咚，花碗响了一声啵。
+        雨停了，小海豹还举着空碗。
+    - id: jingzhe
+      name: 惊蛰
+      title: 谁把春雷当闹钟
+      hint: 敲三下云朵鼓，叫醒藏在泥土里的小鼓手。
+      action: 敲一下春雷
+      scene: huxi
+      note: |-
+        天上滚过一声雷，田里回了一声呱。
+        今年的第一场合奏，刚好被我们听见。
+    - id: chunfen
+      name: 春分
+      title: 秤一秤白天和夜晚
+      hint: 拖动滑块，或轻点画面，让太阳和月亮一样高。
+      action: 调平昼夜的天平
+      scene: stars
+      note: |-
+        白天分给你去看花，夜晚留给我看星。
+        黄昏那一点点粉，我们一起看。
+    - id: guyu
+      name: 谷雨
+      title: 一杯刚下过雨的茶
+      hint: 摘下三簇嫩黄的茶芽，看一看杯底浮起了谁。
+      action: 摘一簇茶芽
+      scene: huxi
+      note: |-
+        把刚下过雨的小山，泡进一只白瓷杯。
+        第一口有点烫，第二口就尝到春天了。
+    - id: lixia
+      name: 立夏
+      title: 给夏天挂一颗彩蛋
+      hint: 为立夏蛋挑个花样，小海豹已经编好了彩绳。
+      action: 选个花样
+      scene: cape
+      note: |-
+        我把夏天挂在胸前，一路跑到海边。
+        蛋没碰破，兜里倒装满了沙。
+    - id: xiaoman
+      name: 小满
+      title: 麦子还留了一点空
+      hint: 拨动滑块或点画面，给麦粒灌浆。到金线就好，别装满。
+      action: 让麦浆停在金线
+      scene: huxi
+      note: |-
+        麦粒鼓起了小肚子，还差一点点。
+        这一点点，留给明天的太阳。
+    - id: mangzhong
+      name: 芒种
+      title: 在水田里写三个川
+      hint: 点点田里的三排脚印，插好秧，看看谁来帮忙了。
+      action: 插一排秧
+      scene: huxi
+      note: |-
+        我在水田里种下三行绿字。
+        一只小鸭子走过，添了好几个逗号。
+    - id: xiaoshu
+      name: 小暑
+      title: 萤火虫借来的星座
+      hint: 找到荷塘边三盏会飞的小灯，把它们的光送上夜空。
+      action: 借一束萤光
+      scene: stars
+      note: |-
+        今晚的星座长着胡须。
+        等你数完星星，我就把光还给萤火虫。
+    - id: dashu
+      name: 大暑
+      title: 海风岬刨冰铺
+      hint: 选一勺糖浆。别急着吃，先看看冰山顶上的小客人。
+      action: 选一种糖浆
+      scene: cape
+      note: |-
+        小海豹往刨冰上插了两把勺子。
+        你来得正好，再晚一点就只能喝啦。
+    - id: liqiu
+      name: 立秋
+      title: 第一片秋天寄给谁
+      hint: 拨一拨海风，让第一片金叶子落进摊开的信封里。
+      action: 送叶子入信封
+      scene: cape
+      note: |-
+        树上掉下来的第一封信，没有写地址。
+        我替它补上了你的名字。
+    - id: chushu
+      name: 处暑
+      title: 把最后一阵热风送走
+      hint: 按住按钮或轻点三次，吹起小船的帆，送它们出海。
+      action: 鼓起海风
+      scene: cape
+      note: |-
+        帆一鼓，最后一点暑气就跟着船走了。
+        码头上还剩一把蒲扇，正好用来赶蚊子。
+    - id: bailu
+      name: 白露
+      title: 一滴露水有多大
+      hint: 三颗露珠里，有一颗装着红白相间的灯塔。找找看？
+      action: 找到那座小灯塔
+      scene: cape
+      note: |-
+        芦苇尖上挂着一座小小的海风岬。
+        我怕惊动它，连早安都说得很轻。
+    - id: qiufen
+      name: 秋分
+      title: 分梨也要公平
+      hint: 数一数两个篮子里的梨，选出还要添给右边的个数。
+      action: 给右边添梨
+      scene: huxi
+      note: |-
+        数过两遍，咱们的梨一样多。
+        你悄悄换给我的那只，果然最甜。
+    - id: hanlu
+      name: 寒露
+      title: 等一等最后那只雁
+      hint: 拨动长风，送落在芦苇边的小雁回到雁阵里。
+      action: 帮小雁归队
+      scene: stars
+      note: |-
+        飞在最后的那一只，一点也没掉队。
+        它只是多绕了半圈，回来跟我道别。
+    - id: shuangjiang
+      name: 霜降
+      title: 玻璃上的三颗糖
+      hint: 用指尖抹开三片白霜，看看窗外的柿子红了没有。
+      action: 抹开一片霜
+      scene: library
+      note: |-
+        霜把窗子糊成了一张糖纸。
+        揭开一看，树上挂着三颗橘红的糖。
+    - id: lidong
+      name: 立冬
+      title: 一条围巾的两头
+      hint: 选一团毛线。猜猜看，织多长才能围住两个好朋友？
+      action: 挑一团毛线
+      scene: library
+      note: |-
+        围巾织得太长了，我正打算拆掉一截。
+        你来了，长度就刚刚好。
+    - id: xiaoxue
+      name: 小雪
+      title: 给雪花补上六只角
+      hint: 点亮三颗蓝色冰晶，每一颗都会长出一对雪花枝。
+      action: 长出一对冰枝
+      scene: stars
+      note: |-
+        第一朵雪花刚好落在鼻尖上。
+        还没数完六个角，就变成了小水珠。
+    - id: daxue
+      name: 大雪
+      title: 雪地里的分身术
+      hint: 慢慢滚动雪球，帮小海豹堆一个和自己一样圆的朋友。
+      action: 把雪球滚大
+      scene: cape
+      note: |-
+        雪地里站着两只一模一样的海豹。
+        会打喷嚏的那只，刚刚朝你眨了眼。
+    - id: xiaohan
+      name: 小寒
+      title: 踏雪寻梅
+      hint: 从围巾旁出发，按一、二、三的顺序踩过雪地里的脚印。
+      action: 走下一步
+      scene: huxi
+      note: |-
+        沿着一串小脚印，找到了一枝红梅。
+        回来时脚印多了一串，原来你也在。
+    - id: dahan
+      name: 大寒
+      title: 把春天焐在手心
+      hint: 按住按钮或轻点三次，给炉火添点暖。花盆里有个小秘密。
+      action: 暖一暖小花盆
+      scene: library
+      note: |-
+        最冷的日子里，窗边探出两片小绿叶。
+        信写到这里，下一封就该是立春了。

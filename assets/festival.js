@@ -1,4 +1,4 @@
-import { festivalsOn, nextDates, untilMidnight } from './festival-calendar.js'
+import { festivalsOn, nextDates, untilMidnight, solarTerms, solarDates, printYears, calendarYear } from './festival-calendar.js'
 import { stampBooks } from './festival-books.js'
 
 const dialog = document.querySelector('#festivals')
@@ -11,10 +11,14 @@ const prize = find('.festival-prize')
 const note = find('.festival-line')
 const save = find('.save-album')
 const saveAll = find('.save-all')
+const saveYear = find('.save-year')
+const saveSixty = find('.save-sixty')
+const printYear = find('.print-year')
+const turn = find('.turn-stamps')
 const albumButton = find('.open-album')
 const books = stampBooks(album, id => {
   address(id === 'coast' ? '' : id)
-  progress()
+  collection()
 })
 const records = [...album.querySelectorAll('[data-festival]')].map(button => ({
   ...button.dataset, id: button.dataset.festival, name: button.querySelector('.stamp-name').textContent,
@@ -22,6 +26,12 @@ const records = [...album.querySelectorAll('[data-festival]')].map(button => ({
   picture: button.querySelector('img'), button
 }))
 const catalog = new Map(records.map(item => [item.id, item]))
+const originals = records.filter(item => item.book !== 'terms')
+const terms = solarTerms.map(id => catalog.get(id))
+const termPage = books.pages.get('terms')
+const verse = termPage.dataset.line
+const letters = [...verse.replace(/[，。]/g, '')]
+for (const [i, item] of terms.entries()) item.button.querySelector('.stamp-edge').dataset.letter = letters[i]
 const earned = new Set()
 const storagePrefix = 'seal.festival.'
 const attempts = new Map()
@@ -32,8 +42,16 @@ let request = 0
 let addressTimer
 let lastAddress = -Infinity
 
+function chooseYear() {
+  if (printYear.length) return
+  for (const y of printYears) printYear.add(new Option(y + ' 年', y))
+  printYear.value = calendarYear()
+}
+
 function collection() {
   const next = nextDates()
+  const isTerms = books.current === 'terms'
+  const back = isTerms && termPage.classList.contains('reverse')
   for (const { id, name, button } of records) {
     try {
       if (localStorage.getItem(storagePrefix + id) === '1') earned.add(id)
@@ -44,26 +62,46 @@ function collection() {
     label.textContent = date === '今天' ? date : date.slice(5).replace('-', '.')
     button.classList.toggle('today', date === '今天')
     button.title = date ? name + ' · ' + date : name
-    button.setAttribute('aria-label', name + ' ' + label.textContent +
+    const secret = back && earned.has(id) && solarTerms.includes(id)
+      ? '，背面是「' + letters[solarTerms.indexOf(id)] + '」' : ''
+    button.setAttribute('aria-label', name + ' ' + label.textContent + secret +
       (earned.has(id) ? '，已收藏，重新体验' : '，打开漂流瓶'))
   }
   books.count(b => earned.has(b.dataset.festival))
-  albumButton.querySelector('span').textContent = earned.size + ' / ' + records.length
-  progress()
+  const n = terms.filter(t => earned.has(t.id)).length
+  albumButton.querySelector('b').textContent = isTerms ? '节气邮册' : '节日邮册'
+  albumButton.querySelector('span').textContent = isTerms ? n + ' / 24' : earned.size + ' / ' + records.length
+  progress(n, back)
 }
 
-function progress() {
+function progress(n, back) {
   const page = books.pages.get(books.current)
+  const isTerms = page === termPage
   const full = page.querySelectorAll('.collected').length === page.children.length
   const total = earned.size + ' / ' + records.length
-  const complete = earned.size === records.length
-  find('.album-status').textContent = complete
-    ? '四册都收齐啦！海豹邮局为你印了一张合辑。'
-    : `总收藏 ${total} · ${full ? page.dataset.name + '已集齐' : '集齐本册就能保存整版邮票'}`
+  turn.hidden = !isTerms
+  turn.setAttribute('aria-pressed', String(back))
+  turn.querySelector('span').textContent = back ? '翻回邮票正面' : '翻看邮票背面'
+  let status = full ? page.dataset.name + '已集齐' : '集齐本册就能保存整版邮票'
+  if (isTerms) {
+    if (full) chooseYear()
+    status = full ? '节气年历已解锁' : '再集 ' + (24 - n) + ' 枚节气票就能保存年历'
+    if (back && !full) status = '每收一枚，就能读到一个字'
+  } else if (books.current === 'seasons' && n === terms.length) {
+    status = '可到「二十四节气」保存年历'
+  }
+  find('.album-status').textContent = back && full ? verse : '总收藏 ' + total + ' · ' + status
   find('.album-downloads').hidden = !full
-  save.hidden = !full
-  saveAll.hidden = !complete
+  save.hidden = isTerms || !full
+  saveAll.hidden = isTerms || !originals.every(item => earned.has(item.id))
+  printYear.hidden = saveYear.hidden = !isTerms || !full
+  saveSixty.hidden = earned.size !== records.length
 }
+
+turn.addEventListener('click', () => {
+  termPage.classList.toggle('reverse')
+  collection()
+})
 
 // WebKit limits history writes. When a key is held down, always keep the
 // latest destination without interrupting the story or the focus change.
@@ -118,9 +156,9 @@ function win(item) {
   if (focus || document.activeElement === document.body) find('.use-stamp').focus({ preventScroll: true })
 }
 
-async function openStory(item) {
-  current = records.indexOf(item)
-  books.select(item.book)
+async function openStory(item, volume = solarTerms.includes(item.id) ? 'terms' : item.book) {
+  current = item
+  books.select(volume)
   albumButton.querySelector('img')?.remove()
   find('#festival-title').textContent = item.title
   find('.festival-date').textContent = item.name
@@ -152,10 +190,13 @@ async function openStory(item) {
 }
 
 albumButton.addEventListener('click', () => openAlbum(books.current))
-for (const item of records) item.button.addEventListener('click', () => openStory(item))
-find('.play-again').addEventListener('click', () => openStory(records[current]))
+for (const item of records) item.button.addEventListener('click', () => openStory(item, books.current))
+find('.play-again').addEventListener('click', () => openStory(current, books.current))
 for (const button of dialog.querySelectorAll('[data-step]')) button.addEventListener('click', () => {
-  openStory(records[(current + Number(button.dataset.step) + records.length) % records.length])
+  const seasonal = books.current === 'terms'
+  const route = seasonal ? terms : originals
+  const next = route[(route.indexOf(current) + Number(button.dataset.step) + route.length) % route.length]
+  openStory(next, seasonal ? 'terms' : next.book)
 })
 dialog.addEventListener('close', () => {
   // A queued close event can arrive after the reader opens another bottle.
@@ -170,30 +211,39 @@ dialog.addEventListener('close', () => {
 async function download({ currentTarget: button }) {
   button.disabled = true
   const id = books.current
-  const all = button === saveAll
+  const all = button === saveAll || button === saveSixty
+  const sixty = button === saveSixty
+  const year = Number(printYear.value)
   const book = all ? {
-    volume: 'all', name: '四季珍藏', line: '谢谢你，陪我看过四十次海。',
-    volumes: [...books.pages.values()].map(page => page.dataset)
+    volume: 'all', name: sixty ? '六十枚珍藏' : '四季珍藏',
+    line: sixty ? verse : '谢谢你，陪我看过四十次海。',
+    volumes: [...books.pages.values()].filter(page => page !== termPage).map(page => page.dataset)
   } : books.pages.get(id).dataset
   const report = text => {
     if (books.current === id) find('.album-status').textContent = text
   }
   try {
-    const { saveAlbum } = await import('./festival-album.js')
-    await saveAlbum(all ? records : records.filter(item => item.book === id), book)
-    report('《' + book.name + '》已生成，请查看下载。')
+    if (button === saveYear) {
+      const { saveCalendar } = await import('./festival-year.js')
+      await saveCalendar(terms, verse, year, solarDates(year))
+      report(year + ' 年节气年历已生成，请查看下载。')
+    } else {
+      const { saveAlbum } = await import('./festival-album.js')
+      const items = all ? (sixty ? records : originals) : records.filter(item => item.book === id)
+      await saveAlbum(items, book)
+      report('《' + book.name + '》已生成，请查看下载。')
+    }
   } catch {
     report('暂时没能存下邮册，请再试一次。')
   } finally { button.disabled = false }
 }
-save.addEventListener('click', download)
-saveAll.addEventListener('click', download)
+for (const button of [save, saveAll, saveYear, saveSixty]) button.addEventListener('click', download)
 
 function bottle(item, index) {
   const button = document.createElement('button')
   const ribbon = { tree: '#27844f', dragon: '#07887e', qixi: '#da437e', moon: '#7950b5' }
-  const colour = { seasons: '#0a8676', letters: '#b63765', wonders: '#7452c0' }
-  const bow = index ? '#ef7c25' : ribbon[item.id] || colour[item.book] || '#e94b40'
+  const colour = { seasons: '#0a8676', letters: '#b63765', wonders: '#7452c0', terms: '#217b5a' }
+  const bow = index === 1 ? '#ef7c25' : ribbon[item.id] || colour[item.book] || '#e94b40'
   button.className = 'shore-bottle'
   button.type = 'button'
   button.dataset.label = item.name + '漂流瓶'
@@ -265,6 +315,7 @@ function refreshTide() {
   const today = festivalsOn()
   if (tide.dataset.day !== today.join(',')) {
     tide.dataset.day = today.join(',')
+    tide.classList.toggle('triple', today.length === 3)
     tide.replaceChildren()
     tide.hidden = !today.length
     if (today.length) tide.append(trim(today), ...today.map((id, i) => bottle(catalog.get(id), i)))

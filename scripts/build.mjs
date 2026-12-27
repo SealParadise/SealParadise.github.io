@@ -9,6 +9,7 @@ import { postcards } from './postcards.mjs'
 import { books, stampPath } from './festivals.mjs'
 import { festivalStamp } from '../assets/festival-art.js'
 import { newStamp } from '../assets/festival-props.js'
+import { termStamp } from '../assets/festival-term-art.js'
 
 const posts = readPosts()
 const years = groupBy(posts, 'year')
@@ -118,7 +119,7 @@ output.set('/sitemap.xml', map)
 output.set('/robots.txt', `User-agent: *\nAllow: /\nDisallow: /content/\nDisallow: /scripts/\nSitemap: ${absolute('/sitemap.xml')}\n`)
 output.set('/.nojekyll', '')
 for (const book of books) {
-  const draw = book.id === 'coast' ? festivalStamp : newStamp
+  const draw = book.id === 'terms' ? termStamp : book.id === 'coast' ? festivalStamp : newStamp
   for (const { id } of book.stamps) output.set(stampPath(id), draw(id))
 }
 

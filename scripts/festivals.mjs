@@ -1,6 +1,7 @@
 import { parse } from 'yaml'
 import { esc, read } from './content.mjs'
 import { icon } from './layout.mjs'
+import { solarTerms } from '../assets/festival-calendar.js'
 
 export const books = parse(read('content/festivals.yml'))
 export const festivals = books.flatMap(book => book.stamps)
@@ -10,7 +11,7 @@ export function stampBooks(render, grid) {
   return `<div class="book-picker" role="group" aria-label="选择邮册">
           ${books.map(({ id, name }, i) => `<button type="button" data-book="${id}" aria-pressed="${i === 0}" aria-controls="volume-${id}">${esc(name)}<span></span></button>`).join('\n          ')}
         </div>
-        ${books.map(({ id, name, line, stamps }, i) => `<div id="volume-${id}" data-volume="${id}" data-name="${esc(name)}" data-line="${esc(line)}" class="${grid}"${i ? ' hidden' : ''}>
+        ${books.map(({ id, name, line, stamps }, i) => `<div id="volume-${id}" data-volume="${id}" data-name="${esc(name)}" data-line="${esc(line)}"${id === 'terms' ? ' data-order="' + solarTerms.join(' ') + '"' : ''} class="${grid}"${i ? ' hidden' : ''}>
         ${stamps.map(render).join('\n        ')}
         </div>`).join('\n        ')}`
 }
@@ -41,18 +42,22 @@ export function festivalDialog() {
         </div>
         <nav class="festival-nav" aria-label="切换节日">
           <button type="button" data-step="-1" aria-label="上一个节日">${icon('left')}</button>
-          <button type="button" class="open-album">${icon('stamp')}节日邮册 <span></span></button>
+          <button type="button" class="open-album">${icon('stamp')}<b>节日邮册</b> <span></span></button>
           <button type="button" data-step="1" aria-label="下一个节日">${icon('right')}</button>
         </nav>
       </section>
       <section class="festival-album" hidden>
         <h2 id="album-title" tabindex="-1">海风岬的节日邮册</h2>
-        <p>票下是下次靠岸的日期，点邮票就能提前玩。</p>
+        <p class="album-intro">票下是下次靠岸的日期，点邮票就能提前玩。</p>
         ${stampBooks(souvenir, 'album-grid')}
+        <button class="turn-stamps" type="button" aria-pressed="false" aria-controls="volume-terms" hidden>${icon('refresh')}<span>翻看邮票背面</span></button>
         <p class="album-status" role="status"></p>
         <div class="album-downloads" hidden>
+          <select class="print-year" aria-label="节气年历年份" hidden></select>
           <button type="button" class="save-album" hidden>${icon('download')}保存本册</button>
           <button type="button" class="save-all" hidden>${icon('download')}保存四册合辑</button>
+          <button type="button" class="save-year" hidden>${icon('download')}保存节气年历</button>
+          <button type="button" class="save-sixty" hidden>${icon('download')}60 枚合辑</button>
         </div>
       </section>
     </div>

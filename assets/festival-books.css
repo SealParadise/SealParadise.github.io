@@ -33,3 +33,43 @@
   .book-picker { gap: 2px; margin: 12px -5px 0; }
   .book-picker button { font-size: 12px; }
 }
+
+/* Each season reads across one row, in the same order at the post office. */
+.book-picker [data-book=terms] {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 36px;
+  background: #53a48c15;
+  letter-spacing: .09em;
+}
+.book-picker [data-book=terms] span { margin: 0; letter-spacing: 0; }
+.book-picker [data-book=terms]::before, .book-picker [data-book=terms]::after {
+  content: "";
+  width: 24px;
+  height: 8px;
+  background: radial-gradient(ellipse at center, transparent 46%, currentColor 49% 64%, transparent 67%) 0 0 / 12px 8px;
+  opacity: .6;
+}
+.book-picker [data-book=terms]:hover { background: #55b19d30; }
+.book-picker [data-book=terms][aria-pressed=true] { background: #16665d; }
+#festivals #volume-terms, #season-stamps #volume-terms {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 9px 7px;
+  margin-block: 14px;
+}
+#season-stamps #volume-terms button, #festivals #volume-terms button { grid-column: auto; }
+#volume-terms button {
+  --season-ink: #317858;
+  --season-paper: #e2f4d9;
+}
+#volume-terms button:nth-child(n+7)  { --season-ink: #196788; --season-paper: #daf4fa; }
+#volume-terms button:nth-child(n+13) { --season-ink: #a04524; --season-paper: #ffebcb; }
+#volume-terms button:nth-child(n+19) { --season-ink: #57569c; --season-paper: #ebebff; }
+@media (max-width: 490px) {
+  #festivals #volume-terms, #season-stamps #volume-terms { gap: 9px 5px; margin: 12px -6px; }
+  #season-stamps #volume-terms button, #volume-terms button { font-size: 12px; }
+  #season-stamps #volume-terms button { padding-inline: 2px; }
+}

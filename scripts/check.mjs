@@ -7,7 +7,7 @@ import { fish } from './fishing.mjs'
 import { books, festivals, stampPath } from './festivals.mjs'
 import { scenes } from './postcards.mjs'
 import { prepare } from '../assets/festival-stage.js'
-import { festivalsOn, nextDates, untilMidnight } from '../assets/festival-calendar.js'
+import { festivalsOn, nextDates, untilMidnight, solarTerms, solarDates, calendarYear } from '../assets/festival-calendar.js'
 import { decodeCard, encodeCard, limits } from '../assets/postcard-data.js'
 
 const posts = readPosts()
@@ -71,6 +71,7 @@ for (const path of paths) {
     if (attr(node, 'data-volume')) {
       const volume = books.find(b => b.id === attr(node, 'data-volume'))
       assert(volume && attr(node, 'data-name') === volume.name)
+      if (volume.id === 'terms') assert.deepEqual(attr(node, 'data-order').split(' '), solarTerms)
       const key = path === '/' ? 'data-festival' : 'data-holiday'
       assert.deepEqual([...elements(node)].map(n => attr(n, key)).filter(Boolean), volume.stamps.map(s => s.id))
     }
@@ -177,23 +178,34 @@ for (const item of scenes) {
 const sample = { scene: 'huxi', stamp: 'dragon', to: '海边的你', from: 'Seal', date: '2024-02-29', note: '你好 🦭\n# / ? & < >', post: '' }
 assert.deepEqual(album, festivals.map(f => f.id), '节日邮册与配置不一致')
 assert.deepEqual(holidayStamps, album, '邮局缺少节日纪念邮票')
-assert.deepEqual(books.map(b => b.id), ['coast', 'seasons', 'letters', 'wonders'])
+assert.deepEqual(books.map(b => b.id), ['coast', 'seasons', 'letters', 'wonders', 'terms'])
 assert.deepEqual(books[0].stamps.map(s => s.id),
   ['newyear', 'spring', 'lantern', 'tree', 'kids', 'dragon', 'qixi', 'moon', 'national', 'christmas'])
+const sharedTerms = ['lichun', 'qingming', 'summer', 'winter']
+assert.deepEqual(books[1].stamps.filter(s => solarTerms.includes(s.id)).map(s => s.id), sharedTerms)
+assert.deepEqual(books.at(-1).stamps.map(s => s.id), solarTerms.filter(id => !sharedTerms.includes(id)))
+assert.equal(solarTerms.map(id => festivals.find(item => item.id === id).name.replace('节', '')).join(''),
+  '立春雨水惊蛰春分清明谷雨立夏小满芒种夏至小暑大暑立秋处暑白露秋分寒露霜降立冬小雪大雪冬至小寒大寒')
+assert.match(books.at(-1).line, /^(?:[\u4e00-\u9fff]{6}，){3}[\u4e00-\u9fff]{6}。$/, '节气邮票背面每行六个字')
 for (const volume of books) {
   assert(!album.includes(volume.id), '邮册与节日不能使用同一分享参数')
-  assert.equal(volume.stamps.length, 10, volume.name)
+  assert.equal(volume.stamps.length, volume.id === 'terms' ? 20 : 10, volume.name)
   assert(volume.name && volume.line)
   for (const { id } of volume.stamps) {
-    const attempts = ['lantern', 'april', 'post'].includes(id) ? 3 : 1
+    const attempts = ['lantern', 'april', 'post', 'qiufen', 'bailu'].includes(id) ? 3 : 1
+    const solutions = new Set()
     for (let i = 0; i < attempts; i++) {
-      const { art, spots, correct, choices, answer } = await prepare(volume.id, id, i)
+      const { art, spots, correct, choices, answer, slide, stopAt, inOrder, wipe } = await prepare(volume.id, id, i)
       assert.match(art, /viewBox="0 0 600 336"/)
       assert.doesNotMatch(art, /undefined|NaN|<script|<image/, id)
       if (answer) assert(choices.includes(answer), id)
       if (correct != null) assert(spots[correct], id)
+      if (stopAt) assert(slide && stopAt > 0 && stopAt < 100 && stopAt % 5 === 0, id)
+      if (inOrder || wipe) assert(spots.length > 1 && correct == null, id)
+      solutions.add(answer ?? correct)
       if (spots) for (const [x, y, label] of spots) assert(x > 0 && x < 600 && y > 0 && y < 336 && label, id)
     }
+    assert.equal(solutions.size, attempts, id)
     if (volume.id !== 'coast') assert.match(read('.' + stampPath(id)), /id="charm"/)
   }
 }
@@ -224,21 +236,37 @@ for (const [date, ...expected] of [
   ['2027-04-22', 'earth'], ['2027-04-23', 'books'], ['2027-05-01', 'labor'], ['2027-05-04', 'youth'],
   ['2027-05-09', 'mother'], ['2027-05-18', 'museum'], ['2027-06-01', 'kids'], ['2027-06-08', 'ocean'],
   ['2027-06-09', 'dragon'], ['2027-06-20', 'father'], ['2027-06-21', 'summer'], ['2027-07-30', 'friendship'],
-  ['2027-08-08', 'qixi', 'cat'], ['2027-08-16', 'zhongyuan'], ['2027-09-10', 'teacher'],
-  ['2027-09-15', 'moon'], ['2027-10-07', 'national'], ['2027-10-08', 'chongyang'], ['2027-10-09', 'post'],
+  ['2027-08-08', 'qixi', 'cat', 'liqiu'], ['2027-08-16', 'zhongyuan'], ['2027-09-10', 'teacher'],
+  ['2027-09-15', 'moon'], ['2027-10-07', 'national'], ['2027-10-08', 'chongyang', 'hanlu'], ['2027-10-09', 'post'],
   ['2027-10-24', 'code'], ['2027-10-31', 'halloween'], ['2027-11-25', 'thanks'], ['2027-12-22', 'winter'],
   ['2027-12-24', 'christmas', 'eve'], ['2027-12-25', 'christmas'],
   ['2028-05-28', 'dragon'], ['2028-06-27'], ['2031-10-01', 'moon', 'national'], ['2033-06-01', 'dragon', 'kids']
 ]) assert.deepEqual(festivalsOn(Date.parse(date + 'T00:00:00+08:00')), expected, date)
 assert.equal(nextDates(Date.parse('2023-01-01')).get('laba'), '2024-01-18')
 assert.equal(nextDates(midnight).get('newyear'), '今天')
+assert.equal(calendarYear(Date.parse('2026-12-22T15:59:59Z')), 2026)
+assert.equal(calendarYear(Date.parse('2026-12-22T16:00:00Z')), 2027)
+assert.equal(calendarYear(Date.parse('2100-12-31')), 2100)
+assert.equal(solarDates(2101).size, 0)
+assert.deepEqual([...solarDates(2027).values()], [105,120,204,219,306,321,405,420,506,521,606,621,
+  707,723,808,823,908,923,1008,1023,1107,1122,1207,1222])
 const typical = Object.fromEntries(album.map(id => [id, 1]))
 Object.assign(typical, { newyear: 3, spring: 7, national: 7, christmas: 7, xiaonian: 2 })
 for (let year = 2020; year <= 2100; year++) {
+  const terms = solarDates(year)
+  assert.equal(terms.size, 24)
+  for (const [id, md] of terms) {
+    const month = Math.floor(md / 100)
+    const start = Date.UTC(year, month - 1, md % 100) - 8 * 3600000
+    assert(!festivalsOn(start - 1).includes(id))
+    assert(festivalsOn(start).includes(id))
+    assert.equal(nextDates(start).get(id), '今天')
+    assert(!festivalsOn(start + 86400000).includes(id))
+  }
   const count = Object.fromEntries(album.map(id => [id, 0]))
   for (let t = Date.UTC(year, 0, 1); t < Date.UTC(year + 1, 0, 1); t += 86400000) {
     const today = festivalsOn(t)
-    assert(today.length <= 2 && new Set(today).size === today.length)
+    assert(today.length <= 3 && new Set(today).size === today.length)
     for (const id of today) count[id]++
   }
   const double = [2022, 2041, 2060, 2068, 2079, 2098]

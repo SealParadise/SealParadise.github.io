@@ -40,6 +40,7 @@ const targets = {
 // Fetch just the book opened by the reader. A scene describes its own
 // clickable objects, so their coordinates stay with the drawing.
 export async function prepare(book, id, attempt = 0) {
+  if (book === 'terms') return (await import('./festival-terms.js')).story(id, attempt)
   if (book === 'seasons') return (await import('./festival-seasons.js')).story(id, attempt)
   if (book === 'letters') return (await import('./festival-letters.js')).story(id, attempt)
   if (book === 'wonders') return (await import('./festival-wonders.js')).story(id, attempt)
@@ -126,20 +127,33 @@ export function play(game, { id, hint, action }, story, finish) {
 
   if (story.slide) {
     const slider = document.createElement('input')
+    const target = story.stopAt ?? 100
     slider.type = 'range'
     slider.min = 0
     slider.max = 100
     slider.value = 0
+    if (story.stopAt) {
+      slider.step = 5
+      slider.className = 'balance'
+      slider.style.setProperty('--target', target + '%')
+    }
     slider.setAttribute('aria-label', action)
     controls.append(slider)
-    const turn = value => {
+    const turn = (value, release = true) => {
       slider.value = value
+      if (story.stopAt && release && Math.abs(Number(slider.value) - target) <= 5) slider.value = target
       if (id === 'moon') stage.style.setProperty('--moon', -Math.round(Number(slider.value) * 1.76) + 'px')
       else stage.style.setProperty('--travel', Number(slider.value) / 100)
-      if (Number(slider.value) === 100) complete()
+      if (Number(slider.value) === target && (release || !story.stopAt)) complete()
+      else if (story.stopAt && release) line.textContent = Number(slider.value) > target ? story.clue : hint
     }
-    listen(slider, 'input', () => turn(slider.value))
-    listen(stage, 'click', () => turn(Number(slider.value) + 25))
+    listen(slider, 'input', () => turn(slider.value, false))
+    if (story.stopAt) listen(slider, 'change', () => turn(slider.value))
+    listen(stage, 'click', () => {
+      const n = Number(slider.value)
+      const step = target === 80 ? 20 : 25
+      turn(n < target ? Math.min(n + step, target) : target)
+    })
     return dispose
   }
 
@@ -165,6 +179,11 @@ export function play(game, { id, hint, action }, story, finish) {
         return
       }
       if (touched.has(index)) return
+      if (story.inOrder && index !== progress) {
+        line.textContent = '下一步，找找「' + spots[progress][2] + '」。'
+        return
+      }
+      if (story.inOrder) line.textContent = hint
       touched.add(index)
       stage.classList.add('picked-' + index)
       stage.querySelectorAll('button')[index].setAttribute('aria-pressed', 'true')
@@ -189,6 +208,25 @@ export function play(game, { id, hint, action }, story, finish) {
       spot.setAttribute('aria-label', name)
       spot.setAttribute('aria-pressed', 'false')
     })
+    if (story.wipe) {
+      stage.classList.add('wipe')
+      const rub = event => {
+        const rect = stage.getBoundingClientRect()
+        const x = (event.clientX - rect.left) / rect.width * 600
+        const y = (event.clientY - rect.top) / rect.height * 336
+        spots.forEach(([cx, cy], i) => {
+          if (Math.hypot(x - cx, y - cy) < 75) advance(i)
+        })
+      }
+      listen(stage, 'pointerdown', event => {
+        if (event.button !== 0 || !event.isPrimary) return
+        stage.setPointerCapture(event.pointerId)
+        rub(event)
+      })
+      listen(stage, 'pointermove', event => {
+        if (stage.hasPointerCapture(event.pointerId)) rub(event)
+      })
+    }
   } else {
     listen(stage, 'click', e => advance(null, e))
   }

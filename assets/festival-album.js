@@ -16,12 +16,13 @@ export async function saveAlbum(records, { volume, name, line, volumes }) {
   const all = volume === 'all'
   const cols = all ? 10 : 5
   sheet.width = all ? 3336 : 1800
-  sheet.height = all ? 1900 : 1170
+  sheet.height = 440 + 365 * (records.length / cols)
   const c = sheet.getContext('2d')
   const ink = '#204861'
   const [blue, red, paper] = colours[volume]
   const original = volume === 'coast'
-  const title = all ? '海风岬的四十枚邮票' : original ? '海风岬的节日邮册' : '海风岬·' + name
+  const title = all ? (records.length === 60 ? '海风岬的六十枚邮票' : '海风岬的四十枚邮票')
+    : original ? '海风岬的节日邮册' : '海风岬·' + name
   const song = '"Songti SC", "Noto Serif CJK SC", SimSun, serif'
   const sans = 'Nunito, "PingFang SC", sans-serif'
 
@@ -82,6 +83,8 @@ export async function saveAlbum(records, { volume, name, line, volumes }) {
   c.restore()
 
   // The complete print keeps the stamps in their original book order.
+  if (all && records.length === 60) volumes.push(
+    { volume: 'seasons', name: '春雨麦香' }, { volume: 'coast', name: '秋露冬雪' })
   volumes?.forEach(({ volume, name }, row) => {
     const center = 279 + row * 365 + 160
     const color = colours[volume][0]
@@ -130,6 +133,10 @@ export async function saveAlbum(records, { volume, name, line, volumes }) {
   label(line,sheet.width/2,foot,'600 33px '+song,blue)
   label(records.length+'  /  '+records.length,sheet.width-105,foot,'800 33px '+sans,red,'right')
 
+  await saveSheet(sheet, title)
+}
+
+export async function saveSheet(sheet, title) {
   const blob = await new Promise(resolve => sheet.toBlob(resolve,'image/png'))
   if (!blob) throw Error('无法生成邮册')
   const link = document.createElement('a')
