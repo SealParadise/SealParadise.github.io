@@ -97,7 +97,11 @@ function sidebar({ categories, tags, years }, archives = false) {
 export function home(posts, n, data) {
   const first = n === 1
   return `${first ? hero() : ''}
-  <div class="wrap two-columns home-layout">
+  <div class="wrap two-columns home-layout${first ? ' with-post' : ''}">${first ? `
+    <a class="post-invite" href="/postcards/">
+      <img src="/assets/art/postcards/cape-small.webp" width="360" height="157" alt="">
+      <span><strong>海豹邮局</strong>寄张明信片 ${icon('arrow')}</span>
+    </a>` : ''}
     <section aria-labelledby="recent" id="indexCard">
       <div class="section-head">
         <${first ? 'h2' : 'h1'} id="recent">${icon('waves')}${first ? '最新文章' : '全部文章'}</${first ? 'h2' : 'h1'}>

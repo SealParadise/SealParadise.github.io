@@ -77,7 +77,8 @@ export function page({ url, title, description, body, active, post, cover, type 
   const full = title ? `${title} · ${site.name}` : site.name
   const summary = description || site.description
   const canonical = absolute(url)
-  const style = post ? 'article' : type === 'fishing' ? 'fishing' : ''
+  const interactive = ['fishing', 'postcards'].includes(type)
+  const style = post ? 'article' : interactive ? type : ''
   return `<!doctype html>
 <html lang="zh-CN" id="top" class="no-js">
 <head>
@@ -103,7 +104,7 @@ export function page({ url, title, description, body, active, post, cover, type 
   <link rel="stylesheet" href="/assets/style.css">
   ${style ? `<link rel="stylesheet" href="/assets/${style}.css">` : ''}
   <script src="/assets/site.js" defer></script>
-  ${post ? '<script src="/assets/reader.js" defer></script>' : type === 'fishing' ? '<script type="module" src="/assets/fishing.js"></script>' : ''}
+  ${post ? '<script src="/assets/reader.js" defer></script>' : interactive ? `<script type="module" src="/assets/${type}.js"></script>` : ''}
 </head>
 <body class="${type}">
   ${header(active, post)}

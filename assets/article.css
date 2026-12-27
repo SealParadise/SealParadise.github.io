@@ -55,7 +55,10 @@
 #viewer iframe { display: block; width: 100%; height: min(82vh, 920px); min-height: 390px; border-radius: 10px; border: 1px solid var(--line); background: #fff; }
 .attribution { flex-wrap: wrap; justify-content: space-between; gap: 15px; font-size: 13px; line-height: 1.9; margin-top: 32px; padding-top: 21px; border-top: 1px solid var(--line); color: var(--muted); }
 .attribution p { flex: 1 1 360px; }
-.attribution a { text-decoration: underline; text-underline-offset: 3px; }
+.attribution p a { text-decoration: underline; text-underline-offset: 3px; }
+.post-actions { display: flex; align-items: center; gap: 18px; }
+.post-actions > :is(a, button) { min-height: 36px; }
+.post-actions > :hover { text-decoration: underline; text-underline-offset: 4px; }
 .copy-link { gap: 5px; font-size: 14px; border-radius: 10px; }
 .copy-link .icon { font-size: 18px; }
 .siblings { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin-top: 24px; }

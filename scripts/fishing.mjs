@@ -79,6 +79,7 @@ export function fishing(posts) {
           <button class="btn" data-save>${icon('download')}保存鱼笺</button>
           <button class="btn primary" data-again></button>
         </div>
+        <a href="/postcards/" class="fish-mail">${icon('postcard')}把这尾鱼贴上明信片${icon('arrow')}</a>
         <p class="save-info" role="status"></p>
       </div>
     </dialog>

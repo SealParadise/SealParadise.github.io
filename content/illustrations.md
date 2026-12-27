@@ -209,3 +209,62 @@ Bottom row left to right:
 9. Majestic rare golden orange long-finned Chinese dragon carp, red flowing tail, arched high back, radiant intricate golden scales and elegant golden whiskers.
 Composition constraints: Exactly NINE complete fish, one centered in each cell of an invisible equally sized three by three grid (centers at x=16.67%,50%,83.33% and y=16.67%,50%,83.33%). Each fish fits comfortably within its cell, leave at least 9% inner padding on each edge of every cell. There must be empty transparent gutters between fish, all tails and fins fully visible inside their own cells. No overlap. No rectangular background, no outline stickers, no borders, no extra objects. Real transparent alpha background.
 ```
+
+## 海豹邮局
+
+用内置 ImageGen 分别生成以下四张横幅。每张图按原比例转换成宽 1552 像素的 WebP，另存宽 360 像素的缩略图供选景和首页入口使用。邮票沿用文章封面和虎溪小钓的鱼，文字与邮戳由浏览器绘制。
+
+### 海风岬
+
+[`cape.webp`](../assets/art/postcards/cape.webp) · [`cape-small.webp`](../assets/art/postcards/cape-small.webp)　参考图依次为 [`coast-small.webp`](../assets/art/coast-small.webp)。
+
+```text
+Use case: illustration-story
+Asset type: A beautiful panoramic full-bleed scenic illustration printed on an original postcard from SealParadise. Landscape aspect ratio 2.3:1, edge to edge without borders. Just the painting itself.
+Input image 1 is a reference for the white baby seal's identity, the coast and the hand painted style. Paint a completely new composition at this island's very small seaside post office.
+Primary request: The friendliest little postman in the world. At the center-right a plump white baby harp seal with the SAME friendly face, luminous dark eyes, little black nose, short whiskers and creamy white fur lies on the sunlit wooden ledge facing the viewer. A tiny dark navy mail carrier cap with a small gold winged envelope pin rests at a jaunty angle on its head. Between its two natural front flippers, one small pale cream envelope closed with a bright vermilion wax heart seal. RIGHT of the pup is an iconic glossy vermilion vintage cylindrical pillar mailbox with a domed cap, a simple dark slot and a small cream envelope pictogram, no text. Tiny wild daisies and windswept grass at the foot. On the LEFT opens a breathtaking view of a Mediterranean turquoise cove; a winding cliff road, sunny seaside hamlet of white houses with terracotta roofs, red capped white lighthouse on the peninsula, a couple of small white sails, sparkling waves, two seabirds in a vast bright blue summer sky with big luminous clouds.
+Composition: ULTRAWIDE beautiful animated film still, character is large, its adorable smiling face at about 63% across, middle height, pillar box at 82% across. Its two front flippers and letter clearly visible at about 74% height. Important parts inside central 80% of height. Distant buildings low on left, vibrant open sky spanning the top. Strong clear shapes, lively visual flow. Fill entire frame with scene, NO blank areas for text.
+Style/medium: exceptionally polished hand-painted Japanese animation background with a children's book character, lush brushy watercolor gouache on textured paper, bright summer sunshine, painterly marks and dappled light, airy blue shadows, happy, bright optimistic colors.
+Constraints: Original illustration, NO words, no numbers, no lettering, no stamps, no frames, no watermark, no human, no photo, no 3D render, no graphic overlay, no text anywhere. One seal only, no human limbs.
+```
+
+### 虎溪谷
+
+[`huxi.webp`](../assets/art/postcards/huxi.webp) · [`huxi-small.webp`](../assets/art/postcards/huxi-small.webp)　参考图依次为 [`fishing/day-small.webp`](../assets/art/fishing/day-small.webp)、[`fishing/dragon.webp`](../assets/art/fishing/dragon.webp)。
+
+```text
+Use case: illustration-story
+Asset type: Original panoramic postcard painting of Huxi Valley at sunset. Landscape aspect ratio 2.3:1, edge to edge without borders. Just the painting.
+Input 1 is the reference for the setting, little straw-hatted white seal and the hand painted gouache style. Input 2 is the reference for the golden fish. Retain the character identities, create a NEW close and delightful scene.
+Scene: A little fluffy white seal wearing a ribboned straw hat lies on its tummy at the very edge of a small wooden pier coming in from the LEFT, with a wicker mail basket at its side. Looking to the RIGHT, our pup leans over the edge, nose almost touching a friendly, fanciful golden koi fish with red flowing tail fins that arcs gracefully up out of the lake at center right. Precious illuminated water droplets hang suspended around the fish and intersecting rings of light ripple below it. One ivory envelope with a red seal peeks out of the mail basket. A little red-roof farmhouse and a distant stone arch bridge on a far lakeshore, bamboo leaves frame the top left, pink lotus flowers in foreground corners. A spectacular coral and apricot sunset blazing through fluffy pink and gold clouds, teal layered hills, delicate sunset glints reflected on clear turquoise water. A friendship story told through a single gaze.
+Composition: Cinematic ULTRAWIDE landscape, low camera just above the lake. Both characters large and charming near the middle, seal's face at x40% and fish at x62%, their faces nearly touch and are in profile to us. Important features within middle 80% of height. A readable silhouette of one lovely fish with elegant red-orange flowing fins, much smaller than the seal. NOT a fishing rod scene.
+Style/medium: gorgeous high-end hand painted Japanese animation background, expressive clean gouache and watercolor brushwork, luminous colors, fine textured paper, rosy peach highlights, warm and nostalgic glowing evening mood.
+Constraints: one seal, one fish, no words anywhere, no letters of the alphabet, no numbers, no frame, no watermark, no human, no photo, no 3d render, no graphic overlay. No humans or hands.
+```
+
+### 奚书馆
+
+[`library.webp`](../assets/art/postcards/library.webp) · [`library-small.webp`](../assets/art/postcards/library-small.webp)　参考图依次为 [`coast-small.webp`](../assets/art/coast-small.webp)、[`library.webp`](../assets/art/library.webp)。
+
+```text
+Use case: illustration-story
+Asset type: Original panoramic postcard painting of a library on a rainy day. Landscape aspect ratio 2.3:1, edge to edge without borders. Just the painting itself.
+Image 1 is a character reference with the exact smiling snow white seal pup to be painted in a different place. Image 2 is the reference for a warm historic university library. Create a new drawing of that seal in that library.
+Primary request: A little white seal pup has fallen asleep on the broad wooden windowsill of an enchanted old library on a quiet rainy afternoon. Cozy close-up. Its fluffy cheek rests on an open cream book, eyes closed in peaceful happiness, tiny smile, little dark nose and short whiskers. A scarlet maple leaf pressed on a page as a bookmark. A small cream envelope closed with a red wax seal tucked between a short stack of books on the right. Immediately behind the books a beautiful emerald green glass banker desk lamp switched on with brass base, casting golden pools of light; warm shelves of ochre, blue, green and red books recede in perspective into the cozy library on the far right, a second tiny light in the distance. A generous view on the left through an elegant tall multipaned wood library window, delicate rain droplets on the glass and a garden of swaying fresh green leafy trees outside in misty teal rain. Luminous elegant cloudy daylight from the window, warm amber lamplight on the pup, sensitive world of wonder, nuanced light and color. No hat.
+Composition: cinematic ULTRAWIDE landscape at desk level, charming sleeping seal's face is the focal point just to the LEFT of center at about x43%, y55%, large enough to read clearly, upper right lit by the vivid green shade of the lamp. Important features within middle 80% of height. Lush, soft and atmospheric.
+Style/medium: beautifully hand-painted Japanese animation background art and children's book character drawing, watercolor and gouache with luminous rich colors, dappled highlights, expressive brushwork, paper grain.
+Constraints: only one seal with no human arms, no people. No words or letters or numbers anywhere, only very faint abstract dashes on book pages, NO readable text. No border, no labels, no watermark, no UI, no 3d or photography.
+```
+
+### 观星台
+
+[`stars.webp`](../assets/art/postcards/stars.webp) · [`stars-small.webp`](../assets/art/postcards/stars-small.webp)　参考图依次为 [`coast-small.webp`](../assets/art/coast-small.webp)、[`observatory.webp`](../assets/art/observatory.webp)。
+
+```text
+Use case: illustration-story
+Asset type: A beautiful panoramic full-bleed scenic illustration for a postcard from a hilltop observatory on a magical starry summer night. Landscape aspect ratio 2.3:1, edge to edge without borders. Just the painting.
+Image 1 is a character and hand painted style reference. Image 2 is a reference for the hilltop observatory and the colors of the galaxy. Paint a NEW scene with that exact same adorable white baby seal, wrapped in a little vivid scarlet scarf, lying in the wildflowers and facing toward the LEFT in three quarter profile, eyes turned to the sky. One little cream paper plane glides from its flipper into the starry distance, leaving a faint broken trail of golden sparkles. In front of the seal in the grass is one small glowing brass camping lantern, illuminating its adorable curious expressive face and the yellow and white flowers. Tiny fireflies, cool blue shadows, moonlit grass. To the LEFT a lovely white observatory with a telescope and glowing windows sits on a peak at the end of a meandering path with golden lamps. Beyond it, a deep valley, layers of distant blue mountains, a spectacular diagonal river of sparkling stars and milky way nebula through the velvety deep cobalt and ultramarine sky, delicate violet, cyan and rose. A tiny shooting star. Dreamlike, gentle and deeply hopeful.
+Composition: ULTRAWIDE cinematic panoramic landscape. Across the lower half is the adorable seal on the RIGHT with face at x68%, y56%, the lantern at x55%, the magical observatory on the LEFT at x22%. Seal is a major focal point. Sky occupies the upper 58% with a dramatic bright Milky Way. Keep main details within middle 80% of height.
+Style/medium: very high quality hand painted Japanese animated film background art, beautiful children's book character drawing, rich painterly gouache and watercolor, charming expressive brushwork, paper grain, glowing warm golden lights against the cool night, strong silhouette.
+Constraints: One seal character, no people. No wording, lettering, numbers, text, stamps, logos, borders or watermarks anywhere. No 3D render, no photography, no split screen.
+```

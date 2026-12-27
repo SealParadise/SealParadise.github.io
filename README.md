@@ -15,6 +15,16 @@ npm run dev
 
 如果只想查看已经生成的网页，可运行 `npm run preview`。站内链接以 `/` 开头，预览时请通过本地服务访问。
 
+## 海豹邮局
+
+点首页的「海豹邮局」或打开[本地邮局](http://127.0.0.1:4173/postcards/)。先拆开「小海豹的来信」，也可以直接选风景、写留言、贴邮票。点「换一句」能借用一段与风景相配的短笺，试过之后还可以换回原文。盖上邮戳后，可保存宽 1600 像素的 PNG，或复制链接交给收信人。对方打开链接后可以拆信、保存和写回信。
+
+从文章末尾点「寄张明信片」，会自动捎上这篇文章。收信人可以直接点开原文，保存的图片上还会印出原文二维码。二维码由构建脚本用 `uqr` 根据 `content/site.yml` 的公开站址生成，只包含文章地址。点鱼笺下方的「把这尾鱼贴上明信片」，会带上鱼票、两行短笺和对应的文章。此前在同一浏览器、同一站点钓到的鱼，也能从「虎溪鱼票」里选。
+
+**分享与隐私**　邮局不需要账号或后台。称呼、署名、留言、日期和所选内容编码在链接的 `#` 之后，网站不会保存信件或代发消息。链接没有加密，任何拿到链接的人都能阅读和修改内容，请勿填写隐私信息。未保存的草稿会在刷新后丢失。本地预览生成的链接只能在本机使用，发布后请在公开站点生成分享链接。
+
+在 [content/postcards.yml](content/postcards.yml) 编辑风景、短笺、邮票及关联文章。大图和缩略图分别为 [assets/art/postcards/](assets/art/postcards/) 下的 `<id>.webp` 和 `<id>-small.webp`。旧信件通过风景的 `id`、邮票的 `stamp` 和鱼的 `id` 找图，修改时请保留这些标识。未启用 JavaScript 时，邮局会展示四张插画、短笺和原文链接。
+
 ## 虎溪小钓
 
 点首页海豹的「去钓鱼吗？」或打开[本地钓场](http://127.0.0.1:4173/fishing/)。点一下水面选位置，看到浮漂下沉、出现感叹号时再点一下。也可以用空格键、抛竿按钮，或开启自动收竿。右上角切换博客主题就能夜钓。
@@ -55,6 +65,7 @@ summary: 路过山坡，发现第一朵开花的玉兰。
 | --- | --- |
 | [content/site.yml](content/site.yml) | 站名、首页诗句、作者资料、项目、技能、联系方式和友链 |
 | [content/posts](content/posts/) | 文章源文件。7 篇旧长文保留 `format: html`，以便完整保存原有代码、表格和标题锚点 |
+| [scripts/postcards.mjs](scripts/postcards.mjs)、[assets/postcards.js](assets/postcards.js) 和 [assets/postcards.css](assets/postcards.css) | 海豹邮局的页面、交互和样式。分享链接与图片导出分别见 [postcard-data.js](assets/postcard-data.js) 和 [postcard-print.js](assets/postcard-print.js) |
 | [scripts/fishing.mjs](scripts/fishing.mjs)、[assets/fishing.js](assets/fishing.js) 和 [assets/fishing.css](assets/fishing.css) | 虎溪小钓的页面、交互和样式。湖面动画和图片导出分别见 [fishing-scene.js](assets/fishing-scene.js) 和 [fishing-card.js](assets/fishing-card.js) |
 | [assets/art](assets/art/) | 站点插画、日夜背景和文章封面。[插画清单与生成提示词](content/illustrations.md) |
 | [assets/style.css](assets/style.css) 和 [assets/article.css](assets/article.css) | 整站排版、配色与文章阅读样式 |

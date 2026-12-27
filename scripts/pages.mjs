@@ -68,7 +68,10 @@ export function article(post, index, data) {
         </a>` : ''}${post.pdf ? attachment(post) : ''}
         <div id="reprint-statement" class="attribution">
           <p>作者 <a href="/about/">${esc(site.author)}</a> · 除特别声明外，本文采用 <a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans" ${external}>CC BY 4.0</a> 许可协议，转载请注明来源。</p>
-          <button class="copy-link" data-link>${icon('link')}<span>复制链接</span></button>
+          <div class="post-actions">
+            <button class="copy-link" data-link>${icon('link')}<span>复制链接</span></button>
+            <a class="copy-link" href="/postcards/?post=${post.url}" aria-label="寄张明信片，附上本文">${icon('postcard')}寄张明信片</a>
+          </div>
         </div>
       </article>
       ${siblings(index, data.posts)}

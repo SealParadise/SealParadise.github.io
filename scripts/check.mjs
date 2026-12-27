@@ -4,6 +4,8 @@ import { parse } from 'parse5'
 import { attribute as attr, elements, textOf } from './html.mjs'
 import { read, readPosts, site } from './content.mjs'
 import { fish } from './fishing.mjs'
+import { scenes } from './postcards.mjs'
+import { decodeCard, encodeCard, limits } from '../assets/postcard-data.js'
 
 const posts = readPosts()
 const search = read('search.xml')
@@ -22,6 +24,8 @@ const dirs = new Map()
 const ids = new Map()
 const anchors = []
 const links = new Map()
+const enclosures = new Map()
+const invitations = new Map()
 let checked = 0
 function checkPath(from, url) {
   let path = decodeURIComponent(url.pathname)
@@ -57,6 +61,11 @@ for (const path of paths) {
       titles++
     }
     if (tag === 'img') assert.notEqual(attr(node, 'alt'), undefined, path)
+    if (path === '/postcards/' && tag === 'option' && attr(node, 'value')) {
+      const qr = Buffer.from(attr(node, 'data-qr'), 'base64')
+      assert(qr[0] && qr.length === 1 + Math.ceil(qr[0] ** 2 / 8), '随信二维码数据不完整')
+      enclosures.set(attr(node, 'value'), textOf(node))
+    }
     for (const name of ['src', 'href', 'data-preview', 'poster']) {
       const raw = attr(node, name)
       if (!raw) continue
@@ -66,7 +75,12 @@ for (const path of paths) {
       }
       if (target.origin !== site.url) continue
       checkPath(path, target)
-      if (tag === 'a') refs.push(target.pathname)
+      if (tag === 'a') {
+        refs.push(target.pathname)
+        if (target.pathname === '/postcards/' && target.searchParams.has('post')) {
+          invitations.set(path, target.searchParams.get('post'))
+        }
+      }
     }
   }
   assert.equal(titles, 1, path)
@@ -77,7 +91,7 @@ for (const [file, fragment, from] of anchors) {
   assert(ids.get(file)?.has(fragment), `${from} → ${file}#${fragment} 的目标不存在`)
 }
 
-for (const file of ['style.css', 'article.css', 'fishing.css']) {
+for (const file of ['style.css', 'article.css', 'fishing.css', 'postcards.css']) {
   for (const [, src] of read('assets/' + file).matchAll(/url\(['"]?([^'")]+)['"]?\)/g)) {
     const url = new URL(src, site.url + '/assets/' + file)
     assert.equal(url.origin, site.url, src)
@@ -95,11 +109,39 @@ for (const item of fish) {
   assert(posts.some(post => post.url === item.post), `请更新 ${item.name} 的文章路径 ${item.post}`)
   assert(links.get('/fishing/').includes(new URL(item.post, site.url).pathname), item.name)
 }
-for (const [, src] of read('assets/fishing.js').matchAll(/from ['"](.+?)['"]/g)) {
-  const url = new URL(src, site.url + '/assets/fishing.js')
-  assert.equal(url.origin, site.url, src)
-  checkPath('fishing.js', url)
+for (const file of ['fishing.js', 'postcards.js']) {
+  for (const [, src] of read('assets/' + file).matchAll(/from ['"](.+?)['"]/g)) {
+    const url = new URL(src, site.url + '/assets/' + file)
+    assert.equal(url.origin, site.url, src)
+    checkPath(file, url)
+  }
 }
+
+// Existing links identify a picture and a stamp by ID, never by list position.
+assert(links.get('/').includes('/postcards/'))
+assert(links.get('/fishing/').includes('/postcards/'))
+const landscapes = new Set(scenes.map(p => p.id))
+const stamps = [...scenes.map(p => p.stamp), ...fish.map(f => f.id)]
+assert.equal(landscapes.size, scenes.length, '明信片风景 id 重复')
+assert.equal(new Set(stamps).size, stamps.length, '邮票 id 重复')
+assert(landscapes.has('huxi') && fish.some(f => f.id === 'dragon'), '请更新小海豹的来信')
+for (const item of scenes) {
+  assert.match(item.id, /^[a-z0-9-]+$/)
+  assert.match(item.stamp, /^[a-z0-9-]+$/)
+  assert(item.name && item.alt && item.stampName && item.notes.length > 1, item.id)
+  assert(enclosures.has(item.post), `请更新${item.name}的文章路径`)
+}
+const sample = { scene: 'huxi', stamp: 'dragon', to: '海边的你', from: 'Seal', date: '2024-02-29', note: '你好 🦭\n# / ? & < >', post: '' }
+for (const note of [sample.note, ...scenes.flatMap(p => p.notes), ...fish.map(f => f.note)]) {
+  const card = { ...sample, note }
+  const hash = encodeCard(card)
+  assert.match(hash, /^#v1\.[\w-]+$/)
+  assert.deepEqual(decodeCard(hash), card)
+}
+for (const patch of [{ note: ' ' }, { note: '海'.repeat(limits.note + 1) }, { to: 1 }, { date: '2025-02-29' }]) {
+  assert.equal(decodeCard(encodeCard({ ...sample, ...patch })), null)
+}
+for (const invalid of ['', '#v1.eA', '#v1.?!', '#other']) assert.equal(decodeCard(invalid), null)
 
 const reachable = new Set(['/'])
 for (const path of reachable) {
@@ -112,6 +154,8 @@ for (const url of paths) {
 for (const post of posts) {
   const path = new URL(post.url, site.url).pathname
   assert(urls.has(path), `缺少文章页面 ${path}`)
+  assert.equal(invitations.get(path), post.url, `明信片入口有误 ${path}`)
+  assert.equal(enclosures.get(post.url), post.title, `无法附上文章 ${path}`)
   if (post.pdf) {
     const pdf = readFileSync(post.url.slice(1) + post.pdf)
     assert(pdf.subarray(0, 1024).includes('%PDF-') && pdf.subarray(-2048).includes('%%EOF'), post.pdf)

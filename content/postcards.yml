@@ -1,0 +1,65 @@
+# id 会出现在分享链接里，发布后请保留。每处风景的第一句话用于初次预览。
+- id: cape
+  name: 海风岬
+  alt: 戴着邮差帽的小海豹捧着一封信，红邮筒背后是一片晴朗的蓝海。
+  stamp: lighthouse
+  stampName: 灯塔
+  post: /2024/02/25/web-kai-fa-ji-zhu-shi-yan-yi/
+  notes:
+    - |-
+      今天的海好蓝。
+      我挑了最亮的那一小块，寄给你。
+    - |-
+      海鸥在信封上踩了两个脚印。
+      它说，这封信也有它的一份。
+    - |-
+      这里的钟每天慢五分钟。
+      刚好够我们去岸边坐一会儿。
+- id: huxi
+  name: 虎溪谷
+  alt: 虎溪落日下，戴草帽的小海豹和跃出湖面的金色龙鲤碰了碰鼻尖。
+  stamp: farm
+  stampName: 农舍
+  post: /2024/07/12/shu-zi-dong-hua-yu-you-xi-she-ji-you-xi-ce-hua-shu/
+  notes:
+    - |-
+      虎溪的晚霞落进了水里。
+      小鱼抢着送信，说它认得你家。
+    - |-
+      我在桥头等你。要是认不出我，
+      就找那顶系着红丝带的草帽。
+    - |-
+      鱼没钓到，倒是钓起一整个黄昏。
+      分你一半。
+- id: library
+  name: 奚书馆
+  alt: 窗外下着雨，小海豹枕着翻开的书，在奚书馆的绿台灯下睡着了。
+  stamp: library
+  stampName: 书馆
+  post: /2023/10/30/ruan-jian-zong-he-shi-jian-she-ji-bao-gao/
+  notes:
+    - |-
+      雨一时半会儿停不了。
+      靠窗的两个座位，我都占好了。
+    - |-
+      夹在书里的那片叶子有点皱了。
+      上次和你散步，还是秋天。
+    - |-
+      今天只读了半页书。
+      另外半页，留给了一个很长的梦。
+- id: stars
+  name: 观星台
+  alt: 系红围巾的小海豹在观星台旁放飞纸飞机，背后是灯火和银河。
+  stamp: observatory
+  stampName: 星夜
+  post: /2023/10/30/shu-xue-shi-yan-di-liu-zhou-zuo-ye/
+  notes:
+    - |-
+      刚才看见一颗流星。
+      我没来得及许愿，倒是想起了你。
+    - |-
+      纸飞机飞得很慢。
+      它路过你窗前时，替我说晚安。
+    - |-
+      今晚山顶的风很大，
+      把满天星星吹得一闪一闪的。

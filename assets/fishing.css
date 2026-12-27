@@ -138,6 +138,9 @@
 
 /* A warm paper keeps the illustration true to its colours even after sunset. */
 #letter { width: min(94vw, 442px); }
+.fish-mail { display: flex; width: fit-content; align-items: center; gap: 7px; margin: 12px auto 0; color: var(--accent); font-size: 14px; min-height: 32px; }
+.fish-mail .icon:first-child { font-size: 18px; }
+.fish-mail:hover { text-decoration: underline; text-underline-offset: 4px; }
 .letter-inner { padding: 14px; }
 #letter .dismiss { background: #fffaf2; color: #294456; top: 22px; right: 22px; }
 #letter .dismiss:hover { background: #efe5d6; }

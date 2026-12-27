@@ -190,6 +190,46 @@ kbd { border-radius: 5px; border: 1px solid var(--line); padding: 2px 5px; backg
   .fish-invite .icon:first-child { font-size: 20px; margin-right: 6px; }
 }
 
+/* A small airmail card sits beside the latest posts, above them on phones. */
+.with-post .post-invite {
+  --mail-paper: #fffaf0;
+  position: relative;
+  isolation: isolate;
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  height: 118px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  background: var(--mail-paper);
+  color: #225472;
+}
+.post-invite img, .post-invite::before, .post-invite::after { position: absolute; inset: 0; height: 100%; width: 100%; }
+.post-invite img { z-index: -2; object-fit: cover; object-position: 68% 54%; transition: transform .4s; }
+.post-invite::before { content: ""; z-index: -1; background: linear-gradient(98deg, var(--mail-paper) 34%, transparent 59%); }
+.post-invite::after { content: ""; height: 5px; background: repeating-linear-gradient(-55deg, #dd6650 0 11px, #fff9eb 11px 22px, #4588ad 22px 33px, #fff9eb 33px 44px); }
+.post-invite span { margin: 4px 0 0 8%; font-size: 14px; }
+.post-invite strong { display: block; font-size: 21px; letter-spacing: .045em; margin-bottom: 3px; color: var(--ink); }
+.post-invite .icon { vertical-align: -.15em; font-size: 16px; }
+.with-post .post-invite:hover { transform: translateY(-2px); box-shadow: var(--hover-shadow); }
+.post-invite:hover img { transform: scale(1.055); }
+[data-theme="dark"] .post-invite { --mail-paper: #1d3346; color: var(--accent); }
+[data-theme="dark"] .post-invite img { filter: brightness(.78); }
+@media (min-width: 981px) {
+  .two-columns.with-post { grid-template-rows: auto 1fr; row-gap: 20px; }
+  .with-post #indexCard { grid-column: 1; grid-row: 1/3; }
+}
+@media (max-width: 980px) {
+  .with-post .post-invite { grid-column: 1; height: 88px; }
+  .post-invite img { width: min(100%, 284px); left: auto; object-position: 80% 69%; }
+  .post-invite::before { background: linear-gradient(98deg, var(--mail-paper) max(36%, 100% - 270px), transparent max(58%, 100% - 138px)); }
+  .post-invite span { margin-left: 23px; }
+  .post-invite strong { font-size: 19px; margin-bottom: 0; }
+  .two-columns.with-post { row-gap: 20px; }
+}
+
 /* Article index */
 .two-columns { display: grid; grid-template-columns: minmax(0, 1fr) 288px; align-items: start; gap: 30px; margin-block: 42px 72px; }
 .two-columns > * { min-width: 0; }

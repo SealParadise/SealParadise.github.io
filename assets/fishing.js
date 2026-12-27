@@ -80,6 +80,7 @@ function readLetter(item, fresh, completed) {
   stamp.textContent = item.date
   stamp.dateTime = item.date.replaceAll('.', '-')
   find('.enclosure').replaceChildren(item.link.cloneNode(true))
+  find('.fish-mail').href = '/postcards/?fish=' + encodeURIComponent(item.id)
   const again = find('[data-again]')
   again.textContent = album.open ? '返回鱼笺册' : completed ? '领取九鱼图' : '再钓一尾'
   again.onclick = () => {
