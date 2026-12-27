@@ -159,7 +159,6 @@
   .signal-bubble { padding: 7px 10px; gap: 4px; }
 }
 @media (min-width: 621px) and (max-width: 730px) {
-  [data-theme=dark] .fish-invite { right: 41%; top: 52%; }
   .coast[data-signal=reply] .fish-invite { top: clamp(46%, 256px - 18vw, 52%); }
   .coast[data-signal=reply] .greeting { padding-bottom: 62px; }
   [data-signal=reply] .signal-bubble svg { display: none; }
@@ -175,8 +174,6 @@
   }
   [data-theme=dark] .coast::before, .signal-plane { aspect-ratio: 1024 / 820; }
   [data-theme=dark] .coast .wrap { height: clamp(342px, 94vw, 492px); }
-  [data-theme=dark] .coast-links { display: flex; align-items: center; gap: clamp(16px, 6vw, 30px); }
-  [data-theme=dark] .fish-invite { position: relative; inset: auto; }
   .night-sky { height: 46%; mask-image: radial-gradient(ellipse 69% 62% at 34% 67%, #0001 60%, black 100%); }
   .beam { width: 57%; height: 13%; }
   .signal-ring::before, .signal-ring::after { width: 21px; height: 21px; }
@@ -195,12 +192,6 @@
   [data-signal=reply] .signal-ring { translate: 0 0; }
   [data-signal=reply] .signal-bubble svg { display: none; }
 }
-@media (max-width: 350px) {
-  [data-theme=dark] .coast-links { gap: 12px; }
-  [data-theme=dark] .fish-invite { padding-inline: 9px; }
-  [data-theme=dark] .fish-invite .icon:last-child { display: none; }
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .signal-ring::after { animation: lamp-call 2.8s ease-out 3; }
   .night-sky i:nth-child(3n + 2) { animation: sky-wink 3.6s ease-in-out var(--offset) infinite alternate; }

@@ -1,4 +1,5 @@
 import { site, absolute, esc } from './content.mjs'
+import { meadow } from './meadow.mjs'
 
 export function icon(name, extra = '') {
   return `<svg class="icon ${extra}" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#${name}"></use></svg>`
@@ -44,7 +45,7 @@ export function hero() {
       <div class="greeting">
         <div class="introduction">
           <h1>你好，我是 <span>${esc(site.author)}<svg aria-hidden="true" viewBox="0 0 120 18" preserveAspectRatio="none"><path d="M3 14C30 4 79 1 116 7M53 14Q84 9 104 12" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></span></h1>
-          <p>${esc(site.description)}</p>
+          <p role="status">${esc(site.description)}</p>
         </div>
         <div class="night-message" role="status" aria-atomic="true">
           <div class="night-letter" hidden>
@@ -65,6 +66,7 @@ export function hero() {
         </div>
       </div>
     </div>
+    ${meadow()}
     <div class="lighthouse" data-letters="${esc(JSON.stringify(site.goodnights))}" hidden>
       <div class="night-sky" aria-hidden="true"></div>
       <div class="signal-plane">
@@ -124,8 +126,8 @@ export function page({ url, title, description, body, active, post, cover, type 
   const full = title ? `${title} · ${site.name}` : site.name
   const summary = description || site.description
   const canonical = absolute(url)
-  const feature = url === '/' ? 'lighthouse' : ['fishing', 'postcards'].includes(type) ? type : ''
-  const style = post ? 'article' : feature
+  const features = url === '/' ? ['lighthouse', 'meadow'] : ['fishing', 'postcards'].includes(type) ? [type] : []
+  const styles = post ? ['article'] : features
   return `<!doctype html>
 <html lang="zh-CN" id="top" class="no-js">
 <head>
@@ -149,9 +151,9 @@ export function page({ url, title, description, body, active, post, cover, type 
   <link rel="preload" href="/assets/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
   <script src="/assets/theme.js"></script>
   <link rel="stylesheet" href="/assets/style.css">
-  ${style ? `<link rel="stylesheet" href="/assets/${style}.css">` : ''}
+  ${styles.map(style => `<link rel="stylesheet" href="/assets/${style}.css">`).join('\n  ')}
   <script src="/assets/site.js" defer></script>
-  ${post ? '<script src="/assets/reader.js" defer></script>' : feature ? `<script type="module" src="/assets/${feature}.js"></script>` : ''}
+  ${post ? '<script src="/assets/reader.js" defer></script>' : features.map(feature => `<script type="module" src="/assets/${feature}.js"></script>`).join('\n  ')}
 </head>
 <body class="${type}">
   ${header(active, post)}

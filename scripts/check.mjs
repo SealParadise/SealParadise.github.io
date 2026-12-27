@@ -27,6 +27,7 @@ const links = new Map()
 const enclosures = new Map()
 const invitations = new Map()
 const nightPages = []
+const meadowPages = []
 let checked = 0
 function checkPath(from, url) {
   let path = decodeURIComponent(url.pathname)
@@ -67,6 +68,14 @@ for (const path of paths) {
       nightPages.push(path)
       assert.deepEqual(JSON.parse(letters), site.goodnights, '晚安灯塔的回信与配置不一致')
     }
+    const daisies = attr(node, 'data-daisies')
+    if (daisies) {
+      meadowPages.push(path)
+      assert.deepEqual(JSON.parse(daisies), site.daisies, '雏菊花环的回应与配置不一致')
+      const parts = [...elements(node)]
+      assert.equal(parts.filter(n => attr(n, 'class') === 'bloom').length, site.daisies.length)
+      assert(parts.some(n => n.tagName === 'button' && attr(n, 'aria-label')), '请保留摸头按钮的无障碍名称')
+    }
     if (path === '/postcards/' && tag === 'option' && attr(node, 'value')) {
       const qr = Buffer.from(attr(node, 'data-qr'), 'base64')
       assert(qr[0] && qr.length === 1 + Math.ceil(qr[0] ** 2 / 8), '随信二维码数据不完整')
@@ -97,12 +106,15 @@ for (const [file, fragment, from] of anchors) {
   assert(ids.get(file)?.has(fragment), `${from} → ${file}#${fragment} 的目标不存在`)
 }
 
+assert.deepEqual(meadowPages, ['/'], '雏菊花环应只出现在首页')
+assert(Array.isArray(site.daisies) && site.daisies.length === 3 &&
+  site.daisies.every(s => typeof s === 'string' && s.trim()), '请为雏菊花环写好三句回应')
 assert.deepEqual(nightPages, ['/'], '晚安灯塔应只出现在首页')
 assert(Array.isArray(site.goodnights) && site.goodnights.length > 0, '请给晚安灯塔留一封回信')
 for (const pair of site.goodnights) {
   assert(Array.isArray(pair) && pair.length === 2 && pair.every(s => typeof s === 'string' && s.trim()), '灯塔回信需包含问候和正文')
 }
-for (const file of ['style.css', 'article.css', 'fishing.css', 'postcards.css', 'lighthouse.css']) {
+for (const file of ['style.css', 'article.css', 'fishing.css', 'postcards.css', 'lighthouse.css', 'meadow.css']) {
   for (const [, src] of read('assets/' + file).matchAll(/url\(['"]?([^'")]+)['"]?\)/g)) {
     const url = new URL(src, site.url + '/assets/' + file)
     assert.equal(url.origin, site.url, src)
@@ -120,7 +132,7 @@ for (const item of fish) {
   assert(posts.some(post => post.url === item.post), `请更新 ${item.name} 的文章路径 ${item.post}`)
   assert(links.get('/fishing/').includes(new URL(item.post, site.url).pathname), item.name)
 }
-for (const file of ['fishing.js', 'postcards.js', 'lighthouse.js']) {
+for (const file of ['fishing.js', 'postcards.js', 'lighthouse.js', 'meadow.js']) {
   for (const [, src] of read('assets/' + file).matchAll(/from ['"](.+?)['"]/g)) {
     const url = new URL(src, site.url + '/assets/' + file)
     assert.equal(url.origin, site.url, src)

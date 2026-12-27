@@ -1,0 +1,110 @@
+/* Mirror the painting's cover size and position, including its cropped edges. */
+.meadow {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  overflow: clip;
+  pointer-events: none;
+}
+.meadow-plane {
+  position: absolute;
+  left: 50%;
+  top: 51%;
+  translate: -50% -51%;
+  width: max(100%, 300cqh);
+  aspect-ratio: 3;
+}
+.pat {
+  position: absolute;
+  left: 68.66%;
+  top: 52.62%;
+  width: 14.273%;
+  aspect-ratio: 310 / 260;
+  translate: -50% -69.23%;
+  border-radius: 50%;
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+.pat svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 2px #5a3b2540);
+}
+.pat:focus-visible { outline-color: #076797; box-shadow: 0 0 0 6px #fff9; }
+.pat::after {
+  content: "";
+  position: absolute;
+  top: 9%;
+  right: -6%;
+  width: max(35%, 40px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+.wings { transform: scaleX(.84); }
+.visitor { pointer-events: visiblePainted; }
+.cheeks { opacity: 0; transition: opacity .35s; }
+.pat[data-flowers] .cheeks { opacity: .57; }
+.pat[data-flowers="3"] .cheeks { opacity: .78; }
+.bloom { transform-box: fill-box; transform-origin: center; }
+.bloom:not(.open) { display: none; }
+.wind-petal, .pat-heart, .gift {
+  position: absolute;
+  pointer-events: none;
+  translate: -50% -50%;
+}
+.wind-petal {
+  width: clamp(6px, .75vw, 15px);
+  aspect-ratio: .58;
+  border-radius: 80% 35% 70% 32%;
+  background: linear-gradient(120deg, #fff, var(--petal));
+  box-shadow: 1px 2px 3px #67523717;
+}
+.pat-heart {
+  width: clamp(9px, 1.07vw, 23px);
+  aspect-ratio: 1;
+  rotate: -45deg;
+  border-radius: 0 0 0 18%;
+  background: #ff7867;
+  box-shadow: -1px 1px 4px #80201626;
+}
+.pat-heart::before, .pat-heart::after { content: ""; position: absolute; inset: 0; background: inherit; border-radius: 50%; }
+.pat-heart::before { top: -50%; bottom: 50%; }
+.pat-heart::after { left: 50%; right: -50%; }
+.gift {
+  position: fixed;
+  z-index: 21;
+  width: clamp(24px, 3vw, 54px);
+  aspect-ratio: 1;
+  background: url('/assets/art/daisy.svg') center / contain no-repeat;
+}
+
+@media (max-width: 980px) {
+  .meadow-plane { left: 55%; top: 50%; translate: -55% -50%; }
+}
+@media (max-width: 620px) {
+  .meadow-plane {
+    left: 50%;
+    top: 78%;
+    translate: -50% -78%;
+    width: max(100%, 124.878cqh);
+    aspect-ratio: 1024 / 820;
+  }
+  .pat { left: 69%; top: 70.12%; width: 18.12%; }
+}
+@media (hover: hover) {
+  .pat:not([data-flowers]):hover .cheeks { opacity: .34; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .visitor { animation: alight 1.5s ease-out; }
+  .wings { animation: flutter .36s ease-in-out 5; }
+  .bloom.open { animation: open-flower .58s cubic-bezier(.22, 1.48, .38, 1); }
+  @keyframes alight {
+    from { transform: translate(160px, -195px) rotate(-40deg); opacity: 0; }
+    38% { transform: translate(55px, -130px) rotate(-18deg); opacity: 1; }
+    70% { transform: translate(-45px, -82px) rotate(10deg); }
+  }
+  @keyframes flutter { 52% { transform: scaleX(.32); } }
+  @keyframes open-flower { from { transform: scale(.12) rotate(-32deg); opacity: 0; } }
+}

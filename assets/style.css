@@ -99,6 +99,17 @@ a, button, summary { -webkit-tap-highlight-color: transparent; }
 .brand { color: var(--ink); font: 900 25px/1 Nunito, sans-serif; letter-spacing: -.9px; gap: 8px; }
 .brand img { width: 45px; transition: transform .23s; }
 .brand:hover img { transform: rotate(-9deg); }
+[data-theme=light][data-daisy] .brand { position: relative; }
+[data-theme=light][data-daisy] .brand::after {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: -9%;
+  height: 46%;
+  aspect-ratio: 1;
+  background: url('/assets/art/daisy.svg') center / contain no-repeat;
+  pointer-events: none;
+}
 #navigation { align-self: stretch; gap: clamp(24px, 2.6vw, 40px); }
 #navigation a { display: grid; position: relative; align-items: center; height: 100%; font-size: 16px; font-weight: 500; }
 #navigation a[aria-current] { color: var(--accent); font-weight: 650; }
@@ -181,11 +192,12 @@ kbd { border-radius: 5px; border: 1px solid var(--line); padding: 2px 5px; backg
 @media (max-width: 980px) {
   .fish-invite { right: 40%; top: 46%; font-size: 14px; padding: 8px 10px 8px 13px; }
 }
-@media (min-width: 621px) and (max-width: 720px) {
-  .fish-invite { right: 37%; top: 61%; }
+@media (min-width: 621px) and (max-width: 730px) {
+  .fish-invite { right: 41%; top: 52%; }
 }
 @media (max-width: 620px) {
-  .fish-invite { left: max(48%, 161px); right: auto; top: 45%; font-size: 13px; padding-block: 7px; }
+  .coast-links { display: flex; align-items: center; gap: clamp(16px, 6vw, 30px); }
+  .fish-invite { position: relative; inset: auto; font-size: 13px; padding-block: 7px; }
   .fish-invite::after { right: 34%; }
   .fish-invite .icon:first-child { font-size: 20px; margin-right: 6px; }
 }
@@ -525,7 +537,7 @@ dialog::backdrop { background: rgb(10 31 51 / 40%); backdrop-filter: blur(5px); 
   :root { --coast: url('/assets/art/coast-small.webp'); }
   :root[data-theme="dark"] { --coast: url('/assets/art/moonlight-small.webp'); }
   .coast { background-position: center 78%; }
-  .coast .wrap { height: clamp(255px, 74vw, 363px); align-items: flex-start; }
+  .coast .wrap { height: clamp(284px, 82vw, 403px); align-items: flex-start; }
   .greeting { padding: clamp(29px, 9vw, 47px) 0 0 4px; }
   .greeting h1 { font-size: clamp(28px, 8.2vw, 38px); }
   .greeting p { margin: 14px 0 16px 1px; font-size: clamp(14px, 3.9vw, 17px); letter-spacing: .03em; }
@@ -572,6 +584,9 @@ dialog::backdrop { background: rgb(10 31 51 / 40%); backdrop-filter: blur(5px); 
 @media (max-width: 350px) {
   .brand { font-size: 18px; gap: 4px; }
   .brand img { width: 35px; }
+  .coast-links { gap: 12px; }
+  .fish-invite { padding-inline: 9px; }
+  .fish-invite .icon:last-child { display: none; }
   .pagination a { min-width: 31px; }
 }
 @media (prefers-reduced-motion: reduce) {

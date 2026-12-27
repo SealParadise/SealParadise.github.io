@@ -2,6 +2,10 @@ name: SealParadise
 author: Seal
 url: https://sealparadise.github.io
 description: 山中何事？松花酿酒，春水煎茶。
+daisies:
+  - 咦，头上开花了。再摸摸？
+  - 再来一朵，就能编成花环啦。
+  - 看，左上角那只也戴上花啦！
 goodnights:
   - [晚安，岸上的你。, 没看完的海，明天还在。]
   - [今晚就到这里吧。, 我替你夹了一页月光。]
