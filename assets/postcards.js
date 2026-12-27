@@ -16,6 +16,7 @@ const save = find('#save-postcard')
 const status = find('#mail-status')
 const manual = find('#share-url')
 const picker = find('#fish-stamps')
+const seasons = find('#season-stamps')
 const envelope = find('.envelope')
 const blank = find('#office-note').textContent
 const scenes = new Map(all('[data-scene]').map(button => [button.dataset.scene, {
@@ -23,7 +24,8 @@ const scenes = new Map(all('[data-scene]').map(button => [button.dataset.scene, 
   image: new Image()
 }]))
 const fish = new Map(all('[data-fish]').map(b => [b.dataset.fish, b]))
-const stamps = new Map(all('[data-stamp]').map(b => [b.dataset.stamp, b]).concat([...fish]))
+const holidays = new Map(all('[data-holiday]').map(b => ['fest-' + b.dataset.holiday, b]))
+const stamps = new Map([...all('[data-stamp]').map(b => [b.dataset.stamp, b]), ...fish, ...holidays])
 const articles = new Map([...article.options].filter(o => o.value).map(o => [o.value, o]))
 const query = new URLSearchParams(location.search)
 let scene = scenes.keys().next().value
@@ -65,11 +67,12 @@ function paint() {
   const title = enclosure?.textContent
   const hasFish = fish.has(card.stamp)
   const materials = [image, picture]
-  save.disabled = materials.some(img => !img.naturalWidth)
+  // Dimensions can be available before the full scene is ready to print.
+  save.disabled = materials.some(img => !img.complete || !img.naturalWidth)
   find('#art-warning').hidden = !materials.some(img => img.complete && !img.naturalWidth)
   const width = canvas.parentElement.clientWidth
   preview = {
-    card, landscape: image.naturalWidth ? image : button.querySelector('img'),
+    card, landscape: image.complete && image.naturalWidth ? image : button.querySelector('img'),
     stamp: picture, fish: hasFish, place, title, qr: enclosure?.dataset.qr, compact: width < 520
   }
   const strip = printCard(canvas, mark, preview, Math.round(width * Math.max(2, devicePixelRatio)))
@@ -95,6 +98,8 @@ function reflect() {
   for (const [id, b] of stamps) b.setAttribute('aria-pressed', String(stamp === id))
   find('#choose-fish span').textContent = fish.get(stamp)?.textContent.trim() || '虎溪鱼票'
   find('#choose-fish').classList.toggle('chosen', fish.has(stamp))
+  find('#choose-season span').textContent = holidays.get(stamp)?.textContent.trim() || '节日票'
+  find('#choose-season').classList.toggle('chosen', holidays.has(stamp))
   const over = words.value.trim().split('\n').length > limits.lines
   words.setCustomValidity(over ? '请把留言写在五行以内。' : words.value.trim() ? '' : '先写几句话吧。')
   find('#word-count').textContent = over ? '最多五行' : words.value.length + ' / ' + limits.note
@@ -114,7 +119,7 @@ for (const [id, { button, notes }] of scenes) {
 for (const [id, button] of stamps) {
   button.addEventListener('click', () => {
     chosenStamp = id
-    picker.close()
+    button.closest('dialog')?.close()
     reflect()
   })
 }
@@ -145,7 +150,24 @@ find('#choose-fish').addEventListener('click', () => {
   updateCollection()
   picker.showModal()
 })
-window.addEventListener('storage', () => { if (picker.open) updateCollection() })
+
+function updateSeasons() {
+  for (const button of holidays.values()) {
+    const id = button.dataset.holiday
+    let earned = false
+    try { earned = localStorage.getItem('seal.festival.' + id) === '1' } catch { /* The direct link works too. */ }
+    button.disabled = !earned && query.get('festival') !== id
+    button.setAttribute('aria-label', button.textContent.trim() + (button.disabled ? '，待收集' : '纪念邮票'))
+  }
+}
+find('#choose-season').addEventListener('click', () => {
+  updateSeasons()
+  seasons.showModal()
+})
+window.addEventListener('storage', () => {
+  if (picker.open) updateCollection()
+  if (seasons.open) updateSeasons()
+})
 
 function display(mode, moveFocus = true) {
   clearTimeout(opening)
@@ -268,6 +290,7 @@ function receive(moveFocus) {
 
 const post = query.get('post')
 const catchId = query.get('fish')
+const festival = 'fest-' + query.get('festival')
 if (articles.has(post)) {
   article.value = post
   for (const [id, { button }] of scenes) if (button.dataset.post === post) scene = id
@@ -278,6 +301,11 @@ if (fish.has(catchId)) {
   scene = 'huxi'
   chosenStamp = catchId
   article.value = preset.post
+  words.value = preset.note
+} else if (holidays.has(festival)) {
+  const preset = holidays.get(festival).dataset
+  chosenStamp = festival
+  scene = preset.place
   words.value = preset.note
 }
 

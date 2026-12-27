@@ -18,7 +18,7 @@
 .office-head h1 { display: flex; align-items: center; gap: 12px; font: 900 34px/1.3 var(--song); letter-spacing: .06em; }
 .office-head h1:focus { outline: 0; }
 .office-head h1 span { display: grid; place-items: center; font-size: 35px; rotate: 7deg; }
-.office-head p, .outbox p, #fish-stamps p, .post-gallery > p { color: var(--secondary); font-size: 15px; }
+.office-head p, .outbox p, :is(#fish-stamps, #season-stamps) p, .post-gallery > p { color: var(--secondary); font-size: 15px; }
 .office-head p { margin-top: 6px; }
 .sample-link, .edit-link {
   height: 42px;
@@ -113,7 +113,9 @@
 .field-top button:hover { text-decoration: underline; text-underline-offset: 4px; }
 .field-top .icon { font-size: 16px; }
 #choose-fish .icon { color: #ed7949; font-size: 22px; }
-#choose-fish.chosen { font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.pick-postage { gap: 10px; flex-wrap: wrap; }
+#stamp-label { margin-right: auto; }
+.pick-postage button.chosen { font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
 .thoughts { position: relative; }
 #words { resize: vertical; line-height: 1.75; min-height: 122px; padding-bottom: 30px; }
 #word-count { position: absolute; bottom: 9px; right: 13px; color: var(--muted); font: 650 12px/1.4 Nunito, sans-serif; }
@@ -180,20 +182,29 @@
 .outbox p { text-align: center; font-size: 14px; margin-top: 14px; }
 #mail-status { color: var(--accent); }
 #mail-status:empty { display: none; }
-#fish-stamps { width: min(92%, 460px); max-width: none; overscroll-behavior: contain; }
-#fish-stamps > div { padding: 23px; }
-#fish-stamps .icon-button { position: absolute; top: 15px; right: 15px; }
-#fish-title { font-size: 22px; margin-bottom: 8px; }
-#fish-stamps .btn { width: 100%; }
+:is(#fish-stamps, #season-stamps) { width: min(92%, 460px); max-width: none; overscroll-behavior: contain; }
+:is(#fish-stamps, #season-stamps) > div { padding: 23px; }
+:is(#fish-stamps, #season-stamps) .icon-button { position: absolute; top: 15px; right: 15px; }
+#fish-title, #season-title { font-size: 22px; margin-bottom: 8px; }
+:is(#fish-stamps, #season-stamps) .btn { width: 100%; }
 .catch-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 16px 0; }
 .catch-list button { border-radius: 12px; background: var(--quiet); padding: 10px 8px; font-size: 14px; }
 .catch-list img { aspect-ratio: 1.5; object-fit: contain; }
 .catch-list button:disabled { cursor: default; color: var(--muted); }
-.catch-list button:disabled img { filter: brightness(0); opacity: .15; }
-[data-theme=dark] .catch-list button:disabled img { filter: brightness(0) invert(1); }
-.catch-list button:disabled span { display: none; }
-.catch-list button:disabled::after { content: "还没钓到"; }
+#fish-stamps .catch-list button:disabled img { filter: brightness(0); opacity: .15; }
+[data-theme=dark] #fish-stamps .catch-list button:disabled img { filter: brightness(0) invert(1); }
+#fish-stamps .catch-list button:disabled span { display: none; }
+#fish-stamps .catch-list button:disabled::after { content: "还没钓到"; }
 .catch-list button:is([aria-pressed=true], :enabled:hover) { box-shadow: 0 0 0 2px var(--accent); }
+#season-stamps .catch-list { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+#season-stamps img { width: 100%; aspect-ratio: 252/222; margin-bottom: 4px; }
+#season-stamps :disabled img { opacity: .55; filter: grayscale(1); }
+@media (max-width: 450px) {
+  #season-stamps .catch-list { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 7px; }
+  #season-stamps .catch-list button { grid-column: span 2; font-size: 13px; padding: 8px 4px; }
+  #season-stamps .catch-list button:is(:first-child, :nth-child(8)) { grid-column: 2 / span 2; }
+  .pick-postage { gap: 6px; }
+}
 .post-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 .post-gallery > p { grid-column: 1 / -1; }
 .post-gallery article { background: var(--surface); padding: 14px 14px 20px; border-radius: 12px; box-shadow: var(--shadow); }
@@ -342,5 +353,5 @@
   .by-hand, .postage { gap: 5px; }
   .landscapes { gap: 6px; }
   .catch-list { gap: 6px; }
-  #fish-stamps > div { padding: 18px; }
+  :is(#fish-stamps, #season-stamps) > div { padding: 18px; }
 }

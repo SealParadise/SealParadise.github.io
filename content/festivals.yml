@@ -1,0 +1,91 @@
+# id 也用于日历、插画、收藏记录和旧信件，请保留。scene 是海豹邮局已有的风景。
+- id: newyear
+  name: 元旦
+  title: 海上的第一束烟花
+  hint: 点三下夜空，最后一束由小海豹来画。
+  action: 放烟花
+  scene: stars
+  note: |-
+    新年的第一束光，落在你手心。
+    还有一束，偷偷长出了胡须。
+- id: spring
+  name: 春节
+  title: 谁把福字贴正了？
+  hint: 小海豹踮了半天脚，等你帮它把福倒过来。
+  action: 翻个福
+  scene: cape
+  note: |-
+    门口的福到了，锅里的饺子也浮起来了。
+    回来吃饭吧，给你留了靠窗的位子。
+- id: lantern
+  name: 元宵节
+  title: 海风岬灯谜会
+  hint: 选中谜底，小海豹就会点亮整条街。
+  action: 猜灯谜
+  scene: library
+  note: |-
+    猜中灯谜的人，有一碗热汤圆。
+    没猜中的也有，今晚人人都要团圆。
+- id: tree
+  name: 植树节
+  title: 借你一小片树荫
+  hint: 按住水壶，浇一场小小的春雨。也可以轻点三次。
+  action: 浇浇水
+  scene: huxi
+  note: |-
+    我在海边种下一棵树。
+    等你来的时候，刚好够两个人乘凉。
+- id: kids
+  name: 儿童节
+  title: 谁把彩虹吹进了泡泡？
+  hint: 戳破三个泡泡，把藏在里面的颜色放回天空。
+  action: 戳泡泡
+  scene: cape
+  note: |-
+    今天不用装大人。
+    我带了两瓶泡泡水，还有一整片海。
+- id: dragon
+  name: 端午节
+  title: 一只海豹的龙舟队
+  hint: 你掌鼓，小海豹划桨。三声鼓响，去对岸吃粽子。
+  action: 敲鼓
+  scene: huxi
+  note: |-
+    划到对岸才发现，粽子一直在船上。
+    拆开两只，甜的咸的都给你尝。
+- id: qixi
+  name: 七夕
+  title: 把银河的两岸缝起来
+  hint: 依次点亮两颗大星星，让小海豹们在桥上碰个鼻尖。
+  action: 牵星星
+  scene: stars
+  note: |-
+    银河这么宽，幸好你也往前挪了一点。
+    碰碰鼻尖，就算见过面啦。
+- id: moon
+  name: 中秋节
+  title: 分你一半月亮
+  hint: 把月亮慢慢推圆，猜猜谁住在月光里？
+  action: 推圆月亮
+  scene: stars
+  note: |-
+    你那边的月亮圆了吗？
+    要是还差一小口，就从我这边补上。
+- id: national
+  name: 国庆节
+  title: 拼一张山海合照
+  hint: 点一下倒着的画片，把海风岬的山和海接起来。
+  action: 转正画片
+  scene: cape
+  note: |-
+    走过山，也看过海。
+    想把路上见到的万家灯火，寄一盏给你。
+- id: christmas
+  name: 圣诞季
+  title: 一棵等星星的树
+  hint: 从树梢到雪地，点亮三串彩灯。树下还有一位客人。
+  action: 点亮彩灯
+  scene: library
+  note: |-
+    雪把脚印藏起来了。
+    我点亮了整棵树，等你找到回来的路。

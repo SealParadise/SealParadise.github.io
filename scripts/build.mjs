@@ -6,6 +6,8 @@ import { home, listing, topics, pageSize, paged } from './listings.mjs'
 import { article, about, friends, notFound } from './pages.mjs'
 import { fishing } from './fishing.mjs'
 import { postcards } from './postcards.mjs'
+import { festivals, stampPath } from './festivals.mjs'
+import { festivalStamp } from '../assets/festival-art.js'
 
 const posts = readPosts()
 const years = groupBy(posts, 'year')
@@ -114,6 +116,7 @@ output.set('/search.xml', search())
 output.set('/sitemap.xml', map)
 output.set('/robots.txt', `User-agent: *\nAllow: /\nDisallow: /content/\nDisallow: /scripts/\nSitemap: ${absolute('/sitemap.xml')}\n`)
 output.set('/.nojekyll', '')
+for (const { id } of festivals) output.set(stampPath(id), festivalStamp(id))
 
 // Only retire generated pages listed in the previous sitemap. Assets and
 // hand-written pages never belong to this cleanup.

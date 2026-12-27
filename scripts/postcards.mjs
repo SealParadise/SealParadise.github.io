@@ -2,6 +2,7 @@ import { parse } from 'yaml'
 import { encode } from 'uqr'
 import { absolute, coverPath, esc, read } from './content.mjs'
 import { fish } from './fishing.mjs'
+import { festivals, stampPath } from './festivals.mjs'
 import { icon } from './layout.mjs'
 import { limits } from '../assets/postcard-data.js'
 
@@ -25,6 +26,13 @@ function regularStamp({ stamp, stampName }) {
 function fishStamp({ id, name, note, post }) {
   return `<button type="button" data-fish="${esc(id)}" data-post="${esc(post)}" data-note="${esc(note)}" aria-pressed="false">
     <img width="120" height="80" loading="lazy" alt="" src="/assets/art/fishing/${id}.webp">
+    <span>${esc(name)}</span>
+  </button>`
+}
+
+function seasonStamp({ id, name, note, scene }) {
+  return `<button type="button" data-holiday="${esc(id)}" data-note="${esc(note)}" data-place="${esc(scene)}" aria-pressed="false">
+    <img width="252" height="222" loading="lazy" src="${esc(stampPath(id))}" alt="${esc(name)}纪念邮票">
     <span>${esc(name)}</span>
   </button>`
 }
@@ -114,7 +122,8 @@ export function postcards({ posts, categories }) {
           <span id="word-count"></span>
         </div>
         <div>
-          <div class="field-top"><span id="stamp-label">贴一枚邮票</span>
+          <div class="field-top pick-postage"><span id="stamp-label">贴一枚邮票</span>
+            <button type="button" id="choose-season" aria-haspopup="dialog" aria-controls="season-stamps">${icon('stamp')}<span>节日票</span></button>
             <button type="button" id="choose-fish" aria-haspopup="dialog" aria-controls="fish-stamps">${icon('fish')}<span>虎溪鱼票</span></button>
           </div>
           <div class="postage" role="group" aria-labelledby="stamp-label">
@@ -140,6 +149,15 @@ export function postcards({ posts, categories }) {
         <p id="mail-status" role="status"></p>
       </div>
     </form>
+    <dialog id="season-stamps" aria-labelledby="season-title">
+      <div>
+        <button class="icon-button" type="button" data-close aria-label="收起节日票">${icon('close')}</button>
+        <h2 id="season-title">节日纪念邮票</h2>
+        <p>玩过节日漂流瓶，就能把那天的海寄给朋友。</p>
+        <div class="catch-list">${festivals.map(seasonStamp).join('\n')}</div>
+        <a class="btn" href="/?festival" target="_blank" rel="noopener">${icon('stamp')}去捡节日漂流瓶${icon('external')}</a>
+      </div>
+    </dialog>
     <dialog id="fish-stamps" aria-labelledby="fish-title">
       <div>
         <button class="icon-button" type="button" data-close aria-label="收起鱼票">${icon('close')}</button>

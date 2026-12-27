@@ -15,6 +15,29 @@ npm run dev
 
 如果只想查看已经生成的网页，可运行 `npm run preview`。站内链接以 `/` 开头，预览时请通过本地服务访问。
 
+## 节日漂流瓶
+
+节日里，首页海面会漂来装着纪念邮票的玻璃瓶。白天和夜里都能捡，遇到双节就有两只。平日也能从海豹邮局的「节日票」打开邮册。试试[本地节日邮册](http://127.0.0.1:4173/?festival)、[推圆中秋的月亮](http://127.0.0.1:4173/?festival=moon)或[点亮圣诞树](http://127.0.0.1:4173/?festival=christmas)。分享地址栏里的链接就能邀请朋友玩同一个彩蛋。
+
+| 北京时间 | 漂流瓶 | 分享参数 |
+| --- | --- | --- |
+| 12 月 31 日至 1 月 2 日 | 元旦放烟花 | `?festival=newyear` |
+| 除夕至正月初六 | 春节翻福字 | `?festival=spring` |
+| 正月十五 | 元宵猜灯谜 | `?festival=lantern` |
+| 3 月 12 日 | 植树节浇水 | `?festival=tree` |
+| 6 月 1 日 | 儿童节戳泡泡 | `?festival=kids` |
+| 五月初五 | 端午划龙舟 | `?festival=dragon` |
+| 七月初七 | 七夕牵星星 | `?festival=qixi` |
+| 八月十五 | 中秋推月亮 | `?festival=moon` |
+| 10 月 1 日至 7 日 | 国庆拼山海 | `?festival=national` |
+| 12 月 24 日至 30 日 | 圣诞季点彩灯 | `?festival=christmas` |
+
+每完成一项就能收藏一枚邮票。点「贴邮票寄信」会带上邮票、风景和两行可改写的祝福。邮册进度保存在当前浏览器的 `localStorage`，键名为 `seal.festival.<id>`。禁用存储时，本页仍能玩、集邮和进入邮局。收信人无需集邮就能拆信。集齐十枚可在邮册保存整版 PNG。
+
+在 [content/festivals.yml](content/festivals.yml) 修改标题、提示、祝福及关联风景。请保留已有的 `id`，旧信件和收藏记录靠它找到邮票。[日历](assets/festival-calendar.js)按北京时间零点更新，农历日期已按[香港天文台公历与农历对照表](https://www.hko.gov.hk/tc/gts/time/conversion.htm)核对，覆盖 2020 至 2100 年，闰月不重复触发。范围外仍显示公历节日。站点运行时无需请求外部日历。
+
+[场景插画和邮票](assets/festival-art.js)共用一组 SVG 图形，打开漂流瓶时才加载[互动代码](assets/festival-stage.js)。修改插画后运行 `npm run build` 更新 [assets/art/festivals/](assets/art/festivals/) 下的邮票，再用 `npm test` 检查日历、插画和旧信件兼容性。
+
 ## 雏菊花环
 
 去[白天的海风岬](https://sealparadise.github.io/?daisy)，找找那只橙色的小蝴蝶。点它或摸摸小海豹的头，每次都会开花。摸到第三次，留意左上角的另一只小海豹。再摸一次或按 Esc 可以摘下花环。用键盘也可以选中小海豹，按回车或空格。

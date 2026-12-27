@@ -67,6 +67,7 @@ export function hero() {
       </div>
     </div>
     ${meadow()}
+    <div class="festive-tide" hidden></div>
     <div class="lighthouse" data-letters="${esc(JSON.stringify(site.goodnights))}" hidden>
       <div class="night-sky" aria-hidden="true"></div>
       <div class="signal-plane">
@@ -126,7 +127,7 @@ export function page({ url, title, description, body, active, post, cover, type 
   const full = title ? `${title} · ${site.name}` : site.name
   const summary = description || site.description
   const canonical = absolute(url)
-  const features = url === '/' ? ['lighthouse', 'meadow'] : ['fishing', 'postcards'].includes(type) ? [type] : []
+  const features = url === '/' ? ['lighthouse', 'meadow', 'festival'] : ['fishing', 'postcards'].includes(type) ? [type] : []
   const styles = post ? ['article'] : features
   return `<!doctype html>
 <html lang="zh-CN" id="top" class="no-js">

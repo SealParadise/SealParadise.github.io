@@ -1,5 +1,6 @@
 import { site, esc, taxonomy, groupBy } from './content.mjs'
 import { icon, hero } from './layout.mjs'
+import { festivalDialog } from './festivals.mjs'
 
 export const pageSize = 12
 export const paged = (base, n) => n === 1 ? base : `${base}page/${n}/`
@@ -96,7 +97,7 @@ function sidebar({ categories, tags, years }, archives = false) {
 
 export function home(posts, n, data) {
   const first = n === 1
-  return `${first ? hero() : ''}
+  return `${first ? hero() + festivalDialog() : ''}
   <div class="wrap two-columns home-layout${first ? ' with-post' : ''}">${first ? `
     <a class="post-invite" href="/postcards/">
       <img src="/assets/art/postcards/cape-small.webp" width="360" height="157" alt="">
