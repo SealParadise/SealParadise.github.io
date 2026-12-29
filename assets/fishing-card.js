@@ -1,3 +1,5 @@
+import { savePNG } from './paper.js'
+
 // Both the individual letters and the completed plate use the same stationery.
 export async function saveCard(items, verse, signature) {
   await Promise.all([document.fonts.ready, ...items.map(f => f.image.decode())])
@@ -76,11 +78,5 @@ export async function saveCard(items, verse, signature) {
   }
   line(120, 1320, 1080, '#ded5bd')
   text(signature, 600, 1402, '900 43px ' + sans, blue)
-  const png = await new Promise(resolve => card.toBlob(resolve, 'image/png'))
-  if (!png) throw Error('无法生成鱼笺')
-  const link = document.createElement('a')
-  link.download = collection ? '虎溪九鱼图.png' : '虎溪鱼笺-' + number + '-' + name + '.png'
-  link.href = URL.createObjectURL(png)
-  link.click()
-  setTimeout(() => URL.revokeObjectURL(link.href), 60000)
+  await savePNG(card, collection ? '虎溪九鱼图' : '虎溪鱼笺-' + number + '-' + name)
 }

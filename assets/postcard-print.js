@@ -91,7 +91,7 @@ function postage(c, image, fish, x, y, scale) {
   c.restore()
 }
 
-function postmark(c, place, date, x, y, scale) {
+export function postmark(c, place, date, x, y, scale) {
   c.save()
   c.translate(x, y)
   c.scale(scale, scale)
@@ -122,21 +122,10 @@ function setup(canvas, width, height, pixels) {
   return c
 }
 
-// Draw on whole output pixels, including the quiet zone built into the code.
 function printedArticle(c, qr, title, margin, center) {
-  const grid = atob(qr)
-  const side = grid.charCodeAt(0)
-  const cell = Math.floor(276 / side)
-  const x = Math.round(c.canvas.width - margin) - side * cell
-  const y = Math.round(center - side * cell / 2)
+  const x = qr(c, c.canvas.width - margin, center)
   c.save()
   c.resetTransform()
-  c.fillStyle = ink
-  for (let i = 0; i < side * side; i++) {
-    if (grid.charCodeAt(1 + (i >> 3)) & (1 << (i % 8))) {
-      c.fillRect(x + i % side * cell, y + Math.floor(i / side) * cell, cell, cell)
-    }
-  }
   lettering(c, '随信附上  ·  扫码读原文', margin, center - 42, '600 32px ' + type, blue)
   lettering(c, title, margin, center + 37, 'bold 51px ' + pen, ink, 'left', x - margin - 30)
   c.restore()
@@ -200,12 +189,13 @@ export function printCard(canvas, cancellation, { card, landscape, stamp, fish, 
 
 export async function saveCard(print) {
   const sheet = document.createElement('canvas')
-  printCard(sheet, null, print, 1600)
-  const blob = await new Promise(resolve => sheet.toBlob(resolve, 'image/png'))
-  if (!blob) throw Error('无法生成图片')
-  const link = document.createElement('a')
-  link.download = '海豹邮局-' + print.place + '.png'
-  link.href = URL.createObjectURL(blob)
-  link.click()
-  setTimeout(() => URL.revokeObjectURL(link.href), 60000)
+  // Only a saved postcard needs the original, print-resolution panorama.
+  const landscape = new Image()
+  landscape.src = print.original
+  const { articleCode, savePNG } = await import('./paper.js')
+  const [qr] = await Promise.all([
+    print.title && articleCode(print.card.post), landscape.decode(), document.fonts.ready
+  ])
+  printCard(sheet, null, { ...print, landscape, qr }, 1600)
+  await savePNG(sheet, '海豹邮局-' + print.place)
 }

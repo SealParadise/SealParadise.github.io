@@ -11,7 +11,7 @@ function entry({ id, name, alt, note, post }, posts, number) {
   return `<li data-fish="${esc(id)}">
     <button class="specimen" aria-haspopup="dialog" disabled>
       <small>${String(number).padStart(2, '0')}</small>
-      <img src="${art}${esc(id)}.webp" alt="${esc(alt)}" width="512" height="340">
+      <img loading="lazy" src="${art}${esc(id)}.webp" alt="${esc(alt)}" width="512" height="340">
       <span>${esc(name)}</span>
     </button>
     <p>${esc(note)}</p>
@@ -40,9 +40,9 @@ export function fishing(posts) {
           ${icon('book')}鱼笺册 <span data-count>0 / ${fish.length}</span>
         </button>
       </div>
-      <div class="pond-controls" hidden>
+      <div class="pond-controls" inert>
         <div class="pond-status" role="status" aria-atomic="true">
-          <strong></strong><span></span>
+          <strong>挑一处水面抛竿吧</strong><span>等浮漂沉下去，再点一下收竿。</span>
         </div>
         <label class="auto-reel"><input type="checkbox" role="switch">自动收竿</label>
         <button class="cast" aria-keyshortcuts="Space" aria-describedby="controls-hint">

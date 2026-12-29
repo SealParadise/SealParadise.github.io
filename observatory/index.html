@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="zh-CN" id="top" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>观星台 · SealParadise</title>
+  <meta name="description" content="在海风岬的山顶，点亮小海豹画的八个星座。每个星座都藏着一枚可以寄出的星光邮票。">
+  <meta name="generator" content="SealParadise">
+  <meta name="author" content="Seal">
+  <meta name="theme-color" content="#f5f9fc">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SealParadise">
+  <meta property="og:title" content="观星台 · SealParadise">
+  <meta property="og:description" content="在海风岬的山顶，点亮小海豹画的八个星座。每个星座都藏着一枚可以寄出的星光邮票。">
+  <meta property="og:url" content="https://sealparadise.github.io/observatory/">
+  <meta property="og:image" content="https://sealparadise.github.io/assets/art/postcards/stars.webp">
+  <link rel="canonical" href="https://sealparadise.github.io/observatory/">
+  <link rel="icon" type="image/svg+xml" href="/assets/seal.svg">
+  <link rel="alternate" type="application/atom+xml" title="SealParadise" href="/atom.xml">
+  <link rel="preload" href="/assets/fonts/nunito-basic.woff2" as="font" type="font/woff2" crossorigin>
+  <script>// Apply saved preferences before painting the page.
+(() => {
+  const root = document.documentElement
+  root.classList.remove('no-js')
+  if (/[?&]walk=[a-z.]+\.[123](?:&|$)/.test(location.search)) root.dataset.trip = ''
+  root.dataset.theme = 'light'
+  root.dataset.view = 'list'
+  try {
+    if (localStorage.getItem('seal.theme') === 'dark') root.dataset.theme = 'dark'
+    if (localStorage.getItem('seal.view') === 'grid') root.dataset.view = 'grid'
+  } catch { /* Storage may be disabled. The controls still work for this visit. */ }
+  function restoreFlower() {
+    try {
+      root.toggleAttribute('data-daisy', sessionStorage.getItem('seal.daisy') === '1')
+    } catch { /* The flower can still be worn on this page. */ }
+  }
+  restoreFlower()
+  window.addEventListener('pageshow', event => { if (event.persisted) restoreFlower() })
+})()</script>
+  <link rel="stylesheet" href="/assets/style.css">
+  <link rel="stylesheet" href="/assets/observatory.css">
+  <script src="/assets/site.js" defer></script>
+  <script type="module" src="/assets/observatory.js"></script>
+</head>
+<body class="observatory">
+  <a href="#main" class="skip">跳到正文</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="SealParadise 首页"><img src="/assets/seal.svg" alt="" width="46" height="43">SealParadise</a>
+      <nav id="navigation" aria-label="主导航"><a href="/">首页</a><a href="/archives/">归档</a><a href="/categories/">分类</a><a href="/tags/">标签</a><a href="/friends/">友链</a><a href="/about/">关于</a></nav>
+      <div class="tools">
+
+        <button class="search-button" data-search aria-keyshortcuts="Meta+k Control+k" aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#search"></use></svg><span>搜索文章</span><kbd>⌘ K</kbd></button>
+        <button id="theme" class="icon-button" aria-label="切换深色模式" title="切换深色模式"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#moon"></use></svg><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#sun"></use></svg></button>
+        <button id="menu" class="icon-button" aria-expanded="false" aria-controls="navigation" aria-label="打开导航"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#menu"></use></svg><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#close"></use></svg></button>
+      </div>
+    </div>
+  </header>
+  <main id="main"><div class="wrap stargazer">
+    <header class="stargazer-head">
+      <div><h1><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#spark"></use></svg>观星台</h1>
+      <p>山顶的八个星座，都是小海豹自己画的。</p></div>
+      <a href="#dawn" class="btn see-dawn" aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#sun"></use></svg>等日出</a>
+    </header>
+    <section class="sky-stage" aria-labelledby="sky-title">
+      <div class="sky-meadow">
+        <img src="/assets/art/postcards/stars.webp" srcset="/assets/thumbs/stars-8562daaf-288.webp 288w, /assets/thumbs/stars-8562daaf-704.webp 704w, /assets/thumbs/stars-8562daaf-1120.webp 1120w, /assets/art/postcards/stars.webp 1552w" sizes="(max-width: 760px) min(92vw, 550px), min(92vw, 1110px)" width="1552" height="675" fetchpriority="high" alt="山巅的观星台亮着灯，系红围巾的小海豹把纸飞机放进了银河。">
+        <button class="little-moon" type="button" aria-label="碰一碰月亮，去看日出" aria-haspopup="dialog"></button>
+      </div>
+      <div class="telescope">
+        <div class="lens" role="group" aria-label="望远镜里的星星" aria-describedby="star-tip">
+          <svg class="graticule" aria-hidden="true" viewBox="0 0 400 400" fill="none">
+    <g stroke="#e1c08b">
+      <circle cx="200" cy="200" r="198" opacity=".77"/>
+      <circle cx="200" cy="200" r="190" opacity=".58"/>
+      <g opacity=".84"><path transform="rotate(0 200 200)" d="M200 10v10"/><path transform="rotate(6 200 200)" d="M200 10v4"/><path transform="rotate(12 200 200)" d="M200 10v4"/><path transform="rotate(18 200 200)" d="M200 10v4"/><path transform="rotate(24 200 200)" d="M200 10v4"/><path transform="rotate(30 200 200)" d="M200 10v10"/><path transform="rotate(36 200 200)" d="M200 10v4"/><path transform="rotate(42 200 200)" d="M200 10v4"/><path transform="rotate(48 200 200)" d="M200 10v4"/><path transform="rotate(54 200 200)" d="M200 10v4"/><path transform="rotate(60 200 200)" d="M200 10v10"/><path transform="rotate(66 200 200)" d="M200 10v4"/><path transform="rotate(72 200 200)" d="M200 10v4"/><path transform="rotate(78 200 200)" d="M200 10v4"/><path transform="rotate(84 200 200)" d="M200 10v4"/><path transform="rotate(90 200 200)" d="M200 10v10"/><path transform="rotate(96 200 200)" d="M200 10v4"/><path transform="rotate(102 200 200)" d="M200 10v4"/><path transform="rotate(108 200 200)" d="M200 10v4"/><path transform="rotate(114 200 200)" d="M200 10v4"/><path transform="rotate(120 200 200)" d="M200 10v10"/><path transform="rotate(126 200 200)" d="M200 10v4"/><path transform="rotate(132 200 200)" d="M200 10v4"/><path transform="rotate(138 200 200)" d="M200 10v4"/><path transform="rotate(144 200 200)" d="M200 10v4"/><path transform="rotate(150 200 200)" d="M200 10v10"/><path transform="rotate(156 200 200)" d="M200 10v4"/><path transform="rotate(162 200 200)" d="M200 10v4"/><path transform="rotate(168 200 200)" d="M200 10v4"/><path transform="rotate(174 200 200)" d="M200 10v4"/><path transform="rotate(180 200 200)" d="M200 10v10"/><path transform="rotate(186 200 200)" d="M200 10v4"/><path transform="rotate(192 200 200)" d="M200 10v4"/><path transform="rotate(198 200 200)" d="M200 10v4"/><path transform="rotate(204 200 200)" d="M200 10v4"/><path transform="rotate(210 200 200)" d="M200 10v10"/><path transform="rotate(216 200 200)" d="M200 10v4"/><path transform="rotate(222 200 200)" d="M200 10v4"/><path transform="rotate(228 200 200)" d="M200 10v4"/><path transform="rotate(234 200 200)" d="M200 10v4"/><path transform="rotate(240 200 200)" d="M200 10v10"/><path transform="rotate(246 200 200)" d="M200 10v4"/><path transform="rotate(252 200 200)" d="M200 10v4"/><path transform="rotate(258 200 200)" d="M200 10v4"/><path transform="rotate(264 200 200)" d="M200 10v4"/><path transform="rotate(270 200 200)" d="M200 10v10"/><path transform="rotate(276 200 200)" d="M200 10v4"/><path transform="rotate(282 200 200)" d="M200 10v4"/><path transform="rotate(288 200 200)" d="M200 10v4"/><path transform="rotate(294 200 200)" d="M200 10v4"/><path transform="rotate(300 200 200)" d="M200 10v10"/><path transform="rotate(306 200 200)" d="M200 10v4"/><path transform="rotate(312 200 200)" d="M200 10v4"/><path transform="rotate(318 200 200)" d="M200 10v4"/><path transform="rotate(324 200 200)" d="M200 10v4"/><path transform="rotate(330 200 200)" d="M200 10v10"/><path transform="rotate(336 200 200)" d="M200 10v4"/><path transform="rotate(342 200 200)" d="M200 10v4"/><path transform="rotate(348 200 200)" d="M200 10v4"/><path transform="rotate(354 200 200)" d="M200 10v4"/></g>
+      <path d="M200 3l5 5-5 5-5-5zM200 387l5 5-5 5-5-5zM3 200l5 5 5-5-5-5zM387 200l5 5 5-5-5-5z" fill="#ffe1a6"/>
+    </g>
+    <g stroke="#f3f9ff" stroke-linecap="round">
+      <path d="M211 200h.1M187 212h.1M202 177h.1M217 222h.1M169 195h.1M229 181h.1M190 237h.1M181 164h.1M241 215h.1M158 217h.1M220 156h.1M215 248h.1M155 174h.1M253 188h.1M167 246h.1M192 142h.1M246 239h.1M138 203h.1M245 155h.1M197 266h.1M157 148h.1M268 209h.1M142 240h.1M216 130h.1M237 264h.1M128 177h.1M269 168h.1M170 272h.1M173 125h.1M271 238h.1M121 221h.1M245 130h.1M214 284h.1M132 147h.1M287 193h.1M140 265h.1M200 110h.1M261 267h.1M108 191h.1M274 144h.1M183 293h.1M149 119h.1M293 226h.1M113 245h.1M234 107h.1M238 293h.1M108 157h.1M298 170h.1M148 289h.1M178 98h.1M286 261h.1M94 213h.1M270 118h.1M204 309h.1M123 122h.1M311 206h.1M114 271h.1M216 88h.1M265 294h.1M88 174h.1M301 143h.1M164 311h.1M151 93h.1M309 246h.1M87 240h.1M256 94h.1M230 317h.1M98 133h.1M321 180h.1M124 298h.1M190 76h.1M292 286h.1M73 199h.1M295 115h.1M188 328h.1M122 97h.1M328 224h.1M89 269h.1M235 73h.1M260 318h.1M75 153h.1M325 150h.1M142 322h.1M161 70h.1M318 270h.1M65 228h.1M281 88h.1M217 338h.1M94 109h.1M341 196h.1M99 299h.1M208 58h.1M291 311h.1M58 179h.1M319 119h.1M167 341h.1M129 73h.1M339 246h.1M65 261h.1M259 64h.1M249 341h.1M68 129h.1M346 163h.1M117 326h.1M176 50h.1M320 295h.1M47 211h.1M306 88h.1" stroke-width="1.5" opacity=".55"/>
+      <path d="M198 355h.1M97 84h.1M355 216h.1M74 294h.1M230 45h.1M283 335h.1M47 157h.1M343 128h.1M143 350h.1M141 50h.1M346 271h.1M44 246h.1M284 60h.1M233 361h.1M67 103h.1M364 181h.1M91 325h.1M195 34h.1M316 320h.1M32 190h.1M331 94h.1M175 367h.1M105 59h.1M366 240h.1M50 283h.1M255 37h.1M270 358h.1M41 131h.1M364 144h.1" stroke-width="2.8" opacity=".83"/>
+    </g>
+    <g stroke="#acd9ff" stroke-width=".8" opacity=".22" stroke-dasharray="3 7">
+      <circle cx="200" cy="200" r="88"/>
+      <circle cx="200" cy="200" r="157"/>
+      <path d="M200 30V370M30 200H370"/>
+    </g>
+  </svg>
+          <div class="star-field"></div>
+        </div>
+        <div class="lens-footer">
+          <span data-rest role="status"></span>
+          <button type="button" data-autostar><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#spark"></use></svg>帮我连线</button>
+          <button type="button" data-replay hidden><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#refresh"></use></svg>再连一次</button>
+        </div>
+      </div>
+      <div class="sky-diary">
+        <div class="sky-selector">
+          <button type="button" data-change="-1" aria-label="上一幅星图"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#left"></use></svg></button>
+          <span>星图 <b>01</b> / 08</span>
+          <button type="button" data-change="1" aria-label="下一幅星图"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#right"></use></svg></button>
+        </div>
+        <div class="sky-line" aria-live="polite" aria-atomic="true">
+          <h2 id="sky-title" tabindex="-1">风的邮差</h2>
+          <p>没有翅膀的时候，它是信纸。</p>
+        </div>
+        <p id="star-tip">轻点或划过镜里的亮星，把它们连起来。</p>
+        <div class="sky-prize" hidden>
+          <a href="/postcards/?scene=stars"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#stamp"></use></svg>寄出星光票</a>
+          <button type="button" data-continue>下一幅 <svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#right"></use></svg></button>
+        </div>
+      </div>
+    </section>
+    <section class="sky-album" aria-labelledby="album-title">
+      <header><h2 id="album-title">我的星图</h2><span data-collected>0 / 8</span>
+        <button type="button" data-print-sky disabled><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#download"></use></svg>保存星图</button>
+      </header>
+      <ul><li data-chart="plane" data-clue="风的邮差" data-hint="没有翅膀的时候，它是信纸。">
+    <a class="plate" href="?sky=plane" aria-label="星图 01，风的邮差">
+      <svg viewBox="0 0 400 400" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g class="star-ink" fill="#bceeff" stroke="#bceeff" stroke-width="3.5">
+      <path d="M54 167L307 81 260 300 187 238 133 289 130 206Z" fill-rule="evenodd" fill-opacity=".13"/>
+      <path d="M54 167L307 81 130 206ZM133 289L187 238 166 221Z" fill-opacity=".43"/>
+      <path d="M133 289L166 221 187 238M130 206L166 221M93 247L62 270M114 281L94 298" fill="none" stroke="#ffe5ad" stroke-width="4"/>
+    </g>
+    <g stroke="#fff0c3" stroke-width="2.6" class="star-links"><path data-join="0 1" pathLength="1" d="M54,167L307,81"/><path data-join="1 2" pathLength="1" d="M307,81L260,300"/><path data-join="2 3" pathLength="1" d="M260,300L187,238"/><path data-join="3 4" pathLength="1" d="M187,238L133,289"/><path data-join="4 5" pathLength="1" d="M133,289L130,206"/><path data-join="5 0" pathLength="1" d="M130,206L54,167"/><path data-join="5 1" pathLength="1" d="M130,206L307,81"/><path data-join="1 3" pathLength="1" d="M307,81L187,238"/></g>
+    <g class="star-spots" fill="#fff5d2">
+      <circle cx="54" cy="167" r="8"/><circle cx="307" cy="81" r="8"/><circle cx="260" cy="300" r="8"/><circle cx="187" cy="238" r="8"/><circle cx="133" cy="289" r="8"/><circle cx="130" cy="206" r="8"/>
+    </g>
+  </g></svg>
+      <span>01</span>
+    </a>
+    <div class="star-story">
+      <h3>纸飞机座</h3>
+      <p>风把晚安折了两折。
+松开手，它就会自己找窗户了。</p>
+    </div>
+  </li>
+<li data-chart="tower" data-clue="一眨一眨" data-hint="它站在岸上，一整夜都没有睡。">
+    <a class="plate" href="?sky=tower" aria-label="星图 02，一眨一眨">
+      <svg viewBox="0 0 400 400" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g class="star-ink" fill="#ffc2a0" stroke="#ffc2a0" stroke-width="3.5">
+      <path d="M115 310L145 185V115L200 60L255 115V185L285 310ZM159 128H241V175H159Z" fill-rule="evenodd" fill-opacity=".13"/>
+      <path d="M145 115L200 60 255 115ZM124 271L131 243 259 203 266 230Z" fill-opacity=".43"/>
+      <path d="M118 185H282M132 179V158M268 179V158M200 60V40M183 309V281A17 17 0 0 1 217 281V309M136 149L72 123M136 156L54 170M264 149L328 123M264 156L346 170M95 310H305M192 145Q200 130 208 145T200 166T192 145Z" fill="none" stroke="#ffe5ad" stroke-width="4"/>
+    </g>
+    <g stroke="#fff0c3" stroke-width="2.6" class="star-links"><path data-join="0 1" pathLength="1" d="M115,310L145,185"/><path data-join="1 2" pathLength="1" d="M145,185L145,115"/><path data-join="2 3" pathLength="1" d="M145,115L200,60"/><path data-join="3 4" pathLength="1" d="M200,60L255,115"/><path data-join="4 5" pathLength="1" d="M255,115L255,185"/><path data-join="5 6" pathLength="1" d="M255,185L285,310"/><path data-join="6 0" pathLength="1" d="M285,310L115,310"/><path data-join="2 4" pathLength="1" d="M145,115L255,115"/><path data-join="1 5" pathLength="1" d="M145,185L255,185"/></g>
+    <g class="star-spots" fill="#fff5d2">
+      <circle cx="115" cy="310" r="8"/><circle cx="145" cy="185" r="8"/><circle cx="145" cy="115" r="8"/><circle cx="200" cy="60" r="8"/><circle cx="255" cy="115" r="8"/><circle cx="255" cy="185" r="8"/><circle cx="285" cy="310" r="8"/>
+    </g>
+  </g></svg>
+      <span>02</span>
+    </a>
+    <div class="star-story">
+      <h3>灯塔座</h3>
+      <p>我眨一下，你也眨一下。
+海的那一头，有人听懂了。</p>
+    </div>
+  </li>
+<li data-chart="sail" data-clue="兜风去" data-hint="一块白布，兜住了半个海湾的风。">
+    <a class="plate" href="?sky=sail" aria-label="星图 03，兜风去">
+      <svg viewBox="0 0 400 400" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g class="star-ink" fill="#b7e9ff" stroke="#b7e9ff" stroke-width="3.5">
+      <path d="M56 228H341L272 301H126ZM190 60L83 175 190 228ZM190 60L285 178 190 228Z" fill-rule="evenodd" fill-opacity=".13"/>
+      <path d="M190 60L285 178 190 228ZM82 255H315L304 267H94Z" fill-opacity=".43"/>
+      <path d="M190 60V43L239 55 190 67M130 281H270M109 323Q129 311 149 323T189 323T229 323T269 323T309 323M155 207L134 225M267 194L280 224" fill="none" stroke="#ffe5ad" stroke-width="4"/>
+    </g>
+    <g stroke="#fff0c3" stroke-width="2.6" class="star-links"><path data-join="0 1" pathLength="1" d="M56,228L190,228"/><path data-join="1 2" pathLength="1" d="M190,228L341,228"/><path data-join="2 3" pathLength="1" d="M341,228L272,301"/><path data-join="3 4" pathLength="1" d="M272,301L126,301"/><path data-join="4 0" pathLength="1" d="M126,301L56,228"/><path data-join="1 5" pathLength="1" d="M190,228L190,60"/><path data-join="5 7" pathLength="1" d="M190,60L83,175"/><path data-join="7 1" pathLength="1" d="M83,175L190,228"/><path data-join="5 6" pathLength="1" d="M190,60L285,178"/><path data-join="6 1" pathLength="1" d="M285,178L190,228"/></g>
+    <g class="star-spots" fill="#fff5d2">
+      <circle cx="56" cy="228" r="8"/><circle cx="190" cy="228" r="8"/><circle cx="341" cy="228" r="8"/><circle cx="272" cy="301" r="8"/><circle cx="126" cy="301" r="8"/><circle cx="190" cy="60" r="8"/><circle cx="285" cy="178" r="8"/><circle cx="83" cy="175" r="8"/>
+    </g>
+  </g></svg>
+      <span>03</span>
+    </a>
+    <div class="star-story">
+      <h3>帆船座</h3>
+      <p>今晚的小船不靠岸。
+它想试试，能不能顺着银河开到天亮。</p>
+    </div>
+  </li>
+<li data-chart="fish" data-clue="水下的月亮" data-hint="它刚刚在月亮上吹了个泡泡。">
+    <a class="plate" href="?sky=fish" aria-label="星图 04，水下的月亮">
+      <svg viewBox="0 0 400 400" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g class="star-ink" fill="#94f1db" stroke="#94f1db" stroke-width="3.5">
+      <path d="M45 201Q99 91 210 130Q245 145 270 199Q245 253 208 269Q106 301 45 201M270 199Q305 160 338 135Q319 201 338 265Z" fill-rule="evenodd" fill-opacity=".13"/>
+      <path d="M123 125Q162 76 229 93L208 130ZM129 268L176 311L199 269ZM270 199L338 135L338 265Z" fill-opacity=".43"/>
+      <path d="M129 130Q165 194 127 265M84 192Q96 176 109 192M153 204Q167 186 193 194L175 223ZM218 169L232 184M218 208L232 223M62 215Q85 223 90 211M80 115A10 10 0 1 0 80 135A10 10 0 1 0 80 115" fill="none" stroke="#ffe5ad" stroke-width="4"/>
+    </g>
+    <g stroke="#fff0c3" stroke-width="2.6" class="star-links"><path data-join="0 1" pathLength="1" d="M45,201L123,125"/><path data-join="1 2" pathLength="1" d="M123,125L210,130"/><path data-join="2 3" pathLength="1" d="M210,130L270,199"/><path data-join="3 6" pathLength="1" d="M270,199L208,269"/><path data-join="6 7" pathLength="1" d="M208,269L121,266"/><path data-join="7 0" pathLength="1" d="M121,266L45,201"/><path data-join="3 4" pathLength="1" d="M270,199L338,135"/><path data-join="4 5" pathLength="1" d="M338,135L338,265"/><path data-join="5 3" pathLength="1" d="M338,265L270,199"/></g>
+    <g class="star-spots" fill="#fff5d2">
+      <circle cx="45" cy="201" r="8"/><circle cx="123" cy="125" r="8"/><circle cx="210" cy="130" r="8"/><circle cx="270" cy="199" r="8"/><circle cx="338" cy="135" r="8"/><circle cx="338" cy="265" r="8"/><circle cx="208" cy="269" r="8"/><circle cx="121" cy="266" r="8"/>
+    </g>
+  </g></svg>
+      <span>04</span>
+    </a>
+    <div class="star-story">
+      <h3>小鱼座</h3>
+      <p>月亮被鱼尾拍成了两半。
+水上那半给你，水下那半归它。</p>
+    </div>
+  </li>
+<li data-chart="book" data-clue="借一场梦" data-hint="放在枕边，天一亮就多出一页。">
+    <a class="plate" href="?sky=book" aria-label="星图 05，借一场梦">
+      <svg viewBox="0 0 400 400" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g class="star-ink" fill="#ffdc9f" stroke="#ffdc9f" stroke-width="3.5">
+      <path d="M69 119Q152 94 200 143Q251 94 331 119V265Q265 241 200 294Q135 241 69 265Z" fill-rule="evenodd" fill-opacity=".13"/>
+      <path d="M200 143Q251 94 331 119V265Q265 241 200 294ZM112 111L112 193L129 178L145 193L145 113Z" fill-opacity=".43"/>
+      <path d="M69 143L49 150V284Q133 266 185 310H215Q269 266 351 284V150L331 143M229 163Q266 140 303 154M229 192Q266 169 303 183M229 220Q246 208 277 209M98 212Q133 201 173 225M98 234Q133 224 173 247" fill="none" stroke="#ffe5ad" stroke-width="4"/>
+    </g>
+    <g stroke="#fff0c3" stroke-width="2.6" class="star-links"><path data-join="0 1" pathLength="1" d="M69,119L200,143"/><path data-join="1 2" pathLength="1" d="M200,143L331,119"/><path data-join="2 3" pathLength="1" d="M331,119L331,265"/><path data-join="3 4" pathLength="1" d="M331,265L200,294"/><path data-join="4 5" pathLength="1" d="M200,294L69,265"/><path data-join="5 0" pathLength="1" d="M69,265L69,119"/><path data-join="1 4" pathLength="1" d="M200,143L200,294"/></g>
+    <g class="star-spots" fill="#fff5d2">
+      <circle cx="69" cy="119" r="8"/><circle cx="200" cy="143" r="8"/><circle cx="331" cy="119" r="8"/><circle cx="331" cy="265" r="8"/><circle cx="200" cy="294" r="8"/><circle cx="69" cy="265" r="8"/>
+    </g>
+  </g></svg>
+      <span>05</span>
+    </a>
+    <div class="star-story">
+      <h3>书页座</h3>
+      <p>昨晚读到一半就睡着了。
+今天翻开，梦把后半页写完了。</p>
+    </div>
+  </li>
+<li data-chart="daisy" data-clue="袖口的春天" data-hint="摸摸小海豹的头，也许会遇见它。">
+    <a class="plate" href="?sky=daisy" aria-label="星图 06，袖口的春天">
+      <svg viewBox="0 0 400 400" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g class="star-ink" fill="#ffe595" stroke="#ffe595" stroke-width="3.5">
+      <path d="M185 171C68 42 332 42 215 171ZM218 173C271 7 403 235 233 198ZM233 202C403 165 271 393 218 227ZM215 229C332 358 68 358 185 229ZM182 227C129 393 -3 165 167 202ZM167 198C-3 235 129 7 182 173Z" fill-rule="evenodd" fill-opacity=".13"/>
+      <path d="M200 161A39 39 0 1 1 200 239A39 39 0 1 1 200 161" fill-opacity=".43"/>
+      <path d="M200 161A39 39 0 1 1 200 239A39 39 0 1 1 200 161" fill="none" stroke="#ffe5ad" stroke-width="4"/>
+    </g>
+    <g stroke="#fff0c3" stroke-width="2.6" class="star-links"><path data-join="1 0" pathLength="1" d="M200,75L200,200"/><path data-join="0 2" pathLength="1" d="M200,200L308,137"/><path data-join="3 0" pathLength="1" d="M308,263L200,200"/><path data-join="0 4" pathLength="1" d="M200,200L200,325"/><path data-join="5 0" pathLength="1" d="M92,263L200,200"/><path data-join="0 6" pathLength="1" d="M200,200L92,137"/></g>
+    <g class="star-spots" fill="#fff5d2">
+      <circle cx="200" cy="200" r="8"/><circle cx="200" cy="75" r="8"/><circle cx="308" cy="137" r="8"/><circle cx="308" cy="263" r="8"/><circle cx="200" cy="325" r="8"/><circle cx="92" cy="263" r="8"/><circle cx="92" cy="137" r="8"/>
+    </g>
+  </g></svg>
+      <span>06</span>
+    </a>
+    <div class="star-story">
+      <h3>雏菊座</h3>
+      <p>小海豹打了个喷嚏。
+三朵雏菊里，有一朵飞到了天上。</p>
+    </div>
+  </li>
+<li data-chart="tea" data-clue="山中何事" data-hint="杯口落了些松花，水是春天留的。">
+    <a class="plate" href="?sky=tea" aria-label="星图 07，山中何事">
+      <svg viewBox="0 0 400 400" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g class="star-ink" fill="#aae4c6" stroke="#aae4c6" stroke-width="3.5">
+      <path d="M77 129H254Q271 257 210 288H135Q77 263 77 129" fill-rule="evenodd" fill-opacity=".13"/>
+      <path d="M83 193H254Q249 273 210 288H135Q91 267 83 193Z" fill-opacity=".43"/>
+      <path d="M128 111C153 93 99 86 125 65M168 107C205 83 133 69 172 42M208 108Q225 94 207 72M254 159C333 123 328 211 255 201M69 303Q166 337 288 303M155 256L138 237C128 217 153 215 155 228C160 213 185 219 173 237Z" fill="none" stroke="#ffe5ad" stroke-width="4"/>
+    </g>
+    <g stroke="#fff0c3" stroke-width="2.6" class="star-links"><path data-join="0 1" pathLength="1" d="M77,129L254,129"/><path data-join="1 2" pathLength="1" d="M254,129L321,142"/><path data-join="2 3" pathLength="1" d="M321,142L316,219"/><path data-join="3 4" pathLength="1" d="M316,219L251,221"/><path data-join="4 5" pathLength="1" d="M251,221L210,288"/><path data-join="5 6" pathLength="1" d="M210,288L135,288"/><path data-join="6 7" pathLength="1" d="M135,288L86,211"/><path data-join="7 0" pathLength="1" d="M86,211L77,129"/><path data-join="1 4" pathLength="1" d="M254,129L251,221"/><path data-join="7 4" pathLength="1" d="M86,211L251,221"/></g>
+    <g class="star-spots" fill="#fff5d2">
+      <circle cx="77" cy="129" r="8"/><circle cx="254" cy="129" r="8"/><circle cx="321" cy="142" r="8"/><circle cx="316" cy="219" r="8"/><circle cx="251" cy="221" r="8"/><circle cx="210" cy="288" r="8"/><circle cx="135" cy="288" r="8"/><circle cx="86" cy="211" r="8"/>
+    </g>
+  </g></svg>
+      <span>07</span>
+    </a>
+    <div class="star-story">
+      <h3>茶杯座</h3>
+      <p>第一缕晨光有点烫。
+我替你吹了吹，快来尝尝。</p>
+    </div>
+  </li>
+<li data-chart="seal" data-clue="最后一颗星" data-hint="有个小家伙，等你等得打起了盹。">
+    <a class="plate" href="?sky=seal" aria-label="星图 08，最后一颗星">
+      <svg viewBox="0 0 400 400" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g class="star-ink" fill="#dceaff" stroke="#dceaff" stroke-width="3.5">
+      <path d="M200 69C50 69 8 285 200 292C392 285 350 69 200 69Z" fill-rule="evenodd" fill-opacity=".13"/>
+      <path d="M131 163a14 17 0 1 0 28 0a14 17 0 1 0-28 0ZM241 163a14 17 0 1 0 28 0a14 17 0 1 0-28 0ZM181 192Q200 182 219 192Q213 209 200 211Q187 209 181 192M105 268C44 307 109 357 139 282M295 268C356 307 291 357 261 282Z" fill-opacity=".43"/>
+      <path d="M141 154l-3 6M251 154l-3 6M200 211Q183 243 157 219M200 211Q217 243 243 219M135 210L63 198M135 220L55 230M135 229L78 256M265 210L337 198M265 220L345 230M265 229L322 256M124 299L113 317M276 299L287 317" fill="none" stroke="#ffe5ad" stroke-width="4"/>
+    </g>
+    <g stroke="#fff0c3" stroke-width="2.6" class="star-links"><path data-join="0 1" pathLength="1" d="M69,180L119,102"/><path data-join="1 2" pathLength="1" d="M119,102L200,69"/><path data-join="2 3" pathLength="1" d="M200,69L281,102"/><path data-join="3 4" pathLength="1" d="M281,102L331,180"/><path data-join="4 5" pathLength="1" d="M331,180L299,253"/><path data-join="5 6" pathLength="1" d="M299,253L200,292"/><path data-join="6 7" pathLength="1" d="M200,292L101,253"/><path data-join="7 0" pathLength="1" d="M101,253L69,180"/></g>
+    <g class="star-spots" fill="#fff5d2">
+      <circle cx="69" cy="180" r="8"/><circle cx="119" cy="102" r="8"/><circle cx="200" cy="69" r="8"/><circle cx="281" cy="102" r="8"/><circle cx="331" cy="180" r="8"/><circle cx="299" cy="253" r="8"/><circle cx="200" cy="292" r="8"/><circle cx="101" cy="253" r="8"/>
+    </g>
+  </g></svg>
+      <span>08</span>
+    </a>
+    <div class="star-story">
+      <h3>海豹座</h3>
+      <p>太阳要出来了，星星都走了。
+还有两颗，躲进了小海豹的眼睛里。</p>
+    </div>
+  </li></ul>
+      <p class="sky-status" role="status">点亮一幅，就能收下一枚星光邮票。只记在这个浏览器里。</p>
+    </section>
+    <dialog id="dawn" aria-labelledby="dawn-title" data-wait>
+    <div class="dawn-page">
+      <button type="button" class="icon-button" data-close aria-label="回到观星台"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#close"></use></svg></button>
+      <canvas width="1200" height="740" role="img" aria-label="海风岬的灯塔、帆船和小海豹"></canvas>
+      <div class="dawn-copy">
+        <div aria-live="polite" aria-atomic="true">
+          <h2 id="dawn-title" tabindex="-1">等日出</h2>
+          <p class="dawn-line">小海豹正在铺开野餐毯…</p>
+        </div>
+        <div class="dawn-controls">
+          <label><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#moon"></use></svg><input type="range" min="0" max="100" value="0" step="1" aria-label="从深夜拖到清晨"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#sun"></use></svg></label>
+          <div class="dawn-actions">
+            <button type="button" class="btn primary" data-play>一起看日出</button>
+            <button type="button" class="btn" data-listen title="听三阵海浪，约 22 秒"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#waves"></use></svg><span>听海</span></button>
+            <button type="button" class="btn" data-print-dawn><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#download"></use></svg>存下这一刻</button>
+          </div>
+          <details>
+            <summary>送一场日出给朋友 <svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#mail"></use></svg></summary>
+            <form>
+              <label>收信人<input type="text" name="recipient" placeholder="远方的你" maxlength="12" autocomplete="off"></label>
+              <button type="submit">复制链接 <svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#link"></use></svg></button>
+            </form>
+            <p>名字写在链接里，填个昵称就好。朋友打开后也可以亲手升起太阳。</p>
+            <input class="morning-link" type="text" readonly aria-label="手动复制日出链接" hidden>
+          </details>
+          <p role="status" class="morning-status"></p>
+        </div>
+      </div>
+    </div>
+  </dialog>
+  </div></main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>© 2023–2026 <a href="/about/">Seal</a></span>
+      <a href="/" aria-label="回到首页" class="watermark"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#waves"></use></svg></a>
+      <div><a href="/walk/"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#compass"></use></svg>散步图</a><a href="https://github.com/SealParadise" target="_blank" rel="noopener noreferrer">GitHub</a><a href="/atom.xml"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#rss"></use></svg>RSS</a></div>
+    </div>
+  </footer>
+  <a href="#top" class="to-top icon-button" aria-label="回到顶部" title="回到顶部" hidden><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#up"></use></svg></a>
+  <dialog id="search" aria-label="搜索文章">
+    <div class="search-line">
+      <svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#search"></use></svg><input type="search" aria-label="搜索关键词" placeholder="搜索文章、标签或正文…" autocomplete="off" autofocus>
+      <button aria-label="关闭搜索" class="icon-button" data-close><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#close"></use></svg></button>
+    </div>
+    <p class="search-info" role="status"></p>
+    <div class="results"></div>
+    <div class="shortcuts"><span><kbd>↑</kbd> <kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span></div>
+  </dialog>
+</body>
+</html>

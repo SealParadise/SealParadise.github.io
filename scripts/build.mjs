@@ -5,15 +5,20 @@ import { page } from './layout.mjs'
 import { home, listing, topics, pageSize, paged } from './listings.mjs'
 import { article, about, friends, notFound } from './pages.mjs'
 import { fishing } from './fishing.mjs'
-import { postcards } from './postcards.mjs'
-import { books, stampPath } from './festivals.mjs'
+import { library } from './library.mjs'
+import { shelves, lesson } from './shelves.mjs'
+import { observatory } from './observatory.mjs'
+import { walk, itinerary, tickets } from './walk.mjs'
+import { stars, starPath, starStamp } from './constellations.mjs'
+import { postcards, qr } from './postcards.mjs'
+import { books, stampPath, festivalPanel } from './festivals.mjs'
 import { festivalStamp } from '../assets/festival-art.js'
 import { newStamp } from '../assets/festival-props.js'
 import { termStamp } from '../assets/festival-term-art.js'
 
 const posts = readPosts()
 const years = groupBy(posts, 'year')
-const data = { posts, years, tags: groupBy(posts, 'tags'), categories: groupBy(posts, 'category') }
+const data = { posts, years, tags: groupBy(posts, 'tags'), categories: groupBy(posts, 'category'), courses: shelves(posts) }
 const output = new Map()
 
 function add(url, props) {
@@ -56,8 +61,11 @@ posts.forEach((post, index) => {
 add('/about/', { active: '/about/', title: '关于我', body: about(data) })
 add('/friends/', { active: '/friends/', title: '友情链接', body: friends() })
 add('/fishing/', fishing(posts))
+add('/library/', library(data))
+add('/observatory/', observatory())
+add('/walk/', walk())
 add('/postcards/', postcards(data))
-add('/404.html', { title: '找不到页面', type: 'missing', body: notFound() })
+add('/404.html', { title: '找不到页面', type: 'missing', body: notFound(posts) })
 
 // Preserve the original Atom IDs so feed readers recognise earlier subscriptions.
 function feed() {
@@ -88,6 +96,8 @@ function feed() {
 }
 
 function search() {
+  const topic = ({ number, title }) => number ? `\n    <lesson>${esc(title)}</lesson>` : ''
+  const pdf = post => post.pdf ? `\n    <pdf pages="${post.pages || ''}"/>` : ''
   return `<?xml version="1.0" encoding="utf-8"?>
 <search>
   ${posts.map(post => `<entry>
@@ -95,8 +105,9 @@ function search() {
     <link href="${post.url}"/><url>${post.url}</url><date>${post.day}</date>
     <categories><category>${esc(post.category)}</category></categories>
     <tags>${post.tags.map(tag => `<tag>${esc(tag)}</tag>`).join('')}</tags>
-    <summary>${esc(post.summary)}</summary>
-    <content>${esc(post.text)}</content>
+    <summary>${esc(post.summary)}</summary>${topic(lesson(post))}${pdf(post)}
+    <content>${esc(post.text)}</content>${post.outline.map(({ id, at, title }) =>
+      `<section id="${esc(id)}" at="${at}" length="${title.length}"/>`).join('')}
   </entry>`).join('\n  ')}
 </search>
 `
@@ -118,6 +129,16 @@ output.set('/search.xml', search())
 output.set('/sitemap.xml', map)
 output.set('/robots.txt', `User-agent: *\nAllow: /\nDisallow: /content/\nDisallow: /scripts/\nSitemap: ${absolute('/sitemap.xml')}\n`)
 output.set('/.nojekyll', '')
+output.set('/assets/festival-panel.html', festivalPanel())
+output.set('/assets/book-codes.json', JSON.stringify(Object.fromEntries(
+  posts.map(p => [new URL(absolute(p.url)).pathname, qr(p.url)]))) + '\n')
+// Print one compact batch (only routes with this starting point). No code
+// tables or QR generator are part of an ordinary trip to the map.
+for (const [first, paths] of Object.entries(Object.groupBy(tickets(), path => path[0]))) {
+  const matrix = paths.map(path => [path.join('.'), qr(itinerary(path))])
+  output.set('/assets/routes/' + first + '.json', JSON.stringify(Object.fromEntries(matrix)) + '\n')
+}
+for (const star of stars) output.set(starPath(star.id), starStamp(star))
 for (const book of books) {
   const draw = book.id === 'terms' ? termStamp : book.id === 'coast' ? festivalStamp : newStamp
   for (const { id } of book.stamps) output.set(stampPath(id), draw(id))

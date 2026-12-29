@@ -1,0 +1,63 @@
+# 小海豹画的八个星座。id 会留在邮票、分享链接和读者的观星记录里。
+- id: plane
+  name: 纸飞机座
+  clue: 风的邮差
+  hint: 没有翅膀的时候，它是信纸。
+  note: |-
+    风把晚安折了两折。
+    松开手，它就会自己找窗户了。
+  post: /2026/12/28/llm-multi-agent-systems/
+- id: tower
+  name: 灯塔座
+  clue: 一眨一眨
+  hint: 它站在岸上，一整夜都没有睡。
+  note: |-
+    我眨一下，你也眨一下。
+    海的那一头，有人听懂了。
+  post: /2024/02/25/web-kai-fa-ji-zhu-shi-yan-yi/
+- id: sail
+  name: 帆船座
+  clue: 兜风去
+  hint: 一块白布，兜住了半个海湾的风。
+  note: |-
+    今晚的小船不靠岸。
+    它想试试，能不能顺着银河开到天亮。
+  post: /2023/10/30/shu-xue-shi-yan-di-liu-zhou-zuo-ye/
+- id: fish
+  name: 小鱼座
+  clue: 水下的月亮
+  hint: 它刚刚在月亮上吹了个泡泡。
+  note: |-
+    月亮被鱼尾拍成了两半。
+    水上那半给你，水下那半归它。
+  post: /2024/07/12/shu-zi-dong-hua-yu-you-xi-she-ji-you-xi-ce-hua-shu/
+- id: book
+  name: 书页座
+  clue: 借一场梦
+  hint: 放在枕边，天一亮就多出一页。
+  note: |-
+    昨晚读到一半就睡着了。
+    今天翻开，梦把后半页写完了。
+  post: /2023/10/30/ruan-jian-zong-he-shi-jian-she-ji-bao-gao/
+- id: daisy
+  name: 雏菊座
+  clue: 袖口的春天
+  hint: 摸摸小海豹的头，也许会遇见它。
+  note: |-
+    小海豹打了个喷嚏。
+    三朵雏菊里，有一朵飞到了天上。
+  post: /2024/02/25/web-kai-fa-ji-zhu-shi-yan-san/
+- id: tea
+  name: 茶杯座
+  clue: 山中何事
+  hint: 杯口落了些松花，水是春天留的。
+  note: |-
+    第一缕晨光有点烫。
+    我替你吹了吹，快来尝尝。
+- id: seal
+  name: 海豹座
+  clue: 最后一颗星
+  hint: 有个小家伙，等你等得打起了盹。
+  note: |-
+    太阳要出来了，星星都走了。
+    还有两颗，躲进了小海豹的眼睛里。

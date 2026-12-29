@@ -18,8 +18,26 @@
   <link rel="canonical" href="https://sealparadise.github.io/2023/10/30/shu-ju-jie-gou-yu-suan-fa-shi-yan-si/">
   <link rel="icon" type="image/svg+xml" href="/assets/seal.svg">
   <link rel="alternate" type="application/atom+xml" title="SealParadise" href="/atom.xml">
-  <link rel="preload" href="/assets/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
-  <script src="/assets/theme.js"></script>
+  <link rel="preload" href="/assets/fonts/nunito-basic.woff2" as="font" type="font/woff2" crossorigin>
+  <script>// Apply saved preferences before painting the page.
+(() => {
+  const root = document.documentElement
+  root.classList.remove('no-js')
+  if (/[?&]walk=[a-z.]+\.[123](?:&|$)/.test(location.search)) root.dataset.trip = ''
+  root.dataset.theme = 'light'
+  root.dataset.view = 'list'
+  try {
+    if (localStorage.getItem('seal.theme') === 'dark') root.dataset.theme = 'dark'
+    if (localStorage.getItem('seal.view') === 'grid') root.dataset.view = 'grid'
+  } catch { /* Storage may be disabled. The controls still work for this visit. */ }
+  function restoreFlower() {
+    try {
+      root.toggleAttribute('data-daisy', sessionStorage.getItem('seal.daisy') === '1')
+    } catch { /* The flower can still be worn on this page. */ }
+  }
+  restoreFlower()
+  window.addEventListener('pageshow', event => { if (event.persisted) restoreFlower() })
+})()</script>
   <link rel="stylesheet" href="/assets/style.css">
   <link rel="stylesheet" href="/assets/article.css">
   <script src="/assets/site.js" defer></script>
@@ -47,12 +65,13 @@
         <span>数据结构与算法实验四</span>
       </nav>
       <article class="reader panel">
+
         <header>
           <h1 id="数据结构与算法实验四"><span class="title-part">数据结构与算法</span><wbr><span class="title-part">实验四</span></h1>
           <div class="byline"><div class="meta">
     <time datetime="2023-10-30"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#calendar-small"></use></svg>2023-10-30</time>
     <a href="/categories/大二上/"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#folder"></use></svg>大二上</a>
-  </div><a class="author" href="/about/"><img alt="" src="/medias/avatar.webp" width="24" height="24">Seal</a></div>
+  </div><a class="author" href="/about/"><img alt="" src="/assets/thumbs/avatar-97a9315e-192.webp" width="24" height="24">Seal</a><button type="button" class="mark-page" aria-haspopup="dialog" title="在奚书馆夹书签"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#bookmark"></use></svg><span>夹书签</span></button></div>
           <div class="chips"><a class="chip" href="/tags/实验报告/"><span aria-hidden="true">#</span>实验报告</a><a class="chip" href="/tags/大二上/"><span aria-hidden="true">#</span>大二上</a><a class="chip" href="/tags/数据结构与算法/"><span aria-hidden="true">#</span>数据结构与算法</a></div>
         </header>
 
@@ -63,8 +82,9 @@
       <div class="doc-icon"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#file"></use></svg></div>
       <div><h2>DSExp4.pdf</h2><p>PDF 附件 · 7 页 · 536 KB</p></div>
     </div>
+    <p class="pdf-intro">对照归并排序和快速排序的关键代码，分析两种算法的时间开销，以及相同元素的先后顺序是否会改变。</p>
     <div class="pdf-actions">
-      <button class="btn primary" data-preview="DSExp4.pdf" aria-controls="viewer" aria-expanded="false"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#eye"></use></svg><span>预览 PDF</span></button>
+      <button class="btn primary" data-preview="DSExp4.pdf" data-pages="7" aria-controls="viewer" aria-expanded="false"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#eye"></use></svg><span>预览 PDF</span></button>
       <a class="btn" href="DSExp4.pdf" target="_blank" rel="noopener noreferrer"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#external"></use></svg>新窗口打开</a>
       <a class="btn" href="DSExp4.pdf" download><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#download"></use></svg>下载</a>
     </div>
@@ -82,26 +102,26 @@
     </div>
     <aside class="sidebar reading-sidebar">
 
-      <section class="side-panel panel related">
-    <h2 class="side-title"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#book"></use></svg>更多文章</h2>
-    <a href="/2023/10/30/shu-ju-jie-gou-yu-suan-fa-shi-yan-liu/"><img src="/assets/art/map.webp" loading="lazy" width="70" height="53" alt="">
-      <span><span class="title-part">数据结构与算法</span><wbr><span class="title-part">实验六</span></span></a><a href="/2023/10/30/shu-ju-jie-gou-yu-suan-fa-shi-yan-wu/"><img src="/assets/art/tree.webp" loading="lazy" width="70" height="53" alt="">
-      <span><span class="title-part">数据结构与算法</span><wbr><span class="title-part">实验五</span></span></a><a href="/2023/10/30/shu-ju-jie-gou-yu-suan-fa-shi-yan-san/"><img src="/assets/art/train.webp" loading="lazy" width="70" height="53" alt="">
-      <span><span class="title-part">数据结构与算法</span><wbr><span class="title-part">实验三</span></span></a><a href="/2023/10/30/shu-ju-jie-gou-yu-suan-fa-shi-yan-er/"><img src="/assets/art/computer.webp" loading="lazy" width="70" height="53" alt="">
-      <span><span class="title-part">数据结构与算法</span><wbr><span class="title-part">实验二</span></span></a>
-  </section>
+      <details class="panel course-list" open>
+    <summary>
+      <img src="/assets/thumbs/road-3706e974-192.webp" alt="" width="48" height="50" loading="lazy">
+      <span><small>同课连读 · 4 / 6</small><strong>数据结构与算法</strong></span>
+      <svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#right"></use></svg>
+    </summary>
+    <nav aria-label="数据结构与算法系列文章">
+      <ol><li><a href="/2023/10/30/shu-ju-jie-gou-yu-suan-fa-shi-yan-yi/" title="数据结构与算法实验一"><b>顺序表与链表</b><small>实验一 · 19 页</small></a></li><li><a href="/2023/10/30/shu-ju-jie-gou-yu-suan-fa-shi-yan-er/" title="数据结构与算法实验二"><b>建立最大堆</b><small>实验二 · 8 页</small></a></li><li><a href="/2023/10/30/shu-ju-jie-gou-yu-suan-fa-shi-yan-san/" title="数据结构与算法实验三"><b>插入、冒泡与希尔排序</b><small>实验三 · 7 页</small></a></li><li><span aria-current="page"><b>归并与快速排序</b><small>实验四 · 7 页</small></span></li><li><a href="/2023/10/30/shu-ju-jie-gou-yu-suan-fa-shi-yan-wu/" title="数据结构与算法实验五"><b>图的遍历和拓扑排序</b><small>实验五 · 11 页</small></a></li><li><a href="/2023/10/30/shu-ju-jie-gou-yu-suan-fa-shi-yan-liu/" title="数据结构与算法实验六"><b>最短路径与最小生成树</b><small>实验六 · 9 页</small></a></li></ol>
+      <a class="all-courses" href="/library/#catalog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#book"></use></svg>去奚书馆看其他课程<svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#right"></use></svg></a>
+    </nav>
+  </details>
     </aside>
   </div>
 
-  <dialog class="lightbox" aria-label="查看大图">
-    <button aria-label="关闭大图" class="icon-button" data-close><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#close"></use></svg></button>
-    <img alt="">
-  </dialog></main>
+  </main>
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <span>© 2023–2026 <a href="/about/">Seal</a></span>
       <a href="/" aria-label="回到首页" class="watermark"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#waves"></use></svg></a>
-      <div><a href="https://github.com/SealParadise" target="_blank" rel="noopener noreferrer">GitHub</a><a href="/atom.xml"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#rss"></use></svg>RSS</a></div>
+      <div><a href="/walk/"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#compass"></use></svg>散步图</a><a href="https://github.com/SealParadise" target="_blank" rel="noopener noreferrer">GitHub</a><a href="/atom.xml"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#rss"></use></svg>RSS</a></div>
     </div>
   </footer>
   <a href="#top" class="to-top icon-button" aria-label="回到顶部" title="回到顶部" hidden><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#up"></use></svg></a>

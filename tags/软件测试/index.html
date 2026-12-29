@@ -18,10 +18,27 @@
   <link rel="canonical" href="https://sealparadise.github.io/tags/%E8%BD%AF%E4%BB%B6%E6%B5%8B%E8%AF%95/">
   <link rel="icon" type="image/svg+xml" href="/assets/seal.svg">
   <link rel="alternate" type="application/atom+xml" title="SealParadise" href="/atom.xml">
-  <link rel="preload" href="/assets/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
-  <script src="/assets/theme.js"></script>
+  <link rel="preload" href="/assets/fonts/nunito-basic.woff2" as="font" type="font/woff2" crossorigin>
+  <script>// Apply saved preferences before painting the page.
+(() => {
+  const root = document.documentElement
+  root.classList.remove('no-js')
+  if (/[?&]walk=[a-z.]+\.[123](?:&|$)/.test(location.search)) root.dataset.trip = ''
+  root.dataset.theme = 'light'
+  root.dataset.view = 'list'
+  try {
+    if (localStorage.getItem('seal.theme') === 'dark') root.dataset.theme = 'dark'
+    if (localStorage.getItem('seal.view') === 'grid') root.dataset.view = 'grid'
+  } catch { /* Storage may be disabled. The controls still work for this visit. */ }
+  function restoreFlower() {
+    try {
+      root.toggleAttribute('data-daisy', sessionStorage.getItem('seal.daisy') === '1')
+    } catch { /* The flower can still be worn on this page. */ }
+  }
+  restoreFlower()
+  window.addEventListener('pageshow', event => { if (event.persisted) restoreFlower() })
+})()</script>
   <link rel="stylesheet" href="/assets/style.css">
-
   <script src="/assets/site.js" defer></script>
 
 </head>
@@ -63,6 +80,7 @@
     <section class="panel side-panel everyday">
       <h2 class="side-title"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#waves"></use></svg>日常</h2>
       <p>我们日复一日度过的日常，其实可能是接连不断发生的奇迹~</p>
+      <a href="/walk/">跟小海豹散个步 <svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#arrow"></use></svg></a>
     </section>
   </aside>
   </div></main>
@@ -70,7 +88,7 @@
     <div class="wrap footer-inner">
       <span>© 2023–2026 <a href="/about/">Seal</a></span>
       <a href="/" aria-label="回到首页" class="watermark"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#waves"></use></svg></a>
-      <div><a href="https://github.com/SealParadise" target="_blank" rel="noopener noreferrer">GitHub</a><a href="/atom.xml"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#rss"></use></svg>RSS</a></div>
+      <div><a href="/walk/"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#compass"></use></svg>散步图</a><a href="https://github.com/SealParadise" target="_blank" rel="noopener noreferrer">GitHub</a><a href="/atom.xml"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#rss"></use></svg>RSS</a></div>
     </div>
   </footer>
   <a href="#top" class="to-top icon-button" aria-label="回到顶部" title="回到顶部" hidden><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#up"></use></svg></a>

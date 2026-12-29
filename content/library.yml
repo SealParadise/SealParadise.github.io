@@ -1,0 +1,59 @@
+# 一排六本小书。每本书按阅读顺序列出短引和原文链接。
+- id: rain
+  title: 雨天借书
+  cover: library
+  color: pine
+  line: 绿台灯下压着三张周报。读完它们，你就能把这间书馆从头搭一遍。
+  chapters:
+    - [第一周，借一本书要填哪些格子？, /2023/10/30/ruan-jian-zong-he-shi-jian-zhou-bao-1/]
+    - [第二周，给管理员配一把钥匙。, /2023/10/30/ruan-jian-zong-he-shi-jian-zhou-bao-2/]
+    - [第三周，试着把书多留几天。, /2023/10/30/ruan-jian-zong-he-shi-jian-zhou-bao-3/]
+    - [开馆那天，翻开奚书馆的设计图。, /2023/10/30/ruan-jian-zong-he-shi-jian-she-ji-bao-gao/]
+- id: letter
+  title: 小小邮差
+  cover: seal-agents
+  color: brick
+  line: 小海豹今天第一天值班。桌上有两张合影、一摞明信片，还有一张没画完的地图。
+  chapters:
+    - [先数清，合影里的海豹各是谁？, /2026/12/28/llm-multi-agent-systems/]
+    - [把收信地址从省份填到区县。, /2024/02/25/web-kai-fa-ji-zhu-shi-yan-wu/]
+    - [给每一条岔路标上距离。, /2023/10/30/shu-ju-jie-gou-yu-suan-fa-shi-yan-liu/]
+    - [车厢装不下了，分几趟送呢？, /2024/02/25/ren-gong-zhi-neng-dao-lun-shi-yan-san/]
+- id: valley
+  title: 虎溪一日
+  cover: farm
+  color: honey
+  line: 在虎溪谷住一日。早上认路，中午赶集，傍晚把一天的风景装进相册。
+  chapters:
+    - [推开农舍的门，看看山谷里有什么。, /2024/07/12/shu-zi-dong-hua-yu-you-xi-she-ji-you-xi-ce-hua-shu/]
+    - [竹林里岔路多，走过的路记一笔。, /2023/10/30/shu-ju-jie-gou-yu-suan-fa-shi-yan-wu/]
+    - [口袋里的一角钱，有几种凑法？, /2023/10/30/suan-fa-she-ji-yu-fen-xi-shang-ji-lian-xi-2/]
+    - [给照片写上拍摄的时间和地点。, /2024/02/25/web-kai-fa-ji-zhu-shi-yan-san/]
+- id: sky
+  title: 星夜列车
+  cover: observatory
+  color: indigo
+  line: 先在纸上画一段铁轨，再把铅笔往上一抬。那条线会不会一直延伸到月球？
+  chapters:
+    - [列车走了多远？金星离我们多远？, /2023/10/30/shu-xue-shi-yan-di-san-zhou-zuo-ye/]
+    - [试着把一段连续的旅程拆成小步。, /2023/10/30/shu-xue-shi-yan-di-si-zhou-zuo-ye/]
+    - [让卫星在纸上绕出一条曲线。, /2023/10/30/shu-xue-shi-yan-di-liu-zhou-zuo-ye/]
+- id: coast
+  title: 企鹅点名
+  cover: penguins
+  color: bay
+  line: 今天谁把黑白礼服穿反了？小海豹拿着一张合影，想认全冰面上的新朋友。
+  chapters:
+    - [给黑与白找一条合适的分界线。, /2024/02/25/ren-gong-zhi-neng-dao-lun-shi-yan-er/]
+    - [量一量鳍和喙，猜它是哪种企鹅。, /2024/02/25/ren-gong-zhi-neng-dao-lun-shi-yan-si/]
+    - [分不清的时候，翻翻机器学习笔记。, /2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/]
+- id: town
+  title: 小镇开张
+  cover: village
+  color: moss
+  line: 山坡上的新邻居搬来了。有人想交水费，有人想修门铃，先听听大家怎么说。
+  chapters:
+    - [开工前先摊开日历和账本。, /2023/10/30/ruan-jian-gong-cheng-dao-lun-01-wen-dang/]
+    - [把住户说的话一条条记下来。, /2023/10/30/ruan-jian-gong-cheng-dao-lun-02-wen-dang/]
+    - [画张图，看一张缴费单会经过谁。, /2023/10/30/ruan-jian-gong-cheng-dao-lun-03-wen-dang/]
+    - [开门营业前，再做一次检查。, /2023/10/30/ruan-jian-gong-cheng-dao-lun-04-wen-dang/]

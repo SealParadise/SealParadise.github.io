@@ -1,7 +1,8 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
+import { hash } from 'node:crypto'
 import { parse } from 'yaml'
 import { parseFragment, serialize } from 'parse5'
-import { elements, attribute as attr, textOf, wrapTable } from './html.mjs'
+import { elements, attribute as attr, textOf, indexProse, wrapTable } from './html.mjs'
 import MarkdownIt from 'markdown-it'
 import hljs from 'highlight.js/lib/common'
 import { imageSize } from 'image-size'
@@ -15,6 +16,13 @@ export const taxonomy = (type, name) => `/${type}/${slug(name)}/`
 export const coverPath = name => `/assets/art/${name || 'lighthouse'}.webp`
 export const absolute = path => new URL(path, site.url).href
 const md = new MarkdownIt({ typographer: false, linkify: false })
+
+// Never shrink a diagram or substitute a stale drawing. The optional WebP
+// is a pixel-for-pixel alternative to a static, ordinary 8-bit PNG.
+export function losslessFigure(file, bytes) {
+  if (!/\.png$/i.test(file) || bytes.length < 65536 || bytes[24] > 8 || bytes.includes('acTL')) return
+  return '/assets/figures/' + hash('sha256', bytes).slice(0, 12) + '.webp'
+}
 
 // The legacy articles include HTML tables, inline formatting and stable heading IDs.
 // Keep them intact. Newly written posts go through Markdown by default.
@@ -33,7 +41,10 @@ function renderBody(source, post) {
       const url = new URL(src, absolute(post.url))
       if (url.origin !== site.url) throw Error('图片需保存到本站：' + src)
       const file = decodeURIComponent(url.pathname.slice(1))
-      const { width, height } = imageSize(readFileSync(file))
+      const bytes = readFileSync(file)
+      const { width, height } = imageSize(bytes)
+      const altFile = losslessFigure(file, bytes)
+      if (!attr(node, 'srcset') && altFile && existsSync('.' + altFile)) attr(node, 'srcset', altFile + ' 1x')
       const alt = attr(node, 'alt') ?? (section + ' · 图 ' + ++counter)
       const values = { width, height, alt, loading: 'lazy', decoding: 'async' }
       for (const [key, value] of Object.entries(values)) attr(node, key, value)
@@ -69,12 +80,10 @@ function renderBody(source, post) {
       wrapTable(node)
     }
   }
-  const text = textOf(root, true).replace(/\s+/g, ' ').trim()
   const depth = headings.filter(h => h.level === 2).length > 1 ? 2 : 3
   return {
-    html: serialize(root), text,
-    headings: headings.filter(h => h.level <= depth),
-    sections: headings.filter(h => h.level <= 3)
+    html: serialize(root), ...indexProse(root),
+    headings: headings.filter(h => h.level <= depth)
   }
 }
 

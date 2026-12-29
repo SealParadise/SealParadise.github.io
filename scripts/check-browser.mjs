@@ -1,0 +1,149 @@
+// Optional end-to-end checks in a fresh local Chrome profile.
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { launch, serve, checkRequests } from './browser.mjs'
+import { readPosts } from './content.mjs'
+import { pageSize } from './listings.mjs'
+import { stars } from './constellations.mjs'
+import { places } from './walk.mjs'
+import { fish } from './fishing.mjs'
+import { scenes } from './postcards.mjs'
+
+const posts = readPosts()
+const browser = await launch()
+let site
+try {
+  site = await serve('.')
+  for (const width of [390, 1440]) {
+    const mobile = width === 390
+    const context = await browser.newContext({
+      viewport: { width, height: mobile ? 844 : 930 }, deviceScaleFactor: mobile ? 3 : 1,
+      isMobile: mobile, hasTouch: mobile, locale: 'zh-CN', reducedMotion: 'reduce'
+    })
+    const page = await context.newPage()
+    const files = []
+    page.setDefaultTimeout(8000)
+    const errors = await checkRequests(page, site.origin)
+    page.on('request', req => files.push(new URL(req.url()).pathname))
+    const get = selector => page.locator(selector)
+    const open = async path => {
+      files.length = 0
+      await page.goto(site.origin + path, { waitUntil: 'networkidle' })
+      await page.evaluate(() => document.fonts.ready)
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), path)
+      assert(!files.some(file => /(?:\.pdf|book-codes\.json|\/routes\/[^/]+\.json|\/(?:surf|paper|search|backup|outline|lamp|loupe|bookmark)\.(?:xml|js|css))$/i.test(file)), path)
+    }
+    const print = async (button, w, h) => {
+      const [file] = await Promise.all([page.waitForEvent('download'), get(button).click()])
+      const png = readFileSync(await file.path())
+      assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [w, h])
+    }
+
+    await open('/')
+    const coast = files.filter(file => /\/(coast|moonlight)(-small)?\.(avif|webp)$/.test(file))
+    assert.equal(coast.length, 1)
+    assert.equal(coast[0].includes('-small'), mobile)
+    assert(!files.some(file => /\/(?:festival-panel\.html|itinerary\.js|festival\.js|dawn.*\.js)$/.test(file)))
+    await page.keyboard.press('/')
+    await get('.search-filters').waitFor()
+    await get('#search input').fill('早安')
+    assert.equal(await get('.results a').first().getAttribute('href'), '/observatory/#dawn')
+    await get('#search input').press('Enter')
+    await page.waitForURL(site.origin + '/observatory/#dawn', { waitUntil: 'networkidle' })
+    await get('#dawn [data-play]').click()
+    assert.equal(await get('#dawn input[type=range]').inputValue(), '100')
+    assert(!files.includes('/assets/surf.js'))
+    if (mobile) await print('[data-print-dawn]', 2048, 1540)
+    await page.keyboard.press('Escape')
+
+    await open('/walk/')
+    await get('[data-plan]').click()
+    for (const id of ['books', 'sky', 'dawn']) await get('[data-stop=' + id + ']').click()
+    await get('[data-done]').click()
+    assert(page.url().endsWith('#via=books.sky.dawn'))
+    if (!mobile) await print('[data-save]', 1800, 2400)
+    await get('.directions a').first().click()
+    await get('.trip-bar').waitFor()
+    await page.waitForLoadState('networkidle')
+    await get('[data-draw]').click()
+    if (mobile) await print('#loan [data-print]', 600, 1800)
+    await page.keyboard.press('Escape')
+    await get('.trip-bar li a').nth(1).click()
+    await get('[data-autostar]').click()
+    await get('.sky-prize').waitFor()
+    await page.waitForLoadState('networkidle')
+    assert(!files.includes('/assets/dawn.js'))
+
+    const article = posts.find(p => p.headings.length > 1)
+    await open(article.url)
+    await get(mobile ? '.chapter-button' : '.toc-more').click()
+    await get('.chapter-filter').waitFor()
+    assert.equal(await get('#chapters .chapter-row').count(), article.outline.length)
+    await get('#chapters .mark-page').click()
+    await get('.bookmark-editor [name=note]').fill('一枚书签 🍂')
+    await get('.bookmark-editor [type=submit]').click()
+    await get('.bookmark-editor [data-done]').click()
+    await open('/library/#shelf')
+    await get('.saved-books li').waitFor()
+    assert.equal(await get('.saved-books p').textContent(), '一枚书签 🍂')
+    await get('[data-backup]').click()
+    await get('[data-pack]').waitFor()
+
+    await open(posts.find(p => p.pdf).url)
+    await get('.byline .mark-page').click()
+    await get('.bookmark-editor [name=page]').fill('1')
+    assert(!files.some(file => /\.pdf$/i.test(file)))
+    await open('/?festival=moon')
+    await get('.festival-game[data-story=moon] .festival-stage svg').first().waitFor()
+    await open('/postcards/?sky=seal')
+    await get('.postal-desk').waitFor()
+    assert.equal(await get('[data-scene][aria-pressed=true]').getAttribute('data-scene'), 'stars')
+    await open('/fishing/')
+    const lake = files.filter(file => /\/fishing\/(day|night)(-small)?\.(avif|webp)$/.test(file))
+    assert.equal(lake.length, 1)
+    assert.equal(lake[0].includes('-small'), mobile)
+    assert(lake[0].includes('/day'))
+    const portraits = await get('#journal img').evaluateAll(images => images.map(image => new URL(image.src).pathname))
+    assert(portraits.length && !files.some(file => portraits.includes(file)))
+    assert(!files.includes('/assets/fishing-card.js'))
+    await get('.cast').click()
+    await get('#letter[open]').waitFor()
+    assert.deepEqual(errors, [])
+    await context.close()
+    console.log(width + 'px · 站内游览、按需加载、书签、互动与图片保存检查通过。')
+  }
+
+  // Check the fallback readers actually see, including covers in noscript.
+  const context = await browser.newContext({
+    javaScriptEnabled: false, isMobile: true, viewport: { width: 320, height: 568 }
+  })
+  const page = await context.newPage()
+  const errors = await checkRequests(page, site.origin)
+  const blockedModules = new Set()
+  for (const [path, selector, total] of [
+    ['/', '.thumb img', Math.min(pageSize, posts.length)],
+    ['/library/', '[data-post] > a', posts.length],
+    ['/walk/', '.cape-art a', places.length],
+    ['/observatory/', '.star-story', stars.length],
+    ['/fishing/', '#journal img', fish.length],
+    ['/postcards/', '.full-art', scenes.length]
+  ]) {
+    await page.goto(site.origin + path)
+    await page.evaluate(() => document.fonts.ready)
+    // With JS disabled, Chromium reports a deliberate CSP block for each
+    // modulepreload. Only accept that result for declared, same-site modules.
+    const hints = page.locator('link[rel=modulepreload]')
+    for (const url of await hints.evaluateAll(links => links.map(link => link.href))) {
+      assert.equal(new URL(url).origin, site.origin)
+      blockedModules.add('csp ' + url)
+    }
+    assert.equal(await page.locator(selector).filter({ visible: true }).count(), total, path)
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), path)
+  }
+  assert.deepEqual(errors.filter(error => !blockedModules.has(error)), [])
+  await context.close()
+  console.log('320px · 关闭 JavaScript 时的封面、书目、地图、星图故事、鱼图鉴与明信片检查通过。')
+} finally {
+  await browser.close()
+  site?.close()
+}

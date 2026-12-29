@@ -143,7 +143,9 @@
 .night-letter .icon { font-size: 1.24em; }
 .night-letter strong { display: block; font: 700 clamp(32px, 3.35vw, 54px)/1.35 "Songti SC", STSong, "Noto Serif CJK SC", serif; letter-spacing: .05em; margin-top: 10px; }
 .greeting .night-letter p { margin: 7px 0 0; color: #dfedff; }
-.night-stars { text-align: center; margin: -12px 0 14px; }
+.night-stars { display: block; text-align: center; margin: -12px 0 14px; }
+.night-stars em { font-style: normal; text-decoration: underline dotted; text-underline-offset: 5px; }
+.night-stars:hover em { text-decoration-style: solid; }
 .greeting .night-stars p { color: #fff2ce; margin: 4px 0 0; white-space: nowrap; }
 .seal-stars { display: block; width: clamp(215px, 19vw, 350px); height: auto; margin: auto; overflow: visible; }
 .star-lines { stroke: #a1ddff; stroke-width: 1.55; filter: drop-shadow(0 0 4px #3088f0); }

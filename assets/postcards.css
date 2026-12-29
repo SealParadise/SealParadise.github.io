@@ -18,7 +18,7 @@
 .office-head h1 { display: flex; align-items: center; gap: 12px; font: 900 34px/1.3 var(--song); letter-spacing: .06em; }
 .office-head h1:focus { outline: 0; }
 .office-head h1 span { display: grid; place-items: center; font-size: 35px; rotate: 7deg; }
-.office-head p, .outbox p, :is(#fish-stamps, #season-stamps) p, .post-gallery > p { color: var(--secondary); font-size: 15px; }
+.office-head p, .outbox p, :is(#fish-stamps, #season-stamps, #sky-stamps) p, .post-gallery > p { color: var(--secondary); font-size: 15px; }
 .office-head p { margin-top: 6px; }
 .sample-link, .edit-link {
   height: 42px;
@@ -113,8 +113,15 @@
 .field-top button:hover { text-decoration: underline; text-underline-offset: 4px; }
 .field-top .icon { font-size: 16px; }
 #choose-fish .icon { color: #ed7949; font-size: 22px; }
+#choose-sky .icon { color: #7057bb; font-size: 17px; }
+[data-theme=dark] #choose-sky .icon { color: #c4b1ff; }
 .pick-postage { gap: 10px; flex-wrap: wrap; }
 #stamp-label { margin-right: auto; }
+.paperwork { container-type: inline-size; }
+@container (max-width: 331px) {
+  .pick-postage #stamp-label { flex: 1 0 100%; }
+  .field-top.pick-postage { row-gap: 9px; }
+}
 .pick-postage button.chosen { font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
 .thoughts { position: relative; }
 #words { resize: vertical; line-height: 1.75; min-height: 122px; padding-bottom: 30px; }
@@ -182,11 +189,11 @@
 .outbox p { text-align: center; font-size: 14px; margin-top: 14px; }
 #mail-status { color: var(--accent); }
 #mail-status:empty { display: none; }
-:is(#fish-stamps, #season-stamps) { width: min(92%, 460px); max-width: none; overscroll-behavior: contain; }
-:is(#fish-stamps, #season-stamps) > div { padding: 23px; }
-:is(#fish-stamps, #season-stamps) .icon-button { position: absolute; top: 15px; right: 15px; }
-#fish-title, #season-title { font-size: 22px; margin-bottom: 8px; }
-:is(#fish-stamps, #season-stamps) .btn { width: 100%; }
+:is(#fish-stamps, #season-stamps, #sky-stamps) { width: min(92%, 460px); max-width: none; overscroll-behavior: contain; }
+:is(#fish-stamps, #season-stamps, #sky-stamps) > div { padding: 23px; }
+:is(#fish-stamps, #season-stamps, #sky-stamps) .icon-button { position: absolute; top: 15px; right: 15px; }
+#fish-title, #season-title, #sky-stamp-title { font-size: 22px; margin-bottom: 8px; }
+:is(#fish-stamps, #season-stamps, #sky-stamps) .btn { width: 100%; }
 .catch-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 16px 0; }
 .catch-list button { border-radius: 12px; background: var(--quiet); padding: 10px 8px; font-size: 14px; }
 .catch-list img { aspect-ratio: 1.5; object-fit: contain; }
@@ -197,9 +204,12 @@
 #fish-stamps .catch-list button:disabled::after { content: "还没钓到"; }
 .catch-list button:is([aria-pressed=true], :enabled:hover) { box-shadow: 0 0 0 2px var(--accent); }
 #season-stamps .catch-list { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-#season-stamps img { width: 100%; aspect-ratio: 252/222; margin-bottom: 4px; }
+#sky-stamps .catch-list { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+#sky-stamps .catch-list button { padding: 7px 5px; font-size: clamp(12px, 2.9vw, 14px); }
+#sky-stamps :disabled { color: var(--secondary); }
+:is(#season-stamps, #sky-stamps) img { width: 100%; aspect-ratio: 252/222; margin-bottom: 4px; }
 #season-stamps .catch-list button { padding-inline: 4px; font-size: 13px; }
-#season-stamps :disabled img { opacity: .55; filter: grayscale(1); }
+:is(#season-stamps, #sky-stamps) :disabled img { opacity: .55; filter: grayscale(1); }
 @media (max-width: 450px) {
   #season-stamps .catch-list { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 7px; }
   #season-stamps .catch-list button { grid-column: span 2; font-size: 13px; padding: 8px 4px; }
@@ -354,7 +364,7 @@
   .by-hand, .postage { gap: 5px; }
   .landscapes { gap: 6px; }
   .catch-list { gap: 6px; }
-  :is(#fish-stamps, #season-stamps) > div { padding: 18px; }
+  :is(#fish-stamps, #season-stamps, #sky-stamps) > div { padding: 18px; }
   #season-stamps > div { padding: 14px; }
   #season-stamps .catch-list { margin: 10px 0; }
   #season-stamps .catch-list button { font-size: 12px; padding: 6px 3px; }

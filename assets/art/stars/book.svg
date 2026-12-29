@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="252" height="222" viewBox="0 0 252 222">
+  <defs><radialGradient id="night"><stop stop-color="#36598b"/><stop offset="1" stop-color="#142c55"/></radialGradient></defs>
+  <rect width="252" height="222" fill="url(#night)"/>
+  <g stroke="#f9da99" fill="none"><rect x="8" y="8" width="236" height="206" rx="8"/>
+  <circle cx="126" cy="111" r="94" opacity=".42" stroke-dasharray="2 5"/></g>
+  <g fill="#ffefb1"><circle cx="25" cy="28" r="1"/><circle cx="214" cy="78" r="1.6"/><circle cx="49" cy="190" r="2.2"/><circle cx="146" cy="192" r="1"/><circle cx="182" cy="57" r="1.6"/><circle cx="70" cy="48" r="2.2"/><circle cx="37" cy="152" r="1"/><circle cx="100" cy="13" r="1.6"/><circle cx="24" cy="107" r="2.2"/><circle cx="229" cy="163" r="1"/>
+  <path d="M35 43l4 12 11 3-11 3-4 12-3-12-12-3 12-3zM208 153l3 10 10 3-10 3-3 10-3-10-10-3 10-3z"/></g>
+  <g transform="translate(16 1) scale(.55)"><g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g class="star-ink" fill="#ffdc9f" stroke="#ffdc9f" stroke-width="3.5">
+      <path d="M69 119Q152 94 200 143Q251 94 331 119V265Q265 241 200 294Q135 241 69 265Z" fill-rule="evenodd" fill-opacity=".13"/>
+      <path d="M200 143Q251 94 331 119V265Q265 241 200 294ZM112 111L112 193L129 178L145 193L145 113Z" fill-opacity=".43"/>
+      <path d="M69 143L49 150V284Q133 266 185 310H215Q269 266 351 284V150L331 143M229 163Q266 140 303 154M229 192Q266 169 303 183M229 220Q246 208 277 209M98 212Q133 201 173 225M98 234Q133 224 173 247" fill="none" stroke="#ffe5ad" stroke-width="4"/>
+    </g>
+    <g stroke="#fff0c3" stroke-width="2.6" class="star-links"><path data-join="0 1" pathLength="1" d="M69,119L200,143"/><path data-join="1 2" pathLength="1" d="M200,143L331,119"/><path data-join="2 3" pathLength="1" d="M331,119L331,265"/><path data-join="3 4" pathLength="1" d="M331,265L200,294"/><path data-join="4 5" pathLength="1" d="M200,294L69,265"/><path data-join="5 0" pathLength="1" d="M69,265L69,119"/><path data-join="1 4" pathLength="1" d="M200,143L200,294"/></g>
+    <g class="star-spots" fill="#fff5d2">
+      <circle cx="69" cy="119" r="8"/><circle cx="200" cy="143" r="8"/><circle cx="331" cy="119" r="8"/><circle cx="331" cy="265" r="8"/><circle cx="200" cy="294" r="8"/><circle cx="69" cy="265" r="8"/>
+    </g>
+  </g></g>
+</svg>

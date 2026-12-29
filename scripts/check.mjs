@@ -1,14 +1,21 @@
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
-import { parse } from 'parse5'
+import { parse, parseFragment } from 'parse5'
+import { imageSize } from 'image-size'
 import { attribute as attr, elements, textOf } from './html.mjs'
 import { read, readPosts, site } from './content.mjs'
+import { landscapes as backgrounds } from './covers.mjs'
 import { fish } from './fishing.mjs'
 import { books, festivals, stampPath } from './festivals.mjs'
 import { scenes } from './postcards.mjs'
+import { checkLibrary, checkSearch, courseChecks } from './check-library.mjs'
+import { checkSky } from './check-sky.mjs'
+import { checkWalk } from './check-walk.mjs'
+import { stars } from './constellations.mjs'
 import { prepare } from '../assets/festival-stage.js'
 import { festivalsOn, nextDates, untilMidnight, solarTerms, solarDates, calendarYear } from '../assets/festival-calendar.js'
 import { decodeCard, encodeCard, limits } from '../assets/postcard-data.js'
+import { directions } from '../assets/missing.js'
 
 const posts = readPosts()
 const search = read('search.xml')
@@ -18,9 +25,7 @@ const paths = [...map.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => new URL(m[1]).pat
 paths.push('/404.html')
 const urls = new Set(paths)
 assert.equal(paths.length, urls.size, '站点地图含有重复路径')
-assert.equal((search.match(/<entry>/g) || []).length, posts.length)
 assert.equal((atom.match(/<entry>/g) || []).length, Math.min(posts.length, 20))
-assert.deepEqual([...search.matchAll(/<url>(.*?)<\/url>/g)].map(m => m[1]), posts.map(p => p.url))
 
 // macOS normally ignores case, GitHub Pages does not.
 const dirs = new Map()
@@ -28,11 +33,14 @@ const ids = new Map()
 const anchors = []
 const links = new Map()
 const enclosures = new Map()
+const codes = JSON.parse(read('assets/book-codes.json'))
+assert.equal(Object.keys(codes).length, posts.length)
 const invitations = new Map()
 const nightPages = []
 const meadowPages = []
 const album = []
 const holidayStamps = []
+const widths = new Map()
 let checked = 0
 function checkPath(from, url) {
   let path = decodeURIComponent(url.pathname)
@@ -48,11 +56,51 @@ function checkPath(from, url) {
   return path
 }
 
+checkSearch(posts, search, checkPath)
+const checkCourse = courseChecks(posts)
 for (const path of paths) {
   const url = new URL(path, site.url)
   const file = checkPath(path, url)
   const html = read('.' + file)
-  const nodes = [...elements(parse(html))]
+  const nodes = [...elements(parse(html, { scriptingEnabled: false }))]
+  checkCourse(path, nodes)
+  if (path === '/library/') checkLibrary(nodes, posts)
+  if (path === '/walk/') checkWalk(nodes)
+  if (path === '/404.html') {
+    const nav = nodes.find(n => attr(n, 'data-directory'))
+    const directory = JSON.parse(attr(nav, 'data-directory'))
+    assert.deepEqual(directory, posts.map(p => [p.url, p.title, p.pdf || '']))
+    for (const [url] of directory) checkPath('404 指路牌', new URL(url, site.url))
+    const sample = [['/2026/12/29/sea-breeze/', '海风吹来的明信片', 'coast.pdf']]
+    for (const part of ['sea-breeze/index.html', 'Sea-Breeze.html', 'sea-breze', '2026-12-29-sea-breeze.md',
+      encodeURIComponent('海风吹来的明信片'), 'Coast.PDF']) {
+      assert.deepEqual(directions('/old/' + part, sample), [sample[0].slice(0, 2)])
+    }
+    for (const invalid of ['/404.html', '/%EF%ZZ', '/', '/%3Cscript%3E', '/who']) {
+      assert.deepEqual(directions(invalid, sample), [])
+    }
+  }
+  assert(!nodes.some(n => ['script', 'link'].includes(n.tagName) &&
+    /(?:search\.xml|\/(?:search|lamp|outline|loupe|bookmark|backup|surf|paper|book-print|star-print|walk-print)\.(?:css|js)|\/routes\/[^/]+\.json|book-codes\.json|\.pdf)$/i
+      .test(attr(n, 'src') || attr(n, 'href'))), path + ' 提前加载了按需功能')
+  if (path === '/postcards/' || path === '/library/') {
+    assert(!html.includes('data-qr=') && !html.includes('book-codes.json'), '保存图片时再载入二维码')
+  }
+  if (path === '/') {
+    const shell = nodes.find(n => attr(n, 'id') === 'festivals')
+    const names = JSON.parse(attr(shell, 'data-books'))
+    for (const volume of books) {
+      assert.deepEqual(Object.entries(names[volume.id]), volume.stamps.map(item => [item.id, item.name]))
+    }
+    assert(!html.includes('data-festival=') && !html.includes('/assets/festival.'), '首页应按需打开邮册')
+    const thumbnails = nodes.filter(n => attr(n, 'class') === 'thumb')
+    for (const [i, thumbnail] of thumbnails.entries()) {
+      assert.equal(thumbnail.childNodes.some(n => n.tagName === 'template'), i >= 3)
+      assert.equal(thumbnail.childNodes.some(n => n.tagName === 'noscript'), i >= 3)
+    }
+    const panel = checkPath(path, new URL('/assets/festival-panel.html', url))
+    nodes.push(...elements(parseFragment(read('.' + panel))))
+  }
   const targets = new Set()
   const refs = []
   let titles = 0
@@ -68,6 +116,31 @@ for (const path of paths) {
       titles++
     }
     if (tag === 'img') assert.notEqual(attr(node, 'alt'), undefined, path)
+    const srcset = attr(node, 'srcset')
+    if (srcset) {
+      let last = 0
+      for (const entry of srcset.split(',')) {
+        const figure = /^(\/assets\/figures\/[a-f0-9]+\.webp) 1x$/.exec(entry.trim())
+        if (figure) {
+          const file = checkPath(path, new URL(figure[1], url))
+          const png = readFileSync('.' + decodeURIComponent(new URL(attr(node, 'src'), url).pathname))
+          const webp = readFileSync('.' + file)
+          const { width, height } = imageSize(webp)
+          assert.equal(width, Number(attr(node, 'width')))
+          assert.equal(height, Number(attr(node, 'height')))
+          assert(webp.includes('VP8L') && webp.length <= png.length / 2, file)
+          continue
+        }
+        const [, src, width] = /^(.+) (\d+)w$/.exec(entry.trim())
+        const picture = new URL(src, url)
+        assert.equal(picture.origin, site.url, src)
+        const asset = checkPath(path, picture)
+        if (!widths.has(asset)) widths.set(asset, imageSize(readFileSync('.' + asset)).width)
+        assert.equal(widths.get(asset), Number(width), '缩略图实际宽度与标注不符 ' + asset)
+        assert(Number(width) > last)
+        last = Number(width)
+      }
+    }
     if (attr(node, 'data-volume')) {
       const volume = books.find(b => b.id === attr(node, 'data-volume'))
       assert(volume && attr(node, 'data-name') === volume.name)
@@ -97,11 +170,12 @@ for (const path of paths) {
       assert(parts.some(n => n.tagName === 'button' && attr(n, 'aria-label')), '请保留摸头按钮的无障碍名称')
     }
     if (path === '/postcards/' && tag === 'option' && attr(node, 'value')) {
-      const qr = Buffer.from(attr(node, 'data-qr'), 'base64')
+      const href = new URL(attr(node, 'value'), site.url).pathname
+      const qr = Buffer.from(codes[href], 'base64')
       assert(qr[0] && qr.length === 1 + Math.ceil(qr[0] ** 2 / 8), '随信二维码数据不完整')
       enclosures.set(attr(node, 'value'), textOf(node))
     }
-    for (const name of ['src', 'href', 'data-preview', 'poster']) {
+    for (const name of ['src', 'href', 'data-preview', 'data-painting', 'poster']) {
       const raw = attr(node, name)
       if (!raw) continue
       const target = new URL(raw, url)
@@ -125,6 +199,15 @@ for (const path of paths) {
 for (const [file, fragment, from] of anchors) {
   assert(ids.get(file)?.has(fragment), `${from} → ${file}#${fragment} 的目标不存在`)
 }
+for (const scene of backgrounds) {
+  const original = readFileSync('assets/art/' + scene + '.webp')
+  const alternate = readFileSync('assets/art/' + scene + '.avif')
+  const { width, height } = imageSize(original)
+  const size = imageSize(alternate)
+  assert.equal(size.width, width, scene)
+  assert.equal(size.height, height, scene)
+  assert(alternate.length < original.length, scene + ' 的首图备选文件过大')
+}
 
 assert.deepEqual(meadowPages, ['/'], '雏菊花环应只出现在首页')
 assert(Array.isArray(site.daisies) && site.daisies.length === 3 &&
@@ -134,7 +217,7 @@ assert(Array.isArray(site.goodnights) && site.goodnights.length > 0, '请给晚�
 for (const pair of site.goodnights) {
   assert(Array.isArray(pair) && pair.length === 2 && pair.every(s => typeof s === 'string' && s.trim()), '灯塔回信需包含问候和正文')
 }
-for (const file of ['style.css', 'article.css', 'fishing.css', 'postcards.css', 'lighthouse.css', 'meadow.css', 'festival.css', 'festival-books.css']) {
+for (const file of readdirSync('assets').filter(name => name.endsWith('.css'))) {
   for (const [, src] of read('assets/' + file).matchAll(/url\(['"]?([^'")]+)['"]?\)/g)) {
     const url = new URL(src, site.url + '/assets/' + file)
     assert.equal(url.origin, site.url, src)
@@ -152,8 +235,7 @@ for (const item of fish) {
   assert(posts.some(post => post.url === item.post), `请更新 ${item.name} 的文章路径 ${item.post}`)
   assert(links.get('/fishing/').includes(new URL(item.post, site.url).pathname), item.name)
 }
-const seasonalScripts = readdirSync('assets').filter(file => /^festival.*\.js$/.test(file))
-for (const file of ['fishing.js', 'postcards.js', 'lighthouse.js', 'meadow.js', ...seasonalScripts]) {
+for (const file of readdirSync('assets').filter(name => name.endsWith('.js'))) {
   for (const [, src] of read('assets/' + file).matchAll(/(?:from |import\()['"](.+?)['"]/g)) {
     const url = new URL(src, site.url + '/assets/' + file)
     assert.equal(url.origin, site.url, src)
@@ -163,9 +245,14 @@ for (const file of ['fishing.js', 'postcards.js', 'lighthouse.js', 'meadow.js', 
 
 // Existing links identify a picture and a stamp by ID, never by list position.
 assert(links.get('/').includes('/postcards/'))
+assert(links.get('/').includes('/library/'))
+assert(links.get('/').includes('/observatory/'))
+assert(links.get('/').includes('/walk/'))
+checkSky(posts)
 assert(links.get('/fishing/').includes('/postcards/'))
 const landscapes = new Set(scenes.map(p => p.id))
-const stamps = [...scenes.map(p => p.stamp), ...fish.map(f => f.id), ...festivals.map(f => 'fest-' + f.id)]
+const stamps = [...scenes.map(p => p.stamp), ...fish.map(f => f.id), ...festivals.map(f => 'fest-' + f.id),
+  ...stars.map(star => 'star-' + star.id)]
 assert.equal(landscapes.size, scenes.length, '明信片风景 id 重复')
 assert.equal(new Set(stamps).size, stamps.length, '邮票 id 重复')
 assert(landscapes.has('huxi') && fish.some(f => f.id === 'dragon'), '请更新小海豹的来信')

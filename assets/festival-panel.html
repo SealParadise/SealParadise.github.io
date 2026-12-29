@@ -1,0 +1,408 @@
+<section class="festival-game" hidden>
+        <div class="festival-stage"></div>
+        <span class="festival-date"></span>
+        <div class="festival-caption">
+          <h2 id="festival-title" tabindex="-1"></h2>
+          <p class="festival-line" role="status" aria-atomic="true"></p>
+          <div class="festival-controls"></div>
+          <div class="festival-prize" hidden>
+            <button type="button" class="play-again"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#refresh"></use></svg>再玩一次</button>
+            <a class="use-stamp" href="/postcards/"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#mail"></use></svg>贴邮票寄信</a>
+          </div>
+        </div>
+        <nav class="festival-nav" aria-label="切换节日">
+          <button type="button" data-step="-1" aria-label="上一个节日"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#left"></use></svg></button>
+          <button type="button" class="open-album"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#stamp"></use></svg><b>节日邮册</b> <span></span></button>
+          <button type="button" data-step="1" aria-label="下一个节日"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#right"></use></svg></button>
+        </nav>
+      </section>
+      <section class="festival-album" hidden>
+        <h2 id="album-title" tabindex="-1">海风岬的节日邮册</h2>
+        <p class="album-intro">票下是下次靠岸的日期，点邮票就能提前玩。</p>
+        <div class="book-picker" role="group" aria-label="选择邮册">
+          <button type="button" data-book="coast" aria-pressed="true" aria-controls="volume-coast">四季初遇<span></span></button>
+          <button type="button" data-book="seasons" aria-pressed="false" aria-controls="volume-seasons">岁时风物<span></span></button>
+          <button type="button" data-book="letters" aria-pressed="false" aria-controls="volume-letters">写给你<span></span></button>
+          <button type="button" data-book="wonders" aria-pressed="false" aria-controls="volume-wonders">海风奇遇<span></span></button>
+          <button type="button" data-book="terms" aria-pressed="false" aria-controls="volume-terms">二十四节气<span></span></button>
+        </div>
+        <div id="volume-coast" data-volume="coast" data-name="四季初遇" data-line="春天种的树，冬天挂满了星星。" class="album-grid">
+        <button type="button" data-festival="newyear" data-title="海上的第一束烟花" data-hint="点三下夜空，最后一束由小海豹来画。" data-action="放烟花" data-note="新年的第一束光，落在你手心。
+还有一束，偷偷长出了胡须。">
+        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/newyear.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
+        <span class="stamp-name">元旦</span>
+        <span class="stamp-date"></span>
+      </button>
+        <button type="button" data-festival="spring" data-title="谁把福字贴正了？" data-hint="小海豹踮了半天脚，等你帮它把福倒过来。" data-action="翻个福" data-note="门口的福到了，锅里的饺子也浮起来了。
+回来吃饭吧，给你留了靠窗的位子。">
+        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/spring.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
+        <span class="stamp-name">春节</span>
+        <span class="stamp-date"></span>
+      </button>
+        <button type="button" data-festival="lantern" data-title="海风岬灯谜会" data-hint="选中谜底，小海豹就会点亮整条街。" data-action="猜灯谜" data-note="猜中灯谜的人，有一碗热汤圆。
+没猜中的也有，今晚人人都要团圆。">
+        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/lantern.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
+        <span class="stamp-name">元宵节</span>
+        <span class="stamp-date"></span>
+      </button>
+        <button type="button" data-festival="tree" data-title="借你一小片树荫" data-hint="按住水壶，浇一场小小的春雨。也可以轻点三次。" data-action="浇浇水" data-note="我在海边种下一棵树。
+等你来的时候，刚好够两个人乘凉。">
+        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/tree.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
+        <span class="stamp-name">植树节</span>
+        <span class="stamp-date"></span>
+      </button>
+        <button type="button" data-festival="kids" data-title="谁把彩虹吹进了泡泡？" data-hint="戳破三个泡泡，把藏在里面的颜色放回天空。" data-action="戳泡泡" data-note="今天不用装大人。
+我带了两瓶泡泡水，还有一整片海。">
+        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/kids.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
+        <span class="stamp-name">儿童节</span>
+        <span class="stamp-date"></span>
+      </button>
+        <button type="button" data-festival="dragon" data-title="一只海豹的龙舟队" data-hint="你掌鼓，小海豹划桨。三声鼓响，去对岸吃粽子。" data-action="敲鼓" data-note="划到对岸才发现，粽子一直在船上。
+拆开两只，甜的咸的都给你尝。">
+        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/dragon.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
+        <span class="stamp-name">端午节</span>
+        <span class="stamp-date"></span>
+      </button>
+        <button type="button" data-festival="qixi" data-title="把银河的两岸缝起来" data-hint="依次点亮两颗大星星，让小海豹们在桥上碰个鼻尖。" data-action="牵星星" data-note="银河这么宽，幸好你也往前挪了一点。
+碰碰鼻尖，就算见过面啦。">
+        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/qixi.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
+        <span class="stamp-name">七夕</span>
+        <span class="stamp-date"></span>
+      </button>
+        <button type="button" data-festival="moon" data-title="分你一半月亮" data-hint="把月亮慢慢推圆，猜猜谁住在月光里？" data-action="推圆月亮" data-note="你那边的月亮圆了吗？
+要是还差一小口，就从我这边补上。">
+        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/moon.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
+        <span class="stamp-name">中秋节</span>
+        <span class="stamp-date"></span>
+      </button>
+        <button type="button" data-festival="national" data-title="拼一张山海合照" data-hint="点一下倒着的画片，把海风岬的山和海接起来。" data-action="转正画片" data-note="走过山，也看过海。
+想把路上见到的万家灯火，寄一盏给你。">
+        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/national.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
+        <span class="stamp-name">国庆节</span>
+        <span class="stamp-date"></span>
+      </button>
+        <button type="button" data-festival="christmas" data-title="一棵等星星的树" data-hint="从树梢到雪地，点亮三串彩灯。树下还有一位客人。" data-action="点亮彩灯" data-note="雪把脚印藏起来了。
+我点亮了整棵树，等你找到回来的路。">
+        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/christmas.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
+        <span class="stamp-name">圣诞季</span>
+        <span class="stamp-date"></span>
+      </button>
+        </div>
+        <div id="volume-seasons" data-volume="seasons" data-name="岁时风物" data-line="风里有时令，碗里有团圆。" class="album-grid" hidden>
+        <button type="button" data-festival="laba" data-title="一碗粥里的小雪天" data-hint="粥还差三样。点点红豆、莲子和枣，看看锅里冒出什么。" data-action="添一勺" data-note="灶上的粥咕嘟响了八遍。
+第九遍，是在替我喊你起床。">
+        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/laba.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
+        <span class="stamp-name">腊八节</span>
+        <span class="stamp-date"></span>
+      </button>
+        <button type="button" data-festival="xiaonian" data-title="窗花藏在哪儿" data-hint="擦去窗上的三团雾气，小海豹剪了张特别的窗花。" data-action="擦窗子" data-note="窗子擦亮了，屋里也收拾好了。
+还差一阵敲门声，年就到了。">
+        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/xiaonian.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
+        <span class="stamp-name">小年</span>
+        <span class="stamp-date"></span>
+      </button>
+        <button type="button" data-festival="lichun" data-title="借一点掌心的暖" data-hint="按住按钮暖一暖雪地，或轻点三次，等第一枝花开。" data-action="捂一捂" data-note="春天只探出了一点点头。
+我怕你错过，赶紧写信告诉你。">
+        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/lichun.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
+        <span class="stamp-name">立春</span>
+        <span class="stamp-date"></span>
+      </button>
+        <button type="button" data-festival="longtaitou" data-title="春雷打了个哈欠" data-hint="给云里的小龙点上两只眼睛，听听春天的动静。" data-action="点睛" data-note="小龙睡得太久，醒来伸了个懒腰。
+这一伸，刚好够到春天。">
+        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/longtaitou.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
+        <span class="stamp-name">龙抬头</span>
+        <span class="stamp-date"></span>
+      </button>
+        <button type="button" data-festival="shangsi" data-title="顺水捎来一枝桃花" data-hint="慢慢拨动溪水，把桃花小舟送到下游的小海豹身边。" data-action="送花顺流而下" data-note="我在上游放了一枝桃花。
+水知道你坐在哪块石头上。">
+        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/shangsi.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
+        <span class="stamp-name">上巳节</span>
+        <span class="stamp-date"></span>
+      </button>
+        <button type="button" data-festival="qingming" data-title="一线春风" data-hint="慢慢放长风筝线，让小燕子飞过远山。" data-action="放长风筝线" data-note="又走过那条长满新草的小路。
+风筝飞得很高，有些想念也跟着去了。">
+        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/qingming.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
+        <span class="stamp-name">清明节</span>
+        <span class="stamp-date"></span>
+      </button>
+        <button type="button" data-festival="summer" data-title="把白昼撑成一把伞" data-hint="按住按钮或轻点三次，给午睡的小海豹撑开遮阳伞。" data-action="撑开伞" data-note="今天的白昼很长。
+刚好够我们睡一个不用定闹钟的午觉。">
+        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/summer.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
+        <span class="stamp-name">夏至</span>
+        <span class="stamp-date"></span>
+      </button>
+        <button type="button" data-festival="zhongyuan" data-title="水面上的思念" data-hint="轻点三盏莲花灯，让它们载着思念顺水而去。" data-action="点一盏灯" data-note="今晚的水面很静。
+没说完的话，托一盏小灯慢慢带去。">
+        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/zhongyuan.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
+        <span class="stamp-name">中元节</span>
+        <span class="stamp-date"></span>
+      </button>
+        <button type="button" data-festival="chongyang" data-title="山顶还有谁在等" data-hint="沿着山路走三段，去山顶赴一场约。" data-action="再往上走" data-note="小时候你等我爬上最后一级台阶。
+今天换我慢慢等你。">
+        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/chongyang.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
+        <span class="stamp-name">重阳节</span>
+        <span class="stamp-date"></span>
+      </button>
+        <button type="button" data-festival="winter" data-title="包住最长的夜" data-hint="捏三下饺子边，最后一道褶子留给小海豹。" data-action="捏一道褶" data-note="一年里最长的夜，被我们包进了饺子。
+咬开的时候，热气扑了一脸。">
+        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/winter.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
+        <span class="stamp-name">冬至</span>
+        <span class="stamp-date"></span>
+      </button>
+        </div>
+        <div id="volume-letters" data-volume="letters" data-name="写给你" data-line="写在纸上的话，终于落到了你手心。" class="album-grid" hidden>
+        <button type="button" data-festival="valentine" data-title="两半巧克力" data-hint="点一下两块巧克力，让它们在礼盒里拼成一颗心。" data-action="拼上半颗心" data-note="本来只想分你半块巧克力。
+想了一会儿，还是把整颗心给你。">
+        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/valentine.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
+        <span class="stamp-name">情人节</span>
+        <span class="stamp-date"></span>
+      </button>
+        <button type="button" data-festival="women" data-title="她给星星起名字" data-hint="海豹天文学家发现了一颗新星。和她一起给星星取个名字吧。" data-action="为新星命名" data-note="她在观测日志的第一页写下自己的名字。
+往后每一页，都有她找到的光。">
+        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/women.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
+        <span class="stamp-name">妇女节</span>
+        <span class="stamp-date"></span>
+      </button>
+        <button type="button" data-festival="april" data-title="谁在假扮雪球" data-hint="三团雪球里，有一团没藏好胡须。找找看？" data-action="找有胡须的雪球" data-note="我练了一整天，想扮成一团雪。
+忘了把胡须收起来。好吧，算你赢。">
+        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/april.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
+        <span class="stamp-name">愚人节</span>
+        <span class="stamp-date"></span>
+      </button>
+        <button type="button" data-festival="labor" data-title="把栈桥接到海上" data-hint="给栈桥补上三块木板，等送信的小船靠岸。" data-action="铺一块木板" data-note="你铺的最后一块木板，今天派上了用场。
+第一封走过栈桥的信，寄给你。">
+        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/labor.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
+        <span class="stamp-name">劳动节</span>
+        <span class="stamp-date"></span>
+      </button>
+        <button type="button" data-festival="youth" data-title="写给明天的纸飞机" data-hint="把纸对折，再折出两片翅膀，看看它能飞多远。" data-action="折纸飞机" data-note="那张写满打算的草稿纸，我没舍得扔。
+折成飞机，居然也飞过了山。">
+        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/youth.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
+        <span class="stamp-name">青年节</span>
+        <span class="stamp-date"></span>
+      </button>
+        <button type="button" data-festival="mother" data-title="把春天扎成一束" data-hint="选中三朵康乃馨，小海豹会替你系好丝带。" data-action="摘一朵花" data-note="小时候从路边摘的小花，你总要找只瓶子装。
+今天给你带来了一整束。">
+        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/mother.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
+        <span class="stamp-name">母亲节</span>
+        <span class="stamp-date"></span>
+      </button>
+        <button type="button" data-festival="father" data-title="钓上来的旧故事" data-hint="慢慢收起钓线，看看爸爸那根旧鱼竿钓到了什么。" data-action="把钓线收上来" data-note="我们说好今天要钓一条大鱼。
+最后，还是听你讲故事最有意思。">
+        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/father.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
+        <span class="stamp-name">父亲节</span>
+        <span class="stamp-date"></span>
+      </button>
+        <button type="button" data-festival="friendship" data-title="隔着海也要碰杯" data-hint="点点两杯汽水，加上冰块。准备好，一起碰杯！" data-action="加一块冰" data-note="你那边的汽水开瓶了吗？
+我数到三，隔着海也要碰个杯。">
+        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/friendship.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
+        <span class="stamp-name">友谊日</span>
+        <span class="stamp-date"></span>
+      </button>
+        <button type="button" data-festival="teacher" data-title="黑板上的一片海" data-hint="黑板上只剩一个「每」。给它添个偏旁，把大海写回来。" data-action="选一个偏旁" data-note="您在黑板上添了三点水。
+后来，我真的去看了海。">
+        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/teacher.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
+        <span class="stamp-name">教师节</span>
+        <span class="stamp-date"></span>
+      </button>
+        <button type="button" data-festival="thanks" data-title="落在书页里的谢谢" data-hint="收起三片枫叶，夹进书里，留给想道谢的人。" data-action="收一片叶子" data-note="这页书我折了个角。
+翻到这里，就记得有人陪我走过这一段。">
+        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/thanks.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
+        <span class="stamp-name">感恩节</span>
+        <span class="stamp-date"></span>
+      </button>
+        </div>
+        <div id="volume-wonders" data-volume="wonders" data-name="海风奇遇" data-line="海风岬很小，装得下许多好奇心。" class="album-grid" hidden>
+        <button type="button" data-festival="seal" data-title="浮冰上的点名册" data-hint="轻点三块浮冰上露出来的小鼻尖。今天谁来报到了？" data-action="叫一只海豹" data-note="点名前，浮冰上只有三颗小黑点。
+点名后，三颗小黑点都朝你挥了挥鳍。">
+        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/seal.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
+        <span class="stamp-name">海豹日</span>
+        <span class="stamp-date"></span>
+      </button>
+        <button type="button" data-festival="earth" data-title="把灯光还给星星" data-hint="熄掉三扇窗里的灯，看看夜空原来的样子。" data-action="关一盏灯" data-note="我关掉了窗边的灯。
+原来整座山，都盖着同一条银河。">
+        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/earth.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
+        <span class="stamp-name">地球日</span>
+        <span class="stamp-date"></span>
+      </button>
+        <button type="button" data-festival="books" data-title="书里有一座海风岬" data-hint="翻开三层立体书，看看哪一页藏着熟悉的海岸。" data-action="翻开一页" data-note="书签露在外面的一小截蓝色，
+是我给你留的海岸线。">
+        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/books.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
+        <span class="stamp-name">读书日</span>
+        <span class="stamp-date"></span>
+      </button>
+        <button type="button" data-festival="museum" data-title="石头里的海" data-hint="拂掉化石上的三片浮沙，认一认这位远古的邻居。" data-action="轻轻刷掉沙子" data-note="石头把一条鱼的样子，记了好久好久。
+今天它隔着玻璃，和我打了个照面。">
+        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/museum.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
+        <span class="stamp-name">博物馆日</span>
+        <span class="stamp-date"></span>
+      </button>
+        <button type="button" data-festival="ocean" data-title="给小海龟让条路" data-hint="捡走塑料瓶、吸管和袋子，送小海龟回到海里。" data-action="捡走一件垃圾" data-note="小海龟下水前，回头看了一眼。
+岸上只剩下它自己的脚印。">
+        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/ocean.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
+        <span class="stamp-name">海洋日</span>
+        <span class="stamp-date"></span>
+      </button>
+        <button type="button" data-festival="cat" data-title="纸箱里的新室友" data-hint="慢慢牵动毛线球，看看纸箱里是谁在动耳朵。" data-action="拉动毛线球" data-note="说好纸箱归它，软垫归我。
+现在它睡在软垫上，我睡在纸箱里。">
+        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/cat.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
+        <span class="stamp-name">猫咪日</span>
+        <span class="stamp-date"></span>
+      </button>
+        <button type="button" data-festival="post" data-title="邮差第一天上班" data-hint="信封上画着目的地的记号。选对邮筒，替小海豹盖个邮戳。" data-action="选择邮筒" data-note="第一天当邮差，我多跑了两趟。
+路过你家时，想再看看你拆信的样子。">
+        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/post.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
+        <span class="stamp-name">邮政日</span>
+        <span class="stamp-date"></span>
+      </button>
+        <button type="button" data-festival="code" data-title="少了一半的括号" data-hint="帮小海豹补上最后一个符号，让屏幕里的朋友醒过来。" data-action="补全这行代码" data-note="程序终于跑通了。
+屏幕里冒出一只海豹，第一声招呼给你。">
+        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/code.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
+        <span class="stamp-name">程序员节</span>
+        <span class="stamp-date"></span>
+      </button>
+        <button type="button" data-festival="halloween" data-title="南瓜灯表情铺" data-hint="给南瓜挑个表情，窗外有几个小客人等着要糖。" data-action="选个表情" data-note="门外的幽灵排着队领糖。
+最矮的那一只，床单底下露出了一对鳍。">
+        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/halloween.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
+        <span class="stamp-name">万圣夜</span>
+        <span class="stamp-date"></span>
+      </button>
+        <button type="button" data-festival="eve" data-title="袜子里装得下海吗" data-hint="小海豹睡着了。悄悄选一件礼物，放进壁炉边的袜子。" data-action="放一件礼物" data-note="拆礼物的事，留给明早。
+今晚只管把脚缩进被子里，睡个好觉。">
+        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/eve.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
+        <span class="stamp-name">平安夜</span>
+        <span class="stamp-date"></span>
+      </button>
+        </div>
+        <div id="volume-terms" data-volume="terms" data-name="二十四节气" data-line="春风替你捎信，夏夜借你星光，秋雁陪你远行，冬灯等你回家。" data-order="lichun yushui jingzhe chunfen qingming guyu lixia xiaoman mangzhong summer xiaoshu dashu liqiu chushu bailu qiufen hanlu shuangjiang lidong xiaoxue daxue winter xiaohan dahan" class="album-grid" hidden>
+        <button type="button" data-festival="yushui" data-title="屋檐下的三声滴答" data-hint="点点檐下的三滴雨，让它们落进小海豹的瓷碗。" data-action="接一滴雨" data-note="青碗叮，白碗咚，花碗响了一声啵。
+雨停了，小海豹还举着空碗。">
+        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/yushui.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
+        <span class="stamp-name">雨水</span>
+        <span class="stamp-date"></span>
+      </button>
+        <button type="button" data-festival="jingzhe" data-title="谁把春雷当闹钟" data-hint="敲三下云朵鼓，叫醒藏在泥土里的小鼓手。" data-action="敲一下春雷" data-note="天上滚过一声雷，田里回了一声呱。
+今年的第一场合奏，刚好被我们听见。">
+        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/jingzhe.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
+        <span class="stamp-name">惊蛰</span>
+        <span class="stamp-date"></span>
+      </button>
+        <button type="button" data-festival="chunfen" data-title="秤一秤白天和夜晚" data-hint="拖动滑块，或轻点画面，让太阳和月亮一样高。" data-action="调平昼夜的天平" data-note="白天分给你去看花，夜晚留给我看星。
+黄昏那一点点粉，我们一起看。">
+        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/chunfen.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
+        <span class="stamp-name">春分</span>
+        <span class="stamp-date"></span>
+      </button>
+        <button type="button" data-festival="guyu" data-title="一杯刚下过雨的茶" data-hint="摘下三簇嫩黄的茶芽，看一看杯底浮起了谁。" data-action="摘一簇茶芽" data-note="把刚下过雨的小山，泡进一只白瓷杯。
+第一口有点烫，第二口就尝到春天了。">
+        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/guyu.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
+        <span class="stamp-name">谷雨</span>
+        <span class="stamp-date"></span>
+      </button>
+        <button type="button" data-festival="lixia" data-title="给夏天挂一颗彩蛋" data-hint="为立夏蛋挑个花样，小海豹已经编好了彩绳。" data-action="选个花样" data-note="我把夏天挂在胸前，一路跑到海边。
+蛋没碰破，兜里倒装满了沙。">
+        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/lixia.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
+        <span class="stamp-name">立夏</span>
+        <span class="stamp-date"></span>
+      </button>
+        <button type="button" data-festival="xiaoman" data-title="麦子还留了一点空" data-hint="拨动滑块或点画面，给麦粒灌浆。到金线就好，别装满。" data-action="让麦浆停在金线" data-note="麦粒鼓起了小肚子，还差一点点。
+这一点点，留给明天的太阳。">
+        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/xiaoman.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
+        <span class="stamp-name">小满</span>
+        <span class="stamp-date"></span>
+      </button>
+        <button type="button" data-festival="mangzhong" data-title="在水田里写三个川" data-hint="点点田里的三排脚印，插好秧，看看谁来帮忙了。" data-action="插一排秧" data-note="我在水田里种下三行绿字。
+一只小鸭子走过，添了好几个逗号。">
+        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/mangzhong.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
+        <span class="stamp-name">芒种</span>
+        <span class="stamp-date"></span>
+      </button>
+        <button type="button" data-festival="xiaoshu" data-title="萤火虫借来的星座" data-hint="找到荷塘边三盏会飞的小灯，把它们的光送上夜空。" data-action="借一束萤光" data-note="今晚的星座长着胡须。
+等你数完星星，我就把光还给萤火虫。">
+        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/xiaoshu.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
+        <span class="stamp-name">小暑</span>
+        <span class="stamp-date"></span>
+      </button>
+        <button type="button" data-festival="dashu" data-title="海风岬刨冰铺" data-hint="选一勺糖浆。别急着吃，先看看冰山顶上的小客人。" data-action="选一种糖浆" data-note="小海豹往刨冰上插了两把勺子。
+你来得正好，再晚一点就只能喝啦。">
+        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/dashu.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
+        <span class="stamp-name">大暑</span>
+        <span class="stamp-date"></span>
+      </button>
+        <button type="button" data-festival="liqiu" data-title="第一片秋天寄给谁" data-hint="拨一拨海风，让第一片金叶子落进摊开的信封里。" data-action="送叶子入信封" data-note="树上掉下来的第一封信，没有写地址。
+我替它补上了你的名字。">
+        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/liqiu.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
+        <span class="stamp-name">立秋</span>
+        <span class="stamp-date"></span>
+      </button>
+        <button type="button" data-festival="chushu" data-title="把最后一阵热风送走" data-hint="按住按钮或轻点三次，吹起小船的帆，送它们出海。" data-action="鼓起海风" data-note="帆一鼓，最后一点暑气就跟着船走了。
+码头上还剩一把蒲扇，正好用来赶蚊子。">
+        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/chushu.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
+        <span class="stamp-name">处暑</span>
+        <span class="stamp-date"></span>
+      </button>
+        <button type="button" data-festival="bailu" data-title="一滴露水有多大" data-hint="三颗露珠里，有一颗装着红白相间的灯塔。找找看？" data-action="找到那座小灯塔" data-note="芦苇尖上挂着一座小小的海风岬。
+我怕惊动它，连早安都说得很轻。">
+        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/bailu.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
+        <span class="stamp-name">白露</span>
+        <span class="stamp-date"></span>
+      </button>
+        <button type="button" data-festival="qiufen" data-title="分梨也要公平" data-hint="数一数两个篮子里的梨，选出还要添给右边的个数。" data-action="给右边添梨" data-note="数过两遍，咱们的梨一样多。
+你悄悄换给我的那只，果然最甜。">
+        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/qiufen.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
+        <span class="stamp-name">秋分</span>
+        <span class="stamp-date"></span>
+      </button>
+        <button type="button" data-festival="hanlu" data-title="等一等最后那只雁" data-hint="拨动长风，送落在芦苇边的小雁回到雁阵里。" data-action="帮小雁归队" data-note="飞在最后的那一只，一点也没掉队。
+它只是多绕了半圈，回来跟我道别。">
+        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/hanlu.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
+        <span class="stamp-name">寒露</span>
+        <span class="stamp-date"></span>
+      </button>
+        <button type="button" data-festival="shuangjiang" data-title="玻璃上的三颗糖" data-hint="用指尖抹开三片白霜，看看窗外的柿子红了没有。" data-action="抹开一片霜" data-note="霜把窗子糊成了一张糖纸。
+揭开一看，树上挂着三颗橘红的糖。">
+        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/shuangjiang.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
+        <span class="stamp-name">霜降</span>
+        <span class="stamp-date"></span>
+      </button>
+        <button type="button" data-festival="lidong" data-title="一条围巾的两头" data-hint="选一团毛线。猜猜看，织多长才能围住两个好朋友？" data-action="挑一团毛线" data-note="围巾织得太长了，我正打算拆掉一截。
+你来了，长度就刚刚好。">
+        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/lidong.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
+        <span class="stamp-name">立冬</span>
+        <span class="stamp-date"></span>
+      </button>
+        <button type="button" data-festival="xiaoxue" data-title="给雪花补上六只角" data-hint="点亮三颗蓝色冰晶，每一颗都会长出一对雪花枝。" data-action="长出一对冰枝" data-note="第一朵雪花刚好落在鼻尖上。
+还没数完六个角，就变成了小水珠。">
+        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/xiaoxue.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
+        <span class="stamp-name">小雪</span>
+        <span class="stamp-date"></span>
+      </button>
+        <button type="button" data-festival="daxue" data-title="雪地里的分身术" data-hint="慢慢滚动雪球，帮小海豹堆一个和自己一样圆的朋友。" data-action="把雪球滚大" data-note="雪地里站着两只一模一样的海豹。
+会打喷嚏的那只，刚刚朝你眨了眼。">
+        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/daxue.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
+        <span class="stamp-name">大雪</span>
+        <span class="stamp-date"></span>
+      </button>
+        <button type="button" data-festival="xiaohan" data-title="踏雪寻梅" data-hint="从围巾旁出发，按一、二、三的顺序踩过雪地里的脚印。" data-action="走下一步" data-note="沿着一串小脚印，找到了一枝红梅。
+回来时脚印多了一串，原来你也在。">
+        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/xiaohan.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
+        <span class="stamp-name">小寒</span>
+        <span class="stamp-date"></span>
+      </button>
+        <button type="button" data-festival="dahan" data-title="把春天焐在手心" data-hint="按住按钮或轻点三次，给炉火添点暖。花盆里有个小秘密。" data-action="暖一暖小花盆" data-note="最冷的日子里，窗边探出两片小绿叶。
+信写到这里，下一封就该是立春了。">
+        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/dahan.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
+        <span class="stamp-name">大寒</span>
+        <span class="stamp-date"></span>
+      </button>
+        </div>
+        <button class="turn-stamps" type="button" aria-pressed="false" aria-controls="volume-terms" hidden><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#refresh"></use></svg><span>翻看邮票背面</span></button>
+        <p class="album-status" role="status"></p>
+        <div class="album-downloads" hidden>
+          <select class="print-year" aria-label="节气年历年份" hidden></select>
+          <button type="button" class="save-album" hidden><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#download"></use></svg>保存本册</button>
+          <button type="button" class="save-all" hidden><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#download"></use></svg>保存四册合辑</button>
+          <button type="button" class="save-year" hidden><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#download"></use></svg>保存节气年历</button>
+          <button type="button" class="save-sixty" hidden><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#download"></use></svg>60 枚合辑</button>
+        </div>
+      </section>

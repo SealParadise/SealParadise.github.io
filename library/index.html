@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="zh-CN" id="top" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>奚书馆 · SealParadise</title>
+  <meta name="description" content="小海豹给你留了靠窗的位子。挑一份书单，抽张借书卡，或从上次夹下书签的地方接着读。">
+  <meta name="generator" content="SealParadise">
+  <meta name="author" content="Seal">
+  <meta name="theme-color" content="#f5f9fc">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SealParadise">
+  <meta property="og:title" content="奚书馆 · SealParadise">
+  <meta property="og:description" content="小海豹给你留了靠窗的位子。挑一份书单，抽张借书卡，或从上次夹下书签的地方接着读。">
+  <meta property="og:url" content="https://sealparadise.github.io/library/">
+  <meta property="og:image" content="https://sealparadise.github.io/assets/art/postcards/library.webp">
+  <link rel="canonical" href="https://sealparadise.github.io/library/">
+  <link rel="icon" type="image/svg+xml" href="/assets/seal.svg">
+  <link rel="alternate" type="application/atom+xml" title="SealParadise" href="/atom.xml">
+  <link rel="preload" href="/assets/fonts/nunito-basic.woff2" as="font" type="font/woff2" crossorigin>
+  <script>// Apply saved preferences before painting the page.
+(() => {
+  const root = document.documentElement
+  root.classList.remove('no-js')
+  if (/[?&]walk=[a-z.]+\.[123](?:&|$)/.test(location.search)) root.dataset.trip = ''
+  root.dataset.theme = 'light'
+  root.dataset.view = 'list'
+  try {
+    if (localStorage.getItem('seal.theme') === 'dark') root.dataset.theme = 'dark'
+    if (localStorage.getItem('seal.view') === 'grid') root.dataset.view = 'grid'
+  } catch { /* Storage may be disabled. The controls still work for this visit. */ }
+  function restoreFlower() {
+    try {
+      root.toggleAttribute('data-daisy', sessionStorage.getItem('seal.daisy') === '1')
+    } catch { /* The flower can still be worn on this page. */ }
+  }
+  restoreFlower()
+  window.addEventListener('pageshow', event => { if (event.persisted) restoreFlower() })
+})()</script>
+  <link rel="stylesheet" href="/assets/style.css">
+  <link rel="stylesheet" href="/assets/library.css">
+  <link rel="modulepreload" href="/assets/marks.js">
+  <script src="/assets/site.js" defer></script>
+  <script type="module" src="/assets/library.js"></script>
+</head>
+<body class="library">
+  <a href="#main" class="skip">跳到正文</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="SealParadise 首页"><img src="/assets/seal.svg" alt="" width="46" height="43">SealParadise</a>
+      <nav id="navigation" aria-label="主导航"><a href="/">首页</a><a href="/archives/">归档</a><a href="/categories/">分类</a><a href="/tags/">标签</a><a href="/friends/">友链</a><a href="/about/">关于</a></nav>
+      <div class="tools">
+
+        <button class="search-button" data-search aria-keyshortcuts="Meta+k Control+k" aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#search"></use></svg><span>搜索文章</span><kbd>⌘ K</kbd></button>
+        <button id="theme" class="icon-button" aria-label="切换深色模式" title="切换深色模式"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#moon"></use></svg><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#sun"></use></svg></button>
+        <button id="menu" class="icon-button" aria-expanded="false" aria-controls="navigation" aria-label="打开导航"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#menu"></use></svg><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#close"></use></svg></button>
+      </div>
+    </div>
+  </header>
+  <main id="main"><div class="wrap stacks">
+    <div class="window-seat">
+      <div class="desk-copy">
+        <div class="desk-name">
+          <h1>奚书馆</h1><span aria-hidden="true">阅</span>
+        </div>
+        <p>雨还没停，靠窗的位子给你留着。</p>
+        <div class="desk-actions">
+          <button type="button" class="btn primary" data-draw aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#postcard"></use></svg>抽张借书卡</button>
+          <a href="/postcards/?scene=library"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#mail"></use></svg>寄张明信片</a>
+        </div>
+      </div>
+      <div class="rainy-window">
+        <img src="/assets/art/postcards/library.webp" srcset="/assets/thumbs/library-5f8df1fa-288.webp 288w, /assets/thumbs/library-5f8df1fa-704.webp 704w, /assets/thumbs/library-5f8df1fa-1120.webp 1120w, /assets/art/postcards/library.webp 1552w" sizes="(max-width: 780px) min(92vw, 628px), min(59vw, 692px)" alt="窗外落着雨，小海豹枕着摊开的书，绿台灯下压着一片红枫。" width="1552" height="677" fetchpriority="high">
+        <button type="button" class="lost-leaf" aria-label="拾起小海豹身边的枫叶" aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#bookmark"></use></svg></button>
+      </div>
+    </div>
+    <nav class="room-links" aria-label="奚书馆">
+      <a href="#guides" aria-current="page"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#book"></use></svg>海豹书单</a>
+      <a href="#catalog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#list"></use></svg>全部馆藏</a>
+      <a href="#shelf"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#bookmark"></use></svg>我的书架<span data-shelf-count hidden></span></a>
+    </nav>
+    <section id="guides" aria-label="小海豹的书单" class="library-room">
+    <nav aria-label="选择书单" class="volumes"><a href="#walk-rain" class="volume pine" aria-label="翻开书单，雨天借书">
+      <span class="binding">
+        <img src="/assets/thumbs/library-c6a1bcce-192.webp" width="192" height="128" alt="" loading="lazy">
+        <strong>雨天借书</strong>
+        <span class="gilt" aria-hidden="true"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#waves"></use></svg></span>
+      </span>
+    </a><a href="#walk-letter" class="volume brick" aria-label="翻开书单，小小邮差">
+      <span class="binding">
+        <img src="/assets/thumbs/seal-agents-2c46e6fd-192.webp" width="192" height="128" alt="" loading="lazy">
+        <strong>小小邮差</strong>
+        <span class="gilt" aria-hidden="true"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#waves"></use></svg></span>
+      </span>
+    </a><a href="#walk-valley" class="volume honey" aria-label="翻开书单，虎溪一日">
+      <span class="binding">
+        <img src="/assets/thumbs/farm-d3dbd1a7-192.webp" width="192" height="128" alt="" loading="lazy">
+        <strong>虎溪一日</strong>
+        <span class="gilt" aria-hidden="true"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#waves"></use></svg></span>
+      </span>
+    </a><a href="#walk-sky" class="volume indigo" aria-label="翻开书单，星夜列车">
+      <span class="binding">
+        <img src="/assets/thumbs/observatory-c0e4bd0a-192.webp" width="192" height="128" alt="" loading="lazy">
+        <strong>星夜列车</strong>
+        <span class="gilt" aria-hidden="true"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#waves"></use></svg></span>
+      </span>
+    </a><a href="#walk-coast" class="volume bay" aria-label="翻开书单，企鹅点名">
+      <span class="binding">
+        <img src="/assets/thumbs/penguins-d585d793-192.webp" width="192" height="128" alt="" loading="lazy">
+        <strong>企鹅点名</strong>
+        <span class="gilt" aria-hidden="true"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#waves"></use></svg></span>
+      </span>
+    </a><a href="#walk-town" class="volume moss" aria-label="翻开书单，小镇开张">
+      <span class="binding">
+        <img src="/assets/thumbs/village-ddeb4656-192.webp" width="192" height="128" alt="" loading="lazy">
+        <strong>小镇开张</strong>
+        <span class="gilt" aria-hidden="true"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#waves"></use></svg></span>
+      </span>
+    </a></nav>
+    <div class="guide-pages"><article id="walk-rain" class="guide-page pine" aria-labelledby="title-rain">
+      <div class="guide-intro"><h2 id="title-rain">雨天借书</h2><p>绿台灯下压着三张周报。读完它们，你就能把这间书馆从头搭一遍。</p></div>
+      <ol><li><a href="/2023/10/30/ruan-jian-zong-he-shi-jian-zhou-bao-1/"><span class="guide-num" aria-hidden="true">01</span>
+          <span><strong>第一周，借一本书要填哪些格子？</strong><small>软件综合实践周报1 · PDF · 2 页</small></span>
+          <svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#right"></use></svg></a></li><li><a href="/2023/10/30/ruan-jian-zong-he-shi-jian-zhou-bao-2/"><span class="guide-num" aria-hidden="true">02</span>
+          <span><strong>第二周，给管理员配一把钥匙。</strong><small>软件综合实践周报2 · PDF · 2 页</small></span>
+          <svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#right"></use></svg></a></li><li><a href="/2023/10/30/ruan-jian-zong-he-shi-jian-zhou-bao-3/"><span class="guide-num" aria-hidden="true">03</span>
+          <span><strong>第三周，试着把书多留几天。</strong><small>软件综合实践周报3 · PDF · 2 页</small></span>
+          <svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#right"></use></svg></a></li><li><a href="/2023/10/30/ruan-jian-zong-he-shi-jian-she-ji-bao-gao/"><span class="guide-num" aria-hidden="true">04</span>
+          <span><strong>开馆那天，翻开奚书馆的设计图。</strong><small>软件综合实践设计报告 · PDF · 42 页</small></span>
+          <svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#right"></use></svg></a></li></ol>
+    </article>
+<article id="walk-letter" class="guide-page brick" aria-labelledby="title-letter">
+      <div class="guide-intro"><h2 id="title-letter">小小邮差</h2><p>小海豹今天第一天值班。桌上有两张合影、一摞明信片，还有一张没画完的地图。</p></div>
+      <ol><li><a href="/2026/12/28/llm-multi-agent-systems/"><span class="guide-num" aria-hidden="true">01</span>
+          <span><strong>先数清，合影里的海豹各是谁？</strong><small>基于大语言模型的多智能体系统工作流程与原理 · 正文</small></span>
+          <svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#right"></use></svg></a></li><li><a href="/2024/02/25/web-kai-fa-ji-zhu-shi-yan-wu/"><span class="guide-num" aria-hidden="true">02</span>
+          <span><strong>把收信地址从省份填到区县。</strong><small>Web开发技术实验五 · PDF · 21 页</small></span>
+          <svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#right"></use></svg></a></li><li><a href="/2023/10/30/shu-ju-jie-gou-yu-suan-fa-shi-yan-liu/"><span class="guide-num" aria-hidden="true">03</span>
+          <span><strong>给每一条岔路标上距离。</strong><small>数据结构与算法实验六 · PDF · 9 页</small></span>
+          <svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#right"></use></svg></a></li><li><a href="/2024/02/25/ren-gong-zhi-neng-dao-lun-shi-yan-san/"><span class="guide-num" aria-hidden="true">04</span>
+          <span><strong>车厢装不下了，分几趟送呢？</strong><small>人工智能导论实验三 · PDF · 8 页</small></span>
+          <svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#right"></use></svg></a></li></ol>
+    </article>
+<article id="walk-valley" class="guide-page honey" aria-labelledby="title-valley">
+      <div class="guide-intro"><h2 id="title-valley">虎溪一日</h2><p>在虎溪谷住一日。早上认路，中午赶集，傍晚把一天的风景装进相册。</p></div>
+      <ol><li><a href="/2024/07/12/shu-zi-dong-hua-yu-you-xi-she-ji-you-xi-ce-hua-shu/"><span class="guide-num" aria-hidden="true">01</span>
+          <span><strong>推开农舍的门，看看山谷里有什么。</strong><small>数字动画与游戏设计游戏策划书 · PDF · 64 页</small></span>
+          <svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#right"></use></svg></a></li><li><a href="/2023/10/30/shu-ju-jie-gou-yu-suan-fa-shi-yan-wu/"><span class="guide-num" aria-hidden="true">02</span>
+          <span><strong>竹林里岔路多，走过的路记一笔。</strong><small>数据结构与算法实验五 · PDF · 11 页</small></span>
+          <svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#right"></use></svg></a></li><li><a href="/2023/10/30/suan-fa-she-ji-yu-fen-xi-shang-ji-lian-xi-2/"><span class="guide-num" aria-hidden="true">03</span>
+          <span><strong>口袋里的一角钱，有几种凑法？</strong><small>算法设计与分析上机练习2 · PDF · 14 页</small></span>
+          <svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#right"></use></svg></a></li><li><a href="/2024/02/25/web-kai-fa-ji-zhu-shi-yan-san/"><span class="guide-num" aria-hidden="true">04</span>
+          <span><strong>给照片写上拍摄的时间和地点。</strong><small>Web开发技术实验三 · PDF · 28 页</small></span>
+          <svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#right"></use></svg></a></li></ol>
+    </article>
+<article id="walk-sky" class="guide-page indigo" aria-labelledby="title-sky">
+      <div class="guide-intro"><h2 id="title-sky">星夜列车</h2><p>先在纸上画一段铁轨，再把铅笔往上一抬。那条线会不会一直延伸到月球？</p></div>
+      <ol><li><a href="/2023/10/30/shu-xue-shi-yan-di-san-zhou-zuo-ye/"><span class="guide-num" aria-hidden="true">01</span>
+          <span><strong>列车走了多远？金星离我们多远？</strong><small>数学实验第三周作业 · PDF · 8 页</small></span>
+          <svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#right"></use></svg></a></li><li><a href="/2023/10/30/shu-xue-shi-yan-di-si-zhou-zuo-ye/"><span class="guide-num" aria-hidden="true">02</span>
+          <span><strong>试着把一段连续的旅程拆成小步。</strong><small>数学实验第四周作业 · PDF · 15 页</small></span>
+          <svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#right"></use></svg></a></li><li><a href="/2023/10/30/shu-xue-shi-yan-di-liu-zhou-zuo-ye/"><span class="guide-num" aria-hidden="true">03</span>
+          <span><strong>让卫星在纸上绕出一条曲线。</strong><small>数学实验第六周作业 · PDF · 11 页</small></span>
+          <svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#right"></use></svg></a></li></ol>
+    </article>
+<article id="walk-coast" class="guide-page bay" aria-labelledby="title-coast">
+      <div class="guide-intro"><h2 id="title-coast">企鹅点名</h2><p>今天谁把黑白礼服穿反了？小海豹拿着一张合影，想认全冰面上的新朋友。</p></div>
+      <ol><li><a href="/2024/02/25/ren-gong-zhi-neng-dao-lun-shi-yan-er/"><span class="guide-num" aria-hidden="true">01</span>
+          <span><strong>给黑与白找一条合适的分界线。</strong><small>人工智能导论实验二 · PDF · 7 页</small></span>
+          <svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#right"></use></svg></a></li><li><a href="/2024/02/25/ren-gong-zhi-neng-dao-lun-shi-yan-si/"><span class="guide-num" aria-hidden="true">02</span>
+          <span><strong>量一量鳍和喙，猜它是哪种企鹅。</strong><small>人工智能导论实验四 · PDF · 10 页</small></span>
+          <svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#right"></use></svg></a></li><li><a href="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/"><span class="guide-num" aria-hidden="true">03</span>
+          <span><strong>分不清的时候，翻翻机器学习笔记。</strong><small>人工智能导论-复习 · 正文</small></span>
+          <svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#right"></use></svg></a></li></ol>
+    </article>
+<article id="walk-town" class="guide-page moss" aria-labelledby="title-town">
+      <div class="guide-intro"><h2 id="title-town">小镇开张</h2><p>山坡上的新邻居搬来了。有人想交水费，有人想修门铃，先听听大家怎么说。</p></div>
+      <ol><li><a href="/2023/10/30/ruan-jian-gong-cheng-dao-lun-01-wen-dang/"><span class="guide-num" aria-hidden="true">01</span>
+          <span><strong>开工前先摊开日历和账本。</strong><small>软件工程导论01文档 · PDF · 11 页</small></span>
+          <svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#right"></use></svg></a></li><li><a href="/2023/10/30/ruan-jian-gong-cheng-dao-lun-02-wen-dang/"><span class="guide-num" aria-hidden="true">02</span>
+          <span><strong>把住户说的话一条条记下来。</strong><small>软件工程导论02文档 · PDF · 54 页</small></span>
+          <svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#right"></use></svg></a></li><li><a href="/2023/10/30/ruan-jian-gong-cheng-dao-lun-03-wen-dang/"><span class="guide-num" aria-hidden="true">03</span>
+          <span><strong>画张图，看一张缴费单会经过谁。</strong><small>软件工程导论03文档 · PDF · 56 页</small></span>
+          <svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#right"></use></svg></a></li><li><a href="/2023/10/30/ruan-jian-gong-cheng-dao-lun-04-wen-dang/"><span class="guide-num" aria-hidden="true">04</span>
+          <span><strong>开门营业前，再做一次检查。</strong><small>软件工程导论04文档 · PDF · 14 页</small></span>
+          <svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#right"></use></svg></a></li></ol>
+    </article></div>
+  </section>
+    <section class="library-room" id="catalog" aria-label="全部馆藏">
+    <div class="catalog-tools">
+      <label><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#search"></use></svg><input type="search" aria-label="查找馆藏" placeholder="输入课程、标题或关键词" autocomplete="off"></label>
+      <select aria-label="按篇幅筛选">
+        <option value="all">全部篇幅</option>
+        <option value="web">网页正文</option>
+        <option value="short">10 页以内的 PDF</option>
+        <option value="pdf">所有 PDF</option>
+      </select>
+      <p role="status">18 个主题 · 70 篇文章</p>
+    </div>
+    <div class="catalog-list"><section class="catalog-group panel"><h2><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#book"></use></svg><span>大语言模型</span></h2>
+        <ul><li data-post="/2026/12/28/llm-multi-agent-systems/" data-cover="/assets/art/seal-agents.webp"
+            data-summary="东岸三只，西岸三只。两个智能体都数对了，海豹邮局该印几张明信片？翻过照片，看看它们漏掉了什么。" data-category="人工智能" data-date="2026-12-28">
+          <a href="/2026/12/28/llm-multi-agent-systems/"><div><span>基于大语言模型的多智能体系统工作流程与原理</span></div><small>正文</small></a>
+          <button type="button" class="icon-button" data-card aria-label="查看《基于大语言模型的多智能体系统工作流程与原理》借书卡" title="看借书卡" aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#postcard"></use></svg></button>
+        </li></ul></section><section class="catalog-group panel"><h2><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#book"></use></svg><span>数字动画与游戏设计</span></h2>
+        <ul><li data-post="/2024/07/12/shu-zi-dong-hua-yu-you-xi-she-ji-you-xi-ping-ce/" data-cover="/assets/art/football.webp"
+            data-summary="从排兵布阵到转会谈判，聊聊《Football Manager 2024》如何模拟一家足球俱乐部的运作。" data-category="大三下" data-date="2024-07-12" data-pdf="DAGDReview.pdf" data-pages="35" data-size="9.9 MB">
+          <a href="/2024/07/12/shu-zi-dong-hua-yu-you-xi-she-ji-you-xi-ping-ce/"><div><span>数字动画与游戏设计游戏评测</span><em>足球俱乐部的运营</em></div><small>PDF · 35 页</small></a>
+          <button type="button" class="icon-button" data-card aria-label="查看《数字动画与游戏设计游戏评测》借书卡" title="看借书卡" aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#postcard"></use></svg></button>
+        </li><li data-post="/2024/07/12/shu-zi-dong-hua-yu-you-xi-she-ji-you-xi-ce-hua-shu/" data-cover="/assets/art/farm.webp"
+            data-summary="《虎溪谷物语》以重庆大学虎溪校区为原型，把农场经营、竹林探险和传统节日写进山谷的四季。" data-category="大三下" data-date="2024-07-12" data-pdf="DAGDPlanner.pdf" data-pages="64" data-size="5.3 MB">
+          <a href="/2024/07/12/shu-zi-dong-hua-yu-you-xi-she-ji-you-xi-ce-hua-shu/"><div><span>数字动画与游戏设计游戏策划书</span><em>虎溪谷物语</em></div><small>PDF · 64 页</small></a>
+          <button type="button" class="icon-button" data-card aria-label="查看《数字动画与游戏设计游戏策划书》借书卡" title="看借书卡" aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#postcard"></use></svg></button>
+        </li></ul></section><section class="catalog-group panel"><h2><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#book"></use></svg><span>软件测试</span></h2>
+        <ul><li data-post="/2024/07/12/ruan-jian-ce-shi-shi-yan/" data-cover="/assets/art/testing.webp"
+            data-summary="用不同测试用例运行 space 程序，借助 gcov 和 lcov 对比各版本的语句、分支与函数覆盖率。" data-category="大三下" data-date="2024-07-12" data-pdf="SoftwaretestingExp.pdf" data-pages="53" data-size="3.6 MB">
+          <a href="/2024/07/12/ruan-jian-ce-shi-shi-yan/"><div><span>软件测试实验</span></div><small>PDF · 53 页</small></a>
+          <button type="button" class="icon-button" data-card aria-label="查看《软件测试实验》借书卡" title="看借书卡" aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#postcard"></use></svg></button>
+        </li></ul></section><section class="catalog-group panel"><h2><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#book"></use></svg><span>软件架构与设计模式</span></h2>
+        <ul><li data-post="/2024/07/12/ruan-jian-jia-gou-yu-she-ji-mo-shi-shi-yan-yi/" data-cover="/assets/art/atm.webp"
+            data-summary="以 ATM 自动取款机为例，用 StarUML 绘制「4+1」架构视图，梳理系统功能、构件关系与使用场景。" data-category="大三下" data-date="2024-07-12" data-pdf="SADPExp1.pdf" data-pages="6" data-size="401 KB">
+          <a href="/2024/07/12/ruan-jian-jia-gou-yu-she-ji-mo-shi-shi-yan-yi/"><div><span>软件架构与设计模式实验一</span><em>ATM 的架构视图</em></div><small>PDF · 6 页</small></a>
+          <button type="button" class="icon-button" data-card aria-label="查看《软件架构与设计模式实验一》借书卡" title="看借书卡" aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#postcard"></use></svg></button>
+        </li><li data-post="/2024/07/12/ruan-jian-jia-gou-yu-she-ji-mo-shi-shi-yan-er-chuang-jian-xing-mo-shi/" data-cover="/assets/art/television.webp"
+            data-summary="用工厂方法模式为不同品牌的电视机设置专属工厂，演示如何在保留原有工厂代码的前提下增加新品牌。" data-category="大三下" data-date="2024-07-12" data-pdf="SADPExp2-1.pdf" data-pages="5" data-size="334 KB">
+          <a href="/2024/07/12/ruan-jian-jia-gou-yu-she-ji-mo-shi-shi-yan-er-chuang-jian-xing-mo-shi/"><div><span>软件架构与设计模式实验二-创建型模式</span><em>电视机工厂</em></div><small>PDF · 5 页</small></a>
+          <button type="button" class="icon-button" data-card aria-label="查看《软件架构与设计模式实验二-创建型模式》借书卡" title="看借书卡" aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#postcard"></use></svg></button>
+        </li><li data-post="/2024/07/12/ruan-jian-jia-gou-yu-she-ji-mo-shi-shi-yan-er-jie-gou-xing-mo-shi/" data-cover="/assets/art/robot.webp"
+            data-summary="让仿生机器人学会像狗一样叫和跑，用一张 UML 类图和一组 Java 类说明适配器怎样衔接两套接口。" data-category="大三下" data-date="2024-07-12" data-pdf="SADPExp2-2.pdf" data-pages="5" data-size="315 KB">
+          <a href="/2024/07/12/ruan-jian-jia-gou-yu-she-ji-mo-shi-shi-yan-er-jie-gou-xing-mo-shi/"><div><span>软件架构与设计模式实验二-结构型模式</span><em>仿生机器人的适配器</em></div><small>PDF · 5 页</small></a>
+          <button type="button" class="icon-button" data-card aria-label="查看《软件架构与设计模式实验二-结构型模式》借书卡" title="看借书卡" aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#postcard"></use></svg></button>
+        </li><li data-post="/2024/07/12/ruan-jian-jia-gou-yu-she-ji-mo-shi-shi-yan-er-xing-wei-xing-mo-shi/" data-cover="/assets/art/notice.webp"
+            data-summary="把公告板的新建、打开和编辑操作分别封装成命令，让菜单项可以触发操作，无须直接调用界面代码。" data-category="大三下" data-date="2024-07-12" data-pdf="SADPExp2-3.pdf" data-pages="6" data-size="433 KB">
+          <a href="/2024/07/12/ruan-jian-jia-gou-yu-she-ji-mo-shi-shi-yan-er-xing-wei-xing-mo-shi/"><div><span>软件架构与设计模式实验二-行为型模式</span><em>公告板的命令</em></div><small>PDF · 6 页</small></a>
+          <button type="button" class="icon-button" data-card aria-label="查看《软件架构与设计模式实验二-行为型模式》借书卡" title="看借书卡" aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#postcard"></use></svg></button>
+        </li></ul></section><section class="catalog-group panel"><h2><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#book"></use></svg><span>信息安全导论</span></h2>
+        <ul><li data-post="/2023/10/29/xin-xi-an-quan-dao-lun-s-aes-zuo-ye/" data-cover="/assets/art/lighthouse.webp"
+            data-summary="信息安全导论课程资料，信息安全导论-作业2。" data-category="大三上" data-date="2023-10-29">
+          <a href="/2023/10/29/xin-xi-an-quan-dao-lun-s-aes-zuo-ye/"><div><span>信息安全导论S-AES作业</span></div><small>正文</small></a>
+          <button type="button" class="icon-button" data-card aria-label="查看《信息安全导论S-AES作业》借书卡" title="看借书卡" aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#postcard"></use></svg></button>
+        </li><li data-post="/2023/10/30/s-aes-yong-hu-zhi-nan/" data-cover="/assets/art/journal.webp"
+            data-summary="信息安全导论课程资料，Andrade S-AES 用户指南。" data-category="大三上" data-date="2023-10-30">
+          <a href="/2023/10/30/s-aes-yong-hu-zhi-nan/"><div><span>S-AES用户指南</span></div><small>正文</small></a>
+          <button type="button" class="icon-button" data-card aria-label="查看《S-AES用户指南》借书卡" title="看借书卡" aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#postcard"></use></svg></button>
+        </li><li data-post="/2023/10/30/s-aes-kai-fa-shou-ce/" data-cover="/assets/art/notebook.webp"
+            data-summary="信息安全导论课程资料，Andrade S-AES 开发手册。" data-category="大三上" data-date="2023-10-30">
+          <a href="/2023/10/30/s-aes-kai-fa-shou-ce/"><div><span>S-AES开发手册</span></div><small>正文</small></a>
+          <button type="button" class="icon-button" data-card aria-label="查看《S-AES开发手册》借书卡" title="看借书卡" aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#postcard"></use></svg></button>
+        </li><li data-post="/2023/10/30/xin-xi-an-quan-dao-lun-s-des-zuo-ye/" data-cover="/assets/art/notice.webp"
+            data-summary="信息安全导论课程资料，信息安全导论-作业1。" data-category="大三上" data-date="2023-10-30">
+          <a href="/2023/10/30/xin-xi-an-quan-dao-lun-s-des-zuo-ye/"><div><span>信息安全导论S-DES作业</span></div><small>正文</small></a>
+          <button type="button" class="icon-button" data-card aria-label="查看《信息安全导论S-DES作业》借书卡" title="看借书卡" aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#postcard"></use></svg></button>
+        </li><li data-post="/2023/10/30/s-des-kai-fa-shou-ce/" data-cover="/assets/art/computer.webp"
+            data-summary="信息安全导论课程资料，Andrade S-DES 开发手册。" data-category="大三上" data-date="2023-10-30">
+          <a href="/2023/10/30/s-des-kai-fa-shou-ce/"><div><span>S-DES开发手册</span></div><small>正文</small></a>
+          <button type="button" class="icon-button" data-card aria-label="查看《S-DES开发手册》借书卡" title="看借书卡" aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#postcard"></use></svg></button>
+        </li><li data-post="/2023/10/30/s-des-yong-hu-zhi-nan/" data-cover="/assets/art/journal.webp"
+            data-summary="信息安全导论课程资料，Andrade S-DES 用户指南。" data-category="大三上" data-date="2023-10-30">
+          <a href="/2023/10/30/s-des-yong-hu-zhi-nan/"><div><span>S-DES用户指南</span></div><small>正文</small></a>
+          <button type="button" class="icon-button" data-card aria-label="查看《S-DES用户指南》借书卡" title="看借书卡" aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#postcard"></use></svg></button>
+        </li><li data-post="/2024/02/25/xin-xi-an-quan-dao-lun-zuo-ye-san/" data-cover="/assets/art/lighthouse.webp"
+            data-summary="《信息安全导论》第三次课程作业，收录于软件工程专业大三上学期的课程资料中。" data-category="大三上" data-date="2024-02-25" data-pdf="IntrISAss3.pdf" data-pages="5" data-size="553 KB">
+          <a href="/2024/02/25/xin-xi-an-quan-dao-lun-zuo-ye-san/"><div><span>信息安全导论作业三</span></div><small>PDF · 5 页</small></a>
+          <button type="button" class="icon-button" data-card aria-label="查看《信息安全导论作业三》借书卡" title="看借书卡" aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#postcard"></use></svg></button>
+        </li><li data-post="/2024/02/25/xin-xi-an-quan-dao-lun-zuo-ye-si/" data-cover="/assets/art/journal.webp"
+            data-summary="《信息安全导论》第四次课程作业，收录于软件工程专业大三上学期的课程资料中。" data-category="大三上" data-date="2024-02-25" data-pdf="IntrISAss4.pdf" data-pages="54" data-size="3.8 MB">
+          <a href="/2024/02/25/xin-xi-an-quan-dao-lun-zuo-ye-si/"><div><span>信息安全导论作业四</span></div><small>PDF · 54 页</small></a>
+          <button type="button" class="icon-button" data-card aria-label="查看《信息安全导论作业四》借书卡" title="看借书卡" aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#postcard"></use></svg></button>
+        </li></ul></section><section class="catalog-group panel"><h2><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#book"></use></svg><span>数据科学导论</span></h2>
+        <ul><li data-post="/2024/02/25/shu-ju-ke-xue-dao-lun-shi-yan-yi/" data-cover="/assets/art/train.webp"
+            data-summary="从 Linux 目录切换、文件检索和打包开始，配置 Java 环境变量，再启动 Hadoop 并创建用户目录。" data-category="大三上" data-date="2024-02-25" data-pdf="IntrDSExp1.pdf" data-pages="39" data-size="12.2 MB">
+          <a href="/2024/02/25/shu-ju-ke-xue-dao-lun-shi-yan-yi/"><div><span>数据科学导论实验一</span><em>Linux 与 Hadoop 环境</em></div><small>PDF · 39 页</small></a>
+          <button type="button" class="icon-button" data-card aria-label="查看《数据科学导论实验一》借书卡" title="看借书卡" aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#postcard"></use></svg></button>
+        </li><li data-post="/2024/02/25/shu-ju-ke-xue-dao-lun-shi-yan-er/" data-cover="/assets/art/computer.webp"
+            data-summary="对照 Shell 命令和 Java API 两种操作方式，在 HDFS 中上传、追加和下载文件，递归查看目录信息。" data-category="大三上" data-date="2024-02-25" data-pdf="IntrDSExp2.pdf" data-pages="44" data-size="10.0 MB">
+          <a href="/2024/02/25/shu-ju-ke-xue-dao-lun-shi-yan-er/"><div><span>数据科学导论实验二</span><em>操作 HDFS 文件</em></div><small>PDF · 44 页</small></a>
+          <button type="button" class="icon-button" data-card aria-label="查看《数据科学导论实验二》借书卡" title="看借书卡" aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#postcard"></use></svg></button>
+        </li><li data-post="/2024/02/25/shu-ju-ke-xue-dao-lun-shi-yan-san/" data-cover="/assets/art/bridge.webp"
+            data-summary="用 MapReduce 合并文件并去重，给多份文件中的整数排序，再从亲子关系表里找出祖孙关系。" data-category="大三上" data-date="2024-02-25" data-pdf="IntrDSExp3.pdf" data-pages="21" data-size="3.2 MB">
+          <a href="/2024/02/25/shu-ju-ke-xue-dao-lun-shi-yan-san/"><div><span>数据科学导论实验三</span><em>用 MapReduce 处理数据</em></div><small>PDF · 21 页</small></a>
+          <button type="button" class="icon-button" data-card aria-label="查看《数据科学导论实验三》借书卡" title="看借书卡" aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#postcard"></use></svg></button>
+        </li></ul></section><section class="catalog-group panel"><h2><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#book"></use></svg><span>软件需求分析</span></h2>
+        <ul><li data-post="/2024/02/25/ruan-jian-xu-qiu-fen-xi-shi-yan/" data-cover="/assets/art/village.webp"
+            data-summary="沿着住户缴费、报修等社区业务，结合流程图、数据流图和数据字典，梳理管理系统的功能及性能需求。" data-category="大三上" data-date="2024-02-25" data-pdf="SRSExp.pdf" data-pages="83" data-size="1.1 MB">
+          <a href="/2024/02/25/ruan-jian-xu-qiu-fen-xi-shi-yan/"><div><span>软件需求分析实验</span></div><small>PDF · 83 页</small></a>
+          <button type="button" class="icon-button" data-card aria-label="查看《软件需求分析实验》借书卡" title="看借书卡" aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#postcard"></use></svg></button>
+        </li></ul></section><section class="catalog-group panel"><h2><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#book"></use></svg><span>人工智能导论</span></h2>
+        <ul><li data-post="/2024/02/25/ren-gong-zhi-neng-dao-lun-shi-yan-yi/" data-cover="/assets/art/map.webp"
+            data-summary="在罗马尼亚城市地图上，用广度优先、深度优先和 A* 搜索规划路线，比较各自的路径代价与搜索耗时。" data-category="大三上" data-date="2024-02-25" data-pdf="IntrAIExp1.pdf" data-pages="23" data-size="2.2 MB">
+          <a href="/2024/02/25/ren-gong-zhi-neng-dao-lun-shi-yan-yi/"><div><span>人工智能导论实验一</span><em>在城市间规划路线</em></div><small>PDF · 23 页</small></a>
+          <button type="button" class="icon-button" data-card aria-label="查看《人工智能导论实验一》借书卡" title="看借书卡" aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#postcard"></use></svg></button>
+        </li><li data-post="/2024/02/25/ren-gong-zhi-neng-dao-lun-shi-yan-er/" data-cover="/assets/art/camera.webp"
+            data-summary="从图像的灰度直方图出发，用大津法评估候选阈值，观察遗传算法如何一步步找到二值化的分界线。" data-category="大三上" data-date="2024-02-25" data-pdf="IntrAIExp2.pdf" data-pages="7" data-size="682 KB">
+          <a href="/2024/02/25/ren-gong-zhi-neng-dao-lun-shi-yan-er/"><div><span>人工智能导论实验二</span><em>图像二值化</em></div><small>PDF · 7 页</small></a>
+          <button type="button" class="icon-button" data-card aria-label="查看《人工智能导论实验二》借书卡" title="看借书卡" aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#postcard"></use></svg></button>
+        </li><li data-post="/2024/02/25/ren-gong-zhi-neng-dao-lun-shi-yan-san/" data-cover="/assets/art/road.webp"
+            data-summary="在车辆载重和行驶里程的限制下，用粒子群算法规划送货路线，兼顾出车成本和沿途行驶费用。" data-category="大三上" data-date="2024-02-25" data-pdf="IntrAIExp3.pdf" data-pages="8" data-size="760 KB">
+          <a href="/2024/02/25/ren-gong-zhi-neng-dao-lun-shi-yan-san/"><div><span>人工智能导论实验三</span><em>送货路线和运费</em></div><small>PDF · 8 页</small></a>
+          <button type="button" class="icon-button" data-card aria-label="查看《人工智能导论实验三》借书卡" title="看借书卡" aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#postcard"></use></svg></button>
+        </li><li data-post="/2024/02/25/ren-gong-zhi-neng-dao-lun-shi-yan-si/" data-cover="/assets/art/penguins.webp"
+            data-summary="根据喙长、鳍长和体重等特征训练决策树，再用混淆矩阵找出哪些种类的企鹅最容易被认错。" data-category="大三上" data-date="2024-02-25" data-pdf="IntrAIExp4.pdf" data-pages="10" data-size="1.0 MB">
+          <a href="/2024/02/25/ren-gong-zhi-neng-dao-lun-shi-yan-si/"><div><span>人工智能导论实验四</span><em>用决策树辨认企鹅</em></div><small>PDF · 10 页</small></a>
+          <button type="button" class="icon-button" data-card aria-label="查看《人工智能导论实验四》借书卡" title="看借书卡" aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#postcard"></use></svg></button>
+        </li><li data-post="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/" data-cover="/assets/art/notebook.webp"
+            data-summary="从图灵测试、知识表示和搜索策略，到机器学习与神经网络，按章节整理人工智能导论的期末复习笔记。" data-category="大三上" data-date="2023-12-28">
+          <a href="/2023/12/28/ren-gong-zhi-neng-dao-lun-fu-xi/"><div><span>人工智能导论-复习</span><em>期末复习笔记</em></div><small>正文</small></a>
+          <button type="button" class="icon-button" data-card aria-label="查看《人工智能导论-复习》借书卡" title="看借书卡" aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#postcard"></use></svg></button>
+        </li></ul></section><section class="catalog-group panel"><h2><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#book"></use></svg><span>Web开发技术</span></h2>
+        <ul><li data-post="/2024/02/25/web-kai-fa-ji-zhu-shi-yan-yi/" data-cover="/assets/art/observatory.webp"
+            data-summary="从 HTML 和 CSS 的页面布局入手，用 JavaScript 实时更新时间，让网页时钟适应不同尺寸的屏幕。" data-category="大三上" data-date="2024-02-25" data-pdf="WebExp1.pdf" data-pages="9" data-size="936 KB">
+          <a href="/2024/02/25/web-kai-fa-ji-zhu-shi-yan-yi/"><div><span>Web开发技术实验一</span><em>网页时钟</em></div><small>PDF · 9 页</small></a>
+          <button type="button" class="icon-button" data-card aria-label="查看《Web开发技术实验一》借书卡" title="看借书卡" aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#postcard"></use></svg></button>
+        </li><li data-post="/2024/02/25/web-kai-fa-ji-zhu-shi-yan-er/" data-cover="/assets/art/maths.webp"
+            data-summary="用 JavaScript 封装四则运算，让网页计算器既能响应按钮点击，也能接受数字、括号和运算符的键盘输入。" data-category="大三上" data-date="2024-02-25" data-pdf="WebExp2.pdf" data-pages="18" data-size="2.7 MB">
+          <a href="/2024/02/25/web-kai-fa-ji-zhu-shi-yan-er/"><div><span>Web开发技术实验二</span><em>键盘和网页计算器</em></div><small>PDF · 18 页</small></a>
+          <button type="button" class="icon-button" data-card aria-label="查看《Web开发技术实验二》借书卡" title="看借书卡" aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#postcard"></use></svg></button>
+        </li><li data-post="/2024/02/25/web-kai-fa-ji-zhu-shi-yan-san/" data-cover="/assets/art/camera.webp"
+            data-summary="为网页相册搭建上传和查询功能，把照片的拍摄时间和地点存入数据库，方便按条件筛选和翻看。" data-category="大三上" data-date="2024-02-25" data-pdf="WebExp3.pdf" data-pages="28" data-size="4.9 MB">
+          <a href="/2024/02/25/web-kai-fa-ji-zhu-shi-yan-san/"><div><span>Web开发技术实验三</span><em>按时间和地点查照片</em></div><small>PDF · 28 页</small></a>
+          <button type="button" class="icon-button" data-card aria-label="查看《Web开发技术实验三》借书卡" title="看借书卡" aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#postcard"></use></svg></button>
+        </li><li data-post="/2024/02/25/web-kai-fa-ji-zhu-shi-yan-si/" data-cover="/assets/art/testing.webp"
+            data-summary="用 C# 编写一个数字排序服务，再从 ASP.NET 网页发送一组数字，接收并显示排序结果。" data-category="大三上" data-date="2024-02-25" data-pdf="WebExp4.pdf" data-pages="15" data-size="845 KB">
+          <a href="/2024/02/25/web-kai-fa-ji-zhu-shi-yan-si/"><div><span>Web开发技术实验四</span><em>数字排序服务</em></div><small>PDF · 15 页</small></a>
+          <button type="button" class="icon-button" data-card aria-label="查看《Web开发技术实验四》借书卡" title="看借书卡" aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#postcard"></use></svg></button>
+        </li><li data-post="/2024/02/25/web-kai-fa-ji-zhu-shi-yan-wu/" data-cover="/assets/art/village.webp"
+            data-summary="选择省份后，城市和区县列表随之更新，通过 Ajax 异步请求和三个下拉框完成地区选择，无需刷新整页。" data-category="大三上" data-date="2024-02-25" data-pdf="WebExp5.pdf" data-pages="21" data-size="1.3 MB">
+          <a href="/2024/02/25/web-kai-fa-ji-zhu-shi-yan-wu/"><div><span>Web开发技术实验五</span><em>省市区三级联动</em></div><small>PDF · 21 页</small></a>
+          <button type="button" class="icon-button" data-card aria-label="查看《Web开发技术实验五》借书卡" title="看借书卡" aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#postcard"></use></svg></button>
+        </li></ul></section><section class="catalog-group panel"><h2><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#book"></use></svg><span>计算机网络</span></h2>
+        <ul><li data-post="/2023/10/30/ji-suan-ji-wang-luo-shi-yan-yi/" data-cover="/assets/art/train.webp"
+            data-summary="用 Wireshark 查看浏览器的 HTTP 请求和响应，比较加载普通网页、大文件和内嵌图片时的报文。" data-category="大二下" data-date="2023-10-30" data-pdf="NetExp1.pdf" data-pages="11" data-size="1.0 MB">
+          <a href="/2023/10/30/ji-suan-ji-wang-luo-shi-yan-yi/"><div><span>计算机网络实验一</span><em>HTTP 请求与响应</em></div><small>PDF · 11 页</small></a>
+          <button type="button" class="icon-button" data-card aria-label="查看《计算机网络实验一》借书卡" title="看借书卡" aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#postcard"></use></svg></button>
+        </li><li data-post="/2023/10/30/ji-suan-ji-wang-luo-shi-yan-er/" data-cover="/assets/art/lighthouse.webp"
+            data-summary="在文件传输过程中，用 Wireshark 跟踪 TCP 序号和确认号，估算往返时间，观察拥塞控制的变化。" data-category="大二下" data-date="2023-10-30" data-pdf="NetExp2.pdf" data-pages="20" data-size="1.3 MB">
+          <a href="/2023/10/30/ji-suan-ji-wang-luo-shi-yan-er/"><div><span>计算机网络实验二</span><em>TCP 文件传输</em></div><small>PDF · 20 页</small></a>
+          <button type="button" class="icon-button" data-card aria-label="查看《计算机网络实验二》借书卡" title="看借书卡" aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#postcard"></use></svg></button>
+        </li><li data-post="/2023/10/30/ji-suan-ji-wang-luo-shi-yan-san/" data-cover="/assets/art/bridge.webp"
+            data-summary="跟踪路由探测产生的 IP 数据报，查看生存时间和分片字段，结合路由器返回的 ICMP 消息分析传输过程。" data-category="大二下" data-date="2023-10-30" data-pdf="NetExp3.pdf" data-pages="19" data-size="1.4 MB">
+          <a href="/2023/10/30/ji-suan-ji-wang-luo-shi-yan-san/"><div><span>计算机网络实验三</span><em>IP 数据报</em></div><small>PDF · 19 页</small></a>
+          <button type="button" class="icon-button" data-card aria-label="查看《计算机网络实验三》借书卡" title="看借书卡" aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#postcard"></use></svg></button>
+        </li><li data-post="/2023/11/03/ji-suan-ji-wang-luo-zuo-ye-yi/" data-cover="/assets/art/bridge.webp"
+            data-summary="围绕一次 ATM 取款，列出终端与服务器之间的请求和应答，梳理登录、查询余额、提款与退出的顺序。" data-category="大二下" data-date="2023-11-03" data-pdf="NetWork1.pdf" data-pages="2" data-size="206 KB">
+          <a href="/2023/11/03/ji-suan-ji-wang-luo-zuo-ye-yi/"><div><span>计算机网络作业一</span><em>ATM 取款流程</em></div><small>PDF · 2 页</small></a>
+          <button type="button" class="icon-button" data-card aria-label="查看《计算机网络作业一》借书卡" title="看借书卡" aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#postcard"></use></svg></button>
+        </li><li data-post="/2023/11/03/ji-suan-ji-wang-luo-zuo-ye-er/" data-cover="/assets/art/atm.webp"
+            data-summary="用 Java 和 TCP 套接字搭建 ATM 模拟系统，跟踪客户端发起余额查询和取款后，服务器如何读写数据库。" data-category="大二下" data-date="2023-11-03" data-pdf="NetWork2.pdf" data-pages="31" data-size="3.5 MB">
+          <a href="/2023/11/03/ji-suan-ji-wang-luo-zuo-ye-er/"><div><span>计算机网络作业二</span><em>ATM 模拟系统</em></div><small>PDF · 31 页</small></a>
+          <button type="button" class="icon-button" data-card aria-label="查看《计算机网络作业二》借书卡" title="看借书卡" aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#postcard"></use></svg></button>
+        </li></ul></section><section class="catalog-group panel"><h2><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#book"></use></svg><span>软件综合实践</span></h2>
+        <ul><li data-post="/2023/10/30/ruan-jian-zong-he-shi-jian-zhou-bao-1/" data-cover="/assets/art/village.webp"
+            data-summary="图书馆管理系统开工第一周，梳理借阅需求、搭建数据库，处理 MySQL 驱动与 Tomcat 版本差异。" data-category="大二下" data-date="2023-10-30" data-pdf="SSR1.pdf" data-pages="2" data-size="274 KB">
+          <a href="/2023/10/30/ruan-jian-zong-he-shi-jian-zhou-bao-1/"><div><span>软件综合实践周报1</span><em>借阅需求和数据库</em></div><small>PDF · 2 页</small></a>
+          <button type="button" class="icon-button" data-card aria-label="查看《软件综合实践周报1》借书卡" title="看借书卡" aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#postcard"></use></svg></button>
+        </li><li data-post="/2023/10/30/ruan-jian-zong-he-shi-jian-zhou-bao-2/" data-cover="/assets/art/notice.webp"
+            data-summary="第二周完成图书馆管理员登录和权限设置，更新主界面，并通过调整 Tomcat 编码解决中文乱码问题。" data-category="大二下" data-date="2023-10-30" data-pdf="SSR2.pdf" data-pages="2" data-size="277 KB">
+          <a href="/2023/10/30/ruan-jian-zong-he-shi-jian-zhou-bao-2/"><div><span>软件综合实践周报2</span><em>管理员登录和权限</em></div><small>PDF · 2 页</small></a>
+          <button type="button" class="icon-button" data-card aria-label="查看《软件综合实践周报2》借书卡" title="看借书卡" aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#postcard"></use></svg></button>
+        </li><li data-post="/2023/10/30/ruan-jian-zong-he-shi-jian-zhou-bao-3/" data-cover="/assets/art/notebook.webp"
+            data-summary="图书馆管理系统进入验收阶段，回顾借阅、续借、归还等功能的实现，以及页面、请求和数据处理的分工。" data-category="大二下" data-date="2023-10-30" data-pdf="SSR3.pdf" data-pages="2" data-size="304 KB">
+          <a href="/2023/10/30/ruan-jian-zong-he-shi-jian-zhou-bao-3/"><div><span>软件综合实践周报3</span><em>借阅、续借与验收</em></div><small>PDF · 2 页</small></a>
+          <button type="button" class="icon-button" data-card aria-label="查看《软件综合实践周报3》借书卡" title="看借书卡" aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#postcard"></use></svg></button>
+        </li><li data-post="/2023/10/30/ruan-jian-zong-he-shi-jian-she-ji-bao-gao/" data-cover="/assets/art/library.webp"
+            data-summary="从「奚书馆」的借阅需求出发，记录图书馆管理系统从数据库设计到功能实现、程序调试的全过程。" data-category="大二下" data-date="2023-10-30" data-pdf="SSD.pdf" data-pages="42" data-size="4.4 MB">
+          <a href="/2023/10/30/ruan-jian-zong-he-shi-jian-she-ji-bao-gao/"><div><span>软件综合实践设计报告</span><em>奚书馆的完整设计</em></div><small>PDF · 42 页</small></a>
+          <button type="button" class="icon-button" data-card aria-label="查看《软件综合实践设计报告》借书卡" title="看借书卡" aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#postcard"></use></svg></button>
+        </li></ul></section><section class="catalog-group panel"><h2><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#book"></use></svg><span>算法设计与分析</span></h2>
+        <ul><li data-post="/2023/10/30/suan-fa-she-ji-yu-fen-xi-shang-ji-lian-xi-1/" data-cover="/assets/art/road.webp"
+            data-summary="用分治法寻找数组中的众数，再把数组分成大小尽量相近的两组，使两组元素之和的差值尽可能大。" data-category="大二下" data-date="2023-10-30" data-pdf="ADExp1.pdf" data-pages="10" data-size="609 KB">
+          <a href="/2023/10/30/suan-fa-she-ji-yu-fen-xi-shang-ji-lian-xi-1/"><div><span>算法设计与分析上机练习1</span><em>众数和数组分组</em></div><small>PDF · 10 页</small></a>
+          <button type="button" class="icon-button" data-card aria-label="查看《算法设计与分析上机练习1》借书卡" title="看借书卡" aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#postcard"></use></svg></button>
+        </li><li data-post="/2023/10/30/suan-fa-she-ji-yu-fen-xi-shang-ji-lian-xi-2/" data-cover="/assets/art/maths.webp"
+            data-summary="用枚举法列出一角钱的所有硬币换法，再用回溯法给九宫格填数，让相邻两格的数字之和都为素数。" data-category="大二下" data-date="2023-10-30" data-pdf="ADExp2.pdf" data-pages="14" data-size="1.1 MB">
+          <a href="/2023/10/30/suan-fa-she-ji-yu-fen-xi-shang-ji-lian-xi-2/"><div><span>算法设计与分析上机练习2</span><em>换零钱与九宫格</em></div><small>PDF · 14 页</small></a>
+          <button type="button" class="icon-button" data-card aria-label="查看《算法设计与分析上机练习2》借书卡" title="看借书卡" aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#postcard"></use></svg></button>
+        </li><li data-post="/2023/10/30/suan-fa-she-ji-yu-fen-xi-shang-ji-lian-xi-3/" data-cover="/assets/art/map.webp"
+            data-summary="用回溯法寻找满足方程的排列，再比较普通队列和优先队列两种分枝限界法求解四皇后时生成的结点数。" data-category="大二下" data-date="2023-10-30" data-pdf="ADExp3.pdf" data-pages="10" data-size="1.0 MB">
+          <a href="/2023/10/30/suan-fa-she-ji-yu-fen-xi-shang-ji-lian-xi-3/"><div><span>算法设计与分析上机练习3</span><em>排列与四皇后</em></div><small>PDF · 10 页</small></a>
+          <button type="button" class="icon-button" data-card aria-label="查看《算法设计与分析上机练习3》借书卡" title="看借书卡" aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#postcard"></use></svg></button>
+        </li><li data-post="/2023/10/30/suan-fa-she-ji-yu-fen-xi-shang-ji-lian-xi-4/" data-cover="/assets/art/tree.webp"
+            data-summary="先对序列排序并统计出现次数最多的元素，再用动态规划求矩阵中只能向右或向下走的最小路径和。" data-category="大二下" data-date="2023-10-30" data-pdf="ADExp4.pdf" data-pages="7" data-size="642 KB">
+          <a href="/2023/10/30/suan-fa-she-ji-yu-fen-xi-shang-ji-lian-xi-4/"><div><span>算法设计与分析上机练习4</span><em>矩阵里的最小路径和</em></div><small>PDF · 7 页</small></a>
+          <button type="button" class="icon-button" data-card aria-label="查看《算法设计与分析上机练习4》借书卡" title="看借书卡" aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#postcard"></use></svg></button>
+        </li></ul></section><section class="catalog-group panel"><h2><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#book"></use></svg><span>软件工程导论</span></h2>
+        <ul><li data-post="/2023/10/30/ruan-jian-gong-cheng-dao-lun-01-wen-dang/" data-cover="/assets/art/testing.webp"
+            data-summary="在社区管理系统动工之前，先确定人员分工、预算和开发进度，再约定每个阶段要交付什么、如何验收。" data-category="大二下" data-date="2023-10-30" data-pdf="SEIExp1.pdf" data-pages="11" data-size="963 KB">
+          <a href="/2023/10/30/ruan-jian-gong-cheng-dao-lun-01-wen-dang/"><div><span>软件工程导论01文档</span><em>项目计划与预算</em></div><small>PDF · 11 页</small></a>
+          <button type="button" class="icon-button" data-card aria-label="查看《软件工程导论01文档》借书卡" title="看借书卡" aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#postcard"></use></svg></button>
+        </li><li data-post="/2023/10/30/ruan-jian-gong-cheng-dao-lun-02-wen-dang/" data-cover="/assets/art/notebook.webp"
+            data-summary="从住户和物业管理人员的不同需要出发，描述公告、缴费和报修等功能，列出数据、性能和接口要求。" data-category="大二下" data-date="2023-10-30" data-pdf="SEIExp2.pdf" data-pages="54" data-size="1.0 MB">
+          <a href="/2023/10/30/ruan-jian-gong-cheng-dao-lun-02-wen-dang/"><div><span>软件工程导论02文档</span><em>住户和物业的需求</em></div><small>PDF · 54 页</small></a>
+          <button type="button" class="icon-button" data-card aria-label="查看《软件工程导论02文档》借书卡" title="看借书卡" aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#postcard"></use></svg></button>
+        </li><li data-post="/2023/10/30/ruan-jian-gong-cheng-dao-lun-03-wen-dang/" data-cover="/assets/art/village.webp"
+            data-summary="从住户查询和缴费流程出发，说明社区管理系统如何划分模块、设计内外部接口并处理运行中的错误。" data-category="大二下" data-date="2023-10-30" data-pdf="SEIExp3.pdf" data-pages="56" data-size="1.0 MB">
+          <a href="/2023/10/30/ruan-jian-gong-cheng-dao-lun-03-wen-dang/"><div><span>软件工程导论03文档</span><em>模块与接口设计</em></div><small>PDF · 56 页</small></a>
+          <button type="button" class="icon-button" data-card aria-label="查看《软件工程导论03文档》借书卡" title="看借书卡" aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#postcard"></use></svg></button>
+        </li><li data-post="/2023/10/30/ruan-jian-gong-cheng-dao-lun-04-wen-dang/" data-cover="/assets/art/notice.webp"
+            data-summary="为社区管理系统制定测试计划，列出功能、性能和容量测试的范围，约定通过标准与暂停、重启条件。" data-category="大二下" data-date="2023-10-30" data-pdf="SEIExp4.pdf" data-pages="14" data-size="750 KB">
+          <a href="/2023/10/30/ruan-jian-gong-cheng-dao-lun-04-wen-dang/"><div><span>软件工程导论04文档</span><em>测试计划</em></div><small>PDF · 14 页</small></a>
+          <button type="button" class="icon-button" data-card aria-label="查看《软件工程导论04文档》借书卡" title="看借书卡" aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#postcard"></use></svg></button>
+        </li></ul></section><section class="catalog-group panel"><h2><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#book"></use></svg><span>操作系统</span></h2>
+        <ul><li data-post="/2023/10/30/cao-zuo-xi-tong-shi-yan-san/" data-cover="/assets/art/observatory.webp"
+            data-summary="在线程控制块中加入静态优先级，结合处理器使用情况更新动态优先级，再通过测试观察调度顺序。" data-category="大二下" data-date="2023-10-30" data-pdf="OSExp3.pdf" data-pages="17" data-size="1.4 MB">
+          <a href="/2023/10/30/cao-zuo-xi-tong-shi-yan-san/"><div><span>操作系统实验三</span><em>线程优先级与调度</em></div><small>PDF · 17 页</small></a>
+          <button type="button" class="icon-button" data-card aria-label="查看《操作系统实验三》借书卡" title="看借书卡" aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#postcard"></use></svg></button>
+        </li><li data-post="/2023/10/30/cao-zuo-xi-tong-shi-yan-si/" data-cover="/assets/art/computer.webp"
+            data-summary="在 EPOS 内核中实现信号量和 P、V 操作，改变生产者与消费者的优先级，观察线程如何等待与唤醒。" data-category="大二下" data-date="2023-10-30" data-pdf="OSExp4.pdf" data-pages="25" data-size="943 KB">
+          <a href="/2023/10/30/cao-zuo-xi-tong-shi-yan-si/"><div><span>操作系统实验四</span><em>信号量与线程同步</em></div><small>PDF · 25 页</small></a>
+          <button type="button" class="icon-button" data-card aria-label="查看《操作系统实验四》借书卡" title="看借书卡" aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#postcard"></use></svg></button>
+        </li></ul></section><section class="catalog-group panel"><h2><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#book"></use></svg><span>Java EE程序设计</span></h2>
+        <ul><li data-post="/2023/10/30/java-ee-cheng-xu-she-ji-shi-yan-yi/" data-cover="/assets/art/computer.webp"
+            data-summary="从安装 JDK 到运行第一个 Java 程序，通过判断两圆位置和识别回文数，练习条件判断与类的封装。" data-category="大二下" data-date="2023-10-30" data-pdf="JavaExp1.pdf" data-pages="17" data-size="1.2 MB">
+          <a href="/2023/10/30/java-ee-cheng-xu-she-ji-shi-yan-yi/"><div><span>Java EE程序设计实验一</span><em>两圆位置和回文数</em></div><small>PDF · 17 页</small></a>
+          <button type="button" class="icon-button" data-card aria-label="查看《Java EE程序设计实验一》借书卡" title="看借书卡" aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#postcard"></use></svg></button>
+        </li><li data-post="/2023/10/30/java-ee-cheng-xu-she-ji-shi-yan-er/" data-cover="/assets/art/tree.webp"
+            data-summary="用 Java 分别封装链表和结点，调试元素读取、插入和删除操作，再统计与目标值相同的元素个数。" data-category="大二下" data-date="2023-10-30" data-pdf="JavaExp2.pdf" data-pages="6" data-size="386 KB">
+          <a href="/2023/10/30/java-ee-cheng-xu-she-ji-shi-yan-er/"><div><span>Java EE程序设计实验二</span><em>用 Java 封装链表</em></div><small>PDF · 6 页</small></a>
+          <button type="button" class="icon-button" data-card aria-label="查看《Java EE程序设计实验二》借书卡" title="看借书卡" aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#postcard"></use></svg></button>
+        </li><li data-post="/2023/10/30/java-ee-cheng-xu-she-ji-shi-yan-san/" data-cover="/assets/art/notebook.webp"
+            data-summary="把 Java 图形界面和数据库接在一起，做一个可以登录、添加、查询、修改和删除学生记录的管理系统。" data-category="大二下" data-date="2023-10-30" data-pdf="JavaExp3.pdf" data-pages="34" data-size="2.7 MB">
+          <a href="/2023/10/30/java-ee-cheng-xu-she-ji-shi-yan-san/"><div><span>Java EE程序设计实验三</span><em>学生信息管理系统</em></div><small>PDF · 34 页</small></a>
+          <button type="button" class="icon-button" data-card aria-label="查看《Java EE程序设计实验三》借书卡" title="看借书卡" aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#postcard"></use></svg></button>
+        </li></ul></section><section class="catalog-group panel"><h2><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#book"></use></svg><span>数据库原理与设计</span></h2>
+        <ul><li data-post="/2023/10/30/shu-ju-ku-yuan-li-yu-she-ji-shi-yan-yi/" data-cover="/assets/art/library.webp"
+            data-summary="用 MySQL Workbench 和 SQL 搭建图书馆数据库，创建读者、图书与借阅关系表，练习备份和恢复。" data-category="大二上" data-date="2023-10-30" data-pdf="DBExp1.pdf" data-pages="17" data-size="1.9 MB">
+          <a href="/2023/10/30/shu-ju-ku-yuan-li-yu-she-ji-shi-yan-yi/"><div><span>数据库原理与设计实验一</span><em>建立图书馆数据库</em></div><small>PDF · 17 页</small></a>
+          <button type="button" class="icon-button" data-card aria-label="查看《数据库原理与设计实验一》借书卡" title="看借书卡" aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#postcard"></use></svg></button>
+        </li><li data-post="/2023/10/30/shu-ju-ku-yuan-li-yu-she-ji-shi-yan-er/" data-cover="/assets/art/notebook.webp"
+            data-summary="用 SQL 连接读者、图书和借阅记录，既能查出谁借了哪本书，也能在结果中保留从未借过书的读者。" data-category="大二上" data-date="2023-10-30" data-pdf="DBExp2.pdf" data-pages="9" data-size="522 KB">
+          <a href="/2023/10/30/shu-ju-ku-yuan-li-yu-she-ji-shi-yan-er/"><div><span>数据库原理与设计实验二</span><em>关联读者和借阅记录</em></div><small>PDF · 9 页</small></a>
+          <button type="button" class="icon-button" data-card aria-label="查看《数据库原理与设计实验二》借书卡" title="看借书卡" aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#postcard"></use></svg></button>
+        </li><li data-post="/2023/10/30/shu-ju-ku-yuan-li-yu-she-ji-shi-yan-san/" data-cover="/assets/art/village.webp"
+            data-summary="创建借阅记录和研究生读者视图，比较加入检查选项前后，通过视图插入或修改数据时受到的限制。" data-category="大二上" data-date="2023-10-30" data-pdf="DBExp3.pdf" data-pages="22" data-size="1.1 MB">
+          <a href="/2023/10/30/shu-ju-ku-yuan-li-yu-she-ji-shi-yan-san/"><div><span>数据库原理与设计实验三</span><em>视图与检查选项</em></div><small>PDF · 22 页</small></a>
+          <button type="button" class="icon-button" data-card aria-label="查看《数据库原理与设计实验三》借书卡" title="看借书卡" aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#postcard"></use></svg></button>
+        </li><li data-post="/2023/10/30/shu-ju-ku-yuan-li-yu-she-ji-shi-yan-si/" data-cover="/assets/art/library.webp"
+            data-summary="在图书馆数据库里练习编写存储过程和自定义函数，按借书次数给读者分级，并为不同角色分配权限。" data-category="大二上" data-date="2023-10-30" data-pdf="DBExp4.pdf" data-pages="30" data-size="3.0 MB">
+          <a href="/2023/10/30/shu-ju-ku-yuan-li-yu-she-ji-shi-yan-si/"><div><span>数据库原理与设计实验四</span><em>存储过程与自定义函数</em></div><small>PDF · 30 页</small></a>
+          <button type="button" class="icon-button" data-card aria-label="查看《数据库原理与设计实验四》借书卡" title="看借书卡" aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#postcard"></use></svg></button>
+        </li></ul></section><section class="catalog-group panel"><h2><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#book"></use></svg><span>数据结构与算法</span></h2>
+        <ul><li data-post="/2023/10/30/shu-ju-jie-gou-yu-suan-fa-shi-yan-yi/" data-cover="/assets/art/tree.webp"
+            data-summary="用顺序表和链表实现同一套线性表接口，对照元素定位、插入和删除时，数组与链式结点各自怎样变化。" data-category="大二上" data-date="2023-10-30" data-pdf="DSExp1.pdf" data-pages="19" data-size="470 KB">
+          <a href="/2023/10/30/shu-ju-jie-gou-yu-suan-fa-shi-yan-yi/"><div><span>数据结构与算法实验一</span><em>顺序表与链表</em></div><small>PDF · 19 页</small></a>
+          <button type="button" class="icon-button" data-card aria-label="查看《数据结构与算法实验一》借书卡" title="看借书卡" aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#postcard"></use></svg></button>
+        </li><li data-post="/2023/10/30/shu-ju-jie-gou-yu-suan-fa-shi-yan-er/" data-cover="/assets/art/computer.webp"
+            data-summary="从给定的数组开始，用向下调整法逐步建立最大堆，通过测试用例核对建堆结果，并附上两道课后题解。" data-category="大二上" data-date="2023-10-30" data-pdf="DSExp2.pdf" data-pages="8" data-size="407 KB">
+          <a href="/2023/10/30/shu-ju-jie-gou-yu-suan-fa-shi-yan-er/"><div><span>数据结构与算法实验二</span><em>建立最大堆</em></div><small>PDF · 8 页</small></a>
+          <button type="button" class="icon-button" data-card aria-label="查看《数据结构与算法实验二》借书卡" title="看借书卡" aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#postcard"></use></svg></button>
+        </li><li data-post="/2023/10/30/shu-ju-jie-gou-yu-suan-fa-shi-yan-san/" data-cover="/assets/art/train.webp"
+            data-summary="实现插入、冒泡和希尔三种排序，比较不同初始顺序下的操作次数，讨论增量序列对希尔排序效率的影响。" data-category="大二上" data-date="2023-10-30" data-pdf="DSExp3.pdf" data-pages="7" data-size="354 KB">
+          <a href="/2023/10/30/shu-ju-jie-gou-yu-suan-fa-shi-yan-san/"><div><span>数据结构与算法实验三</span><em>插入、冒泡与希尔排序</em></div><small>PDF · 7 页</small></a>
+          <button type="button" class="icon-button" data-card aria-label="查看《数据结构与算法实验三》借书卡" title="看借书卡" aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#postcard"></use></svg></button>
+        </li><li data-post="/2023/10/30/shu-ju-jie-gou-yu-suan-fa-shi-yan-si/" data-cover="/assets/art/road.webp"
+            data-summary="对照归并排序和快速排序的关键代码，分析两种算法的时间开销，以及相同元素的先后顺序是否会改变。" data-category="大二上" data-date="2023-10-30" data-pdf="DSExp4.pdf" data-pages="7" data-size="536 KB">
+          <a href="/2023/10/30/shu-ju-jie-gou-yu-suan-fa-shi-yan-si/"><div><span>数据结构与算法实验四</span><em>归并与快速排序</em></div><small>PDF · 7 页</small></a>
+          <button type="button" class="icon-button" data-card aria-label="查看《数据结构与算法实验四》借书卡" title="看借书卡" aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#postcard"></use></svg></button>
+        </li><li data-post="/2023/10/30/shu-ju-jie-gou-yu-suan-fa-shi-yan-wu/" data-cover="/assets/art/tree.webp"
+            data-summary="用深度优先和广度优先两种方式遍历图，再用递归和队列分别实现拓扑排序，分析算法的运行时间。" data-category="大二上" data-date="2023-10-30" data-pdf="DSExp5.pdf" data-pages="11" data-size="477 KB">
+          <a href="/2023/10/30/shu-ju-jie-gou-yu-suan-fa-shi-yan-wu/"><div><span>数据结构与算法实验五</span><em>图的遍历和拓扑排序</em></div><small>PDF · 11 页</small></a>
+          <button type="button" class="icon-button" data-card aria-label="查看《数据结构与算法实验五》借书卡" title="看借书卡" aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#postcard"></use></svg></button>
+        </li><li data-post="/2023/10/30/shu-ju-jie-gou-yu-suan-fa-shi-yan-liu/" data-cover="/assets/art/map.webp"
+            data-summary="对照 Dijkstra 和 Prim 算法选择顶点的依据，分别求出从起点到各点的最短路径与图的最小生成树。" data-category="大二上" data-date="2023-10-30" data-pdf="DSExp6.pdf" data-pages="9" data-size="480 KB">
+          <a href="/2023/10/30/shu-ju-jie-gou-yu-suan-fa-shi-yan-liu/"><div><span>数据结构与算法实验六</span><em>最短路径与最小生成树</em></div><small>PDF · 9 页</small></a>
+          <button type="button" class="icon-button" data-card aria-label="查看《数据结构与算法实验六》借书卡" title="看借书卡" aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#postcard"></use></svg></button>
+        </li></ul></section><section class="catalog-group panel"><h2><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#book"></use></svg><span>数学实验</span></h2>
+        <ul><li data-post="/2023/10/30/shu-xue-shi-yan-di-yi-zhou-zuo-ye/" data-cover="/assets/art/maths.webp"
+            data-summary="用 MATLAB 计算零售店九种商品的收入和利润，找出所有三位水仙花数，再统计符合条件的钥匙槽组合。" data-category="大二上" data-date="2023-10-30" data-pdf="MathExp1.pdf" data-pages="7" data-size="241 KB">
+          <a href="/2023/10/30/shu-xue-shi-yan-di-yi-zhou-zuo-ye/"><div><span>数学实验第一周作业</span><em>商品利润和水仙花数</em></div><small>PDF · 7 页</small></a>
+          <button type="button" class="icon-button" data-card aria-label="查看《数学实验第一周作业》借书卡" title="看借书卡" aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#postcard"></use></svg></button>
+        </li><li data-post="/2023/10/30/shu-xue-shi-yan-di-er-zhou-zuo-ye/" data-cover="/assets/art/notebook.webp"
+            data-summary="用 MATLAB 绘制指数函数及其近似曲线，尝试迭代求平方根，并比较同一方程的不同写法能否收敛。" data-category="大二上" data-date="2023-10-30" data-pdf="MathExp2.pdf" data-pages="8" data-size="415 KB">
+          <a href="/2023/10/30/shu-xue-shi-yan-di-er-zhou-zuo-ye/"><div><span>数学实验第二周作业</span><em>函数近似与迭代</em></div><small>PDF · 8 页</small></a>
+          <button type="button" class="icon-button" data-card aria-label="查看《数学实验第二周作业》借书卡" title="看借书卡" aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#postcard"></use></svg></button>
+        </li><li data-post="/2023/10/30/shu-xue-shi-yan-di-san-zhou-zuo-ye/" data-cover="/assets/art/map.webp"
+            data-summary="用插值法根据速度记录估算火车行程，从观测数据推算金星与地球的距离变化，再用高程数据绘制地貌图。" data-category="大二上" data-date="2023-10-30" data-pdf="MathExp3.pdf" data-pages="8" data-size="643 KB">
+          <a href="/2023/10/30/shu-xue-shi-yan-di-san-zhou-zuo-ye/"><div><span>数学实验第三周作业</span><em>火车行程与金星距离</em></div><small>PDF · 8 页</small></a>
+          <button type="button" class="icon-button" data-card aria-label="查看《数学实验第三周作业》借书卡" title="看借书卡" aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#postcard"></use></svg></button>
+        </li><li data-post="/2023/10/30/shu-xue-shi-yan-di-si-zhou-zuo-ye/" data-cover="/assets/art/train.webp"
+            data-summary="把向前欧拉法和改进欧拉法的数值解与解析解逐一对照，再观察参数变化时混沌系统的运动轨迹。" data-category="大二上" data-date="2023-10-30" data-pdf="MathExp4.pdf" data-pages="15" data-size="1.7 MB">
+          <a href="/2023/10/30/shu-xue-shi-yan-di-si-zhou-zuo-ye/"><div><span>数学实验第四周作业</span><em>欧拉法与混沌轨迹</em></div><small>PDF · 15 页</small></a>
+          <button type="button" class="icon-button" data-card aria-label="查看《数学实验第四周作业》借书卡" title="看借书卡" aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#postcard"></use></svg></button>
+        </li><li data-post="/2023/10/30/shu-xue-shi-yan-di-liu-zhou-zuo-ye/" data-cover="/assets/art/road.webp"
+            data-summary="从绘制阿波罗卫星的运动轨迹到模拟容器里盐水的稀释过程，用微分方程描述随时间变化的系统。" data-category="大二上" data-date="2023-10-30" data-pdf="MathExp6.pdf" data-pages="11" data-size="617 KB">
+          <a href="/2023/10/30/shu-xue-shi-yan-di-liu-zhou-zuo-ye/"><div><span>数学实验第六周作业</span><em>卫星轨道与盐水稀释</em></div><small>PDF · 11 页</small></a>
+          <button type="button" class="icon-button" data-card aria-label="查看《数学实验第六周作业》借书卡" title="看借书卡" aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#postcard"></use></svg></button>
+        </li><li data-post="/2023/10/30/shu-xue-shi-yan-di-qi-zhou-zuo-ye/" data-cover="/assets/art/maths.webp"
+            data-summary="改变初值，观察 MATLAB 求出的局部最优解有何不同，再用定期存款的期限组合练习优化建模。" data-category="大二上" data-date="2023-10-30" data-pdf="MathExp7.pdf" data-pages="7" data-size="415 KB">
+          <a href="/2023/10/30/shu-xue-shi-yan-di-qi-zhou-zuo-ye/"><div><span>数学实验第七周作业</span><em>局部最优与定期存款</em></div><small>PDF · 7 页</small></a>
+          <button type="button" class="icon-button" data-card aria-label="查看《数学实验第七周作业》借书卡" title="看借书卡" aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#postcard"></use></svg></button>
+        </li><li data-post="/2023/10/30/shu-xue-shi-yan-di-ba-zhou-zuo-ye/" data-cover="/assets/art/library.webp"
+            data-summary="把一家公司的百种物品分给千名债权人，用指派模型在库存和领取数量限制下尽量满足每个人的偏好。" data-category="大二上" data-date="2023-10-30" data-pdf="MathExp8.pdf" data-pages="33" data-size="984 KB">
+          <a href="/2023/10/30/shu-xue-shi-yan-di-ba-zhou-zuo-ye/"><div><span>数学实验第八周作业</span><em>物品分配与指派模型</em></div><small>PDF · 33 页</small></a>
+          <button type="button" class="icon-button" data-card aria-label="查看《数学实验第八周作业》借书卡" title="看借书卡" aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#postcard"></use></svg></button>
+        </li><li data-post="/2023/10/30/shu-xue-shi-yan-di-jiu-zhou-zuo-ye/" data-cover="/assets/art/observatory.webp"
+            data-summary="用最小二乘法拟合产值与资金、劳动力之间的关系，再根据历史人口数据建立重庆市人口增长模型。" data-category="大二上" data-date="2023-10-30" data-pdf="MathExp9.pdf" data-pages="10" data-size="513 KB">
+          <a href="/2023/10/30/shu-xue-shi-yan-di-jiu-zhou-zuo-ye/"><div><span>数学实验第九周作业</span><em>产值与人口增长模型</em></div><small>PDF · 10 页</small></a>
+          <button type="button" class="icon-button" data-card aria-label="查看《数学实验第九周作业》借书卡" title="看借书卡" aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#postcard"></use></svg></button>
+        </li></ul></section>
+    </div>
+    <p class="empty-catalog" hidden>这排书架上没找到，换个词试试。</p>
+  </section>
+    <section class="library-room" id="shelf" aria-label="我的书架">
+    <div class="empty-shelf panel">
+      <svg aria-hidden="true" class="pressed-leaf" viewBox="0 0 80 80"><use href="/assets/leaves.svg#maple"></use></svg>
+      <h2>这一层，留给你。</h2>
+      <p>读到想停下的地方，在文章标题下或目录里点「夹书签」。</p>
+      <a href="#catalog" class="btn">去挑一本 <svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#right"></use></svg></a>
+    </div>
+    <div class="shelf-intro">
+      <p hidden>书签和寄语只保存在当前浏览器。</p>
+      <div class="shelf-order" role="group" aria-label="书签排序" hidden>
+        <button type="button" aria-pressed="true" data-sort="new">最近夹下</button>
+        <button type="button" aria-pressed="false" data-sort="leaf">按花叶</button>
+      </div>
+      <button type="button" data-backup aria-haspopup="dialog" hidden><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#archive"></use></svg>书签搬家</button>
+    </div>
+    <ul class="saved-books"></ul>
+    <div class="shelf-status" role="status"><span></span> <button type="button" hidden>撤销</button></div>
+  </section>
+    <dialog id="loan" aria-labelledby="loan-title">
+    <div class="loan-paper">
+      <button class="icon-button" data-close aria-label="收好借书卡"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#close"></use></svg></button>
+      <div class="loan-head"><strong>奚书馆借书卡</strong><span class="loan-id"></span></div>
+      <div class="loan-art"><img width="480" height="320" alt=""><div class="ink-seal" aria-hidden="true">奚书馆<b></b><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#waves"></use></svg></div></div>
+      <div class="loan-copy" aria-live="polite" aria-atomic="true">
+        <p class="loan-label"></p>
+        <h2 id="loan-title" tabindex="-1"></h2>
+        <p class="loan-blurb"></p>
+      </div>
+      <div class="loan-actions">
+        <button type="button" data-another><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#refresh"></use></svg>再抽一本</button>
+        <a class="btn primary" data-read>去读这篇 <svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#arrow"></use></svg></a>
+      </div>
+      <button type="button" data-print><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#download"></use></svg>保存纸书签</button>
+      <p class="print-result" role="status"></p>
+    </div>
+  </dialog>
+    <dialog id="found-leaf" aria-labelledby="leaf-letter">
+    <article>
+      <button type="button" class="icon-button" data-close aria-label="合上借条"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#close"></use></svg></button>
+      <img src="/assets/art/fishing/ink.webp" alt="银蓝色的鳟鱼，背上洒满深蓝色的小墨点。" loading="lazy" width="512" height="340">
+      <h2 id="leaf-letter">墨点鳟的借条</h2>
+      <p>管理员先生，</p>
+      <p>上次那枚枫叶书签是我借走的。你把书摊在窗边，水里就有了一本倒过来的书。</p>
+      <p>今天我读完啦。叶子已经托雨送还，书就留在窗边，好吗？</p>
+      <p>虎溪下游的读者 · 墨点鳟</p>
+      <div><a href="/fishing/">去虎溪看看它 <svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#fish"></use></svg></a>
+        <a class="btn primary" href="/2023/10/30/ruan-jian-zong-he-shi-jian-she-ji-bao-gao/">读它借的书 <svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#right"></use></svg></a></div>
+    </article>
+  </dialog>
+  </div></main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>© 2023–2026 <a href="/about/">Seal</a></span>
+      <a href="/" aria-label="回到首页" class="watermark"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#waves"></use></svg></a>
+      <div><a href="/walk/"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#compass"></use></svg>散步图</a><a href="https://github.com/SealParadise" target="_blank" rel="noopener noreferrer">GitHub</a><a href="/atom.xml"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#rss"></use></svg>RSS</a></div>
+    </div>
+  </footer>
+  <a href="#top" class="to-top icon-button" aria-label="回到顶部" title="回到顶部" hidden><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#up"></use></svg></a>
+  <dialog id="search" aria-label="搜索文章">
+    <div class="search-line">
+      <svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#search"></use></svg><input type="search" aria-label="搜索关键词" placeholder="搜索文章、标签或正文…" autocomplete="off" autofocus>
+      <button aria-label="关闭搜索" class="icon-button" data-close><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#close"></use></svg></button>
+    </div>
+    <p class="search-info" role="status"></p>
+    <div class="results"></div>
+    <div class="shortcuts"><span><kbd>↑</kbd> <kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span></div>
+  </dialog>
+</body>
+</html>

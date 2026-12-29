@@ -1,0 +1,80 @@
+/* Travels inside the SVG so the saved map keeps the same colours. */
+.cape-art {
+  --water-light: #b0e5ec;
+  --water: #77c9d6;
+  --foam: #f9ffff;
+  --glint: #fffbd7;
+  --sea-rim: #b4eee3;
+  --coast: #a98352;
+  --cliff: #d9a76d;
+  --sand: #ffe7ac;
+  --flax: #e1ec9a;
+  --grass: #9fd28a;
+  --slope: #acd17a;
+  --hill: #c9e584;
+  --mountain: #7db899;
+  --peak: #569592;
+  --ground: #70aa64;
+  --leaf: #84b952;
+  --bud: #cde475;
+  --fir: #498f71;
+  --fir-light: #91c87f;
+  --trunk: #3a6a57;
+  --glass: #abe0df;
+  --road: #fff0bd;
+  --ochre: #d5aa65;
+  --pond: #70c7d5;
+  --shore: #deebae;
+  --rock: #a7bdb4;
+  --rock-ink: #557c81;
+  --compass: #204e62;
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+}
+.cape-art .map-night, .cape-art .flag { display: none; }
+[data-theme=dark] .cape-art, .cape-art.evening {
+  --water-light: #305b81;
+  --water: #194568;
+  --foam: #9dd6e8;
+  --glint: #ffe5a0;
+  --sea-rim: #438ca1;
+  --coast: #183b51;
+  --cliff: #887363;
+  --sand: #d5b080;
+  --flax: #669b88;
+  --grass: #456f6f;
+  --slope: #568670;
+  --hill: #7c9b73;
+  --mountain: #497685;
+  --peak: #33556d;
+  --ground: #365754;
+  --leaf: #518664;
+  --bud: #aec674;
+  --fir: #2b625d;
+  --fir-light: #67996c;
+  --trunk: #244a50;
+  --glass: #ffd26b;
+  --road: #d8bc82;
+  --ochre: #916949;
+  --pond: #397893;
+  --shore: #a4b388;
+  --rock: #7e969f;
+  --rock-ink: #2c5775;
+  --compass: #fce3b3;
+}
+[data-theme=dark] .cape-art .map-night, .cape-art.evening .map-night,
+.cape-art [data-index] .flag { display: inline; }
+.cape-art [data-index] .plaque { fill: #ffedaf; stroke: #97472b; }
+@media (max-width: 1100px) {
+  .cape-art .place-name, .cape-art .flag { transform: scale(1.13); }
+}
+@media (max-width: 520px) {
+  .cape-art .place-name { transform: scale(1.31); }
+  .cape-art .flag { transform: scale(1.23); }
+}
+@media (max-width: 395px) {
+  .cape-art .place-name { transform: scale(1.48); }
+  .cape-art .flag { transform: scale(1.32); }
+}

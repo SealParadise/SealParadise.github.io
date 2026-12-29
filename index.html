@@ -18,17 +18,1155 @@
   <link rel="canonical" href="https://sealparadise.github.io/">
   <link rel="icon" type="image/svg+xml" href="/assets/seal.svg">
   <link rel="alternate" type="application/atom+xml" title="SealParadise" href="/atom.xml">
-  <link rel="preload" href="/assets/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
-  <script src="/assets/theme.js"></script>
-  <link rel="stylesheet" href="/assets/style.css">
-  <link rel="stylesheet" href="/assets/lighthouse.css">
-  <link rel="stylesheet" href="/assets/meadow.css">
-  <link rel="stylesheet" href="/assets/festival.css">
-  <link rel="stylesheet" href="/assets/festival-books.css">
+  <link rel="preload" href="/assets/fonts/nunito-basic.woff2" as="font" type="font/woff2" crossorigin>
+  <script>// Apply saved preferences before painting the page.
+(() => {
+  const root = document.documentElement
+  root.classList.remove('no-js')
+  if (/[?&]walk=[a-z.]+\.[123](?:&|$)/.test(location.search)) root.dataset.trip = ''
+  root.dataset.theme = 'light'
+  root.dataset.view = 'list'
+  try {
+    if (localStorage.getItem('seal.theme') === 'dark') root.dataset.theme = 'dark'
+    if (localStorage.getItem('seal.view') === 'grid') root.dataset.view = 'grid'
+  } catch { /* Storage may be disabled. The controls still work for this visit. */ }
+  function restoreFlower() {
+    try {
+      root.toggleAttribute('data-daisy', sessionStorage.getItem('seal.daisy') === '1')
+    } catch { /* The flower can still be worn on this page. */ }
+  }
+  restoreFlower()
+  window.addEventListener('pageshow', event => { if (event.persisted) restoreFlower() })
+})()</script>
+  <script>// Embedded only at the two painted shores. Make the same choice as CSS
+// before the stylesheet arrives, including a phone held horizontally.
+(() => {
+  const root = document.documentElement
+  const lake = location.pathname.startsWith('/fishing/')
+  if (!lake) {
+    const params = new URLSearchParams(location.search)
+    if (params.has('lighthouse')) root.dataset.theme = 'dark'
+    else if (params.has('daisy')) root.dataset.theme = 'light'
+  }
+  const dark = root.dataset.theme === 'dark'
+  const name = lake ? 'fishing/' + (dark ? 'night' : 'day') : dark ? 'moonlight' : 'coast'
+  const narrow = lake ? '(max-width: 680px) and (min-height: 526px), (max-width: 539px)' : '(max-width: 620px)'
+  const avif = CSS.supports('background-image', 'image-set(url("") type("image/avif"))')
+  const image = document.createElement('link')
+  image.rel = 'preload'
+  image.as = 'image'
+  image.fetchPriority = 'high'
+  image.type = avif ? 'image/avif' : 'image/webp'
+  image.href = '/assets/art/' + name + (matchMedia(narrow).matches ? '-small' : '') + (avif ? '.avif' : '.webp')
+  document.head.append(image)
+})()</script>
+  <style>@font-face {
+  font-family: Nunito;
+  src: url("/assets/fonts/nunito-basic.woff2") format("woff2");
+  font-weight: 200 1000;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0020-007E, U+00A0, U+00A9, U+00B0, U+00B7, U+00D7, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2212;
+}
+@font-face {
+  font-family: Nunito;
+  src: url("/assets/fonts/nunito.woff2") format("woff2");
+  font-weight: 200 1000;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+00A1-00A8, U+00AA-00AF, U+00B1-00B6, U+00B8-00D6, U+00D8-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+2009, U+200B, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2215;
+}
+
+:root {
+  --paper: #f5f9fc;
+  --surface: #fff;
+  --quiet: #f3f7fb;
+  --ink: #16334c;
+  --text: #344e64;
+  --secondary: #546d81;
+  --muted: #556e83;
+  --line: #e2ebf2;
+  --accent: #076fa8;
+  --bright: #168fcf;
+  --tint: #e9f6ff;
+  --shadow: 0 3px 16px rgb(31 77 110 / 4%);
+  --hover-shadow: 0 7px 22px rgb(31 77 110 / 9%);
+  --radius: 19px;
+  --bar: 74px;
+  --width: 1160px;
+  --coast-webp: url('/assets/art/coast.webp');
+  --coast-avif: url('/assets/art/coast.avif');
+  --coast: var(--coast-webp);
+  --sky: #c1e6ff;
+  --sky-text: #143c5a;
+  --sky-accent: #087dbb;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #0d1926;
+  --surface: #162738;
+  --quiet: #203446;
+  --ink: #e5f4ff;
+  --text: #d5e5f1;
+  --secondary: #acc1d1;
+  --muted: #a2b7ca;
+  --line: #2a4153;
+  --accent: #77cdff;
+  --bright: #65c3f9;
+  --tint: #193e56;
+  --shadow: 0 2px 14px rgb(0 0 0 / 9%);
+  --hover-shadow: 0 6px 24px rgb(0 0 0 / 18%);
+  --coast-webp: url('/assets/art/moonlight.webp');
+  --coast-avif: url('/assets/art/moonlight.avif');
+  --sky: #051c43;
+  --sky-text: #f2faff;
+  --sky-accent: #86defc;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--bar) + 22px); }
+html:has(dialog[open]) { overflow: hidden; }
+body {
+  margin: 0;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  color: var(--text);
+  background: var(--paper);
+  font: 400 16px/1.65 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+main { flex: 1; }
+h1, h2, h3, h4, h5, h6, p, blockquote { margin: 0; }
+h1, h2, h3, h4, h5, h6 { color: var(--ink); line-height: 1.45; text-wrap: pretty; }
+img { display: block; max-width: 100%; height: auto; }
+button, input { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+a, button { transition: color .16s, background-color .16s, box-shadow .16s, transform .18s; }
+a:hover, button:hover { color: var(--accent); }
+a, button, summary { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid var(--bright); outline-offset: 4px; border-radius: 5px; }
+::selection { background: #a1dbff; color: #10334a; }
+[hidden], .no-js .tools, .no-js .view-switch, .no-js [data-search] { display: none !important; }
+
+.icon { flex: none; vertical-align: middle; width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; }
+.icon-button { width: 39px; height: 39px; border-radius: 50%; display: inline-grid; place-items: center; font-size: 22px; }
+.icon-button:hover { background: var(--tint); }
+.wrap { width: min(var(--width), 90%); margin-inline: auto; }
+.skip { position: fixed; z-index: 50; top: -80px; left: 12px; padding: 10px 20px; border-radius: 10px; background: var(--surface); }
+.skip:focus { top: 12px; }
+
+/* Navigation */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background-color: var(--surface);
+  box-shadow: 0 1px 0 rgb(30 75 110 / 6%);
+}
+@media screen { [data-trip] .site-header { margin-bottom: 44px; } }
+.header-inner, .brand, #navigation, .tools, .search-button { display: flex; align-items: center; }
+.header-inner { height: var(--bar); justify-content: space-between; gap: 24px; }
+.brand { color: var(--ink); font: 900 25px/1 Nunito, sans-serif; letter-spacing: -.9px; gap: 8px; }
+.brand img { width: 45px; transition: transform .23s; }
+.brand:hover img { transform: rotate(-9deg); }
+[data-theme=light][data-daisy] .brand { position: relative; }
+[data-theme=light][data-daisy] .brand::after {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: -9%;
+  height: 46%;
+  aspect-ratio: 1;
+  background: url('/assets/art/daisy.svg') center / contain no-repeat;
+  pointer-events: none;
+}
+#navigation { align-self: stretch; gap: clamp(24px, 2.6vw, 40px); }
+#navigation a { display: grid; position: relative; align-items: center; height: 100%; font-size: 16px; font-weight: 500; }
+#navigation a[aria-current] { color: var(--accent); font-weight: 650; }
+#navigation a[aria-current]::after { content: ""; position: absolute; inset: auto 5% 12px; height: 3px; background: var(--bright); border-radius: 3px; }
+.tools { gap: 17px; }
+.search-button { padding: 0 12px 0 15px; width: 172px; height: 38px; color: var(--muted); background: var(--quiet); font-size: 14px; gap: 9px; border-radius: 20px; }
+.search-button:hover { background: var(--tint); }
+.search-button .icon { font-size: 18px; }
+kbd { border-radius: 5px; border: 1px solid var(--line); padding: 2px 5px; background: var(--surface); font: 600 12px/1.2 Nunito, sans-serif; }
+.search-button kbd { margin-left: auto; }
+#menu, #theme svg:last-of-type, [data-theme="dark"] #theme svg:first-of-type,
+#menu[aria-expanded="true"] svg:first-of-type, #menu[aria-expanded="false"] svg:last-of-type { display: none; }
+[data-theme="dark"] #theme svg:last-of-type { display: block; }
+
+/* Match the single image preload in theme.js. Older browsers keep WebP. */
+@supports (background-image: image-set(url("") type("image/avif"))) {
+  :root { --coast: image-set(var(--coast-avif) type("image/avif"), var(--coast-webp) type("image/webp")); }
+}
+/* Morning and evening on the headland */
+.coast {
+  position: relative;
+  background: var(--sky) var(--coast) center 51% / cover no-repeat;
+  color: var(--sky-text);
+}
+.coast .wrap { display: flex; align-items: center; height: clamp(325px, 26.5vw, 460px); }
+.greeting { padding: 0 0 14px 1%; }
+.greeting h1 {
+  color: inherit;
+  font-size: clamp(42px, 3.65vw, 63px);
+  line-height: 1.25;
+  font-weight: 750;
+  white-space: nowrap;
+  letter-spacing: .005em;
+}
+.greeting h1 span { display: inline-block; position: relative; color: var(--sky-accent); font: 900 1.24em/1 Nunito, sans-serif; letter-spacing: -.04em; }
+.greeting h1 svg { position: absolute; width: 104%; height: 23%; left: 0; top: 93%; color: #189cd9; }
+[data-theme="dark"] .greeting h1 svg { color: var(--sky-accent); }
+.greeting p { font-size: clamp(17px, 1.32vw, 21px); font-weight: 500; margin: 22px 0 25px 2px; letter-spacing: .055em; }
+.socials { display: flex; align-items: center; gap: 14px; }
+.socials a {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  font-size: 21px;
+  background: var(--quiet);
+}
+.greeting .socials a { background: color-mix(in srgb, var(--surface) 86%, transparent); border-color: #ffffff70; color: var(--sky-text); box-shadow: 0 2px 9px #1440670d; }
+.socials a:hover { transform: translateY(-3px); background: var(--surface); color: var(--accent); box-shadow: var(--hover-shadow); }
+.socials a:last-child .icon { font-size: 20px; }
+
+/* The callout points to the seal in each of the two masthead compositions. */
+.fish-invite {
+  position: absolute;
+  right: 41%;
+  top: 40%;
+  display: flex;
+  align-items: center;
+  padding: 9px 12px 9px 16px;
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 22px;
+  font-size: 15px;
+  font-weight: 600;
+  box-shadow: 0 4px 18px #13416924;
+  rotate: -4deg;
+}
+.fish-invite::after {
+  content: "";
+  position: absolute;
+  width: 17px;
+  height: 14px;
+  bottom: -5px;
+  right: 8px;
+  background: inherit;
+  clip-path: polygon(0 0, 74% 0, 100% 100%, 30% 60%);
+}
+.fish-invite .icon:first-child { margin-right: 8px; font-size: 23px; color: #ed7949; rotate: -12deg; }
+.fish-invite .icon:last-child { color: var(--accent); }
+.fish-invite:is(:hover, :focus-visible) { transform: translateY(-4px) rotate(4deg); box-shadow: 0 6px 22px #13416936; }
+@media (max-width: 980px) {
+  .fish-invite { right: 40%; top: 46%; font-size: 14px; padding: 8px 10px 8px 13px; }
+}
+@media (min-width: 621px) and (max-width: 730px) {
+  .fish-invite { right: 41%; top: 52%; }
+}
+@media (max-width: 620px) {
+  .coast-links { display: flex; align-items: center; gap: clamp(16px, 6vw, 30px); }
+  .fish-invite { position: relative; inset: auto; font-size: 13px; padding-block: 7px; }
+  .fish-invite::after { right: 34%; }
+  .fish-invite .icon:first-child { font-size: 20px; margin-right: 6px; }
+}
+
+/* A small airmail card sits beside the latest posts, above them on phones. */
+.with-post .post-invite {
+  --mail-paper: #fffaf0;
+  position: relative;
+  isolation: isolate;
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  height: 118px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  background: var(--mail-paper);
+  color: #225472;
+}
+.post-invite img, .post-invite::before, .post-invite::after { position: absolute; inset: 0; height: 100%; width: 100%; }
+.post-invite img { z-index: -2; object-fit: cover; object-position: 68% 54%; transition: transform .4s; }
+.post-invite::before { content: ""; z-index: -1; background: linear-gradient(98deg, var(--mail-paper) 34%, transparent 59%); }
+.post-invite::after { content: ""; height: 5px; background: repeating-linear-gradient(-55deg, #dd6650 0 11px, #fff9eb 11px 22px, #4588ad 22px 33px, #fff9eb 33px 44px); }
+.post-invite span { margin: 4px 0 0 8%; font-size: 14px; }
+.post-invite strong { display: block; font-size: 21px; letter-spacing: .045em; margin-bottom: 3px; color: var(--ink); }
+.post-invite .icon { vertical-align: -.15em; font-size: 16px; }
+.with-post .post-invite:hover { transform: translateY(-2px); box-shadow: var(--hover-shadow); }
+.post-invite:hover img { transform: scale(1.055); }
+[data-theme="dark"] .post-invite { --mail-paper: #1d3346; color: var(--accent); }
+[data-theme="dark"] .post-invite img { filter: brightness(.78); }
+@media (min-width: 981px) {
+  .two-columns.with-post { grid-template-rows: auto 1fr; row-gap: 20px; }
+  .with-post #indexCard { grid-column: 1; grid-row: 1/3; }
+}
+@media (max-width: 980px) {
+  .with-post .post-invite { grid-column: 1; height: 88px; }
+  .post-invite img { width: min(100%, 284px); left: auto; object-position: 80% 69%; }
+  .post-invite::before { background: linear-gradient(98deg, var(--mail-paper) max(36%, 100% - 270px), transparent max(58%, 100% - 138px)); }
+  .post-invite span { margin-left: 23px; }
+  .post-invite strong { font-size: 19px; margin-bottom: 0; }
+  .two-columns.with-post { row-gap: 20px; }
+}
+
+/* Article index */
+.two-columns { display: grid; grid-template-columns: minmax(0, 1fr) 288px; align-items: start; gap: 30px; margin-block: 42px 72px; }
+.two-columns > * { min-width: 0; }
+.home-layout { margin-top: 35px; }
+.section-head, .section-head > :first-child, .view-switch, .side-title, .side-title a { display: flex; align-items: center; }
+.section-head { justify-content: space-between; margin-bottom: 18px; min-height: 36px; }
+.section-head > :first-child { gap: 12px; font-size: 24px; letter-spacing: .02em; }
+.section-head .icon:not(.icon-button *) { color: var(--bright); font-size: 27px; }
+.view-switch { gap: 5px; }
+.view-switch .icon-button { font-size: 20px; color: var(--muted); width: 35px; height: 33px; border-radius: 8px; }
+.view-switch .icon-button[aria-pressed="true"], .view-switch .icon-button:hover { color: var(--accent); background: color-mix(in srgb, var(--bright) 12%, var(--surface)); }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.feed { display: grid; gap: 19px; }
+.post-card {
+  display: grid;
+  grid-template-columns: 29% minmax(0, 1fr);
+  position: relative;
+  gap: 25px;
+  min-width: 0;
+  padding: 18px;
+  transition: border-color .2s, box-shadow .2s;
+}
+.thumb { position: relative; background: var(--quiet); overflow: hidden; border-radius: 12px; min-height: 152px; }
+.thumb img { position: absolute; inset: 0; height: 100%; width: 100%; object-fit: cover; transition: transform .4s; }
+.post-preview { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 2px 5px 2px 0; min-width: 0; }
+.title-part { display: inline-block; max-width: 100%; }
+.post-preview h2 { font-size: 21px; line-height: 1.48; margin-block: 6px; font-weight: 680; }
+.post-preview h2 a::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
+.post-preview p { color: var(--secondary); font-size: 15px; line-height: 1.75; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+.meta, .meta > *, .chips, .chip, .tag-cloud { display: flex; align-items: center; }
+.meta { font: 550 14px/1.4 Nunito, sans-serif; color: var(--muted); gap: 15px; }
+.meta > * { gap: 6px; }
+.meta a { font: 400 13px/1.5 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; }
+.meta .icon { font-size: 15px; }
+.post-preview .meta a, .post-preview .chip { position: relative; z-index: 1; }
+.chips, .tag-cloud { flex-wrap: wrap; gap: 8px; }
+.post-preview .chips { margin-top: 13px; }
+.chip { width: fit-content; padding: 4px 10px; line-height: 1.4; color: var(--accent); background: var(--tint); border-radius: 7px; font-size: 13px; font-weight: 450; }
+.chip span { font-family: Nunito, sans-serif; margin-right: 4px; opacity: 1; }
+.chip:hover, .tag-cloud .chip:hover, .months .chip:hover { background: var(--accent); color: var(--surface); }
+@media (hover: hover) {
+  .post-card:hover, .post-card:focus-within { box-shadow: var(--hover-shadow); border-color: color-mix(in srgb, var(--bright) 25%, var(--line)); }
+  .post-card:has(h2 a:hover) .thumb img { transform: scale(1.045); }
+}
+[data-view="grid"]:root .feed { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+[data-view="grid"]:root .post-card { display: flex; flex-direction: column; gap: 16px; }
+[data-view="grid"]:root .thumb { aspect-ratio: 1.9; min-height: 0; }
+[data-view="grid"]:root .post-preview { flex: 1; justify-content: start; }
+[data-view="grid"]:root .post-preview .chips { margin-top: auto; padding-top: 15px; }
+[data-view="grid"]:root .post-preview h2 { font-size: 19px; }
+
+/* Sidebar */
+.sidebar { display: grid; gap: 20px; }
+.side-panel { padding: 23px 24px; }
+.side-title, .side-title a { width: 100%; gap: 10px; font-size: 18px; font-weight: 650; }
+.side-title .icon:first-child, .page-title .icon { color: var(--bright); font-size: 1.18em; }
+.side-title .icon + .icon { margin-left: auto; color: var(--muted); font-size: 16px; }
+.categories { margin: 14px -8px -8px; }
+.category { display: flex; align-items: center; padding: 10px 8px; gap: 11px; font-size: 15px; border-radius: 9px; }
+.sky { --folder: #57acf5; }
+.mint { --folder: #48c5af; }
+.apricot { --folder: #ffb457; }
+.lilac { --folder: #ab98ed; }
+.category .icon, .category-card .icon:first-child { font-size: 21px; color: var(--folder); }
+.category span, .label-row span { margin-left: auto; min-width: 28px; text-align: center; padding: 2px 6px; border-radius: 8px; color: var(--secondary); background: var(--quiet); font: 650 13px/1.34 Nunito, sans-serif; }
+.category:hover, .label-row:hover { background: var(--quiet); }
+.category:hover span, .label-row:hover span { background: var(--surface); }
+.tag-cloud { margin-top: 18px; gap: 10px 8px; }
+.tag-cloud .chip, .months .chip { color: var(--secondary); background: var(--quiet); font-size: 13px; padding: 6px 10px; }
+.everyday { background: linear-gradient(var(--surface) 25%, transparent 160%), var(--tint); }
+.everyday p { margin-top: 12px; color: var(--secondary); font-size: 15px; line-height: 1.85; }
+.everyday a { display: inline-flex; align-items: center; gap: 7px; margin-top: 10px; min-height: 34px; font-size: 14px; color: var(--accent); }
+.everyday a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* Archives and taxonomies */
+.pagination { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; margin-top: 32px; }
+.pagination a { display: grid; place-items: center; min-width: 40px; height: 40px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; font: 750 16px Nunito, sans-serif; padding: 0 5px; }
+.pagination a:hover, .pagination a[aria-current] { color: var(--surface); border-color: var(--accent); background: var(--accent); }
+.back { display: flex; align-items: center; gap: 4px; margin-bottom: 14px; color: var(--secondary); font-size: 14px; width: fit-content; }
+.narrow { max-width: 900px; margin-block: 48px 80px; }
+.page-title { display: flex; align-items: center; gap: 12px 18px; flex-wrap: wrap; margin: 0 0 24px; }
+.page-title h1 { display: flex; align-items: center; gap: 12px; font-size: 28px; }
+.page-title p { font-size: 15px; color: var(--secondary); }
+.timeline { padding: 6px 30px 18px; }
+.timeline h2 { padding: 23px 0 11px; font-size: 21px; color: var(--accent); }
+.row { display: flex; align-items: center; position: relative; gap: 24px; border-bottom: 1px solid var(--line); padding: 18px 0; }
+.row:last-child { border: 0; }
+.row time { flex: none; font: 650 15px Nunito, sans-serif; color: var(--muted); width: 46px; }
+.entry-title { font-weight: 520; color: var(--ink); }
+.entry-title::after { position: absolute; content: ""; inset: 0; }
+.row .icon { margin-left: auto; font-size: 16px; color: var(--muted); }
+.row:hover .icon { color: var(--accent); }
+.year-nav { margin-top: 18px; }
+.year-nav > a { display: flex; align-items: center; justify-content: space-between; font-weight: 600; }
+.year-nav span { color: var(--muted); font-size: 14px; font-weight: 400; }
+.months { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.all-categories, .all-tags { display: grid; gap: 22px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.category-card { padding: 26px; position: relative; }
+.category-card .icon:first-child { font-size: 30px; margin-right: 12px; }
+.category-card h2 { font-size: 22px; display: inline; vertical-align: middle; }
+.category-card span { color: var(--muted); margin-left: 12px; vertical-align: middle; font-size: 14px; }
+.category-card p { color: var(--secondary); margin-top: 18px; line-height: 2; font-size: 14px; }
+.category-card .icon:last-child { position: absolute; top: 34px; right: 23px; color: var(--muted); font-size: 18px; }
+.category-card:hover, .friend:hover { box-shadow: var(--hover-shadow); transform: translateY(-2px); }
+.category-card:hover h2, .category-card:hover .icon:last-child, .project:hover h3, .friend:hover h2 { color: var(--accent); }
+.all-tags { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 24px; gap: 8px 20px; }
+.label-row { display: flex; align-items: center; gap: 8px; border-radius: 10px; padding: 11px; font-size: 15px; }
+.label-row .icon { color: var(--bright); }
+
+/* About & friends */
+.profile, .about-section { padding: 34px 38px; }
+.id-card, .friend, .project, .contact, .contact a, .counts { display: flex; align-items: center; }
+.id-card { gap: 26px; }
+.id-card .avatar { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; }
+.id-card h2 { font: 900 32px/1.5 Nunito, sans-serif; }
+.id-card p, .friend p, .project p { color: var(--secondary); font-size: 15px; }
+.id-card .socials { margin-left: auto; }
+.profile blockquote { margin: 28px 0; background: var(--tint); padding: 16px 24px; border-radius: 11px; line-height: 1.8; }
+.profile small { display: block; color: var(--secondary); font: 550 15px/1.65 Nunito, sans-serif; }
+.counts a { flex: 1; text-align: center; font-size: 14px; }
+.counts a + a { border-left: 1px solid var(--line); }
+.counts strong { font: 800 28px/1.2 Nunito, sans-serif; display: block; color: var(--accent); }
+.contact { padding-top: 24px; margin-top: 24px; border-top: 1px solid var(--line); font-size: 14px; gap: 12px 28px; justify-content: center; flex-wrap: wrap; }
+.contact a { gap: 7px; }
+.about-section { margin-top: 24px; }
+.about-section > h2 { margin-bottom: 16px; font-size: 22px; }
+.project { padding: 18px 0; gap: 16px; }
+.project + .project { border-top: 1px solid var(--line); }
+.project .icon:first-child { font-size: 26px; }
+.project .icon:last-child { margin-left: auto; }
+.about-section h3 { font-size: 18px; }
+.about-section > h3 { margin: 24px 0 14px; }
+.skills { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 36px; font-size: 15px; }
+.skills span { float: right; color: var(--secondary); font-size: 14px; }
+progress { display: block; margin-top: 7px; width: 100%; height: 8px; border-radius: 5px; border: none; appearance: none; overflow: hidden; background-color: var(--quiet); }
+progress::-webkit-progress-bar { background-color: var(--quiet); }
+progress::-webkit-progress-value { background-color: var(--bright); border-radius: 5px; }
+progress::-moz-progress-bar { background-color: var(--bright); border-radius: 5px; }
+.friend { gap: 20px; padding: 28px; margin-bottom: 20px; }
+.friend img { border-radius: 50%; height: 76px; object-fit: cover; }
+.friend h2 { font-size: 20px; }
+.friend span { margin-left: auto; color: var(--accent); font-size: 14px; }
+.friend .icon { margin-left: 4px; }
+
+/* Controls, footer and missing pages */
+.btn { display: inline-flex; gap: 8px; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 11px; padding: 9px 16px; font-size: 15px; font-weight: 530; background: var(--surface); color: var(--text); }
+.btn .icon { font-size: 17px; }
+.btn:hover { border-color: var(--bright); color: var(--accent); }
+.btn.primary { border-color: var(--accent); background: var(--accent); color: var(--surface); }
+.btn.primary:hover { box-shadow: 0 3px 12px #0a8cc12a; transform: translateY(-1px); }
+.pdf-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.lost .wrap { height: clamp(388px, 37vw, 680px); }
+.lost h1 { font: 1000 84px/1 Nunito, sans-serif; color: inherit; }
+.lost p { margin: 12px 0 24px; font-size: 19px; }
+.site-footer { color: var(--secondary); border-top: 1px solid var(--line); background: var(--surface); font: 600 14px Nunito, sans-serif; }
+.footer-inner, .footer-inner div, .footer-inner div a { display: flex; align-items: center; justify-content: space-between; }
+.footer-inner { min-height: 90px; gap: 18px; }
+.footer-inner div { gap: 20px; }
+.footer-inner div a { gap: 5px; }
+.footer-inner .watermark { font-size: 26px; color: var(--bright); }
+@media (max-width: 490px) {
+  .footer-inner, .footer-inner div { gap: 13px; }
+  .footer-inner [href="/walk/"] .icon { display: none; }
+}
+.to-top { position: fixed; bottom: 26px; right: 22px; z-index: 8; width: 44px; height: 44px; border: 1px solid var(--line); box-shadow: var(--hover-shadow); color: var(--accent); background: var(--surface); }
+
+/* Search */
+dialog { padding: 0; border: 0; color: var(--text); background: var(--surface); border-radius: var(--radius); box-shadow: 0 20px 80px #1026393d; }
+dialog::backdrop { background: rgb(10 31 51 / 40%); backdrop-filter: blur(5px); }
+#search { margin: min(12svh, 110px) auto auto; width: min(660px, 94vw); max-width: none; }
+#search[open] { display: flex; flex-direction: column; max-height: min(76svh, 670px); }
+.search-line { display: flex; align-items: center; gap: 16px; padding: 16px 22px; border-bottom: 1px solid var(--line); }
+.search-line > .icon { color: var(--accent); font-size: 24px; }
+.search-line input { flex: 1; width: 100%; min-width: 0; font-size: 18px; padding: 4px 0; border: 0; outline: none; background: transparent; }
+.search-line input::placeholder { color: var(--muted); }
+.search-filters { display: flex; gap: 6px; padding: 12px 22px 0; flex-wrap: wrap; }
+.search-filters button { color: var(--secondary); padding: 6px 13px; background: var(--quiet); border-radius: 22px; font-size: 14px; }
+.search-filters button[aria-pressed=true] { color: var(--surface); background: var(--accent); }
+.search-filters button:hover { box-shadow: inset 0 0 0 1px var(--accent); }
+.search-info { color: var(--secondary); font-weight: 500; font-size: 14px; padding: 15px 26px 10px; }
+.results { overflow-y: auto; padding: 0 13px 13px; overscroll-behavior: contain; }
+.results a { display: block; border-radius: 12px; padding: 14px; line-height: 1.6; }
+.results a[aria-selected=true], .results a:hover, .results a:focus { background: var(--tint); color: var(--accent); outline-offset: -3px; }
+.results strong { font-size: 16px; display: block; }
+.results small { font-size: 13px; color: var(--secondary); }
+.results p { font-size: 14px; color: var(--secondary); margin-top: 3px; overflow-wrap: anywhere; }
+.search-jump { display: block; font-size: 14px; color: var(--accent); margin-top: 5px; overflow-wrap: anywhere; }
+.results .search-stop { display: flex; align-items: center; gap: 10px; color: var(--accent); }
+.search-stop small { margin-left: auto; }
+.results .search-stop .icon { font-size: 20px; }
+.results mark { background: #ffe99e; color: #5a3b02; border-radius: 2px; }
+.shortcuts { display: flex; gap: 18px; padding: 12px 26px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); }
+.shortcuts kbd { background: var(--quiet); }
+
+@media (min-width: 1750px) {
+  .coast .wrap { height: 26vw; }
+}
+@media (max-width: 1150px) {
+  :root { --bar: 68px; }
+  .wrap { width: 92%; }
+  .brand { font-size: 23px; }
+  .brand img { width: 41px; }
+  .tools { gap: 10px; }
+  .search-button { width: 146px; gap: 7px; padding-inline: 11px; }
+  .two-columns { gap: 22px; grid-template-columns: minmax(0, 1fr) 260px; }
+  .side-panel { padding: 21px; }
+  .post-card { gap: 18px; padding: 15px; }
+  .post-preview h2 { font-size: 19px; }
+  .post-preview p { font-size: 14px; }
+  .greeting { padding-bottom: 26px; }
+  .greeting p { margin: 18px 0; }
+  .socials a { width: 39px; height: 39px; font-size: 20px; }
+}
+@media (max-width: 980px) {
+  .two-columns { grid-template-columns: minmax(0, 1fr); gap: 30px; margin-block: 28px 54px; }
+  .sidebar { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .everyday { grid-column: 1 / -1; }
+  .search-button { border-radius: 50%; width: 39px; height: 39px; padding: 0; justify-content: center; background: none; color: var(--text); }
+  .search-button kbd { display: none; }
+  .search-button span { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
+  .search-button .icon { font-size: 22px; }
+  .coast .wrap { height: clamp(275px, 33vw, 320px); }
+  .coast { background-position: 55% 50%; }
+  .greeting h1 { font-size: clamp(32px, 4.7vw, 42px); }
+  .greeting p { font-size: 16px; }
+  .lost .wrap { height: 360px; }
+  .all-tags { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .post-card { padding: 17px; gap: 22px; }
+}
+@media (max-width: 800px) {
+  .brand { font-size: 21px; gap: 6px; }
+  #navigation { gap: 21px; }
+  #navigation a { font-size: 15px; }
+  .tools { gap: 4px; }
+  .id-card { gap: 15px; }
+  .id-card .socials { gap: 10px; }
+  .all-categories { gap: 15px; }
+  .category-card { padding: 20px; }
+  .category-card .icon:last-child { top: 29px; }
+}
+@media (max-width: 730px) {
+  :root { --bar: 62px; --radius: 16px; }
+  .wrap { width: 91%; }
+  .header-inner { gap: 4px; }
+  .brand img { width: 39px; }
+  .tools { gap: 1px; margin-right: -7px; }
+  #menu { display: grid; }
+  #navigation { display: none; }
+  #navigation.open, .no-js #navigation {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+    gap: 6px;
+    padding: 12px 4.5% 18px;
+  }
+  #navigation.open { position: absolute; top: 100%; left: 0; right: 0; box-shadow: 0 18px 20px #19345014; border-radius: 0 0 16px 16px; }
+  #navigation a { justify-content: center; height: 44px; border-radius: 10px; }
+  #navigation a[aria-current] { background: var(--tint); }
+  #navigation a[aria-current]::after { display: none; }
+  .no-js .site-header { position: static; }
+  .no-js .header-inner { flex-wrap: wrap; height: auto; padding-top: 8px; }
+  .no-js #navigation { width: 100%; }
+  .greeting { padding: 0 0 28px; }
+  .greeting h1 { font-size: 32px; }
+  .greeting p { font-size: 15px; margin: 16px 0; letter-spacing: .015em; }
+  .socials { gap: 10px; }
+  .socials a { width: 37px; height: 37px; font-size: 19px; }
+  .sidebar { gap: 16px; }
+  .post-card { padding: 14px; gap: 16px; grid-template-columns: 31% 1fr; }
+  .post-preview h2 { font-size: 18px; }
+  .meta { font-size: 13px; }
+  .post-preview .chips { margin-top: 10px; }
+  .post-preview .chip { font-size: 12px; padding-inline: 7px; }
+  .thumb { min-height: 135px; }
+  .section-head { margin-bottom: 13px; }
+  .section-head > :first-child { font-size: 21px; gap: 9px; }
+  .section-head .icon:not(.icon-button *) { font-size: 23px; }
+  .narrow { margin-block: 28px 48px; }
+  .page-title { gap: 8px 14px; margin-bottom: 17px; }
+  .page-title h1 { font-size: 23px; }
+  .page-title p { font-size: 14px; }
+  .all-categories { grid-template-columns: minmax(0, 1fr); }
+  .all-tags { padding: 14px; gap: 5px; }
+  .label-row { font-size: 14px; padding: 10px 7px; }
+  .timeline { padding: 2px 19px 12px; }
+  .row { gap: 12px; padding: 15px 0; }
+  .row time { font-size: 14px; width: 43px; }
+  .entry-title { font-size: 15px; }
+  .id-card { flex-direction: column; text-align: center; }
+  .id-card .socials { margin: 0; }
+  .profile, .about-section { padding: 24px; }
+  .profile blockquote { margin: 20px 0; padding: 14px; }
+  .friend { padding: 16px; gap: 14px; }
+  .friend img { width: 58px; height: 58px; }
+  .friend h2 { font-size: 17px; }
+  .friend span { font-size: 13px; }
+  .to-top { right: 14px; bottom: 18px; }
+  .shortcuts { display: none; }
+  #search { margin-top: 4svh; }
+  #search[open] { max-height: 85dvh; }
+  .search-line { gap: 10px; padding: 10px 14px; }
+  .search-line input { font-size: 16px; }
+  .search-filters { padding: 10px 12px 0; gap: 5px; }
+  .search-filters button { padding: 7px 9px; font-size: 13px; }
+  .search-info { padding: 12px 17px 6px; }
+  .results { padding-inline: 7px; }
+  .results a { padding: 10px; }
+  .results strong { font-size: 15px; }
+}
+
+@media (max-width: 620px) {
+  :root { --coast-webp: url('/assets/art/coast-small.webp'); --coast-avif: url('/assets/art/coast-small.avif'); }
+  :root[data-theme="dark"] { --coast-webp: url('/assets/art/moonlight-small.webp'); --coast-avif: url('/assets/art/moonlight-small.avif'); }
+  .coast { background-position: center 78%; }
+  .coast .wrap { height: clamp(284px, 82vw, 403px); align-items: flex-start; }
+  .greeting { padding: clamp(29px, 9vw, 47px) 0 0 4px; }
+  .greeting h1 { font-size: clamp(28px, 8.2vw, 38px); }
+  .greeting p { margin: 14px 0 16px 1px; font-size: clamp(14px, 3.9vw, 17px); letter-spacing: .03em; }
+  .greeting .socials { gap: 12px; }
+  .greeting .socials a { width: 35px; height: 35px; font-size: 18px; }
+  .greeting .socials a:last-child .icon { font-size: 17px; }
+  .two-columns { margin-top: 22px; }
+  .section-head { margin-bottom: 12px; }
+  .section-head > :first-child { font-size: 20px; }
+  .feed, [data-view="grid"]:root .feed { gap: 14px; grid-template-columns: minmax(0, 1fr); }
+  .post-card { padding: 13px; gap: 13px; grid-template-columns: 31% 1fr; align-items: center; }
+  .post-preview { padding: 1px 0; }
+  .post-preview h2 { margin-block: 5px; font-size: 17px; }
+  .post-preview p { font-size: 13px; line-height: 1.6; }
+  .meta { gap: 10px; font-size: 12px; }
+  .meta a { font-size: 12px; }
+  .meta > * { gap: 4px; }
+  .meta .icon { font-size: 13px; }
+  .thumb { min-height: 0; aspect-ratio: 1; border-radius: 10px; }
+  :root[data-view="list"] .post-preview .chips { display: none; }
+  :root[data-view="grid"] .post-card { align-items: stretch; gap: 12px; }
+  :root[data-view="grid"] .post-preview h2 { font-size: 18px; }
+  :root[data-view="grid"] .post-preview p { font-size: 14px; }
+  .sidebar, .skills { grid-template-columns: minmax(0, 1fr); }
+  .categories { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 10px; }
+  .category { gap: 7px; }
+  .all-tags { grid-template-columns: minmax(0, 1fr); padding: 12px 16px; }
+  .pagination { margin-top: 24px; gap: 5px; }
+  .pagination a { border-radius: 10px; min-width: 33px; height: 36px; font-size: 14px; }
+  .lost .wrap { padding-top: 24px; }
+  .lost h1 { font-size: 54px; }
+  .lost p { margin: 4px 0 12px; font-size: 16px; }
+  .lost .btn { font-size: 13px; padding: 7px 10px; }
+  .footer-inner { min-height: 76px; font-size: 13px; }
+}
+@media (max-width: 400px) {
+  .brand { font-size: 20px; }
+  .tools .icon-button, .search-button { width: 36px; }
+  .post-preview h2 { font-size: 16px; }
+  .post-card { padding: 12px; }
+  .category { padding-inline: 5px; }
+  .footer-inner .watermark { display: none; }
+}
+@media (max-width: 350px) {
+  .brand { font-size: 18px; gap: 4px; }
+  .brand img { width: 35px; }
+  .coast-links { gap: 12px; }
+  .fish-invite { padding-inline: 9px; }
+  .fish-invite .icon:last-child { display: none; }
+  .pagination a { min-width: 31px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; }
+}
+
+.friend-art { width: 100%; height: clamp(175px, 30vw, 286px); object-fit: cover; border-radius: var(--radius); margin-bottom: 22px; }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; border-top: 1px solid var(--line); padding-top: 20px; }
+.bars + .bars { margin-top: 22px; }
+.bars h3 { font-weight: 550; font-size: 16px; margin-bottom: 8px; }
+.bars a { display: grid; grid-template-columns: 37% 1fr 26px; gap: 10px; align-items: center; font-size: 14px; padding-block: 5px; border-radius: 6px; }
+.bars a:hover i i { background: var(--accent); }
+.bars i { display: block; height: 8px; border-radius: 4px; background: var(--quiet); }
+.bars i i { background: #61b4e8; min-width: 3px; }
+.bars + .bars i i { background: #55c7ae; }
+.bars b { text-align: right; font: 750 15px Nunito, sans-serif; }
+@media (max-width: 720px) {
+  .stats { grid-template-columns: minmax(0,1fr); gap: 22px; }
+  .bars a { font-size: 13px; grid-template-columns: minmax(90px, 36%) 1fr 22px; }
+}
+/* These two layers share one rectangle. The targets are measured on the
+   original paintings, so the glow stays on the lantern as the page resizes. */
+[data-theme=dark] .coast {
+  isolation: isolate;
+  overflow: clip;
+  background: #021539;
+  --gold: #ffdf98;
+  --lamp-x: 89.31%;
+  --lamp-y: 19.35%;
+  --boat-x: 41.43%;
+  --boat-y: 71.75%;
+}
+[data-theme=dark] .coast::before, .signal-plane {
+  position: absolute;
+  left: 0;
+  top: 51%;
+  translate: 0 -51%;
+  width: 100%;
+  aspect-ratio: 3;
+}
+[data-theme=dark] .coast::before {
+  content: "";
+  z-index: -1;
+  background: var(--coast) center / 100% 100% no-repeat;
+}
+.lighthouse { position: absolute; inset: 0; pointer-events: none; }
+.lighthouse button { pointer-events: auto; }
+.night-sky { position: absolute; inset: 0 0 38%; mask-image: linear-gradient(155deg, black 40%, transparent 73%); }
+.night-sky i, .signal-mote {
+  position: absolute;
+  width: var(--size);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: currentColor;
+  color: #d1edff;
+  box-shadow: 0 0 5px currentColor;
+}
+.night-sky i { opacity: .65; }
+.night-sky i:nth-child(4n) { color: var(--gold); }
+.signal-mote { top: 0; left: 0; translate: -50% -50%; color: #fff3bf; box-shadow: 0 0 6px 1px #ffd26b, 0 0 14px #ff9d4499; }
+
+.lamp, .boat {
+  position: absolute;
+  left: var(--lamp-x);
+  top: var(--lamp-y);
+  translate: -50% -50%;
+  width: clamp(58px, 10vw, 140px);
+  aspect-ratio: 1;
+  opacity: .47;
+  background: radial-gradient(closest-side, #fffce4, var(--gold) 6%, #ffcf5880 19%, #ffb02b20 56%, transparent);
+  mix-blend-mode: screen;
+}
+.boat { left: var(--boat-x); top: var(--boat-y); width: clamp(32px, 6vw, 78px); opacity: 0; }
+.reflection {
+  position: absolute;
+  top: calc(var(--boat-y) + 3%);
+  left: var(--boat-x);
+  translate: -50% 0;
+  width: 10%;
+  height: 20%;
+  opacity: 0;
+  mask-image: radial-gradient(ellipse 45% 90% at 50% 10%, black, transparent);
+  background: repeating-linear-gradient(175deg, #ffe3a9 0 1.5px, transparent 2px 5px);
+}
+.beam {
+  position: absolute;
+  left: var(--lamp-x);
+  top: var(--lamp-y);
+  width: 51%;
+  height: 26%;
+  translate: -100% -50%;
+  transform-origin: 100% 50%;
+  opacity: 0;
+  background: linear-gradient(90deg, transparent, #ffe09745 58%, #fff0c2bc);
+  clip-path: polygon(0 0, 100% 47%, 100% 53%, 0 100%);
+  mix-blend-mode: screen;
+}
+[data-signal=reply] .boat { opacity: 1; }
+[data-signal=reply] .reflection { opacity: .8; }
+[data-signal=stars] .boat { opacity: .55; }
+
+/* Keep the label and the picture inside a single keyboard and touch target. */
+.signal {
+  position: absolute;
+  left: var(--lamp-x);
+  top: var(--lamp-y);
+  translate: calc(-100% + 22px) -50%;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  border-radius: 30px;
+  height: 46px;
+  width: max-content;
+  touch-action: manipulation;
+}
+.signal-bubble, .signal-close {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #102948;
+  color: #fff1cb;
+  font-size: 14px;
+  line-height: 1.3;
+  font-weight: 550;
+  letter-spacing: .035em;
+  border: 1px solid #fcd07899;
+  border-radius: 24px;
+  box-shadow: 0 3px 12px #04102450;
+}
+.signal-bubble { position: relative; padding: 8px 13px 8px 11px; }
+.signal-bubble svg { width: 16px; height: 16px; color: var(--gold); }
+.signal-bubble::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -10px;
+  width: 10px;
+  height: 1px;
+  background: linear-gradient(to right, var(--gold), transparent);
+}
+.signal-ring { width: 44px; height: 44px; display: grid; place-items: center; position: relative; }
+.signal-ring::before, .signal-ring::after {
+  content: "";
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  border: 1px solid #ffdf9ad4;
+  box-shadow: 0 0 12px #ffcd655e, inset 0 0 8px #fcd69936;
+  border-radius: 50%;
+}
+.signal-ring::after { opacity: .32; scale: 1.3; }
+.signal-close { position: absolute; bottom: 5%; right: 4%; padding: 8px 14px 8px 10px; color: #e3f5ff; border-color: #c6e6ff64; }
+.signal-close .icon { font-size: 17px; }
+.signal-close::after { content: ""; position: absolute; inset: -6px -4px; }
+.signal:hover .signal-bubble, .signal-close:hover { background: #173c5d; border-color: var(--gold); color: #fff6de; }
+.signal:active .signal-bubble { transform: translateY(1px); }
+[data-signal=reply] .signal { left: var(--boat-x); top: var(--boat-y); }
+
+/* Only the greeting changes, leaving the social links and fishing trip available. */
+.coast[data-signal] .introduction { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.night-letter { margin-bottom: clamp(15px, 1.6vw, 24px); }
+.night-letter > span { display: flex; align-items: center; gap: 8px; color: var(--gold); font-size: clamp(14px, 1.1vw, 17px); letter-spacing: .12em; }
+.night-letter .icon { font-size: 1.24em; }
+.night-letter strong { display: block; font: 700 clamp(32px, 3.35vw, 54px)/1.35 "Songti SC", STSong, "Noto Serif CJK SC", serif; letter-spacing: .05em; margin-top: 10px; }
+.greeting .night-letter p { margin: 7px 0 0; color: #dfedff; }
+.night-stars { display: block; text-align: center; margin: -12px 0 14px; }
+.night-stars em { font-style: normal; text-decoration: underline dotted; text-underline-offset: 5px; }
+.night-stars:hover em { text-decoration-style: solid; }
+.greeting .night-stars p { color: #fff2ce; margin: 4px 0 0; white-space: nowrap; }
+.seal-stars { display: block; width: clamp(215px, 19vw, 350px); height: auto; margin: auto; overflow: visible; }
+.star-lines { stroke: #a1ddff; stroke-width: 1.55; filter: drop-shadow(0 0 4px #3088f0); }
+.star-face { stroke: #fff3c4; stroke-width: 2.7; }
+.star-points { fill: #fff8d7; filter: drop-shadow(0 0 3px #ffda7f); }
+.star-heart { fill: #ff9a81; filter: drop-shadow(0 0 6px #ff967c); }
+
+@media (max-width: 980px) {
+  [data-theme=dark] .coast::before, .signal-plane { top: auto; bottom: 0; translate: none; }
+  [data-theme=dark] .coast::before { mask-image: linear-gradient(transparent, black 4%); }
+  .night-letter strong { font-size: clamp(26px, 3.9vw, 32px); }
+  .signal-bubble, .signal-close { font-size: 13px; }
+  .signal-bubble { padding: 7px 10px; gap: 4px; }
+}
+@media (min-width: 621px) and (max-width: 730px) {
+  .coast[data-signal=reply] .fish-invite { top: clamp(46%, 256px - 18vw, 52%); }
+  .coast[data-signal=reply] .greeting { padding-bottom: 62px; }
+  [data-signal=reply] .signal-bubble svg { display: none; }
+  .seal-stars { width: 185px; }
+}
+@media (max-width: 620px) {
+  [data-theme=dark] .coast {
+    background: #021232;
+    --lamp-x: 94.42%;
+    --lamp-y: 50.35%;
+    --boat-x: 40.57%;
+    --boat-y: 74.45%;
+  }
+  [data-theme=dark] .coast::before, .signal-plane { aspect-ratio: 1024 / 820; }
+  [data-theme=dark] .coast .wrap { height: clamp(342px, 94vw, 492px); }
+  .night-sky { height: 46%; mask-image: radial-gradient(ellipse 69% 62% at 34% 67%, #0001 60%, black 100%); }
+  .beam { width: 57%; height: 13%; }
+  .signal-ring::before, .signal-ring::after { width: 21px; height: 21px; }
+  .signal-close { right: 4%; bottom: 4%; padding: 7px 11px; }
+  .coast[data-signal] .greeting { padding-top: clamp(17px, 5.5vw, 38px); }
+  .night-letter strong { font-size: clamp(23px, 6.4vw, 32px); margin-top: 5px; }
+  .night-letter > span { font-size: 13px; }
+  .greeting .night-letter p { margin-top: 4px; }
+  .night-stars { margin: -10px 0 10px; text-align: left; }
+  .seal-stars { width: clamp(146px, 37vw, 210px); margin-inline: 5px auto; }
+  .greeting .night-stars p { margin: 2px 0 0; }
+}
+@media (max-width: 395px) {
+  .signal { left: calc(100% - 22px); }
+  .signal-ring { translate: calc(22px - 5.58vw) 0; }
+  [data-signal=reply] .signal-ring { translate: 0 0; }
+  [data-signal=reply] .signal-bubble svg { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .signal-ring::after { animation: lamp-call 2.8s ease-out 3; }
+  .night-sky i:nth-child(3n + 2) { animation: sky-wink 3.6s ease-in-out var(--offset) infinite alternate; }
+  [data-signal=reply] .reflection { animation: sea-shimmer 2s linear infinite; }
+  @keyframes lamp-call { 0% { opacity: .86; scale: .75; } 70%, 100% { opacity: 0; scale: 1.7; } }
+  @keyframes sky-wink { 0%, 26% { opacity: .12; } 100% { opacity: .92; } }
+  @keyframes sea-shimmer { to { background-position: 0 10px; } }
+}
+/* Mirror the painting's cover size and position, including its cropped edges. */
+.meadow {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  overflow: clip;
+  pointer-events: none;
+}
+.meadow-plane {
+  position: absolute;
+  left: 50%;
+  top: 51%;
+  translate: -50% -51%;
+  width: max(100%, 300cqh);
+  aspect-ratio: 3;
+}
+.pat {
+  position: absolute;
+  left: 68.66%;
+  top: 52.62%;
+  width: 14.273%;
+  aspect-ratio: 310 / 260;
+  translate: -50% -69.23%;
+  border-radius: 50%;
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+.pat svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 2px #5a3b2540);
+}
+.pat:focus-visible { outline-color: #076797; box-shadow: 0 0 0 6px #fff9; }
+.pat::after {
+  content: "";
+  position: absolute;
+  top: 9%;
+  right: -6%;
+  width: max(35%, 40px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+.wings { transform: scaleX(.84); }
+.visitor { pointer-events: visiblePainted; }
+.cheeks { opacity: 0; transition: opacity .35s; }
+.pat[data-flowers] .cheeks { opacity: .57; }
+.pat[data-flowers="3"] .cheeks { opacity: .78; }
+.bloom { transform-box: fill-box; transform-origin: center; }
+.bloom:not(.open) { display: none; }
+.wind-petal, .pat-heart, .gift {
+  position: absolute;
+  pointer-events: none;
+  translate: -50% -50%;
+}
+.wind-petal {
+  width: clamp(6px, .75vw, 15px);
+  aspect-ratio: .58;
+  border-radius: 80% 35% 70% 32%;
+  background: linear-gradient(120deg, #fff, var(--petal));
+  box-shadow: 1px 2px 3px #67523717;
+}
+.pat-heart {
+  width: clamp(9px, 1.07vw, 23px);
+  aspect-ratio: 1;
+  rotate: -45deg;
+  border-radius: 0 0 0 18%;
+  background: #ff7867;
+  box-shadow: -1px 1px 4px #80201626;
+}
+.pat-heart::before, .pat-heart::after { content: ""; position: absolute; inset: 0; background: inherit; border-radius: 50%; }
+.pat-heart::before { top: -50%; bottom: 50%; }
+.pat-heart::after { left: 50%; right: -50%; }
+.gift {
+  position: fixed;
+  z-index: 21;
+  width: clamp(24px, 3vw, 54px);
+  aspect-ratio: 1;
+}
+
+@media (max-width: 980px) {
+  .meadow-plane { left: 55%; top: 50%; translate: -55% -50%; }
+}
+@media (max-width: 620px) {
+  .meadow-plane {
+    left: 50%;
+    top: 78%;
+    translate: -50% -78%;
+    width: max(100%, 124.878cqh);
+    aspect-ratio: 1024 / 820;
+  }
+  .pat { left: 69%; top: 70.12%; width: 18.12%; }
+}
+@media (hover: hover) {
+  .pat:not([data-flowers]):hover .cheeks { opacity: .34; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .visitor { animation: alight 1.5s ease-out; }
+  .wings { animation: flutter .36s ease-in-out 5; }
+  .bloom.open { animation: open-flower .58s cubic-bezier(.22, 1.48, .38, 1); }
+  @keyframes alight {
+    from { transform: translate(160px, -195px) rotate(-40deg); opacity: 0; }
+    38% { transform: translate(55px, -130px) rotate(-18deg); opacity: 1; }
+    70% { transform: translate(-45px, -82px) rotate(10deg); }
+  }
+  @keyframes flutter { 52% { transform: scaleX(.32); } }
+  @keyframes open-flower { from { transform: scale(.12) rotate(-32deg); opacity: 0; } }
+}
+/* Only today's bottles and the loading state travel with the coast. */
+.festive-tide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: end;
+  gap: 6px;
+  padding: 0 0 .55% 19%;
+  overflow: clip;
+  pointer-events: none;
+}
+.fest-trim {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: clamp(120px, 15vw, 226px);
+  transform-origin: 0 0;
+}
+.fest-trim svg { display: block; }
+.shore-bottle {
+  position: relative;
+  width: clamp(64px, 5.9vw, 112px);
+  border-radius: 45%;
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+.shore-bottle svg { display: block; width: 100%; overflow: visible; filter: drop-shadow(0 1px 3px #00467364); }
+.glass-vessel { transform-origin: 45px 61px; transform: rotate(19deg); }
+[data-theme=dark] .shore-bottle svg { filter: drop-shadow(0 0 9px #ffe49093); }
+.shore-bottle::after {
+  position: absolute;
+  left: 50%;
+  top: 1px;
+  translate: -50% -100%;
+  content: attr(data-label);
+  border-radius: 20px;
+  color: var(--ink);
+  background: var(--surface);
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 2px 10px #12385420;
+  padding: 6px 13px;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity .16s;
+  pointer-events: none;
+}
+.shore-bottle:focus-visible::after { opacity: 1; }
+@media (hover: hover) {
+  .shore-bottle:hover::after { opacity: 1; }
+  .shore-bottle:hover { transform: translateY(-5px); }
+}
+.coast[data-signal] .festive-tide { display: none; }
+@media (max-width: 980px) {
+  .shore-bottle { width: 56px; }
+  .festive-tide { padding-left: 17%; padding-bottom: 4px; }
+}
+@media (max-width: 620px) {
+  .festive-tide { padding-left: 9%; padding-bottom: 2%; }
+  .shore-bottle { width: clamp(59px, 15vw, 84px); }
+  .fest-trim { left: auto; right: 0; width: 30%; transform: scaleX(-1); transform-origin: center; }
+}
+
+/* Allow a third bottle at the foot of a narrow coast (e.g. 2027-08-08). */
+@media (max-width: 980px) {
+  .festive-tide.triple { padding-left: 9%; gap: 1%; }
+  .triple .shore-bottle { width: clamp(49px, 10vw, 56px); }
+}
+@media (max-width: 620px) {
+  .festive-tide.triple { padding-left: 2%; gap: .4%; }
+  .triple .shore-bottle { width: clamp(45px, 13vw, 67px); }
+  .triple .shore-bottle:first-of-type::after { left: 0; translate: 0 -100%; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .glass-vessel { animation: bottle-rock 2.2s ease-in-out 2; }
+  .fest-trim { animation: lower-trim .7s ease-out; }
+  @keyframes bottle-rock { 50% { transform: translateY(-4px) rotate(5deg); } }
+  @keyframes lower-trim { from { translate: 0 -100%; } }
+}
+
+#festivals:has(.festival-wait:not([hidden])) {
+  width: min(93vw, 532px);
+  max-width: none;
+  max-height: calc(100dvh - 28px);
+  text-align: center;
+}
+.festival-paper { position: relative; }
+.festival-close { position: absolute; z-index: 2; top: 14px; right: 14px; width: 36px; height: 36px; font-size: 20px; }
+.festival-wait {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  height: min(100dvh - 28px, var(--opening));
+  --opening: 580px;
+}
+.festival-wait .icon { color: var(--accent); font-size: 40px; rotate: -12deg; }
+.festival-wait[data-page=terms] { --opening: 800px; }
+.festival-wait[data-page=game] { --opening: 550px; }
+@media (max-width: 490px) {
+  .festival-wait:is([data-page=terms], [data-page=album]) { --opening: 658px; }
+  .festival-wait[data-page=game] { --opening: calc(225px + 52vw); }
+}
+
+/* A single strip of destinations under the existing postcard. */
+.shore-visits {
+  grid-column: 2;
+  grid-row: 1;
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  overflow: clip;
+}
+.shore-visits .post-invite { border-radius: 0; box-shadow: none; }
+.shore-visits .post-invite:hover { transform: none; }
+.shore-stops { display: flex; border-top: 1px solid var(--line); }
+.shore-stops a {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  gap: 5px;
+  font-size: 14px;
+  font-weight: 520;
+  color: var(--ink);
+}
+.shore-stops a + a { border-left: 1px solid var(--line); }
+.shore-stops a:hover { background: var(--quiet); }
+.shore-visits a:focus-visible { outline-offset: -4px; }
+.shore-stops .icon { font-size: 18px; color: #158076; }
+.shore-stops [href="/observatory/"] .icon { color: #6857bf; }
+.shore-stops [data-open-album] .icon { color: #bd583a; }
+[data-theme=dark] .shore-stops .icon { color: #79dbce; }
+[data-theme=dark] .shore-stops [href="/observatory/"] .icon { color: #bdadff; }
+[data-theme=dark] .shore-stops [data-open-album] .icon { color: #ffab82; }
+.no-js [data-open-album] { display: none; }
+@media (max-width: 980px) {
+  .shore-visits { grid-column: 1; }
+  .shore-visits .post-invite { height: 82px; }
+  .shore-stops a { min-height: 43px; }
+}</style>
   <script src="/assets/site.js" defer></script>
   <script type="module" src="/assets/lighthouse.js"></script>
   <script type="module" src="/assets/meadow.js"></script>
-  <script type="module" src="/assets/festival.js"></script>
+  <script type="module" src="/assets/shore.js"></script>
 </head>
 <body class="">
   <a href="#main" class="skip">跳到正文</a>
@@ -57,7 +1195,7 @@
             <strong></strong>
             <p></p>
           </div>
-          <div class="night-stars" hidden>
+          <a href="/observatory/?sky=seal" class="night-stars" hidden aria-label="你那声晚安，变成了海豹座。去观星台连一连" title="去观星台连一连">
             <svg class="seal-stars" viewBox="0 0 252 143" fill="none" aria-hidden="true">
       <g class="star-lines" stroke-linecap="round" stroke-linejoin="round">
         <polyline points="45 86 54 59 72 36 97 23 127 21 151 30 170 50 178 68 198 57 221 55 214 75 197 91 186 94 171 107"/>
@@ -70,8 +1208,8 @@
       <g class="star-points"></g>
       <path class="star-heart" d="M214 32C202 24 199 15 207 13C212 12 215 16 215 19C218 13 224 11 228 15C234 21 224 28 214 32Z"/>
     </svg>
-            <p>你那声晚安，变成了海豹座。</p>
-          </div>
+            <p>你那声晚安，变成了<em>海豹座</em>。</p>
+          </a>
         </div>
         <div class="coast-links">
           <div class="socials">
@@ -186,424 +1324,28 @@
       </div>
       <button type="button" class="signal-close" aria-label="收起晚安，回到首页问候" hidden><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#close"></use></svg>收起</button>
     </div>
-  </div><dialog id="festivals" aria-labelledby="festival-title">
+  </div><dialog id="festivals" aria-labelledby="festival-status" data-books="{&quot;coast&quot;:{&quot;newyear&quot;:&quot;元旦&quot;,&quot;spring&quot;:&quot;春节&quot;,&quot;lantern&quot;:&quot;元宵节&quot;,&quot;tree&quot;:&quot;植树节&quot;,&quot;kids&quot;:&quot;儿童节&quot;,&quot;dragon&quot;:&quot;端午节&quot;,&quot;qixi&quot;:&quot;七夕&quot;,&quot;moon&quot;:&quot;中秋节&quot;,&quot;national&quot;:&quot;国庆节&quot;,&quot;christmas&quot;:&quot;圣诞季&quot;},&quot;seasons&quot;:{&quot;laba&quot;:&quot;腊八节&quot;,&quot;xiaonian&quot;:&quot;小年&quot;,&quot;lichun&quot;:&quot;立春&quot;,&quot;longtaitou&quot;:&quot;龙抬头&quot;,&quot;shangsi&quot;:&quot;上巳节&quot;,&quot;qingming&quot;:&quot;清明节&quot;,&quot;summer&quot;:&quot;夏至&quot;,&quot;zhongyuan&quot;:&quot;中元节&quot;,&quot;chongyang&quot;:&quot;重阳节&quot;,&quot;winter&quot;:&quot;冬至&quot;},&quot;letters&quot;:{&quot;valentine&quot;:&quot;情人节&quot;,&quot;women&quot;:&quot;妇女节&quot;,&quot;april&quot;:&quot;愚人节&quot;,&quot;labor&quot;:&quot;劳动节&quot;,&quot;youth&quot;:&quot;青年节&quot;,&quot;mother&quot;:&quot;母亲节&quot;,&quot;father&quot;:&quot;父亲节&quot;,&quot;friendship&quot;:&quot;友谊日&quot;,&quot;teacher&quot;:&quot;教师节&quot;,&quot;thanks&quot;:&quot;感恩节&quot;},&quot;wonders&quot;:{&quot;seal&quot;:&quot;海豹日&quot;,&quot;earth&quot;:&quot;地球日&quot;,&quot;books&quot;:&quot;读书日&quot;,&quot;museum&quot;:&quot;博物馆日&quot;,&quot;ocean&quot;:&quot;海洋日&quot;,&quot;cat&quot;:&quot;猫咪日&quot;,&quot;post&quot;:&quot;邮政日&quot;,&quot;code&quot;:&quot;程序员节&quot;,&quot;halloween&quot;:&quot;万圣夜&quot;,&quot;eve&quot;:&quot;平安夜&quot;},&quot;terms&quot;:{&quot;yushui&quot;:&quot;雨水&quot;,&quot;jingzhe&quot;:&quot;惊蛰&quot;,&quot;chunfen&quot;:&quot;春分&quot;,&quot;guyu&quot;:&quot;谷雨&quot;,&quot;lixia&quot;:&quot;立夏&quot;,&quot;xiaoman&quot;:&quot;小满&quot;,&quot;mangzhong&quot;:&quot;芒种&quot;,&quot;xiaoshu&quot;:&quot;小暑&quot;,&quot;dashu&quot;:&quot;大暑&quot;,&quot;liqiu&quot;:&quot;立秋&quot;,&quot;chushu&quot;:&quot;处暑&quot;,&quot;bailu&quot;:&quot;白露&quot;,&quot;qiufen&quot;:&quot;秋分&quot;,&quot;hanlu&quot;:&quot;寒露&quot;,&quot;shuangjiang&quot;:&quot;霜降&quot;,&quot;lidong&quot;:&quot;立冬&quot;,&quot;xiaoxue&quot;:&quot;小雪&quot;,&quot;daxue&quot;:&quot;大雪&quot;,&quot;xiaohan&quot;:&quot;小寒&quot;,&quot;dahan&quot;:&quot;大寒&quot;}}">
     <div class="festival-paper">
       <button class="icon-button festival-close" data-close aria-label="收起漂流瓶"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#close"></use></svg></button>
-      <section class="festival-game" hidden>
-        <div class="festival-stage"></div>
-        <span class="festival-date"></span>
-        <div class="festival-caption">
-          <h2 id="festival-title" tabindex="-1"></h2>
-          <p class="festival-line" role="status" aria-atomic="true"></p>
-          <div class="festival-controls"></div>
-          <div class="festival-prize" hidden>
-            <button type="button" class="play-again"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#refresh"></use></svg>再玩一次</button>
-            <a class="use-stamp" href="/postcards/"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#mail"></use></svg>贴邮票寄信</a>
-          </div>
-        </div>
-        <nav class="festival-nav" aria-label="切换节日">
-          <button type="button" data-step="-1" aria-label="上一个节日"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#left"></use></svg></button>
-          <button type="button" class="open-album"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#stamp"></use></svg><b>节日邮册</b> <span></span></button>
-          <button type="button" data-step="1" aria-label="下一个节日"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#right"></use></svg></button>
-        </nav>
-      </section>
-      <section class="festival-album" hidden>
-        <h2 id="album-title" tabindex="-1">海风岬的节日邮册</h2>
-        <p class="album-intro">票下是下次靠岸的日期，点邮票就能提前玩。</p>
-        <div class="book-picker" role="group" aria-label="选择邮册">
-          <button type="button" data-book="coast" aria-pressed="true" aria-controls="volume-coast">四季初遇<span></span></button>
-          <button type="button" data-book="seasons" aria-pressed="false" aria-controls="volume-seasons">岁时风物<span></span></button>
-          <button type="button" data-book="letters" aria-pressed="false" aria-controls="volume-letters">写给你<span></span></button>
-          <button type="button" data-book="wonders" aria-pressed="false" aria-controls="volume-wonders">海风奇遇<span></span></button>
-          <button type="button" data-book="terms" aria-pressed="false" aria-controls="volume-terms">二十四节气<span></span></button>
-        </div>
-        <div id="volume-coast" data-volume="coast" data-name="四季初遇" data-line="春天种的树，冬天挂满了星星。" class="album-grid">
-        <button type="button" data-festival="newyear" data-title="海上的第一束烟花" data-hint="点三下夜空，最后一束由小海豹来画。" data-action="放烟花" data-note="新年的第一束光，落在你手心。
-还有一束，偷偷长出了胡须。">
-        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/newyear.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
-        <span class="stamp-name">元旦</span>
-        <span class="stamp-date"></span>
-      </button>
-        <button type="button" data-festival="spring" data-title="谁把福字贴正了？" data-hint="小海豹踮了半天脚，等你帮它把福倒过来。" data-action="翻个福" data-note="门口的福到了，锅里的饺子也浮起来了。
-回来吃饭吧，给你留了靠窗的位子。">
-        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/spring.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
-        <span class="stamp-name">春节</span>
-        <span class="stamp-date"></span>
-      </button>
-        <button type="button" data-festival="lantern" data-title="海风岬灯谜会" data-hint="选中谜底，小海豹就会点亮整条街。" data-action="猜灯谜" data-note="猜中灯谜的人，有一碗热汤圆。
-没猜中的也有，今晚人人都要团圆。">
-        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/lantern.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
-        <span class="stamp-name">元宵节</span>
-        <span class="stamp-date"></span>
-      </button>
-        <button type="button" data-festival="tree" data-title="借你一小片树荫" data-hint="按住水壶，浇一场小小的春雨。也可以轻点三次。" data-action="浇浇水" data-note="我在海边种下一棵树。
-等你来的时候，刚好够两个人乘凉。">
-        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/tree.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
-        <span class="stamp-name">植树节</span>
-        <span class="stamp-date"></span>
-      </button>
-        <button type="button" data-festival="kids" data-title="谁把彩虹吹进了泡泡？" data-hint="戳破三个泡泡，把藏在里面的颜色放回天空。" data-action="戳泡泡" data-note="今天不用装大人。
-我带了两瓶泡泡水，还有一整片海。">
-        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/kids.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
-        <span class="stamp-name">儿童节</span>
-        <span class="stamp-date"></span>
-      </button>
-        <button type="button" data-festival="dragon" data-title="一只海豹的龙舟队" data-hint="你掌鼓，小海豹划桨。三声鼓响，去对岸吃粽子。" data-action="敲鼓" data-note="划到对岸才发现，粽子一直在船上。
-拆开两只，甜的咸的都给你尝。">
-        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/dragon.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
-        <span class="stamp-name">端午节</span>
-        <span class="stamp-date"></span>
-      </button>
-        <button type="button" data-festival="qixi" data-title="把银河的两岸缝起来" data-hint="依次点亮两颗大星星，让小海豹们在桥上碰个鼻尖。" data-action="牵星星" data-note="银河这么宽，幸好你也往前挪了一点。
-碰碰鼻尖，就算见过面啦。">
-        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/qixi.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
-        <span class="stamp-name">七夕</span>
-        <span class="stamp-date"></span>
-      </button>
-        <button type="button" data-festival="moon" data-title="分你一半月亮" data-hint="把月亮慢慢推圆，猜猜谁住在月光里？" data-action="推圆月亮" data-note="你那边的月亮圆了吗？
-要是还差一小口，就从我这边补上。">
-        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/moon.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
-        <span class="stamp-name">中秋节</span>
-        <span class="stamp-date"></span>
-      </button>
-        <button type="button" data-festival="national" data-title="拼一张山海合照" data-hint="点一下倒着的画片，把海风岬的山和海接起来。" data-action="转正画片" data-note="走过山，也看过海。
-想把路上见到的万家灯火，寄一盏给你。">
-        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/national.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
-        <span class="stamp-name">国庆节</span>
-        <span class="stamp-date"></span>
-      </button>
-        <button type="button" data-festival="christmas" data-title="一棵等星星的树" data-hint="从树梢到雪地，点亮三串彩灯。树下还有一位客人。" data-action="点亮彩灯" data-note="雪把脚印藏起来了。
-我点亮了整棵树，等你找到回来的路。">
-        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/christmas.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
-        <span class="stamp-name">圣诞季</span>
-        <span class="stamp-date"></span>
-      </button>
-        </div>
-        <div id="volume-seasons" data-volume="seasons" data-name="岁时风物" data-line="风里有时令，碗里有团圆。" class="album-grid" hidden>
-        <button type="button" data-festival="laba" data-title="一碗粥里的小雪天" data-hint="粥还差三样。点点红豆、莲子和枣，看看锅里冒出什么。" data-action="添一勺" data-note="灶上的粥咕嘟响了八遍。
-第九遍，是在替我喊你起床。">
-        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/laba.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
-        <span class="stamp-name">腊八节</span>
-        <span class="stamp-date"></span>
-      </button>
-        <button type="button" data-festival="xiaonian" data-title="窗花藏在哪儿" data-hint="擦去窗上的三团雾气，小海豹剪了张特别的窗花。" data-action="擦窗子" data-note="窗子擦亮了，屋里也收拾好了。
-还差一阵敲门声，年就到了。">
-        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/xiaonian.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
-        <span class="stamp-name">小年</span>
-        <span class="stamp-date"></span>
-      </button>
-        <button type="button" data-festival="lichun" data-title="借一点掌心的暖" data-hint="按住按钮暖一暖雪地，或轻点三次，等第一枝花开。" data-action="捂一捂" data-note="春天只探出了一点点头。
-我怕你错过，赶紧写信告诉你。">
-        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/lichun.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
-        <span class="stamp-name">立春</span>
-        <span class="stamp-date"></span>
-      </button>
-        <button type="button" data-festival="longtaitou" data-title="春雷打了个哈欠" data-hint="给云里的小龙点上两只眼睛，听听春天的动静。" data-action="点睛" data-note="小龙睡得太久，醒来伸了个懒腰。
-这一伸，刚好够到春天。">
-        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/longtaitou.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
-        <span class="stamp-name">龙抬头</span>
-        <span class="stamp-date"></span>
-      </button>
-        <button type="button" data-festival="shangsi" data-title="顺水捎来一枝桃花" data-hint="慢慢拨动溪水，把桃花小舟送到下游的小海豹身边。" data-action="送花顺流而下" data-note="我在上游放了一枝桃花。
-水知道你坐在哪块石头上。">
-        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/shangsi.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
-        <span class="stamp-name">上巳节</span>
-        <span class="stamp-date"></span>
-      </button>
-        <button type="button" data-festival="qingming" data-title="一线春风" data-hint="慢慢放长风筝线，让小燕子飞过远山。" data-action="放长风筝线" data-note="又走过那条长满新草的小路。
-风筝飞得很高，有些想念也跟着去了。">
-        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/qingming.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
-        <span class="stamp-name">清明节</span>
-        <span class="stamp-date"></span>
-      </button>
-        <button type="button" data-festival="summer" data-title="把白昼撑成一把伞" data-hint="按住按钮或轻点三次，给午睡的小海豹撑开遮阳伞。" data-action="撑开伞" data-note="今天的白昼很长。
-刚好够我们睡一个不用定闹钟的午觉。">
-        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/summer.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
-        <span class="stamp-name">夏至</span>
-        <span class="stamp-date"></span>
-      </button>
-        <button type="button" data-festival="zhongyuan" data-title="水面上的思念" data-hint="轻点三盏莲花灯，让它们载着思念顺水而去。" data-action="点一盏灯" data-note="今晚的水面很静。
-没说完的话，托一盏小灯慢慢带去。">
-        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/zhongyuan.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
-        <span class="stamp-name">中元节</span>
-        <span class="stamp-date"></span>
-      </button>
-        <button type="button" data-festival="chongyang" data-title="山顶还有谁在等" data-hint="沿着山路走三段，去山顶赴一场约。" data-action="再往上走" data-note="小时候你等我爬上最后一级台阶。
-今天换我慢慢等你。">
-        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/chongyang.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
-        <span class="stamp-name">重阳节</span>
-        <span class="stamp-date"></span>
-      </button>
-        <button type="button" data-festival="winter" data-title="包住最长的夜" data-hint="捏三下饺子边，最后一道褶子留给小海豹。" data-action="捏一道褶" data-note="一年里最长的夜，被我们包进了饺子。
-咬开的时候，热气扑了一脸。">
-        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/winter.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
-        <span class="stamp-name">冬至</span>
-        <span class="stamp-date"></span>
-      </button>
-        </div>
-        <div id="volume-letters" data-volume="letters" data-name="写给你" data-line="写在纸上的话，终于落到了你手心。" class="album-grid" hidden>
-        <button type="button" data-festival="valentine" data-title="两半巧克力" data-hint="点一下两块巧克力，让它们在礼盒里拼成一颗心。" data-action="拼上半颗心" data-note="本来只想分你半块巧克力。
-想了一会儿，还是把整颗心给你。">
-        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/valentine.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
-        <span class="stamp-name">情人节</span>
-        <span class="stamp-date"></span>
-      </button>
-        <button type="button" data-festival="women" data-title="她给星星起名字" data-hint="海豹天文学家发现了一颗新星。和她一起给星星取个名字吧。" data-action="为新星命名" data-note="她在观测日志的第一页写下自己的名字。
-往后每一页，都有她找到的光。">
-        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/women.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
-        <span class="stamp-name">妇女节</span>
-        <span class="stamp-date"></span>
-      </button>
-        <button type="button" data-festival="april" data-title="谁在假扮雪球" data-hint="三团雪球里，有一团没藏好胡须。找找看？" data-action="找有胡须的雪球" data-note="我练了一整天，想扮成一团雪。
-忘了把胡须收起来。好吧，算你赢。">
-        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/april.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
-        <span class="stamp-name">愚人节</span>
-        <span class="stamp-date"></span>
-      </button>
-        <button type="button" data-festival="labor" data-title="把栈桥接到海上" data-hint="给栈桥补上三块木板，等送信的小船靠岸。" data-action="铺一块木板" data-note="你铺的最后一块木板，今天派上了用场。
-第一封走过栈桥的信，寄给你。">
-        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/labor.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
-        <span class="stamp-name">劳动节</span>
-        <span class="stamp-date"></span>
-      </button>
-        <button type="button" data-festival="youth" data-title="写给明天的纸飞机" data-hint="把纸对折，再折出两片翅膀，看看它能飞多远。" data-action="折纸飞机" data-note="那张写满打算的草稿纸，我没舍得扔。
-折成飞机，居然也飞过了山。">
-        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/youth.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
-        <span class="stamp-name">青年节</span>
-        <span class="stamp-date"></span>
-      </button>
-        <button type="button" data-festival="mother" data-title="把春天扎成一束" data-hint="选中三朵康乃馨，小海豹会替你系好丝带。" data-action="摘一朵花" data-note="小时候从路边摘的小花，你总要找只瓶子装。
-今天给你带来了一整束。">
-        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/mother.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
-        <span class="stamp-name">母亲节</span>
-        <span class="stamp-date"></span>
-      </button>
-        <button type="button" data-festival="father" data-title="钓上来的旧故事" data-hint="慢慢收起钓线，看看爸爸那根旧鱼竿钓到了什么。" data-action="把钓线收上来" data-note="我们说好今天要钓一条大鱼。
-最后，还是听你讲故事最有意思。">
-        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/father.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
-        <span class="stamp-name">父亲节</span>
-        <span class="stamp-date"></span>
-      </button>
-        <button type="button" data-festival="friendship" data-title="隔着海也要碰杯" data-hint="点点两杯汽水，加上冰块。准备好，一起碰杯！" data-action="加一块冰" data-note="你那边的汽水开瓶了吗？
-我数到三，隔着海也要碰个杯。">
-        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/friendship.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
-        <span class="stamp-name">友谊日</span>
-        <span class="stamp-date"></span>
-      </button>
-        <button type="button" data-festival="teacher" data-title="黑板上的一片海" data-hint="黑板上只剩一个「每」。给它添个偏旁，把大海写回来。" data-action="选一个偏旁" data-note="您在黑板上添了三点水。
-后来，我真的去看了海。">
-        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/teacher.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
-        <span class="stamp-name">教师节</span>
-        <span class="stamp-date"></span>
-      </button>
-        <button type="button" data-festival="thanks" data-title="落在书页里的谢谢" data-hint="收起三片枫叶，夹进书里，留给想道谢的人。" data-action="收一片叶子" data-note="这页书我折了个角。
-翻到这里，就记得有人陪我走过这一段。">
-        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/thanks.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
-        <span class="stamp-name">感恩节</span>
-        <span class="stamp-date"></span>
-      </button>
-        </div>
-        <div id="volume-wonders" data-volume="wonders" data-name="海风奇遇" data-line="海风岬很小，装得下许多好奇心。" class="album-grid" hidden>
-        <button type="button" data-festival="seal" data-title="浮冰上的点名册" data-hint="轻点三块浮冰上露出来的小鼻尖。今天谁来报到了？" data-action="叫一只海豹" data-note="点名前，浮冰上只有三颗小黑点。
-点名后，三颗小黑点都朝你挥了挥鳍。">
-        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/seal.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
-        <span class="stamp-name">海豹日</span>
-        <span class="stamp-date"></span>
-      </button>
-        <button type="button" data-festival="earth" data-title="把灯光还给星星" data-hint="熄掉三扇窗里的灯，看看夜空原来的样子。" data-action="关一盏灯" data-note="我关掉了窗边的灯。
-原来整座山，都盖着同一条银河。">
-        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/earth.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
-        <span class="stamp-name">地球日</span>
-        <span class="stamp-date"></span>
-      </button>
-        <button type="button" data-festival="books" data-title="书里有一座海风岬" data-hint="翻开三层立体书，看看哪一页藏着熟悉的海岸。" data-action="翻开一页" data-note="书签露在外面的一小截蓝色，
-是我给你留的海岸线。">
-        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/books.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
-        <span class="stamp-name">读书日</span>
-        <span class="stamp-date"></span>
-      </button>
-        <button type="button" data-festival="museum" data-title="石头里的海" data-hint="拂掉化石上的三片浮沙，认一认这位远古的邻居。" data-action="轻轻刷掉沙子" data-note="石头把一条鱼的样子，记了好久好久。
-今天它隔着玻璃，和我打了个照面。">
-        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/museum.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
-        <span class="stamp-name">博物馆日</span>
-        <span class="stamp-date"></span>
-      </button>
-        <button type="button" data-festival="ocean" data-title="给小海龟让条路" data-hint="捡走塑料瓶、吸管和袋子，送小海龟回到海里。" data-action="捡走一件垃圾" data-note="小海龟下水前，回头看了一眼。
-岸上只剩下它自己的脚印。">
-        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/ocean.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
-        <span class="stamp-name">海洋日</span>
-        <span class="stamp-date"></span>
-      </button>
-        <button type="button" data-festival="cat" data-title="纸箱里的新室友" data-hint="慢慢牵动毛线球，看看纸箱里是谁在动耳朵。" data-action="拉动毛线球" data-note="说好纸箱归它，软垫归我。
-现在它睡在软垫上，我睡在纸箱里。">
-        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/cat.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
-        <span class="stamp-name">猫咪日</span>
-        <span class="stamp-date"></span>
-      </button>
-        <button type="button" data-festival="post" data-title="邮差第一天上班" data-hint="信封上画着目的地的记号。选对邮筒，替小海豹盖个邮戳。" data-action="选择邮筒" data-note="第一天当邮差，我多跑了两趟。
-路过你家时，想再看看你拆信的样子。">
-        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/post.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
-        <span class="stamp-name">邮政日</span>
-        <span class="stamp-date"></span>
-      </button>
-        <button type="button" data-festival="code" data-title="少了一半的括号" data-hint="帮小海豹补上最后一个符号，让屏幕里的朋友醒过来。" data-action="补全这行代码" data-note="程序终于跑通了。
-屏幕里冒出一只海豹，第一声招呼给你。">
-        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/code.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
-        <span class="stamp-name">程序员节</span>
-        <span class="stamp-date"></span>
-      </button>
-        <button type="button" data-festival="halloween" data-title="南瓜灯表情铺" data-hint="给南瓜挑个表情，窗外有几个小客人等着要糖。" data-action="选个表情" data-note="门外的幽灵排着队领糖。
-最矮的那一只，床单底下露出了一对鳍。">
-        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/halloween.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
-        <span class="stamp-name">万圣夜</span>
-        <span class="stamp-date"></span>
-      </button>
-        <button type="button" data-festival="eve" data-title="袜子里装得下海吗" data-hint="小海豹睡着了。悄悄选一件礼物，放进壁炉边的袜子。" data-action="放一件礼物" data-note="拆礼物的事，留给明早。
-今晚只管把脚缩进被子里，睡个好觉。">
-        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/eve.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
-        <span class="stamp-name">平安夜</span>
-        <span class="stamp-date"></span>
-      </button>
-        </div>
-        <div id="volume-terms" data-volume="terms" data-name="二十四节气" data-line="春风替你捎信，夏夜借你星光，秋雁陪你远行，冬灯等你回家。" data-order="lichun yushui jingzhe chunfen qingming guyu lixia xiaoman mangzhong summer xiaoshu dashu liqiu chushu bailu qiufen hanlu shuangjiang lidong xiaoxue daxue winter xiaohan dahan" class="album-grid" hidden>
-        <button type="button" data-festival="yushui" data-title="屋檐下的三声滴答" data-hint="点点檐下的三滴雨，让它们落进小海豹的瓷碗。" data-action="接一滴雨" data-note="青碗叮，白碗咚，花碗响了一声啵。
-雨停了，小海豹还举着空碗。">
-        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/yushui.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
-        <span class="stamp-name">雨水</span>
-        <span class="stamp-date"></span>
-      </button>
-        <button type="button" data-festival="jingzhe" data-title="谁把春雷当闹钟" data-hint="敲三下云朵鼓，叫醒藏在泥土里的小鼓手。" data-action="敲一下春雷" data-note="天上滚过一声雷，田里回了一声呱。
-今年的第一场合奏，刚好被我们听见。">
-        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/jingzhe.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
-        <span class="stamp-name">惊蛰</span>
-        <span class="stamp-date"></span>
-      </button>
-        <button type="button" data-festival="chunfen" data-title="秤一秤白天和夜晚" data-hint="拖动滑块，或轻点画面，让太阳和月亮一样高。" data-action="调平昼夜的天平" data-note="白天分给你去看花，夜晚留给我看星。
-黄昏那一点点粉，我们一起看。">
-        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/chunfen.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
-        <span class="stamp-name">春分</span>
-        <span class="stamp-date"></span>
-      </button>
-        <button type="button" data-festival="guyu" data-title="一杯刚下过雨的茶" data-hint="摘下三簇嫩黄的茶芽，看一看杯底浮起了谁。" data-action="摘一簇茶芽" data-note="把刚下过雨的小山，泡进一只白瓷杯。
-第一口有点烫，第二口就尝到春天了。">
-        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/guyu.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
-        <span class="stamp-name">谷雨</span>
-        <span class="stamp-date"></span>
-      </button>
-        <button type="button" data-festival="lixia" data-title="给夏天挂一颗彩蛋" data-hint="为立夏蛋挑个花样，小海豹已经编好了彩绳。" data-action="选个花样" data-note="我把夏天挂在胸前，一路跑到海边。
-蛋没碰破，兜里倒装满了沙。">
-        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/lixia.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
-        <span class="stamp-name">立夏</span>
-        <span class="stamp-date"></span>
-      </button>
-        <button type="button" data-festival="xiaoman" data-title="麦子还留了一点空" data-hint="拨动滑块或点画面，给麦粒灌浆。到金线就好，别装满。" data-action="让麦浆停在金线" data-note="麦粒鼓起了小肚子，还差一点点。
-这一点点，留给明天的太阳。">
-        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/xiaoman.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
-        <span class="stamp-name">小满</span>
-        <span class="stamp-date"></span>
-      </button>
-        <button type="button" data-festival="mangzhong" data-title="在水田里写三个川" data-hint="点点田里的三排脚印，插好秧，看看谁来帮忙了。" data-action="插一排秧" data-note="我在水田里种下三行绿字。
-一只小鸭子走过，添了好几个逗号。">
-        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/mangzhong.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
-        <span class="stamp-name">芒种</span>
-        <span class="stamp-date"></span>
-      </button>
-        <button type="button" data-festival="xiaoshu" data-title="萤火虫借来的星座" data-hint="找到荷塘边三盏会飞的小灯，把它们的光送上夜空。" data-action="借一束萤光" data-note="今晚的星座长着胡须。
-等你数完星星，我就把光还给萤火虫。">
-        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/xiaoshu.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
-        <span class="stamp-name">小暑</span>
-        <span class="stamp-date"></span>
-      </button>
-        <button type="button" data-festival="dashu" data-title="海风岬刨冰铺" data-hint="选一勺糖浆。别急着吃，先看看冰山顶上的小客人。" data-action="选一种糖浆" data-note="小海豹往刨冰上插了两把勺子。
-你来得正好，再晚一点就只能喝啦。">
-        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/dashu.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
-        <span class="stamp-name">大暑</span>
-        <span class="stamp-date"></span>
-      </button>
-        <button type="button" data-festival="liqiu" data-title="第一片秋天寄给谁" data-hint="拨一拨海风，让第一片金叶子落进摊开的信封里。" data-action="送叶子入信封" data-note="树上掉下来的第一封信，没有写地址。
-我替它补上了你的名字。">
-        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/liqiu.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
-        <span class="stamp-name">立秋</span>
-        <span class="stamp-date"></span>
-      </button>
-        <button type="button" data-festival="chushu" data-title="把最后一阵热风送走" data-hint="按住按钮或轻点三次，吹起小船的帆，送它们出海。" data-action="鼓起海风" data-note="帆一鼓，最后一点暑气就跟着船走了。
-码头上还剩一把蒲扇，正好用来赶蚊子。">
-        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/chushu.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
-        <span class="stamp-name">处暑</span>
-        <span class="stamp-date"></span>
-      </button>
-        <button type="button" data-festival="bailu" data-title="一滴露水有多大" data-hint="三颗露珠里，有一颗装着红白相间的灯塔。找找看？" data-action="找到那座小灯塔" data-note="芦苇尖上挂着一座小小的海风岬。
-我怕惊动它，连早安都说得很轻。">
-        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/bailu.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
-        <span class="stamp-name">白露</span>
-        <span class="stamp-date"></span>
-      </button>
-        <button type="button" data-festival="qiufen" data-title="分梨也要公平" data-hint="数一数两个篮子里的梨，选出还要添给右边的个数。" data-action="给右边添梨" data-note="数过两遍，咱们的梨一样多。
-你悄悄换给我的那只，果然最甜。">
-        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/qiufen.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
-        <span class="stamp-name">秋分</span>
-        <span class="stamp-date"></span>
-      </button>
-        <button type="button" data-festival="hanlu" data-title="等一等最后那只雁" data-hint="拨动长风，送落在芦苇边的小雁回到雁阵里。" data-action="帮小雁归队" data-note="飞在最后的那一只，一点也没掉队。
-它只是多绕了半圈，回来跟我道别。">
-        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/hanlu.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
-        <span class="stamp-name">寒露</span>
-        <span class="stamp-date"></span>
-      </button>
-        <button type="button" data-festival="shuangjiang" data-title="玻璃上的三颗糖" data-hint="用指尖抹开三片白霜，看看窗外的柿子红了没有。" data-action="抹开一片霜" data-note="霜把窗子糊成了一张糖纸。
-揭开一看，树上挂着三颗橘红的糖。">
-        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/shuangjiang.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
-        <span class="stamp-name">霜降</span>
-        <span class="stamp-date"></span>
-      </button>
-        <button type="button" data-festival="lidong" data-title="一条围巾的两头" data-hint="选一团毛线。猜猜看，织多长才能围住两个好朋友？" data-action="挑一团毛线" data-note="围巾织得太长了，我正打算拆掉一截。
-你来了，长度就刚刚好。">
-        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/lidong.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
-        <span class="stamp-name">立冬</span>
-        <span class="stamp-date"></span>
-      </button>
-        <button type="button" data-festival="xiaoxue" data-title="给雪花补上六只角" data-hint="点亮三颗蓝色冰晶，每一颗都会长出一对雪花枝。" data-action="长出一对冰枝" data-note="第一朵雪花刚好落在鼻尖上。
-还没数完六个角，就变成了小水珠。">
-        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/xiaoxue.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
-        <span class="stamp-name">小雪</span>
-        <span class="stamp-date"></span>
-      </button>
-        <button type="button" data-festival="daxue" data-title="雪地里的分身术" data-hint="慢慢滚动雪球，帮小海豹堆一个和自己一样圆的朋友。" data-action="把雪球滚大" data-note="雪地里站着两只一模一样的海豹。
-会打喷嚏的那只，刚刚朝你眨了眼。">
-        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/daxue.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
-        <span class="stamp-name">大雪</span>
-        <span class="stamp-date"></span>
-      </button>
-        <button type="button" data-festival="xiaohan" data-title="踏雪寻梅" data-hint="从围巾旁出发，按一、二、三的顺序踩过雪地里的脚印。" data-action="走下一步" data-note="沿着一串小脚印，找到了一枝红梅。
-回来时脚印多了一串，原来你也在。">
-        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/xiaohan.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
-        <span class="stamp-name">小寒</span>
-        <span class="stamp-date"></span>
-      </button>
-        <button type="button" data-festival="dahan" data-title="把春天焐在手心" data-hint="按住按钮或轻点三次，给炉火添点暖。花盆里有个小秘密。" data-action="暖一暖小花盆" data-note="最冷的日子里，窗边探出两片小绿叶。
-信写到这里，下一封就该是立春了。">
-        <span class="stamp-edge"><img loading="lazy" width="252" height="222" alt="" src="/assets/art/festivals/dahan.svg"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></span>
-        <span class="stamp-name">大寒</span>
-        <span class="stamp-date"></span>
-      </button>
-        </div>
-        <button class="turn-stamps" type="button" aria-pressed="false" aria-controls="volume-terms" hidden><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#refresh"></use></svg><span>翻看邮票背面</span></button>
-        <p class="album-status" role="status"></p>
-        <div class="album-downloads" hidden>
-          <select class="print-year" aria-label="节气年历年份" hidden></select>
-          <button type="button" class="save-album" hidden><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#download"></use></svg>保存本册</button>
-          <button type="button" class="save-all" hidden><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#download"></use></svg>保存四册合辑</button>
-          <button type="button" class="save-year" hidden><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#download"></use></svg>保存节气年历</button>
-          <button type="button" class="save-sixty" hidden><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#download"></use></svg>60 枚合辑</button>
-        </div>
-      </section>
+      <div class="festival-wait">
+        <svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#stamp"></use></svg>
+        <p id="festival-status" role="status">捞起漂流瓶…</p>
+        <a class="btn" hidden>重新打开</a>
+      </div>
     </div>
   </dialog>
   <div class="wrap two-columns home-layout with-post">
-    <a class="post-invite" href="/postcards/">
-      <img src="/assets/art/postcards/cape-small.webp" width="360" height="157" alt="">
-      <span><strong>海豹邮局</strong>寄张明信片 <svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#arrow"></use></svg></span>
-    </a>
+    <nav class="shore-visits" aria-label="海边散步">
+      <a class="post-invite" href="/postcards/">
+        <img src="/assets/art/postcards/cape-small.webp" width="360" height="157" alt="">
+        <span><strong>海豹邮局</strong>寄张明信片 <svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#arrow"></use></svg></span>
+      </a>
+      <div class="shore-stops">
+        <a href="/library/"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#book"></use></svg>奚书馆</a>
+        <a href="/observatory/"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#spark"></use></svg>观星台</a>
+        <a href="/?festival" data-open-album aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#stamp"></use></svg>节日邮册</a>
+      </div>
+    </nav>
     <section aria-labelledby="recent" id="indexCard">
       <div class="section-head">
         <h2 id="recent"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#waves"></use></svg>最新文章</h2>
@@ -613,7 +1355,7 @@
         </div>
       </div>
       <div class="feed" id="articles"><article class="post-card panel">
-    <div class="thumb"><img src="/assets/art/seal-agents.webp" width="480" height="320" alt="" decoding="async" ></div>
+    <div class="thumb"><img src="/assets/art/seal-agents.webp" width="480" height="320" alt="" decoding="async" loading="lazy" srcset="/assets/thumbs/seal-agents-2c46e6fd-192.webp 192w, /assets/thumbs/seal-agents-2c46e6fd-256.webp 256w, /assets/thumbs/seal-agents-2c46e6fd-320.webp 320w, /assets/thumbs/seal-agents-2c46e6fd-384.webp 384w, /assets/thumbs/seal-agents-2c46e6fd-480.webp 480w, /assets/art/seal-agents.webp 960w" sizes="auto, (max-width: 620px) 42vw, (max-width: 980px) 31vw, 240px"></div>
     <div class="post-preview">
       <div class="meta">
     <time datetime="2026-12-28"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#calendar-small"></use></svg>2026-12-28</time>
@@ -625,7 +1367,7 @@
     </div>
   </article>
 <article class="post-card panel">
-    <div class="thumb"><img src="/assets/art/farm.webp" width="480" height="320" alt="" decoding="async" ></div>
+    <div class="thumb"><img src="/assets/art/farm.webp" width="480" height="320" alt="" decoding="async" loading="lazy" srcset="/assets/thumbs/farm-d3dbd1a7-192.webp 192w, /assets/thumbs/farm-d3dbd1a7-256.webp 256w, /assets/thumbs/farm-d3dbd1a7-320.webp 320w, /assets/thumbs/farm-d3dbd1a7-384.webp 384w, /assets/thumbs/farm-d3dbd1a7-480.webp 480w, /assets/art/farm.webp 640w" sizes="auto, (max-width: 620px) 42vw, (max-width: 980px) 31vw, 240px"></div>
     <div class="post-preview">
       <div class="meta">
     <time datetime="2024-07-12"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#calendar-small"></use></svg>2024-07-12</time>
@@ -637,7 +1379,7 @@
     </div>
   </article>
 <article class="post-card panel">
-    <div class="thumb"><img src="/assets/art/football.webp" width="480" height="320" alt="" decoding="async" loading="lazy"></div>
+    <div class="thumb"><img src="/assets/art/football.webp" width="480" height="320" alt="" decoding="async" loading="lazy" srcset="/assets/thumbs/football-2e607ad4-192.webp 192w, /assets/thumbs/football-2e607ad4-256.webp 256w, /assets/thumbs/football-2e607ad4-320.webp 320w, /assets/thumbs/football-2e607ad4-384.webp 384w, /assets/thumbs/football-2e607ad4-480.webp 480w, /assets/art/football.webp 640w" sizes="auto, (max-width: 620px) 42vw, (max-width: 980px) 31vw, 240px"></div>
     <div class="post-preview">
       <div class="meta">
     <time datetime="2024-07-12"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#calendar-small"></use></svg>2024-07-12</time>
@@ -649,7 +1391,7 @@
     </div>
   </article>
 <article class="post-card panel">
-    <div class="thumb"><img src="/assets/art/testing.webp" width="480" height="320" alt="" decoding="async" loading="lazy"></div>
+    <div class="thumb"><template><img src="/assets/art/testing.webp" width="480" height="320" alt="" decoding="async" loading="lazy" srcset="/assets/thumbs/testing-5d6171d6-192.webp 192w, /assets/thumbs/testing-5d6171d6-256.webp 256w, /assets/thumbs/testing-5d6171d6-320.webp 320w, /assets/thumbs/testing-5d6171d6-384.webp 384w, /assets/thumbs/testing-5d6171d6-480.webp 480w, /assets/art/testing.webp 640w" sizes="auto, (max-width: 620px) 42vw, (max-width: 980px) 31vw, 240px"></template><noscript><img src="/assets/thumbs/testing-5d6171d6-320.webp" alt="" width="480" height="320"></noscript></div>
     <div class="post-preview">
       <div class="meta">
     <time datetime="2024-07-12"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#calendar-small"></use></svg>2024-07-12</time>
@@ -661,7 +1403,7 @@
     </div>
   </article>
 <article class="post-card panel">
-    <div class="thumb"><img src="/assets/art/notice.webp" width="480" height="320" alt="" decoding="async" loading="lazy"></div>
+    <div class="thumb"><template><img src="/assets/art/notice.webp" width="480" height="320" alt="" decoding="async" loading="lazy" srcset="/assets/thumbs/notice-f66a0dad-192.webp 192w, /assets/thumbs/notice-f66a0dad-256.webp 256w, /assets/thumbs/notice-f66a0dad-320.webp 320w, /assets/thumbs/notice-f66a0dad-384.webp 384w, /assets/thumbs/notice-f66a0dad-480.webp 480w, /assets/art/notice.webp 640w" sizes="auto, (max-width: 620px) 42vw, (max-width: 980px) 31vw, 240px"></template><noscript><img src="/assets/thumbs/notice-f66a0dad-320.webp" alt="" width="480" height="320"></noscript></div>
     <div class="post-preview">
       <div class="meta">
     <time datetime="2024-07-12"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#calendar-small"></use></svg>2024-07-12</time>
@@ -673,7 +1415,7 @@
     </div>
   </article>
 <article class="post-card panel">
-    <div class="thumb"><img src="/assets/art/robot.webp" width="480" height="320" alt="" decoding="async" loading="lazy"></div>
+    <div class="thumb"><template><img src="/assets/art/robot.webp" width="480" height="320" alt="" decoding="async" loading="lazy" srcset="/assets/thumbs/robot-4b943af6-192.webp 192w, /assets/thumbs/robot-4b943af6-256.webp 256w, /assets/thumbs/robot-4b943af6-320.webp 320w, /assets/thumbs/robot-4b943af6-384.webp 384w, /assets/art/robot.webp 502w" sizes="auto, (max-width: 620px) 42vw, (max-width: 980px) 31vw, 240px"></template><noscript><img src="/assets/thumbs/robot-4b943af6-320.webp" alt="" width="480" height="320"></noscript></div>
     <div class="post-preview">
       <div class="meta">
     <time datetime="2024-07-12"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#calendar-small"></use></svg>2024-07-12</time>
@@ -685,7 +1427,7 @@
     </div>
   </article>
 <article class="post-card panel">
-    <div class="thumb"><img src="/assets/art/television.webp" width="480" height="320" alt="" decoding="async" loading="lazy"></div>
+    <div class="thumb"><template><img src="/assets/art/television.webp" width="480" height="320" alt="" decoding="async" loading="lazy" srcset="/assets/thumbs/television-3353bad8-192.webp 192w, /assets/thumbs/television-3353bad8-256.webp 256w, /assets/thumbs/television-3353bad8-320.webp 320w, /assets/thumbs/television-3353bad8-384.webp 384w, /assets/art/television.webp 502w" sizes="auto, (max-width: 620px) 42vw, (max-width: 980px) 31vw, 240px"></template><noscript><img src="/assets/thumbs/television-3353bad8-320.webp" alt="" width="480" height="320"></noscript></div>
     <div class="post-preview">
       <div class="meta">
     <time datetime="2024-07-12"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#calendar-small"></use></svg>2024-07-12</time>
@@ -697,7 +1439,7 @@
     </div>
   </article>
 <article class="post-card panel">
-    <div class="thumb"><img src="/assets/art/atm.webp" width="480" height="320" alt="" decoding="async" loading="lazy"></div>
+    <div class="thumb"><template><img src="/assets/art/atm.webp" width="480" height="320" alt="" decoding="async" loading="lazy" srcset="/assets/thumbs/atm-6fb2ce4e-192.webp 192w, /assets/thumbs/atm-6fb2ce4e-256.webp 256w, /assets/thumbs/atm-6fb2ce4e-320.webp 320w, /assets/thumbs/atm-6fb2ce4e-384.webp 384w, /assets/art/atm.webp 502w" sizes="auto, (max-width: 620px) 42vw, (max-width: 980px) 31vw, 240px"></template><noscript><img src="/assets/thumbs/atm-6fb2ce4e-320.webp" alt="" width="480" height="320"></noscript></div>
     <div class="post-preview">
       <div class="meta">
     <time datetime="2024-07-12"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#calendar-small"></use></svg>2024-07-12</time>
@@ -709,7 +1451,7 @@
     </div>
   </article>
 <article class="post-card panel">
-    <div class="thumb"><img src="/assets/art/journal.webp" width="480" height="320" alt="" decoding="async" loading="lazy"></div>
+    <div class="thumb"><template><img src="/assets/art/journal.webp" width="480" height="320" alt="" decoding="async" loading="lazy" srcset="/assets/thumbs/journal-ba8d21a9-192.webp 192w, /assets/thumbs/journal-ba8d21a9-256.webp 256w, /assets/thumbs/journal-ba8d21a9-320.webp 320w, /assets/thumbs/journal-ba8d21a9-384.webp 384w, /assets/art/journal.webp 502w" sizes="auto, (max-width: 620px) 42vw, (max-width: 980px) 31vw, 240px"></template><noscript><img src="/assets/thumbs/journal-ba8d21a9-320.webp" alt="" width="480" height="320"></noscript></div>
     <div class="post-preview">
       <div class="meta">
     <time datetime="2024-02-25"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#calendar-small"></use></svg>2024-02-25</time>
@@ -721,7 +1463,7 @@
     </div>
   </article>
 <article class="post-card panel">
-    <div class="thumb"><img src="/assets/art/lighthouse.webp" width="480" height="320" alt="" decoding="async" loading="lazy"></div>
+    <div class="thumb"><template><img src="/assets/art/lighthouse.webp" width="480" height="320" alt="" decoding="async" loading="lazy" srcset="/assets/thumbs/lighthouse-bc4e4153-192.webp 192w, /assets/thumbs/lighthouse-bc4e4153-256.webp 256w, /assets/thumbs/lighthouse-bc4e4153-320.webp 320w, /assets/thumbs/lighthouse-bc4e4153-384.webp 384w, /assets/art/lighthouse.webp 502w" sizes="auto, (max-width: 620px) 42vw, (max-width: 980px) 31vw, 240px"></template><noscript><img src="/assets/thumbs/lighthouse-bc4e4153-320.webp" alt="" width="480" height="320"></noscript></div>
     <div class="post-preview">
       <div class="meta">
     <time datetime="2024-02-25"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#calendar-small"></use></svg>2024-02-25</time>
@@ -733,7 +1475,7 @@
     </div>
   </article>
 <article class="post-card panel">
-    <div class="thumb"><img src="/assets/art/bridge.webp" width="480" height="320" alt="" decoding="async" loading="lazy"></div>
+    <div class="thumb"><template><img src="/assets/art/bridge.webp" width="480" height="320" alt="" decoding="async" loading="lazy" srcset="/assets/thumbs/bridge-8bd0004d-192.webp 192w, /assets/thumbs/bridge-8bd0004d-256.webp 256w, /assets/thumbs/bridge-8bd0004d-320.webp 320w, /assets/thumbs/bridge-8bd0004d-384.webp 384w, /assets/art/bridge.webp 502w" sizes="auto, (max-width: 620px) 42vw, (max-width: 980px) 31vw, 240px"></template><noscript><img src="/assets/thumbs/bridge-8bd0004d-320.webp" alt="" width="480" height="320"></noscript></div>
     <div class="post-preview">
       <div class="meta">
     <time datetime="2024-02-25"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#calendar-small"></use></svg>2024-02-25</time>
@@ -745,7 +1487,7 @@
     </div>
   </article>
 <article class="post-card panel">
-    <div class="thumb"><img src="/assets/art/computer.webp" width="480" height="320" alt="" decoding="async" loading="lazy"></div>
+    <div class="thumb"><template><img src="/assets/art/computer.webp" width="480" height="320" alt="" decoding="async" loading="lazy" srcset="/assets/thumbs/computer-1b378d3f-192.webp 192w, /assets/thumbs/computer-1b378d3f-256.webp 256w, /assets/thumbs/computer-1b378d3f-320.webp 320w, /assets/thumbs/computer-1b378d3f-384.webp 384w, /assets/art/computer.webp 502w" sizes="auto, (max-width: 620px) 42vw, (max-width: 980px) 31vw, 240px"></template><noscript><img src="/assets/thumbs/computer-1b378d3f-320.webp" alt="" width="480" height="320"></noscript></div>
     <div class="post-preview">
       <div class="meta">
     <time datetime="2024-02-25"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#calendar-small"></use></svg>2024-02-25</time>
@@ -756,6 +1498,26 @@
       <div class="chips"><a class="chip" href="/tags/实验报告/"><span aria-hidden="true">#</span>实验报告</a><a class="chip" href="/tags/数据科学导论/"><span aria-hidden="true">#</span>数据科学导论</a></div>
     </div>
   </article></div>
+      <script>// Native lazy loading can still pull an entire phone-sized feed on arrival.
+// Keep the first three cards ready, then unpack covers just ahead of the reader.
+(() => {
+  const pending = [...document.querySelectorAll('.thumb template')]
+  const reveal = thumb => {
+    const template = thumb.querySelector('template')
+    if (template) template.replaceWith(template.content)
+  }
+  const revealAll = () => pending.forEach(t => { if (t.parentElement) reveal(t.parentElement) })
+  if (!window.IntersectionObserver) return revealAll()
+  const observer = new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue
+      observer.unobserve(target)
+      reveal(target)
+    }
+  }, { rootMargin: '360px 0px' })
+  for (const template of pending) observer.observe(template.parentElement)
+  window.addEventListener('beforeprint', revealAll, { once: true })
+})()</script>
       <nav class="pagination" aria-label="翻页">
 
     <a href="/"  aria-label="第 1 页" aria-current="page">1</a><a href="/page/2/"  aria-label="第 2 页">2</a><a href="/page/3/"  aria-label="第 3 页">3</a><a href="/page/4/"  aria-label="第 4 页">4</a><a href="/page/5/"  aria-label="第 5 页">5</a><a href="/page/6/"  aria-label="第 6 页">6</a>
@@ -775,6 +1537,7 @@
     <section class="panel side-panel everyday">
       <h2 class="side-title"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#waves"></use></svg>日常</h2>
       <p>我们日复一日度过的日常，其实可能是接连不断发生的奇迹~</p>
+      <a href="/walk/">跟小海豹散个步 <svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#arrow"></use></svg></a>
     </section>
   </aside>
   </div></main>
@@ -782,7 +1545,7 @@
     <div class="wrap footer-inner">
       <span>© 2023–2026 <a href="/about/">Seal</a></span>
       <a href="/" aria-label="回到首页" class="watermark"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#waves"></use></svg></a>
-      <div><a href="https://github.com/SealParadise" target="_blank" rel="noopener noreferrer">GitHub</a><a href="/atom.xml"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#rss"></use></svg>RSS</a></div>
+      <div><a href="/walk/"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#compass"></use></svg>散步图</a><a href="https://github.com/SealParadise" target="_blank" rel="noopener noreferrer">GitHub</a><a href="/atom.xml"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#rss"></use></svg>RSS</a></div>
     </div>
   </footer>
   <a href="#top" class="to-top icon-button" aria-label="回到顶部" title="回到顶部" hidden><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#up"></use></svg></a>

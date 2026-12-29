@@ -1,0 +1,84 @@
+/* Embedded on articles with an outline. The settings window loads on demand. */
+.compact-reading { display: none; }
+.toc-options {
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  margin-top: 12px;
+  padding-top: 12px;
+}
+.book-lamp, .toc-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--accent);
+  font-size: 14px;
+  min-height: 34px;
+  padding: 4px 9px;
+  border-radius: 9px;
+}
+.book-lamp:hover, .toc-more:hover { background: var(--tint); }
+.book-lamp .icon { font-size: 18px; }
+.toc-more + .book-lamp { position: relative; }
+.toc-more + .book-lamp::before {
+  content: "";
+  position: absolute;
+  left: -9px;
+  height: 15px;
+  border-left: 1px solid var(--line);
+}
+.chapter-title .mark-page { margin-right: 3px; }
+.chapter-title .book-lamp { margin-right: 9px; }
+#chapters[open] { height: min(710px, 80dvh); }
+#chapters .toc { flex: 1; }
+.chapter-note {
+  padding: 11px 15px; margin: 0; font-size: 13px; text-align: center;
+  color: var(--muted); border-top: 1px solid var(--line);
+}
+.prose :is(h2, h3, h4, h5, h6):target {
+  color: var(--accent);
+  position: relative;
+}
+.prose :is(h2, h3, h4, h5, h6):target::before {
+  content: "";
+  position: absolute;
+  top: .19em; left: -10px;
+  width: 3px; height: 1.16em;
+  border-radius: 3px;
+  background: currentColor;
+}
+.no-js .book-lamp, .no-js .toc-options { display: none; }
+@media (max-width: 980px) {
+  .compact-reading { display: block; position: relative; }
+  .compact-reading summary { padding-right: 76px; }
+  .compact-reading .book-lamp { position: absolute; top: 9px; right: 8px; }
+}
+@media (max-width: 380px) {
+  .chapter-title { padding: 12px 9px 12px 15px; }
+  .chapter-title h2 { font-size: 16px; }
+  .chapter-title .book-lamp { margin: 0; padding-inline: 5px; font-size: 13px; }
+}
+@media screen {
+  [data-reading] { color: var(--text); }
+  [data-reading~="pine"] {
+    --surface: #fff9e9; --quiet: #f6efd9; --line: #e8dec1; --tint: #f6ead1;
+    --ink: #453120; --text: #544334; --accent: #925028; --muted: #786044; --secondary: #795f46;
+  }
+  [data-reading~="spring"] {
+    --surface: #f0f9f1; --quiet: #e6f2ec; --line: #cde2d8; --tint: #ddf2e9;
+    --ink: #193d39; --text: #304e49; --accent: #126b5d; --muted: #426a61; --secondary: #47675d;
+  }
+  [data-theme=dark] [data-reading~="pine"] {
+    --surface: #302921; --quiet: #40352a; --line: #554433; --tint: #4a3928;
+    --ink: #fff0d6; --text: #ebdcc4; --accent: #f4bc7a; --muted: #cfbfa4; --secondary: #cfbfa4;
+  }
+  [data-theme=dark] [data-reading~="spring"] {
+    --surface: #162e2c; --quiet: #233f39; --line: #36534a; --tint: #214d42;
+    --ink: #ebfff6; --text: #d4e7de; --accent: #89debf; --muted: #a2cbbd; --secondary: #acccc1;
+  }
+  [data-reading~="song"] .prose { font-family: "Songti SC", STSong, "Source Han Serif SC", "Noto Serif CJK SC", SimSun, serif; }
+  [data-reading~="larger"] .prose { font-size: 19px; }
+  [data-reading~="big"] .prose { font-size: 21px; }
+}
+@media print { .compact-reading, .book-lamp { display: none; } }

@@ -25,10 +25,24 @@ function souvenir({ id, name, title, hint, action, note }) {
 }
 
 export function festivalDialog() {
-  return `<dialog id="festivals" aria-labelledby="festival-title">
+  // Enough to draw today's bottles. The sixty buttons, notes and images
+  // belong to the album, not the initial document.
+  const names = Object.fromEntries(books.map(book =>
+    [book.id, Object.fromEntries(book.stamps.map(s => [s.id, s.name]))]))
+  return `<dialog id="festivals" aria-labelledby="festival-status" data-books="${esc(JSON.stringify(names))}">
     <div class="festival-paper">
       <button class="icon-button festival-close" data-close aria-label="收起漂流瓶">${icon('close')}</button>
-      <section class="festival-game" hidden>
+      <div class="festival-wait">
+        ${icon('stamp')}
+        <p id="festival-status" role="status">捞起漂流瓶…</p>
+        <a class="btn" hidden>重新打开</a>
+      </div>
+    </div>
+  </dialog>`
+}
+
+export function festivalPanel() {
+  return `<section class="festival-game" hidden>
         <div class="festival-stage"></div>
         <span class="festival-date"></span>
         <div class="festival-caption">
@@ -59,7 +73,5 @@ export function festivalDialog() {
           <button type="button" class="save-year" hidden>${icon('download')}保存节气年历</button>
           <button type="button" class="save-sixty" hidden>${icon('download')}60 枚合辑</button>
         </div>
-      </section>
-    </div>
-  </dialog>`
+      </section>`
 }

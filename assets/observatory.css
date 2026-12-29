@@ -1,0 +1,469 @@
+/* The panorama stays still. Only the brass instrument and the stars respond. */
+.stargazer {
+  --song: "Songti SC", STSong, "Noto Serif CJK SC", SimSun, serif;
+  --twilight: #365497;
+  --cream: #fff5d0;
+  --gold: #ffdc94;
+  width: min(92%, 1110px);
+  margin-block: 32px 68px;
+}
+[data-theme=dark] .stargazer { --twilight: #bbcbff; }
+.stargazer-head, .stargazer-head > div, .stargazer h1, .sky-album header,
+.stargazer :is(button, .sky-prize a), .sky-selector, .lens-footer, .sky-prize {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.stargazer-head { justify-content: space-between; margin-bottom: 21px; }
+.stargazer-head > div { gap: 23px; }
+.stargazer h1 {
+  font: 850 34px/1.4 var(--song);
+  letter-spacing: .07em;
+  gap: 12px;
+}
+.stargazer h1 .icon { color: var(--twilight); font-size: 31px; stroke-width: 1.55; }
+.stargazer-head p { color: var(--secondary); font-size: 15px; }
+.see-dawn { font-size: 14px; }
+.see-dawn .icon { color: #ac5420; }
+[data-theme=dark] .see-dawn .icon { color: var(--gold); }
+.sky-stage {
+  isolation: isolate;
+  position: relative;
+  overflow: clip;
+  display: grid;
+  grid-template-columns: 49% 51%;
+  padding-block: 3.25% 2%;
+  border-radius: 26px;
+  color: #e0edff;
+  background: #0c2246;
+  box-shadow: 0 10px 32px rgb(9 25 69 / 13%);
+}
+.sky-stage :is(a, button):focus-visible { outline-color: var(--gold); }
+.sky-stage button:hover { color: var(--gold); }
+.sky-meadow {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: -2;
+  mask-image:
+    radial-gradient(ellipse 7.5% 15% at 89.35% 12%, #000 36%, transparent 86%),
+    linear-gradient(transparent, #0007 17%, #000 43%);
+}
+.sky-meadow img { width: 100%; }
+.sky-stage::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #09182fee 1%, #0d254fcc 27%, #09245480 43%, transparent 66%),
+    radial-gradient(ellipse 36% 42% at 58% 23%, #0c2246bf, #0c22466e 57%, transparent 89%);
+}
+.little-moon {
+  position: absolute;
+  left: 89.35%;
+  top: 12%;
+  width: 5.45%;
+  min-width: 40px;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+}
+.little-moon:is(:hover, :focus-visible) { box-shadow: 0 0 22px 8px #fada86; }
+.telescope {
+  --disc: min(85%, 438px);
+  padding-left: 3%;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  pointer-events: none;
+}
+.telescope :is(button, .lens) { pointer-events: auto; }
+.lens {
+  width: var(--disc);
+  aspect-ratio: 1;
+  position: relative;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 74% 33%, #3368b250, transparent 46%),
+    radial-gradient(ellipse at 28% 70%, #625da44a, transparent 51%),
+    radial-gradient(closest-side, #152c54db 34%, #0b2449eb 84%, #091935);
+  box-shadow: 0 8px 32px #06133080, inset 0 0 44px 3px #0a1733;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.graticule, .star-field, .star-field svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.star-field svg { pointer-events: none; }
+.star-field .star-spots { display: none; }
+.star-field .star-links path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+}
+.star-field .star-links .lit { opacity: .9; stroke-dashoffset: 0; }
+.star-ink { opacity: 0; }
+.solved .star-ink, .no-js .star-ink { opacity: 1; }
+.solved .star-field .star-links path { opacity: .64; }
+.stargazer .star-point {
+  position: absolute;
+  width: clamp(38px, 14%, 55px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  justify-content: center;
+  translate: -50% -50%;
+  touch-action: none;
+  user-select: none;
+  background: radial-gradient(closest-side, #9ceaff66, #80bdff30 44%, transparent);
+}
+.star-point::before {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  width: 58%;
+  height: 58%;
+  border: 1px solid #94daff88;
+}
+.star-point::after {
+  content: "";
+  position: absolute;
+  width: 39%;
+  height: 39%;
+  background: #eefcff;
+  clip-path: polygon(50% 0, 61% 35%, 100% 50%, 61% 64%, 50% 100%, 39% 64%, 0 50%, 39% 35%);
+}
+.star-point:not(.lit):hover { background: radial-gradient(closest-side, #fff5ab8a, transparent); }
+.star-point:not(.lit):hover::before { border-color: var(--cream); }
+.stargazer .star-point.lit {
+  cursor: default;
+  background: radial-gradient(closest-side, #ffec88ad, #ffb33933 37%, transparent);
+}
+.star-point.lit::before { width: 19%; height: 19%; border: 0; background: #fff6bf; box-shadow: 0 0 12px #ffd86e; }
+.star-point.lit::after { background: #ffedaf; width: 48%; height: 48%; }
+.lens-footer {
+  color: #d8eaff;
+  font-size: 14px;
+  justify-content: center;
+  gap: 32px;
+  margin-top: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.lens-footer button { color: var(--gold); min-height: 42px; }
+.lens-footer [data-rest] { min-width: 6em; text-align: center; }
+.lens-footer .icon { font-size: 17px; }
+.sky-selector { gap: 14px; margin-left: -5px; }
+.sky-selector button {
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  justify-content: center;
+  font-size: 20px;
+  background: #fff1;
+  color: var(--cream);
+  border: 1px solid #f1dcab44;
+}
+.sky-selector button:hover { background: #fff2; }
+.sky-selector span { color: #d7e8ff; font-size: 14px; letter-spacing: .08em; }
+.sky-selector b { color: var(--gold); font: 740 17px/1 Nunito, sans-serif; }
+.sky-diary {
+  align-self: start;
+  position: relative;
+  padding: 0 18% 0 2%;
+  pointer-events: none;
+  text-shadow: 0 1px 5px #0c2246, 0 1px 16px #0c2246;
+}
+.sky-diary :is(a, button) { pointer-events: auto; }
+.sky-line h2 {
+  color: var(--cream);
+  font: 780 clamp(30px, 3.1vw, 39px)/1.4 var(--song);
+  margin: 12px 0 6px;
+  letter-spacing: .08em;
+}
+.sky-line h2:focus { outline: none; }
+.sky-line p {
+  font: 550 clamp(16px, 1.55vw, 19px)/1.7 var(--song);
+  text-wrap: pretty;
+  white-space: pre-line;
+  color: #fffbf1;
+}
+#star-tip { margin-top: 10px; font-size: 15px; }
+.sky-prize { margin-top: 13px; gap: 20px; font-size: 14px; }
+.sky-prize a {
+  background: #ffebb7;
+  color: #403115;
+  border: 1px solid #fff6d7;
+  padding: 9px 14px;
+  border-radius: 22px;
+  font-weight: 600;
+  text-shadow: none;
+}
+.sky-prize a:hover { background: #fff3d3; }
+.sky-prize .icon { font-size: 17px; }
+.sky-prize button { min-height: 42px; gap: 3px; color: #fff9e8; text-shadow: 0 1px 5px #0c2246; }
+
+.sky-album { margin-top: 32px; }
+.sky-album header { gap: 13px; margin-bottom: 13px; }
+.sky-album h2 { font-size: 20px; letter-spacing: .04em; }
+[data-collected] { color: var(--twilight); font: 730 17px/1 Nunito, sans-serif; }
+.sky-album header button { color: var(--accent); margin-left: auto; min-height: 44px; font-size: 14px; }
+.sky-album header button:disabled { cursor: default; color: var(--secondary); }
+.sky-album header button .icon { font-size: 17px; }
+.sky-album ul {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0,1fr));
+  gap: 13px;
+  padding: 0;
+  list-style: none;
+  margin: 0;
+}
+.plate {
+  position: relative;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  align-content: center;
+  justify-items: center;
+  border-radius: 15px;
+  padding: 0 0 10px;
+  background: linear-gradient(155deg, #1b3560, #112347);
+  box-shadow: var(--shadow);
+  color: #cbdef8;
+  font: 730 14px/1.6 Nunito, "PingFang SC", sans-serif;
+}
+.plate svg { max-width: 100%; width: 105px; margin: -1% 0 -6%; }
+.plate span { line-height: 22px; }
+.plate:is(:hover, :focus-visible) { transform: translateY(-3px); color: white; }
+.plate[aria-current] { outline: 2px solid var(--twilight); outline-offset: 3px; }
+.plate[aria-current]:focus-visible { outline: 3px dashed var(--accent); }
+.plate .star-links { stroke-width: 6; opacity: .09; }
+.plate .star-spots { stroke: #cbdef8; stroke-width: 7; }
+.plate .star-ink { stroke-width: 6; }
+.solved .plate, .no-js .plate { color: var(--cream); font-size: 13px; }
+.solved .plate .star-links, .no-js .plate .star-links { stroke-width: 4; opacity: .82; }
+.solved .plate .star-spots, .no-js .plate .star-spots { stroke: var(--gold); }
+.sky-status { color: var(--secondary); margin-top: 19px; font-size: 14px; }
+.star-story, .no-js :is(.telescope,.sky-diary,.see-dawn,.little-moon,.sky-album header,.sky-status) { display: none; }
+.no-js .sky-stage { padding: 0; display: block; }
+.no-js .sky-meadow { position: static; }
+.no-js .sky-stage::before { content: none; }
+.no-js .sky-album ul { grid-template-columns: repeat(2, 1fr); gap: 25px; }
+.no-js [data-chart] { display: flex; align-items: center; gap: 18px; }
+.no-js .plate { pointer-events: none; flex: 0 0 27%; }
+.no-js .star-story { display: block; font: 16px/1.9 var(--song); white-space: pre-line; }
+.no-js .star-story p { margin-top: 8px; }
+@media (prefers-reduced-motion: no-preference) {
+  .star-field .star-links path { transition: stroke-dashoffset .45s ease-out; }
+  .star-field .star-ink { transition: opacity .62s ease-in .12s; }
+  .star-point:not(.lit)::before { animation: locate 1.9s ease-out 2; }
+  .star-point.lit::after { animation: alight .5s ease-out; }
+  .sky-diary.reveal .sky-line { animation: read-stars .52s ease-out; }
+  @keyframes locate { 50% { scale: 1.34; opacity: .28; } }
+  @keyframes alight { 0% { scale: .65; } 48% { scale: 1.55; } }
+  @keyframes read-stars { from { opacity: .35; transform: translateY(7px); } }
+}
+@media (max-width: 1080px) {
+  .sky-stage { padding-block: 3% 1%; }
+  .sky-line h2 { margin-top: 10px; }
+  .sky-line p { font-size: 16px; }
+  .sky-prize { margin-top: 10px; }
+  .sky-album ul { gap: 10px; }
+  .sky-line h2 { font-size: 30px; }
+  .sky-diary { padding-right: 15%; }
+}
+@media (max-width: 900px) {
+  .sky-stage { padding-block: 3%; }
+  .telescope { --disc: 92%; padding-left: 1%; }
+  .sky-diary { padding-top: 0; padding-left: 3%; }
+  .sky-line p { line-height: 1.65; }
+  .sky-selector button { width: 34px; height: 34px; }
+  .sky-prize { margin-top: 5px; }
+  #star-tip { font-size: 14px; }
+  .sky-album ul { grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; }
+  .plate svg { width: 99px; margin: 0 0 -4px; }
+}
+@media (max-width: 760px) {
+  .stargazer { max-width: 550px; margin-block: 20px 48px; }
+  .stargazer-head { margin-bottom: 15px; }
+  .stargazer h1 { font-size: 28px; gap: 9px; }
+  .stargazer h1 .icon { font-size: 25px; }
+  .stargazer-head > div { display: block; }
+  .stargazer-head p { display: none; }
+  .see-dawn { font-size: 14px; padding: 9px 12px; }
+  .sky-stage { grid-template-columns: auto; padding: 17px 0 37%; border-radius: 19px; }
+  .sky-stage::before { content: none; }
+  .telescope { --disc: min(90%, 378px); padding-left: 0; grid-row: 2; }
+  .sky-diary {
+    grid-row: 1;
+    display: grid;
+    justify-content: center;
+    justify-items: center;
+    padding: 0 4% 12px;
+    text-align: center;
+    min-height: 196px;
+    align-content: space-between;
+  }
+  .sky-selector { margin: 0; gap: 22px; }
+  .sky-selector button { width: 38px; height: 38px; }
+  .sky-selector .icon { font-size: 19px; }
+  .sky-line h2 { font-size: 25px; margin: 9px 0 5px; }
+  .sky-line p { font-size: 15px; line-height: 1.65; }
+  #star-tip { font-size: 13px; margin-block: 8px; }
+  .lens-footer { margin-top: 4px; }
+  .sky-album { margin-top: 19px; }
+  .sky-album h2 { font-size: 18px; }
+  .sky-album header { margin-bottom: 10px; }
+  .sky-album ul { gap: 14px 10px; }
+  .no-js .sky-album ul { grid-template-columns: 1fr; }
+  .sky-status { font-size: 13px; }
+}
+@media (max-width: 450px) {
+  .sky-stage { padding-bottom: 35%; }
+  .plate svg { margin-block: 0 -4px; }
+  .plate, .solved .plate { font-size: 12px; }
+  .sky-prize { margin-top: 8px; }
+  .sky-prize a { padding-block: 7px; }
+  .sky-prize button { min-height: 38px; }
+}
+@media (max-width: 350px) {
+  .sky-line p { font-size: 14px; }
+  .stargazer .star-point { width: 37px; }
+  .lens-footer { gap: 19px; }
+  .sky-stage { padding-top: 12px; }
+  .sky-diary { padding-inline: 8px; min-height: 190px; }
+  .sky-selector button { width: 34px; height: 34px; }
+  .sky-album ul { gap: 12px 8px; }
+}
+
+/* Only the frame is needed before the reader asks to watch the sunrise. */
+#dawn {
+  width: min(94%, 780px, max(490px, 150svh - 402px));
+  max-width: none;
+  max-height: calc(100dvh - 24px);
+  overscroll-behavior: contain;
+}
+.dawn-page { position: relative; }
+.stargazer .dawn-page [data-close] {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: #f9fcffeb;
+  color: #15364e;
+  font-size: 20px;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+}
+.dawn-page canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1200 / 740;
+  background: #0c2246;
+}
+/* Keep the dial and message in place while the scene travels over a slow link. */
+#dawn[data-wait] .dawn-controls { visibility: hidden; }
+#dawn[data-wait] canvas {
+  background: radial-gradient(circle at 74% 24%, #fff7cd 0 4%, #f5dea327 4.4%, transparent 15%),
+    linear-gradient(#0b1d45, #275689 66%, #1c426a 67%, #0d2a4e);
+}
+.dawn-copy { padding: 22px 6% 19px; text-align: center; }
+.dawn-copy h2 { font: 820 27px/1.5 var(--song); overflow-wrap: anywhere; }
+.dawn-copy h2:focus { outline: none; }
+.dawn-copy p { text-wrap: pretty; }
+.dawn-line { color: var(--secondary); margin-top: 3px; font-size: 15px; }
+.dawn-controls > label, .dawn-actions, .dawn-page form, .dawn-page form label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+.dawn-controls > label { max-width: 510px; margin: 6px auto 9px; font-size: 20px; color: var(--twilight); }
+.dawn-controls > label .icon:last-child { color: #c06724; }
+[data-theme=dark] .dawn-controls > label .icon:last-child { color: var(--gold); }
+.dawn-controls input[type=range] {
+  appearance: none;
+  cursor: pointer;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  height: 44px;
+  --daybreak: linear-gradient(to right, #27467a, #8079b0, #f3a49b, #ffcc79);
+  --sun: radial-gradient(circle at 33% 26%, #ffe6a5, #ec973e);
+  background: transparent;
+}
+.dawn-controls input::-webkit-slider-runnable-track { background: var(--daybreak); height: 7px; border-radius: 8px; }
+.dawn-controls input::-moz-range-track { background: var(--daybreak); height: 7px; border-radius: 8px; }
+.dawn-controls input::-webkit-slider-thumb {
+  appearance: none;
+  width: 21px;
+  height: 21px;
+  margin-top: -7px;
+  border: 3px solid #fffcf2;
+  box-shadow: 0 1px 6px #142a5766, 0 0 0 1px #a15626;
+  border-radius: 50%;
+  background: var(--sun);
+}
+.dawn-controls input::-moz-range-thumb {
+  width: 15px;
+  height: 15px;
+  border: 3px solid #fffcf2;
+  box-shadow: 0 1px 6px #142a5766, 0 0 0 1px #a15626;
+  border-radius: 50%;
+  background: var(--sun);
+}
+@media (forced-colors: active) {
+  .dawn-controls input[type=range] { appearance: auto; }
+  .dawn-controls input::-webkit-slider-thumb { appearance: auto; }
+}
+.dawn-actions .btn { min-height: 45px; }
+.dawn-actions .primary { background: var(--twilight); color: var(--surface); border-color: var(--twilight); min-width: 125px; }
+.dawn-actions [data-sounding] { background: var(--tint); color: var(--accent); border-color: currentColor; }
+.dawn-page details { max-width: 450px; font-size: 14px; margin: 12px auto 0; color: var(--secondary); }
+.dawn-page summary { color: var(--accent); width: fit-content; margin-inline: auto; padding: 7px 9px; cursor: pointer; list-style: none; }
+.dawn-page summary::-webkit-details-marker { display: none; }
+.dawn-page summary .icon { margin-left: 4px; font-size: 17px; }
+.dawn-page form { margin: 9px 0 11px; gap: 10px; }
+.dawn-page form label { flex: 1; min-width: 0; gap: 10px; white-space: nowrap; }
+.dawn-page input[type=text] {
+  padding: 9px 12px;
+  min-width: 0;
+  width: 100%;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  font-size: 16px;
+}
+.dawn-page form button { height: 44px; padding-inline: 9px; color: var(--accent); }
+.dawn-page details p { font-size: 13px; text-align: left; }
+.dawn-page .morning-link { margin-top: 10px; }
+.morning-status:not(:empty) { font-size: 14px; color: var(--accent); margin-top: 6px; }
+@media (max-width: 510px) {
+  .stargazer .dawn-page [data-close] { width: 34px; height: 34px; top: 8px; right: 8px; }
+  .dawn-copy { padding: 17px 16px 13px; }
+  .dawn-copy h2 { font-size: 23px; }
+  .dawn-line { font-size: 14px; min-height: 3.3em; text-wrap: balance; }
+  .dawn-actions { gap: 8px; }
+  .dawn-actions .btn { min-width: 0; padding-inline: 11px; font-size: 14px; gap: 5px; }
+  .dawn-actions .primary { min-width: calc(5em + 24px); }
+  .dawn-page form button { padding-inline: 2px; }
+  .dawn-page form { font-size: 13px; }
+  .dawn-page form label { gap: 5px; }
+}
+@media (max-width: 364px) {
+  .dawn-actions { gap: 6px; }
+  .dawn-actions .btn { padding-inline: 7px; font-size: 13px; }
+  .dawn-actions .primary { min-width: calc(5em + 16px); }
+}
+@media (min-width: 620px) and (max-height: 540px) {
+  #dawn { width: min(96%, 950px, max(600px, 253svh)); }
+  .dawn-page { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(260px, 1fr); align-items: center; }
+  .stargazer .dawn-page [data-close] { top: 7px; left: 7px; right: auto; width: 33px; height: 33px; }
+  .dawn-copy { padding: 15px; }
+  .dawn-copy h2 { font-size: 21px; }
+  .dawn-line { min-height: 3.3em; font-size: 14px; }
+  .dawn-actions, .dawn-controls > label { gap: 8px; }
+  .dawn-actions .btn { min-width: 0; padding-inline: 6px; font-size: 13px; gap: 4px; }
+  .dawn-actions .icon { display: none; }
+  .dawn-actions .primary { min-width: calc(5em + 14px); }
+  .dawn-page details { margin-top: 6px; }
+  .dawn-page form, .dawn-page form label { font-size: 13px; gap: 6px; }
+  .dawn-page form button { padding: 0; }
+}

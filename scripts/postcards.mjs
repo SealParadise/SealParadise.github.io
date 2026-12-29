@@ -1,7 +1,9 @@
 import { parse } from 'yaml'
 import { encode } from 'uqr'
 import { absolute, coverPath, esc, read } from './content.mjs'
+import { smallArt } from './covers.mjs'
 import { fish } from './fishing.mjs'
+import { stars, starPath } from './constellations.mjs'
 import { stampBooks, stampPath } from './festivals.mjs'
 import { icon } from './layout.mjs'
 import { limits } from '../assets/postcard-data.js'
@@ -12,14 +14,14 @@ const art = '/assets/art/postcards/'
 function sceneChoice(item) {
   return `<button type="button" data-scene="${esc(item.id)}" data-default-stamp="${esc(item.stamp)}" data-notes="${esc(JSON.stringify(item.notes))}"
       data-alt="${esc(item.alt)}" data-post="${esc(item.post)}" aria-pressed="false">
-    <img src="${art}${item.id}-small.webp" width="360" height="157" alt="">
+    <img src="${smallArt(art + item.id + '.webp')}" width="288" height="125" alt="">
     <span>${esc(item.name)}</span>${icon('check')}
   </button>`
 }
 
 function regularStamp({ stamp, stampName }) {
   return `<button type="button" class="stamp-choice" data-stamp="${esc(stamp)}" aria-pressed="false" title="${esc(stampName)}">
-    <img src="${esc(coverPath(stamp))}" alt="${esc(stampName)}邮票" width="70" height="60">
+    <img src="${esc(smallArt(coverPath(stamp), 320))}" fetchpriority="low" alt="${esc(stampName)}邮票" width="70" height="60">
   </button>`
 }
 
@@ -37,10 +39,17 @@ function seasonStamp({ id, name, note, scene }) {
   </button>`
 }
 
+function skyStamp({ id, name, note, post }) {
+  return `<button type="button" data-sky="${id}" data-note="${esc(note)}" data-post="${esc(post || '')}" aria-pressed="false">
+    <img width="252" height="222" loading="lazy" src="${starPath(id)}" alt="${esc(name)}星光邮票">
+    <span>${esc(name)}</span>
+  </button>`
+}
+
 // A printed attachment should still lead back to the article. Only public
 // canonical URLs go into these QR codes. Store the side length followed by
 // one bit per square so no encoder or network call is needed in the browser.
-function qr(url) {
+export function qr(url) {
   const { size, data } = encode(absolute(url), { ecc: 'M', border: 4 })
   const bits = Buffer.alloc(1 + Math.ceil(size * size / 8))
   bits[0] = size
@@ -52,7 +61,7 @@ function qr(url) {
 
 function options(categories) {
   return [...categories].map(([group, posts]) => `<optgroup label="${esc(group)}">
-    ${posts.map(p => `<option value="${esc(p.url)}" data-qr="${qr(p.url)}">${esc(p.title)}</option>`).join('\n')}
+    ${posts.map(p => `<option value="${esc(p.url)}">${esc(p.title)}</option>`).join('\n')}
   </optgroup>`).join('\n')
 }
 
@@ -60,8 +69,8 @@ function gallery(posts) {
   return `<section class="post-gallery" aria-label="四地明信片">
     <p>开启 JavaScript 就能写明信片，也可以在这里看画、读文章。</p>
     ${scenes.map(item => `<article>
-      <a class="full-art" data-art="${item.id}" href="${art}${item.id}.webp">
-        <img src="${art}${item.id}-small.webp" width="360" height="157" alt="${esc(item.alt)}">
+      <a class="full-art" data-art="${item.id}" href="${art}${item.id}.webp" data-painting="${smallArt(art + item.id + '.webp', 1120)}">
+        <img src="${smallArt(art + item.id + '.webp')}" width="288" height="125" alt="${esc(item.alt)}">
       </a>
       <h2>${esc(item.name)}</h2>
       <p>${esc(item.notes[0])}</p>
@@ -124,6 +133,7 @@ export function postcards({ posts, categories }) {
         <div>
           <div class="field-top pick-postage"><span id="stamp-label">贴一枚邮票</span>
             <button type="button" id="choose-season" aria-haspopup="dialog" aria-controls="season-stamps">${icon('stamp')}<span>节日票</span></button>
+            <button type="button" id="choose-sky" aria-haspopup="dialog" aria-controls="sky-stamps">${icon('spark')}<span>星光票</span></button>
             <button type="button" id="choose-fish" aria-haspopup="dialog" aria-controls="fish-stamps">${icon('fish')}<span>虎溪鱼票</span></button>
           </div>
           <div class="postage" role="group" aria-labelledby="stamp-label">
@@ -156,6 +166,15 @@ export function postcards({ posts, categories }) {
         <p>玩过节日漂流瓶，就能把那天的海寄给朋友。</p>
         ${stampBooks(seasonStamp, 'catch-list')}
         <a class="btn" href="/?festival" target="_blank" rel="noopener">${icon('stamp')}去捡节日漂流瓶${icon('external')}</a>
+      </div>
+    </dialog>
+    <dialog id="sky-stamps" aria-labelledby="sky-stamp-title">
+      <div>
+        <button class="icon-button" type="button" data-close aria-label="收起星光票">${icon('close')}</button>
+        <h2 id="sky-stamp-title">观星台星光票</h2>
+        <p>在山顶点亮一个星座，就能贴上它的邮票。</p>
+        <div class="catch-list">${stars.map(skyStamp).join('\n')}</div>
+        <a class="btn" href="/observatory/" target="_blank" rel="noopener">${icon('spark')}去观星台连星星${icon('external')}</a>
       </div>
     </dialog>
     <dialog id="fish-stamps" aria-labelledby="fish-title">

@@ -1,0 +1,77 @@
+/* Only loaded on the first enlarged illustration. */
+.loupe[open] {
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-columns: 100%;
+  gap: 12px;
+  color: #f6faff;
+  background: rgb(6 21 34 / 72%);
+  cursor: auto;
+  padding-block: max(12px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-bottom));
+}
+.loupe-caption {
+  width: 100%;
+  padding: 0 64px;
+  font-size: 15px;
+  line-height: 44px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+}
+.loupe [data-close] { inset: max(12px, env(safe-area-inset-top)) 12px auto auto; }
+.loupe-frame {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y pinch-zoom;
+  cursor: zoom-out;
+}
+.loupe-frame:focus-visible { outline-offset: -3px; }
+.loupe-frame img {
+  margin: auto;
+  max-width: 96%;
+  max-height: 100%;
+  flex: none;
+  cursor: zoom-in;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+.loupe-frame.zoomed { touch-action: auto; }
+.loupe-frame.zoomed img { max-width: none; max-height: none; cursor: grab; border-radius: 0; }
+.loupe-frame.zoomed:active, .loupe-frame.zoomed img:active { cursor: grabbing; }
+.loupe-tools, .loupe-pages { display: flex; align-items: center; justify-content: center; }
+.loupe-tools {
+  padding: 4px 7px;
+  background: #22384d;
+  border-radius: 30px;
+  font-size: 14px;
+  gap: 6px;
+  cursor: auto;
+}
+.loupe-tools :is(button, a) {
+  min-height: 42px;
+  min-width: 42px;
+  padding: 4px 10px;
+  display: grid;
+  place-items: center;
+  border-radius: 22px;
+}
+.loupe-tools :is(a, button:not(:disabled)):hover { color: white; background: #36526d; }
+.loupe-tools button:disabled { color: #9cafc2; cursor: default; }
+.loupe-tools [aria-pressed=true] { background: #405e79; }
+.loupe-tools .icon { font-size: 19px; }
+.loupe-pages span { min-width: 60px; text-align: center; font-size: 13px; font-variant-numeric: tabular-nums; }
+@media (max-width: 440px) {
+  .loupe-tools { gap: 0; padding: 3px; font-size: 13px; }
+  .loupe-tools :is(button, a) { padding-inline: 7px; min-width: 38px; }
+  .loupe-caption { padding-left: 20px; text-align: left; }
+}
+@media (max-height: 460px) {
+  .loupe[open] { padding-block: 4px; gap: 2px; }
+  .loupe-caption { line-height: 30px; font-size: 13px; }
+  .loupe [data-close] { inset: 3px 8px auto auto; }
+  .loupe-tools { padding-block: 0; }
+  .loupe-tools :is(button, a) { min-height: 35px; }
+}

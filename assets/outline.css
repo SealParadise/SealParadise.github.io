@@ -1,0 +1,39 @@
+.chapter-filter {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: var(--quiet);
+  color: var(--muted);
+  padding: 0 14px;
+  margin: 12px 16px 0;
+  border-radius: 10px;
+  font-size: 13px;
+}
+.chapter-filter .icon { font-size: 17px; }
+.chapter-filter input {
+  font: inherit; font-size: 16px;
+  flex: 1; min-width: 0; padding-block: 10px;
+  background: none; border: 0; color: var(--ink);
+}
+.chapter-filter input::placeholder { color: var(--muted); }
+.chapter-filter:focus-within { box-shadow: 0 0 0 2px var(--bright); }
+.chapter-filter input:focus { outline: none; }
+#chapters .toc:has(.chapter-row) { display: block; }
+.chapter-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 5px; }
+.chapter-row + .chapter-row { margin-top: 2px; }
+#chapters .chapter-row a { line-height: 1.55; overflow-wrap: anywhere; }
+#chapters .chapter-row:not([data-depth="2"]) a { font-size: 14px; padding-left: 23px; font-weight: 450; }
+#chapters .chapter-row[data-depth="4"] a { padding-left: 35px; }
+#chapters .chapter-row[data-depth="5"] a { padding-left: 47px; }
+.chapter-row button { font-size: 17px; color: var(--muted); }
+.chapter-row button:is([data-copied], :hover) { color: var(--accent); background: var(--tint); }
+.chapter-note input {
+  font: inherit; color: var(--ink); background: var(--quiet);
+  max-width: 65%; padding: 4px 6px; border: 1px solid var(--line); border-radius: 4px;
+}
+@media (max-height: 480px) {
+  #chapters[open] { height: 95dvh; max-height: 95dvh; }
+  #chapters .chapter-title { padding-block: 4px; }
+  .chapter-filter { margin-top: 6px; }
+  .chapter-note { padding-block: 5px; }
+}

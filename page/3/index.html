@@ -18,10 +18,27 @@
   <link rel="canonical" href="https://sealparadise.github.io/page/3/">
   <link rel="icon" type="image/svg+xml" href="/assets/seal.svg">
   <link rel="alternate" type="application/atom+xml" title="SealParadise" href="/atom.xml">
-  <link rel="preload" href="/assets/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
-  <script src="/assets/theme.js"></script>
+  <link rel="preload" href="/assets/fonts/nunito-basic.woff2" as="font" type="font/woff2" crossorigin>
+  <script>// Apply saved preferences before painting the page.
+(() => {
+  const root = document.documentElement
+  root.classList.remove('no-js')
+  if (/[?&]walk=[a-z.]+\.[123](?:&|$)/.test(location.search)) root.dataset.trip = ''
+  root.dataset.theme = 'light'
+  root.dataset.view = 'list'
+  try {
+    if (localStorage.getItem('seal.theme') === 'dark') root.dataset.theme = 'dark'
+    if (localStorage.getItem('seal.view') === 'grid') root.dataset.view = 'grid'
+  } catch { /* Storage may be disabled. The controls still work for this visit. */ }
+  function restoreFlower() {
+    try {
+      root.toggleAttribute('data-daisy', sessionStorage.getItem('seal.daisy') === '1')
+    } catch { /* The flower can still be worn on this page. */ }
+  }
+  restoreFlower()
+  window.addEventListener('pageshow', event => { if (event.persisted) restoreFlower() })
+})()</script>
   <link rel="stylesheet" href="/assets/style.css">
-
   <script src="/assets/site.js" defer></script>
 
 </head>
@@ -50,7 +67,7 @@
         </div>
       </div>
       <div class="feed" id="articles"><article class="post-card panel">
-    <div class="thumb"><img src="/assets/art/atm.webp" width="480" height="320" alt="" decoding="async" ></div>
+    <div class="thumb"><img src="/assets/art/atm.webp" width="480" height="320" alt="" decoding="async" loading="lazy" srcset="/assets/thumbs/atm-6fb2ce4e-192.webp 192w, /assets/thumbs/atm-6fb2ce4e-256.webp 256w, /assets/thumbs/atm-6fb2ce4e-320.webp 320w, /assets/thumbs/atm-6fb2ce4e-384.webp 384w, /assets/art/atm.webp 502w" sizes="auto, (max-width: 620px) 42vw, (max-width: 980px) 31vw, 240px"></div>
     <div class="post-preview">
       <div class="meta">
     <time datetime="2023-11-03"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#calendar-small"></use></svg>2023-11-03</time>
@@ -62,7 +79,7 @@
     </div>
   </article>
 <article class="post-card panel">
-    <div class="thumb"><img src="/assets/art/bridge.webp" width="480" height="320" alt="" decoding="async" ></div>
+    <div class="thumb"><img src="/assets/art/bridge.webp" width="480" height="320" alt="" decoding="async" loading="lazy" srcset="/assets/thumbs/bridge-8bd0004d-192.webp 192w, /assets/thumbs/bridge-8bd0004d-256.webp 256w, /assets/thumbs/bridge-8bd0004d-320.webp 320w, /assets/thumbs/bridge-8bd0004d-384.webp 384w, /assets/art/bridge.webp 502w" sizes="auto, (max-width: 620px) 42vw, (max-width: 980px) 31vw, 240px"></div>
     <div class="post-preview">
       <div class="meta">
     <time datetime="2023-11-03"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#calendar-small"></use></svg>2023-11-03</time>
@@ -74,7 +91,7 @@
     </div>
   </article>
 <article class="post-card panel">
-    <div class="thumb"><img src="/assets/art/library.webp" width="480" height="320" alt="" decoding="async" loading="lazy"></div>
+    <div class="thumb"><img src="/assets/art/library.webp" width="480" height="320" alt="" decoding="async" loading="lazy" srcset="/assets/thumbs/library-c6a1bcce-192.webp 192w, /assets/thumbs/library-c6a1bcce-256.webp 256w, /assets/thumbs/library-c6a1bcce-320.webp 320w, /assets/thumbs/library-c6a1bcce-384.webp 384w, /assets/art/library.webp 502w" sizes="auto, (max-width: 620px) 42vw, (max-width: 980px) 31vw, 240px"></div>
     <div class="post-preview">
       <div class="meta">
     <time datetime="2023-10-30"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#calendar-small"></use></svg>2023-10-30</time>
@@ -86,7 +103,7 @@
     </div>
   </article>
 <article class="post-card panel">
-    <div class="thumb"><img src="/assets/art/notebook.webp" width="480" height="320" alt="" decoding="async" loading="lazy"></div>
+    <div class="thumb"><template><img src="/assets/art/notebook.webp" width="480" height="320" alt="" decoding="async" loading="lazy" srcset="/assets/thumbs/notebook-66883cc2-192.webp 192w, /assets/thumbs/notebook-66883cc2-256.webp 256w, /assets/thumbs/notebook-66883cc2-320.webp 320w, /assets/thumbs/notebook-66883cc2-384.webp 384w, /assets/art/notebook.webp 502w" sizes="auto, (max-width: 620px) 42vw, (max-width: 980px) 31vw, 240px"></template><noscript><img src="/assets/thumbs/notebook-66883cc2-320.webp" alt="" width="480" height="320"></noscript></div>
     <div class="post-preview">
       <div class="meta">
     <time datetime="2023-10-30"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#calendar-small"></use></svg>2023-10-30</time>
@@ -98,7 +115,7 @@
     </div>
   </article>
 <article class="post-card panel">
-    <div class="thumb"><img src="/assets/art/notice.webp" width="480" height="320" alt="" decoding="async" loading="lazy"></div>
+    <div class="thumb"><template><img src="/assets/art/notice.webp" width="480" height="320" alt="" decoding="async" loading="lazy" srcset="/assets/thumbs/notice-f66a0dad-192.webp 192w, /assets/thumbs/notice-f66a0dad-256.webp 256w, /assets/thumbs/notice-f66a0dad-320.webp 320w, /assets/thumbs/notice-f66a0dad-384.webp 384w, /assets/thumbs/notice-f66a0dad-480.webp 480w, /assets/art/notice.webp 640w" sizes="auto, (max-width: 620px) 42vw, (max-width: 980px) 31vw, 240px"></template><noscript><img src="/assets/thumbs/notice-f66a0dad-320.webp" alt="" width="480" height="320"></noscript></div>
     <div class="post-preview">
       <div class="meta">
     <time datetime="2023-10-30"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#calendar-small"></use></svg>2023-10-30</time>
@@ -110,7 +127,7 @@
     </div>
   </article>
 <article class="post-card panel">
-    <div class="thumb"><img src="/assets/art/village.webp" width="480" height="320" alt="" decoding="async" loading="lazy"></div>
+    <div class="thumb"><template><img src="/assets/art/village.webp" width="480" height="320" alt="" decoding="async" loading="lazy" srcset="/assets/thumbs/village-ddeb4656-192.webp 192w, /assets/thumbs/village-ddeb4656-256.webp 256w, /assets/thumbs/village-ddeb4656-320.webp 320w, /assets/thumbs/village-ddeb4656-384.webp 384w, /assets/art/village.webp 502w" sizes="auto, (max-width: 620px) 42vw, (max-width: 980px) 31vw, 240px"></template><noscript><img src="/assets/thumbs/village-ddeb4656-320.webp" alt="" width="480" height="320"></noscript></div>
     <div class="post-preview">
       <div class="meta">
     <time datetime="2023-10-30"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#calendar-small"></use></svg>2023-10-30</time>
@@ -122,7 +139,7 @@
     </div>
   </article>
 <article class="post-card panel">
-    <div class="thumb"><img src="/assets/art/tree.webp" width="480" height="320" alt="" decoding="async" loading="lazy"></div>
+    <div class="thumb"><template><img src="/assets/art/tree.webp" width="480" height="320" alt="" decoding="async" loading="lazy" srcset="/assets/thumbs/tree-a18520b2-192.webp 192w, /assets/thumbs/tree-a18520b2-256.webp 256w, /assets/thumbs/tree-a18520b2-320.webp 320w, /assets/thumbs/tree-a18520b2-384.webp 384w, /assets/art/tree.webp 502w" sizes="auto, (max-width: 620px) 42vw, (max-width: 980px) 31vw, 240px"></template><noscript><img src="/assets/thumbs/tree-a18520b2-320.webp" alt="" width="480" height="320"></noscript></div>
     <div class="post-preview">
       <div class="meta">
     <time datetime="2023-10-30"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#calendar-small"></use></svg>2023-10-30</time>
@@ -134,7 +151,7 @@
     </div>
   </article>
 <article class="post-card panel">
-    <div class="thumb"><img src="/assets/art/map.webp" width="480" height="320" alt="" decoding="async" loading="lazy"></div>
+    <div class="thumb"><template><img src="/assets/art/map.webp" width="480" height="320" alt="" decoding="async" loading="lazy" srcset="/assets/thumbs/map-dd069b8e-192.webp 192w, /assets/thumbs/map-dd069b8e-256.webp 256w, /assets/thumbs/map-dd069b8e-320.webp 320w, /assets/thumbs/map-dd069b8e-384.webp 384w, /assets/art/map.webp 502w" sizes="auto, (max-width: 620px) 42vw, (max-width: 980px) 31vw, 240px"></template><noscript><img src="/assets/thumbs/map-dd069b8e-320.webp" alt="" width="480" height="320"></noscript></div>
     <div class="post-preview">
       <div class="meta">
     <time datetime="2023-10-30"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#calendar-small"></use></svg>2023-10-30</time>
@@ -146,7 +163,7 @@
     </div>
   </article>
 <article class="post-card panel">
-    <div class="thumb"><img src="/assets/art/maths.webp" width="480" height="320" alt="" decoding="async" loading="lazy"></div>
+    <div class="thumb"><template><img src="/assets/art/maths.webp" width="480" height="320" alt="" decoding="async" loading="lazy" srcset="/assets/thumbs/maths-b05f3287-192.webp 192w, /assets/thumbs/maths-b05f3287-256.webp 256w, /assets/thumbs/maths-b05f3287-320.webp 320w, /assets/thumbs/maths-b05f3287-384.webp 384w, /assets/art/maths.webp 502w" sizes="auto, (max-width: 620px) 42vw, (max-width: 980px) 31vw, 240px"></template><noscript><img src="/assets/thumbs/maths-b05f3287-320.webp" alt="" width="480" height="320"></noscript></div>
     <div class="post-preview">
       <div class="meta">
     <time datetime="2023-10-30"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#calendar-small"></use></svg>2023-10-30</time>
@@ -158,7 +175,7 @@
     </div>
   </article>
 <article class="post-card panel">
-    <div class="thumb"><img src="/assets/art/road.webp" width="480" height="320" alt="" decoding="async" loading="lazy"></div>
+    <div class="thumb"><template><img src="/assets/art/road.webp" width="480" height="320" alt="" decoding="async" loading="lazy" srcset="/assets/thumbs/road-3706e974-192.webp 192w, /assets/thumbs/road-3706e974-256.webp 256w, /assets/thumbs/road-3706e974-320.webp 320w, /assets/thumbs/road-3706e974-384.webp 384w, /assets/art/road.webp 502w" sizes="auto, (max-width: 620px) 42vw, (max-width: 980px) 31vw, 240px"></template><noscript><img src="/assets/thumbs/road-3706e974-320.webp" alt="" width="480" height="320"></noscript></div>
     <div class="post-preview">
       <div class="meta">
     <time datetime="2023-10-30"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#calendar-small"></use></svg>2023-10-30</time>
@@ -170,7 +187,7 @@
     </div>
   </article>
 <article class="post-card panel">
-    <div class="thumb"><img src="/assets/art/notice.webp" width="480" height="320" alt="" decoding="async" loading="lazy"></div>
+    <div class="thumb"><template><img src="/assets/art/notice.webp" width="480" height="320" alt="" decoding="async" loading="lazy" srcset="/assets/thumbs/notice-f66a0dad-192.webp 192w, /assets/thumbs/notice-f66a0dad-256.webp 256w, /assets/thumbs/notice-f66a0dad-320.webp 320w, /assets/thumbs/notice-f66a0dad-384.webp 384w, /assets/thumbs/notice-f66a0dad-480.webp 480w, /assets/art/notice.webp 640w" sizes="auto, (max-width: 620px) 42vw, (max-width: 980px) 31vw, 240px"></template><noscript><img src="/assets/thumbs/notice-f66a0dad-320.webp" alt="" width="480" height="320"></noscript></div>
     <div class="post-preview">
       <div class="meta">
     <time datetime="2023-10-30"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#calendar-small"></use></svg>2023-10-30</time>
@@ -182,7 +199,7 @@
     </div>
   </article>
 <article class="post-card panel">
-    <div class="thumb"><img src="/assets/art/village.webp" width="480" height="320" alt="" decoding="async" loading="lazy"></div>
+    <div class="thumb"><template><img src="/assets/art/village.webp" width="480" height="320" alt="" decoding="async" loading="lazy" srcset="/assets/thumbs/village-ddeb4656-192.webp 192w, /assets/thumbs/village-ddeb4656-256.webp 256w, /assets/thumbs/village-ddeb4656-320.webp 320w, /assets/thumbs/village-ddeb4656-384.webp 384w, /assets/art/village.webp 502w" sizes="auto, (max-width: 620px) 42vw, (max-width: 980px) 31vw, 240px"></template><noscript><img src="/assets/thumbs/village-ddeb4656-320.webp" alt="" width="480" height="320"></noscript></div>
     <div class="post-preview">
       <div class="meta">
     <time datetime="2023-10-30"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#calendar-small"></use></svg>2023-10-30</time>
@@ -193,6 +210,26 @@
       <div class="chips"><a class="chip" href="/tags/实验报告/"><span aria-hidden="true">#</span>实验报告</a><a class="chip" href="/tags/软件工程导论/"><span aria-hidden="true">#</span>软件工程导论</a></div>
     </div>
   </article></div>
+      <script>// Native lazy loading can still pull an entire phone-sized feed on arrival.
+// Keep the first three cards ready, then unpack covers just ahead of the reader.
+(() => {
+  const pending = [...document.querySelectorAll('.thumb template')]
+  const reveal = thumb => {
+    const template = thumb.querySelector('template')
+    if (template) template.replaceWith(template.content)
+  }
+  const revealAll = () => pending.forEach(t => { if (t.parentElement) reveal(t.parentElement) })
+  if (!window.IntersectionObserver) return revealAll()
+  const observer = new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue
+      observer.unobserve(target)
+      reveal(target)
+    }
+  }, { rootMargin: '360px 0px' })
+  for (const template of pending) observer.observe(template.parentElement)
+  window.addEventListener('beforeprint', revealAll, { once: true })
+})()</script>
       <nav class="pagination" aria-label="翻页">
     <a href="/page/2/" rel="prev" aria-label="第 2 页"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#left"></use></svg></a>
     <a href="/"  aria-label="第 1 页">1</a><a href="/page/2/"  aria-label="第 2 页">2</a><a href="/page/3/"  aria-label="第 3 页" aria-current="page">3</a><a href="/page/4/"  aria-label="第 4 页">4</a><a href="/page/5/"  aria-label="第 5 页">5</a><a href="/page/6/"  aria-label="第 6 页">6</a>
@@ -212,6 +249,7 @@
     <section class="panel side-panel everyday">
       <h2 class="side-title"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#waves"></use></svg>日常</h2>
       <p>我们日复一日度过的日常，其实可能是接连不断发生的奇迹~</p>
+      <a href="/walk/">跟小海豹散个步 <svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#arrow"></use></svg></a>
     </section>
   </aside>
   </div></main>
@@ -219,7 +257,7 @@
     <div class="wrap footer-inner">
       <span>© 2023–2026 <a href="/about/">Seal</a></span>
       <a href="/" aria-label="回到首页" class="watermark"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#waves"></use></svg></a>
-      <div><a href="https://github.com/SealParadise" target="_blank" rel="noopener noreferrer">GitHub</a><a href="/atom.xml"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#rss"></use></svg>RSS</a></div>
+      <div><a href="/walk/"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#compass"></use></svg>散步图</a><a href="https://github.com/SealParadise" target="_blank" rel="noopener noreferrer">GitHub</a><a href="/atom.xml"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#rss"></use></svg>RSS</a></div>
     </div>
   </footer>
   <a href="#top" class="to-top icon-button" aria-label="回到顶部" title="回到顶部" hidden><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#up"></use></svg></a>

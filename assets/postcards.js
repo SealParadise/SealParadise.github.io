@@ -18,6 +18,7 @@ const status = find('#mail-status')
 const manual = find('#share-url')
 const picker = find('#fish-stamps')
 const seasons = find('#season-stamps')
+const skies = find('#sky-stamps')
 const books = stampBooks(seasons, linkToBook)
 const envelope = find('.envelope')
 const blank = find('#office-note').textContent
@@ -27,7 +28,8 @@ const scenes = new Map(all('[data-scene]').map(button => [button.dataset.scene, 
 }]))
 const fish = new Map(all('[data-fish]').map(b => [b.dataset.fish, b]))
 const holidays = new Map(all('[data-holiday]').map(b => ['fest-' + b.dataset.holiday, b]))
-const stamps = new Map([...all('[data-stamp]').map(b => [b.dataset.stamp, b]), ...fish, ...holidays])
+const stars = new Map(all('[data-sky]').map(b => ['star-' + b.dataset.sky, b]))
+const stamps = new Map([...all('[data-stamp]').map(b => [b.dataset.stamp, b]), ...fish, ...holidays, ...stars])
 const articles = new Map([...article.options].filter(o => o.value).map(o => [o.value, o]))
 const query = new URLSearchParams(location.search)
 let scene = scenes.keys().next().value
@@ -42,7 +44,8 @@ let sample = false
 // Leave the large paintings unloaded until the reader chooses a scene.
 for (const full of all('.full-art')) {
   const item = scenes.get(full.dataset.art)
-  item.src = full.href
+  item.src = full.dataset.painting
+  item.original = full.href
   item.image.onload = item.image.onerror = schedule
 }
 
@@ -60,7 +63,7 @@ function paint() {
   frame = 0
   if (desk.hidden) return
   const card = letter || writing()
-  const { image, place, button, src } = scenes.get(card.scene)
+  const { image, place, button, src, original } = scenes.get(card.scene)
   if (!image.src) image.src = src
   const postage = stamps.get(card.stamp)
   const picture = postage.querySelector('img')
@@ -75,7 +78,7 @@ function paint() {
   const width = canvas.parentElement.clientWidth
   preview = {
     card, landscape: image.complete && image.naturalWidth ? image : button.querySelector('img'),
-    stamp: picture, fish: hasFish, place, title, qr: enclosure?.dataset.qr, compact: width < 520
+    stamp: picture, fish: hasFish, place, title, original, compact: width < 520
   }
   const strip = printCard(canvas, mark, preview, Math.round(width * Math.max(2, devicePixelRatio)))
   link.hidden = !title
@@ -102,6 +105,8 @@ function reflect() {
   find('#choose-fish').classList.toggle('chosen', fish.has(stamp))
   find('#choose-season span').textContent = holidays.get(stamp)?.textContent.trim() || '节日票'
   find('#choose-season').classList.toggle('chosen', holidays.has(stamp))
+  find('#choose-sky span').textContent = stars.get(stamp)?.textContent.trim() || '星光票'
+  find('#choose-sky').classList.toggle('chosen', stars.has(stamp))
   const over = words.value.trim().split('\n').length > limits.lines
   words.setCustomValidity(over ? '请把留言写在五行以内。' : words.value.trim() ? '' : '先写几句话吧。')
   find('#word-count').textContent = over ? '最多五行' : words.value.length + ' / ' + limits.note
@@ -153,6 +158,20 @@ find('#choose-fish').addEventListener('click', () => {
   picker.showModal()
 })
 
+function updateStars() {
+  for (const button of stars.values()) {
+    const id = button.dataset.sky
+    let lit = query.get('sky') === id
+    try { lit ||= localStorage.getItem('seal.sky.' + id) === '1' } catch { /* A direct visit is enough. */ }
+    button.disabled = !lit
+    button.setAttribute('aria-label', button.textContent.trim() + (lit ? '星光票' : '，还没点亮'))
+  }
+}
+find('#choose-sky').addEventListener('click', () => {
+  updateStars()
+  skies.showModal()
+})
+
 function linkToBook(id) {
   seasons.querySelector('a').href = '/?festival' + (id === 'coast' ? '' : '=' + id)
 }
@@ -176,6 +195,7 @@ find('#choose-season').addEventListener('click', () => {
   seasons.scrollTop = 0
 })
 window.addEventListener('storage', () => {
+  if (skies.open) updateStars()
   if (picker.open) updateCollection()
   if (seasons.open) updateSeasons()
 })
@@ -282,10 +302,14 @@ find('#copy-postcard').addEventListener('click', async () => {
   }
 })
 save.addEventListener('click', async () => {
+  if (save.hasAttribute('aria-busy')) return
+  save.setAttribute('aria-busy', 'true')
+  status.textContent = '正在印明信片…'
   try {
     await saveCard(preview)
     status.textContent = '已生成明信片，请查看下载。'
   } catch { status.textContent = '图片保存失败，请再试一次。' }
+  finally { save.removeAttribute('aria-busy') }
 })
 
 function receive(moveFocus) {
@@ -302,10 +326,12 @@ function receive(moveFocus) {
 const post = query.get('post')
 const catchId = query.get('fish')
 const festival = 'fest-' + query.get('festival')
+const sky = 'star-' + query.get('sky')
 if (articles.has(post)) {
   article.value = post
   for (const [id, { button }] of scenes) if (button.dataset.post === post) scene = id
 }
+if (scenes.has(query.get('scene'))) scene = query.get('scene')
 words.value = scenes.get(scene).notes[0]
 if (fish.has(catchId)) {
   const preset = fish.get(catchId).dataset
@@ -317,6 +343,12 @@ if (fish.has(catchId)) {
   const preset = holidays.get(festival).dataset
   chosenStamp = festival
   scene = preset.place
+  words.value = preset.note
+} else if (stars.has(sky)) {
+  const preset = stars.get(sky).dataset
+  scene = 'stars'
+  chosenStamp = sky
+  article.value = preset.post
   words.value = preset.note
 }
 

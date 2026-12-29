@@ -1,5 +1,6 @@
-import { site, esc, taxonomy, groupBy } from './content.mjs'
+import { site, esc, read, taxonomy, groupBy } from './content.mjs'
 import { icon, hero } from './layout.mjs'
+import { coverImage, smallArt } from './covers.mjs'
 import { festivalDialog } from './festivals.mjs'
 
 export const pageSize = 12
@@ -41,9 +42,13 @@ export function readableTitle(post, title = post.title) {
   return `<span class="title-part">${esc(prefix)}</span><wbr><span class="title-part">${esc(title.slice(prefix.length))}</span>`
 }
 
+const coverLoader = read('assets/feed.js').trim()
+
 function card(post, index) {
+  const image = coverImage(post.cover)
+  const art = index < 3 ? image : `<template>${image}</template><noscript><img src="${esc(smallArt(post.cover, 320))}" alt="" width="480" height="320"></noscript>`
   return `<article class="post-card panel">
-    <div class="thumb"><img src="${post.cover}" width="480" height="320" alt="" decoding="async" ${index > 1 ? 'loading="lazy"' : ''}></div>
+    <div class="thumb">${art}</div>
     <div class="post-preview">
       ${posted(post)}
       <h2><a href="${post.url}">${readableTitle(post)}</a></h2>
@@ -94,6 +99,7 @@ function sidebar({ categories, tags, years }, archives = false) {
     <section class="panel side-panel everyday">
       <h2 class="side-title">${icon('waves')}日常</h2>
       <p>${esc(site.daily)}</p>
+      <a href="/walk/">跟小海豹散个步 ${icon('arrow')}</a>
     </section>
   </aside>`
 }
@@ -102,10 +108,17 @@ export function home(posts, n, data) {
   const first = n === 1
   return `${first ? hero() + festivalDialog() : ''}
   <div class="wrap two-columns home-layout${first ? ' with-post' : ''}">${first ? `
-    <a class="post-invite" href="/postcards/">
-      <img src="/assets/art/postcards/cape-small.webp" width="360" height="157" alt="">
-      <span><strong>海豹邮局</strong>寄张明信片 ${icon('arrow')}</span>
-    </a>` : ''}
+    <nav class="shore-visits" aria-label="海边散步">
+      <a class="post-invite" href="/postcards/">
+        <img src="/assets/art/postcards/cape-small.webp" width="360" height="157" alt="">
+        <span><strong>海豹邮局</strong>寄张明信片 ${icon('arrow')}</span>
+      </a>
+      <div class="shore-stops">
+        <a href="/library/">${icon('book')}奚书馆</a>
+        <a href="/observatory/">${icon('spark')}观星台</a>
+        <a href="/?festival" data-open-album aria-haspopup="dialog">${icon('stamp')}节日邮册</a>
+      </div>
+    </nav>` : ''}
     <section aria-labelledby="recent" id="indexCard">
       <div class="section-head">
         <${first ? 'h2' : 'h1'} id="recent">${icon('waves')}${first ? '最新文章' : '全部文章'}</${first ? 'h2' : 'h1'}>
@@ -115,6 +128,7 @@ export function home(posts, n, data) {
         </div>
       </div>
       <div class="feed" id="articles">${posts.map(card).join('\n')}</div>
+      ${posts.length > 3 ? `<script>${coverLoader}</script>` : ''}
       ${pages('/', n, data.posts.length)}
     </section>
     ${sidebar(data)}

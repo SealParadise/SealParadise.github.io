@@ -1,0 +1,32 @@
+.signposts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-block: clamp(22px, 4vw, 52px);
+  gap: clamp(12px, 2vw, 24px);
+}
+.signposts a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: clamp(10px, 1vw, 16px);
+  padding: clamp(16px, 2vw, 26px);
+  align-items: center;
+  color: var(--muted);
+}
+.signposts a:hover { transform: translateY(-2px); box-shadow: var(--hover-shadow); }
+.signposts a span { width: 46px; aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; color: var(--accent); background: var(--tint); font-size: 25px; }
+.signposts a:nth-child(2) span { color: #227963; background: #e2f6ed; }
+.signposts a:last-child span { color: #a65333; background: #ffeedb; }
+.signposts small { font-size: 13px; }
+.signposts strong { display: block; font-size: 18px; font-weight: 620; margin-top: 3px; overflow: hidden; text-overflow: ellipsis; color: var(--ink); white-space: nowrap; }
+.signposts a:hover strong { color: var(--accent); }
+.signposts .found strong { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere; line-height: 1.45; }
+@media (max-width: 910px) {
+  .signposts { grid-template-columns: minmax(0, 1fr); max-width: 600px; }
+  .signposts a { padding: 13px 18px; gap: 14px; }
+  .signposts strong { font-size: 16px; margin-top: 1px; }
+}
+@media (max-width: 374px) {
+  .lost p { font-size: 14px; }
+  .signposts a { padding: 10px 12px; gap: 10px; }
+  .signposts a span { width: 36px; font-size: 22px; }
+}

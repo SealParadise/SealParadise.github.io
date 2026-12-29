@@ -2,6 +2,7 @@ import { createServer } from 'node:http'
 import { execFileSync } from 'node:child_process'
 import { readFileSync, statSync, watch } from 'node:fs'
 import sirv from 'sirv'
+import { publicPath } from './local.mjs'
 
 function build() {
   execFileSync(process.execPath, ['scripts/build.mjs'], { stdio: 'inherit' })
@@ -9,8 +10,12 @@ function build() {
 
 if (process.argv.includes('--watch')) {
   build()
+  const { inlineStyles } = await import('./layout.mjs')
+  const styles = new Set(Object.values(inlineStyles).flat())
   let timer
-  for (const dir of ['content', 'scripts']) {
+  for (const dir of ['content', 'scripts', 'assets/theme.js', 'assets/landscape.js', 'assets/itinerary.js',
+    'assets/feed.js', 'assets/island.css',
+    ...[...styles].map(name => 'assets/' + name + '.css')]) {
     watch(dir, {recursive: true}, () => {
       clearTimeout(timer)
       timer = setTimeout(() => {
@@ -32,8 +37,7 @@ createServer((req, res) => {
   try {
     const url = new URL(req.url, 'http://localhost')
     const path = decodeURIComponent(url.pathname)
-    if (!/^\/(?:(?:assets|medias|archives|categories|tags|about|friends|fishing|postcards|page|\d{4})(?:\/|$)|(?:404\.html|index\.html|atom\.xml|robots\.txt|sitemap\.xml|search\.xml|favicon\.png)?$)/.test(path)
-        || path.includes('\\') || path.includes('\0') || path.split('/').some(part => part.startsWith('.'))) return missing(res)
+    if (!publicPath(path)) return missing(res)
     if (!path.endsWith('/') && statSync('.' + path, {throwIfNoEntry: false})?.isDirectory()) {
       res.writeHead(301, { Location: url.pathname + '/' + url.search })
       return res.end()

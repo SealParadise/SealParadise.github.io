@@ -15,11 +15,19 @@
   isolation: isolate;
   container-type: inline-size;
   aspect-ratio: 2;
-  background: var(--sky) url("/assets/art/fishing/day.webp") center / cover no-repeat;
+  --lake-webp: url("/assets/art/fishing/day.webp");
+  --lake-avif: url("/assets/art/fishing/day.avif");
+  background: var(--sky) var(--lake-webp) center / cover no-repeat;
   color: var(--sky-text);
   user-select: none;
 }
-[data-theme="dark"] .lake { background-image: url("/assets/art/fishing/night.webp"); }
+[data-theme="dark"] .lake {
+  --lake-webp: url("/assets/art/fishing/night.webp");
+  --lake-avif: url("/assets/art/fishing/night.avif");
+}
+@supports (background-image: image-set(url("") type("image/avif"))) {
+  .lake { background-image: image-set(var(--lake-avif) type("image/avif"), var(--lake-webp) type("image/webp")); }
+}
 .lake-title { position: absolute; top: 7.5%; left: 5.1%; }
 .lake-title h1 {
   display: flex;
@@ -45,7 +53,9 @@
 }
 .lake-title p { margin: .4em 0 0 .12em; font-size: clamp(14px, 1.6cqw, 18px); letter-spacing: .09em; font-weight: 500; }
 #water { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: manipulation; }
-.pond:has(.pond-controls:not([hidden])) #water { cursor: pointer; }
+.no-js .pond-controls { display: none; }
+.pond-controls[inert] { visibility: hidden; }
+.pond:has(.pond-controls:not([inert])) #water { cursor: pointer; }
 .pond:is([data-state="cast"], [data-state="wait"], [data-state="reel"]) #water { cursor: wait; }
 .album-button, .cast, .auto-reel, .pond-controls, .letter-actions, .fish-story { display: flex; align-items: center; }
 .album-button {
@@ -130,6 +140,7 @@
 [data-theme="dark"] #album .specimen:disabled img { filter: brightness(0) invert(1); }
 #album .specimen:enabled { background: var(--tint); }
 #album .specimen:enabled:hover { box-shadow: var(--hover-shadow); transform: translateY(-3px); }
+html:not(.no-js) .fishery > #journal { display: none; }
 .fishery > #journal { margin: 40px 0; }
 .fishery > #journal li { background: var(--surface); padding: 15px; border-radius: 18px; }
 .fishery > #journal p { margin: 1em 0; }
@@ -199,8 +210,15 @@
 @media (max-width: 680px) and (min-height: 526px), (max-width: 539px) {
   .fishery { margin-block: 18px 30px; width: min(92%, max(380px, 100svh - 250px)); }
   .pond { border-radius: var(--radius); }
-  .lake { aspect-ratio: 1; background-image: url("/assets/art/fishing/day-small.webp"); }
-  [data-theme="dark"] .lake { background-image: url("/assets/art/fishing/night-small.webp"); }
+  .lake {
+    aspect-ratio: 1;
+    --lake-webp: url("/assets/art/fishing/day-small.webp");
+    --lake-avif: url("/assets/art/fishing/day-small.avif");
+  }
+  [data-theme="dark"] .lake {
+    --lake-webp: url("/assets/art/fishing/night-small.webp");
+    --lake-avif: url("/assets/art/fishing/night-small.avif");
+  }
   .lake-title { top: 6%; }
   .lake-title h1 { font-size: clamp(26px, 7.2vw, 38px); letter-spacing: .04em; }
   .lake-title p { font-size: clamp(13px, 3.4vw, 16px); letter-spacing: .03em; }
@@ -224,7 +242,7 @@
 /* Keep the float and the reel button visible together on a horizontal phone. */
 @media (min-width: 540px) and (max-height: 525px) {
   .fishery { width: min(94%, (100svh - var(--bar) - 24px) * 2 + 192px); margin-block: 12px 20px; }
-  .pond:has(.pond-controls:not([hidden])) { display: grid; grid-template-columns: minmax(0, 1fr) 192px; align-items: center; border-radius: 16px; }
+  html:not(.no-js) .pond { display: grid; grid-template-columns: minmax(0, 1fr) 192px; align-items: center; border-radius: 16px; }
   .lake-title h1 { font-size: clamp(20px, 4.3cqw, 30px); }
   .lake-title p { display: none; }
   .album-button { padding: 6px 10px; font-size: 13px; gap: 6px; }

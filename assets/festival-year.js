@@ -1,4 +1,4 @@
-import { saveSheet } from './festival-album.js'
+import { savePNG } from './paper.js'
 import { white, sky, sea, at, box, path, dot, bloom, spark, repeat,
   cloud, pine, lighthouse, svg } from './festival-drawing.js'
 import { stem, swallow } from './festival-props.js'
@@ -139,5 +139,5 @@ export async function saveCalendar(items, verse, year, dates) {
     c.lineTo(x-12,3508)
     c.fill()
   }
-  await saveSheet(sheet, '海风岬·'+year+'年二十四节气')
+  await savePNG(sheet, '海风岬·'+year+'年二十四节气')
 }

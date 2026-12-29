@@ -1,0 +1,143 @@
+/* Only today's bottles and the loading state travel with the coast. */
+.festive-tide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: end;
+  gap: 6px;
+  padding: 0 0 .55% 19%;
+  overflow: clip;
+  pointer-events: none;
+}
+.fest-trim {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: clamp(120px, 15vw, 226px);
+  transform-origin: 0 0;
+}
+.fest-trim svg { display: block; }
+.shore-bottle {
+  position: relative;
+  width: clamp(64px, 5.9vw, 112px);
+  border-radius: 45%;
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+.shore-bottle svg { display: block; width: 100%; overflow: visible; filter: drop-shadow(0 1px 3px #00467364); }
+.glass-vessel { transform-origin: 45px 61px; transform: rotate(19deg); }
+[data-theme=dark] .shore-bottle svg { filter: drop-shadow(0 0 9px #ffe49093); }
+.shore-bottle::after {
+  position: absolute;
+  left: 50%;
+  top: 1px;
+  translate: -50% -100%;
+  content: attr(data-label);
+  border-radius: 20px;
+  color: var(--ink);
+  background: var(--surface);
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 2px 10px #12385420;
+  padding: 6px 13px;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity .16s;
+  pointer-events: none;
+}
+.shore-bottle:focus-visible::after { opacity: 1; }
+@media (hover: hover) {
+  .shore-bottle:hover::after { opacity: 1; }
+  .shore-bottle:hover { transform: translateY(-5px); }
+}
+.coast[data-signal] .festive-tide { display: none; }
+@media (max-width: 980px) {
+  .shore-bottle { width: 56px; }
+  .festive-tide { padding-left: 17%; padding-bottom: 4px; }
+}
+@media (max-width: 620px) {
+  .festive-tide { padding-left: 9%; padding-bottom: 2%; }
+  .shore-bottle { width: clamp(59px, 15vw, 84px); }
+  .fest-trim { left: auto; right: 0; width: 30%; transform: scaleX(-1); transform-origin: center; }
+}
+
+/* Allow a third bottle at the foot of a narrow coast (e.g. 2027-08-08). */
+@media (max-width: 980px) {
+  .festive-tide.triple { padding-left: 9%; gap: 1%; }
+  .triple .shore-bottle { width: clamp(49px, 10vw, 56px); }
+}
+@media (max-width: 620px) {
+  .festive-tide.triple { padding-left: 2%; gap: .4%; }
+  .triple .shore-bottle { width: clamp(45px, 13vw, 67px); }
+  .triple .shore-bottle:first-of-type::after { left: 0; translate: 0 -100%; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .glass-vessel { animation: bottle-rock 2.2s ease-in-out 2; }
+  .fest-trim { animation: lower-trim .7s ease-out; }
+  @keyframes bottle-rock { 50% { transform: translateY(-4px) rotate(5deg); } }
+  @keyframes lower-trim { from { translate: 0 -100%; } }
+}
+
+#festivals:has(.festival-wait:not([hidden])) {
+  width: min(93vw, 532px);
+  max-width: none;
+  max-height: calc(100dvh - 28px);
+  text-align: center;
+}
+.festival-paper { position: relative; }
+.festival-close { position: absolute; z-index: 2; top: 14px; right: 14px; width: 36px; height: 36px; font-size: 20px; }
+.festival-wait {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  height: min(100dvh - 28px, var(--opening));
+  --opening: 580px;
+}
+.festival-wait .icon { color: var(--accent); font-size: 40px; rotate: -12deg; }
+.festival-wait[data-page=terms] { --opening: 800px; }
+.festival-wait[data-page=game] { --opening: 550px; }
+@media (max-width: 490px) {
+  .festival-wait:is([data-page=terms], [data-page=album]) { --opening: 658px; }
+  .festival-wait[data-page=game] { --opening: calc(225px + 52vw); }
+}
+
+/* A single strip of destinations under the existing postcard. */
+.shore-visits {
+  grid-column: 2;
+  grid-row: 1;
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  overflow: clip;
+}
+.shore-visits .post-invite { border-radius: 0; box-shadow: none; }
+.shore-visits .post-invite:hover { transform: none; }
+.shore-stops { display: flex; border-top: 1px solid var(--line); }
+.shore-stops a {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  gap: 5px;
+  font-size: 14px;
+  font-weight: 520;
+  color: var(--ink);
+}
+.shore-stops a + a { border-left: 1px solid var(--line); }
+.shore-stops a:hover { background: var(--quiet); }
+.shore-visits a:focus-visible { outline-offset: -4px; }
+.shore-stops .icon { font-size: 18px; color: #158076; }
+.shore-stops [href="/observatory/"] .icon { color: #6857bf; }
+.shore-stops [data-open-album] .icon { color: #bd583a; }
+[data-theme=dark] .shore-stops .icon { color: #79dbce; }
+[data-theme=dark] .shore-stops [href="/observatory/"] .icon { color: #bdadff; }
+[data-theme=dark] .shore-stops [data-open-album] .icon { color: #ffab82; }
+.no-js [data-open-album] { display: none; }
+@media (max-width: 980px) {
+  .shore-visits { grid-column: 1; }
+  .shore-visits .post-invite { height: 82px; }
+  .shore-stops a { min-height: 43px; }
+}

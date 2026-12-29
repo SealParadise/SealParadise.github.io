@@ -18,8 +18,48 @@
   <link rel="canonical" href="https://sealparadise.github.io/fishing/">
   <link rel="icon" type="image/svg+xml" href="/assets/seal.svg">
   <link rel="alternate" type="application/atom+xml" title="SealParadise" href="/atom.xml">
-  <link rel="preload" href="/assets/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
-  <script src="/assets/theme.js"></script>
+  <link rel="preload" href="/assets/fonts/nunito-basic.woff2" as="font" type="font/woff2" crossorigin>
+  <script>// Apply saved preferences before painting the page.
+(() => {
+  const root = document.documentElement
+  root.classList.remove('no-js')
+  if (/[?&]walk=[a-z.]+\.[123](?:&|$)/.test(location.search)) root.dataset.trip = ''
+  root.dataset.theme = 'light'
+  root.dataset.view = 'list'
+  try {
+    if (localStorage.getItem('seal.theme') === 'dark') root.dataset.theme = 'dark'
+    if (localStorage.getItem('seal.view') === 'grid') root.dataset.view = 'grid'
+  } catch { /* Storage may be disabled. The controls still work for this visit. */ }
+  function restoreFlower() {
+    try {
+      root.toggleAttribute('data-daisy', sessionStorage.getItem('seal.daisy') === '1')
+    } catch { /* The flower can still be worn on this page. */ }
+  }
+  restoreFlower()
+  window.addEventListener('pageshow', event => { if (event.persisted) restoreFlower() })
+})()</script>
+  <script>// Embedded only at the two painted shores. Make the same choice as CSS
+// before the stylesheet arrives, including a phone held horizontally.
+(() => {
+  const root = document.documentElement
+  const lake = location.pathname.startsWith('/fishing/')
+  if (!lake) {
+    const params = new URLSearchParams(location.search)
+    if (params.has('lighthouse')) root.dataset.theme = 'dark'
+    else if (params.has('daisy')) root.dataset.theme = 'light'
+  }
+  const dark = root.dataset.theme === 'dark'
+  const name = lake ? 'fishing/' + (dark ? 'night' : 'day') : dark ? 'moonlight' : 'coast'
+  const narrow = lake ? '(max-width: 680px) and (min-height: 526px), (max-width: 539px)' : '(max-width: 620px)'
+  const avif = CSS.supports('background-image', 'image-set(url("") type("image/avif"))')
+  const image = document.createElement('link')
+  image.rel = 'preload'
+  image.as = 'image'
+  image.fetchPriority = 'high'
+  image.type = avif ? 'image/avif' : 'image/webp'
+  image.href = '/assets/art/' + name + (matchMedia(narrow).matches ? '-small' : '') + (avif ? '.avif' : '.webp')
+  document.head.append(image)
+})()</script>
   <link rel="stylesheet" href="/assets/style.css">
   <link rel="stylesheet" href="/assets/fishing.css">
   <script src="/assets/site.js" defer></script>
@@ -51,9 +91,9 @@
           <svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#book"></use></svg>鱼笺册 <span data-count>0 / 9</span>
         </button>
       </div>
-      <div class="pond-controls" hidden>
+      <div class="pond-controls" inert>
         <div class="pond-status" role="status" aria-atomic="true">
-          <strong></strong><span></span>
+          <strong>挑一处水面抛竿吧</strong><span>等浮漂沉下去，再点一下收竿。</span>
         </div>
         <label class="auto-reel"><input type="checkbox" role="switch">自动收竿</label>
         <button class="cast" aria-keyshortcuts="Space" aria-describedby="controls-hint">
@@ -69,7 +109,7 @@
       <ol class="specimens"><li data-fish="koi">
     <button class="specimen" aria-haspopup="dialog" disabled>
       <small>01</small>
-      <img src="/assets/art/fishing/koi.webp" alt="白鲤披着朱红的斑纹，嘴边垂着两根短须。" width="512" height="340">
+      <img loading="lazy" src="/assets/art/fishing/koi.webp" alt="白鲤披着朱红的斑纹，嘴边垂着两根短须。" width="512" height="340">
       <span>稻花鲤</span>
     </button>
     <p>策划书翻到第 27 页，
@@ -81,7 +121,7 @@
 <li data-fish="bamboo">
     <button class="specimen" aria-haspopup="dialog" disabled>
       <small>02</small>
-      <img src="/assets/art/fishing/bamboo.webp" alt="青绿色的鱼身映着几道深色竹影，尾鳍泛黄。" width="512" height="340">
+      <img loading="lazy" src="/assets/art/fishing/bamboo.webp" alt="青绿色的鱼身映着几道深色竹影，尾鳍泛黄。" width="512" height="340">
       <span>竹影青</span>
     </button>
     <p>每逢岔路，它留一片竹叶，
@@ -93,7 +133,7 @@
 <li data-fish="sun">
     <button class="specimen" aria-haspopup="dialog" disabled>
       <small>03</small>
-      <img src="/assets/art/fishing/sun.webp" alt="一条圆鼓鼓的金色小鱼，背鳍像展开的橙色折扇。" width="512" height="340">
+      <img loading="lazy" src="/assets/art/fishing/sun.webp" alt="一条圆鼓鼓的金色小鱼，背鳍像展开的橙色折扇。" width="512" height="340">
       <span>日晷鲫</span>
     </button>
     <p>阳光从鱼头走到鱼尾，
@@ -105,7 +145,7 @@
 <li data-fish="blossom">
     <button class="specimen" aria-haspopup="dialog" disabled>
       <small>04</small>
-      <img src="/assets/art/fishing/blossom.webp" alt="粉色的小鱼拖着长尾，尾鳍层层叠叠，像盛开的桃花。" width="512" height="340">
+      <img loading="lazy" src="/assets/art/fishing/blossom.webp" alt="粉色的小鱼拖着长尾，尾鳍层层叠叠，像盛开的桃花。" width="512" height="340">
       <span>桃花尾</span>
     </button>
     <p>春天游得太快了。
@@ -117,7 +157,7 @@
 <li data-fish="ink">
     <button class="specimen" aria-haspopup="dialog" disabled>
       <small>05</small>
-      <img src="/assets/art/fishing/ink.webp" alt="银蓝色的鳟鱼，背上洒满深蓝色的小墨点。" width="512" height="340">
+      <img loading="lazy" src="/assets/art/fishing/ink.webp" alt="银蓝色的鳟鱼，背上洒满深蓝色的小墨点。" width="512" height="340">
       <span>墨点鳟</span>
     </button>
     <p>奚书馆丢了一枚书签。
@@ -129,7 +169,7 @@
 <li data-fish="perch">
     <button class="specimen" aria-haspopup="dialog" disabled>
       <small>06</small>
-      <img src="/assets/art/fishing/perch.webp" alt="蓝绿相间的条纹鲈鱼，橘红色的胸鳍向后张开。" width="512" height="340">
+      <img loading="lazy" src="/assets/art/fishing/perch.webp" alt="蓝绿相间的条纹鲈鱼，橘红色的胸鳍向后张开。" width="512" height="340">
       <span>蓝信鲈</span>
     </button>
     <p>顺流寄出一串水泡，
@@ -141,7 +181,7 @@
 <li data-fish="moon">
     <button class="specimen" aria-haspopup="dialog" disabled>
       <small>07</small>
-      <img src="/assets/art/fishing/moon.webp" alt="珍珠白的小鱼，薄纱般的长鳍泛出淡紫色的光。" width="512" height="340">
+      <img loading="lazy" src="/assets/art/fishing/moon.webp" alt="珍珠白的小鱼，薄纱般的长鳍泛出淡紫色的光。" width="512" height="340">
       <span>月白纱</span>
     </button>
     <p>天上的卫星绕着月亮，
@@ -153,7 +193,7 @@
 <li data-fish="stars">
     <button class="specimen" aria-haspopup="dialog" disabled>
       <small>08</small>
-      <img src="/assets/art/fishing/stars.webp" alt="靛蓝色的斗鱼，宽大的紫色尾鳍上闪着点点金星。" width="512" height="340">
+      <img loading="lazy" src="/assets/art/fishing/stars.webp" alt="靛蓝色的斗鱼，宽大的紫色尾鳍上闪着点点金星。" width="512" height="340">
       <span>星河斗鱼</span>
     </button>
     <p>金星离我们有多远？
@@ -165,7 +205,7 @@
 <li data-fish="dragon">
     <button class="specimen" aria-haspopup="dialog" disabled>
       <small>09</small>
-      <img src="/assets/art/fishing/dragon.webp" alt="一条金鳞红尾的龙鲤，两条长须向外卷曲。" width="512" height="340">
+      <img loading="lazy" src="/assets/art/fishing/dragon.webp" alt="一条金鳞红尾的龙鲤，两条长须向外卷曲。" width="512" height="340">
       <span>虎溪龙鲤</span>
     </button>
     <p>它知道回家的捷径，
@@ -206,7 +246,7 @@
     <div class="wrap footer-inner">
       <span>© 2023–2026 <a href="/about/">Seal</a></span>
       <a href="/" aria-label="回到首页" class="watermark"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#waves"></use></svg></a>
-      <div><a href="https://github.com/SealParadise" target="_blank" rel="noopener noreferrer">GitHub</a><a href="/atom.xml"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#rss"></use></svg>RSS</a></div>
+      <div><a href="/walk/"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#compass"></use></svg>散步图</a><a href="https://github.com/SealParadise" target="_blank" rel="noopener noreferrer">GitHub</a><a href="/atom.xml"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#rss"></use></svg>RSS</a></div>
     </div>
   </footer>
   <a href="#top" class="to-top icon-button" aria-label="回到顶部" title="回到顶部" hidden><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#up"></use></svg></a>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="252" height="222" viewBox="0 0 252 222">
+  <defs><radialGradient id="night"><stop stop-color="#36598b"/><stop offset="1" stop-color="#142c55"/></radialGradient></defs>
+  <rect width="252" height="222" fill="url(#night)"/>
+  <g stroke="#f9da99" fill="none"><rect x="8" y="8" width="236" height="206" rx="8"/>
+  <circle cx="126" cy="111" r="94" opacity=".42" stroke-dasharray="2 5"/></g>
+  <g fill="#ffefb1"><circle cx="25" cy="28" r="1"/><circle cx="214" cy="78" r="1.6"/><circle cx="49" cy="190" r="2.2"/><circle cx="146" cy="192" r="1"/><circle cx="182" cy="57" r="1.6"/><circle cx="70" cy="48" r="2.2"/><circle cx="37" cy="152" r="1"/><circle cx="100" cy="13" r="1.6"/><circle cx="24" cy="107" r="2.2"/><circle cx="229" cy="163" r="1"/>
+  <path d="M35 43l4 12 11 3-11 3-4 12-3-12-12-3 12-3zM208 153l3 10 10 3-10 3-3 10-3-10-10-3 10-3z"/></g>
+  <g transform="translate(16 1) scale(.55)"><g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g class="star-ink" fill="#dceaff" stroke="#dceaff" stroke-width="3.5">
+      <path d="M200 69C50 69 8 285 200 292C392 285 350 69 200 69Z" fill-rule="evenodd" fill-opacity=".13"/>
+      <path d="M131 163a14 17 0 1 0 28 0a14 17 0 1 0-28 0ZM241 163a14 17 0 1 0 28 0a14 17 0 1 0-28 0ZM181 192Q200 182 219 192Q213 209 200 211Q187 209 181 192M105 268C44 307 109 357 139 282M295 268C356 307 291 357 261 282Z" fill-opacity=".43"/>
+      <path d="M141 154l-3 6M251 154l-3 6M200 211Q183 243 157 219M200 211Q217 243 243 219M135 210L63 198M135 220L55 230M135 229L78 256M265 210L337 198M265 220L345 230M265 229L322 256M124 299L113 317M276 299L287 317" fill="none" stroke="#ffe5ad" stroke-width="4"/>
+    </g>
+    <g stroke="#fff0c3" stroke-width="2.6" class="star-links"><path data-join="0 1" pathLength="1" d="M69,180L119,102"/><path data-join="1 2" pathLength="1" d="M119,102L200,69"/><path data-join="2 3" pathLength="1" d="M200,69L281,102"/><path data-join="3 4" pathLength="1" d="M281,102L331,180"/><path data-join="4 5" pathLength="1" d="M331,180L299,253"/><path data-join="5 6" pathLength="1" d="M299,253L200,292"/><path data-join="6 7" pathLength="1" d="M200,292L101,253"/><path data-join="7 0" pathLength="1" d="M101,253L69,180"/></g>
+    <g class="star-spots" fill="#fff5d2">
+      <circle cx="69" cy="180" r="8"/><circle cx="119" cy="102" r="8"/><circle cx="200" cy="69" r="8"/><circle cx="281" cy="102" r="8"/><circle cx="331" cy="180" r="8"/><circle cx="299" cy="253" r="8"/><circle cx="200" cy="292" r="8"/><circle cx="101" cy="253" r="8"/>
+    </g>
+  </g></g>
+</svg>

@@ -18,8 +18,26 @@
   <link rel="canonical" href="https://sealparadise.github.io/2024/02/25/ruan-jian-xu-qiu-fen-xi-shi-yan/">
   <link rel="icon" type="image/svg+xml" href="/assets/seal.svg">
   <link rel="alternate" type="application/atom+xml" title="SealParadise" href="/atom.xml">
-  <link rel="preload" href="/assets/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
-  <script src="/assets/theme.js"></script>
+  <link rel="preload" href="/assets/fonts/nunito-basic.woff2" as="font" type="font/woff2" crossorigin>
+  <script>// Apply saved preferences before painting the page.
+(() => {
+  const root = document.documentElement
+  root.classList.remove('no-js')
+  if (/[?&]walk=[a-z.]+\.[123](?:&|$)/.test(location.search)) root.dataset.trip = ''
+  root.dataset.theme = 'light'
+  root.dataset.view = 'list'
+  try {
+    if (localStorage.getItem('seal.theme') === 'dark') root.dataset.theme = 'dark'
+    if (localStorage.getItem('seal.view') === 'grid') root.dataset.view = 'grid'
+  } catch { /* Storage may be disabled. The controls still work for this visit. */ }
+  function restoreFlower() {
+    try {
+      root.toggleAttribute('data-daisy', sessionStorage.getItem('seal.daisy') === '1')
+    } catch { /* The flower can still be worn on this page. */ }
+  }
+  restoreFlower()
+  window.addEventListener('pageshow', event => { if (event.persisted) restoreFlower() })
+})()</script>
   <link rel="stylesheet" href="/assets/style.css">
   <link rel="stylesheet" href="/assets/article.css">
   <script src="/assets/site.js" defer></script>
@@ -47,12 +65,13 @@
         <span>软件需求分析实验</span>
       </nav>
       <article class="reader panel">
+
         <header>
           <h1 id="软件需求分析实验"><span class="title-part">软件需求分析</span><wbr><span class="title-part">实验</span></h1>
           <div class="byline"><div class="meta">
     <time datetime="2024-02-25"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#calendar-small"></use></svg>2024-02-25</time>
     <a href="/categories/大三上/"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#folder"></use></svg>大三上</a>
-  </div><a class="author" href="/about/"><img alt="" src="/medias/avatar.webp" width="24" height="24">Seal</a></div>
+  </div><a class="author" href="/about/"><img alt="" src="/assets/thumbs/avatar-97a9315e-192.webp" width="24" height="24">Seal</a><button type="button" class="mark-page" aria-haspopup="dialog" title="在奚书馆夹书签"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#bookmark"></use></svg><span>夹书签</span></button></div>
           <div class="chips"><a class="chip" href="/tags/实验报告/"><span aria-hidden="true">#</span>实验报告</a><a class="chip" href="/tags/大三上/"><span aria-hidden="true">#</span>大三上</a><a class="chip" href="/tags/软件需求分析/"><span aria-hidden="true">#</span>软件需求分析</a></div>
         </header>
 
@@ -63,8 +82,9 @@
       <div class="doc-icon"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#file"></use></svg></div>
       <div><h2>SRSExp.pdf</h2><p>PDF 附件 · 83 页 · 1.1 MB</p></div>
     </div>
+    <p class="pdf-intro">沿着住户缴费、报修等社区业务，结合流程图、数据流图和数据字典，梳理管理系统的功能及性能需求。</p>
     <div class="pdf-actions">
-      <button class="btn primary" data-preview="SRSExp.pdf" aria-controls="viewer" aria-expanded="false"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#eye"></use></svg><span>预览 PDF</span></button>
+      <button class="btn primary" data-preview="SRSExp.pdf" data-pages="83" aria-controls="viewer" aria-expanded="false"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#eye"></use></svg><span>预览 PDF</span></button>
       <a class="btn" href="SRSExp.pdf" target="_blank" rel="noopener noreferrer"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#external"></use></svg>新窗口打开</a>
       <a class="btn" href="SRSExp.pdf" download><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#download"></use></svg>下载</a>
     </div>
@@ -84,24 +104,21 @@
 
       <section class="side-panel panel related">
     <h2 class="side-title"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#book"></use></svg>更多文章</h2>
-    <a href="/2024/02/25/shu-ju-ke-xue-dao-lun-shi-yan-san/"><img src="/assets/art/bridge.webp" loading="lazy" width="70" height="53" alt="">
-      <span><span class="title-part">数据科学导论</span><wbr><span class="title-part">实验三</span></span></a><a href="/2024/02/25/shu-ju-ke-xue-dao-lun-shi-yan-er/"><img src="/assets/art/computer.webp" loading="lazy" width="70" height="53" alt="">
-      <span><span class="title-part">数据科学导论</span><wbr><span class="title-part">实验二</span></span></a><a href="/2024/02/25/shu-ju-ke-xue-dao-lun-shi-yan-yi/"><img src="/assets/art/train.webp" loading="lazy" width="70" height="53" alt="">
-      <span><span class="title-part">数据科学导论</span><wbr><span class="title-part">实验一</span></span></a><a href="/2024/02/25/ren-gong-zhi-neng-dao-lun-shi-yan-si/"><img src="/assets/art/penguins.webp" loading="lazy" width="70" height="53" alt="">
+    <a href="/2024/02/25/shu-ju-ke-xue-dao-lun-shi-yan-san/"><img src="/assets/thumbs/bridge-8bd0004d-192.webp" loading="lazy" width="70" height="53" alt="">
+      <span><span class="title-part">数据科学导论</span><wbr><span class="title-part">实验三</span></span></a><a href="/2024/02/25/shu-ju-ke-xue-dao-lun-shi-yan-er/"><img src="/assets/thumbs/computer-1b378d3f-192.webp" loading="lazy" width="70" height="53" alt="">
+      <span><span class="title-part">数据科学导论</span><wbr><span class="title-part">实验二</span></span></a><a href="/2024/02/25/shu-ju-ke-xue-dao-lun-shi-yan-yi/"><img src="/assets/thumbs/train-744ff328-192.webp" loading="lazy" width="70" height="53" alt="">
+      <span><span class="title-part">数据科学导论</span><wbr><span class="title-part">实验一</span></span></a><a href="/2024/02/25/ren-gong-zhi-neng-dao-lun-shi-yan-si/"><img src="/assets/thumbs/penguins-d585d793-192.webp" loading="lazy" width="70" height="53" alt="">
       <span><span class="title-part">人工智能导论</span><wbr><span class="title-part">实验四</span></span></a>
   </section>
     </aside>
   </div>
 
-  <dialog class="lightbox" aria-label="查看大图">
-    <button aria-label="关闭大图" class="icon-button" data-close><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#close"></use></svg></button>
-    <img alt="">
-  </dialog></main>
+  </main>
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <span>© 2023–2026 <a href="/about/">Seal</a></span>
       <a href="/" aria-label="回到首页" class="watermark"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#waves"></use></svg></a>
-      <div><a href="https://github.com/SealParadise" target="_blank" rel="noopener noreferrer">GitHub</a><a href="/atom.xml"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#rss"></use></svg>RSS</a></div>
+      <div><a href="/walk/"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#compass"></use></svg>散步图</a><a href="https://github.com/SealParadise" target="_blank" rel="noopener noreferrer">GitHub</a><a href="/atom.xml"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#rss"></use></svg>RSS</a></div>
     </div>
   </footer>
   <a href="#top" class="to-top icon-button" aria-label="回到顶部" title="回到顶部" hidden><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#up"></use></svg></a>

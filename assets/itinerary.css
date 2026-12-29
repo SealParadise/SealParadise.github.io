@@ -1,0 +1,36 @@
+/* A slim sign between the site header and the landscape. It scrolls away
+   naturally and never covers reading, the fishing float, or the map. */
+.trip-bar {
+  position: absolute;
+  top: var(--bar); left: 0; right: 0;
+  height: 44px;
+  background: var(--quiet);
+  border-bottom: 1px solid var(--line);
+  justify-content: center;
+  gap: clamp(16px, 4vw, 42px);
+  font-size: 14px;
+}
+.trip-bar, .trip-bar ol, .trip-bar li, .trip-bar a, .trip-bar button {
+  display: flex; align-items: center;
+}
+.trip-bar ol { list-style: none; padding: 0; margin: 0; }
+.trip-bar a, .trip-bar button { min-height: 38px; justify-content: center; }
+.trip-bar a { gap: 6px; }
+.trip-bar a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.trip-bar > a, .trip-bar button { color: var(--accent); min-width: 36px; }
+.trip-bar > a .icon, .trip-bar button { font-size: 19px; }
+.trip-bar button { color: var(--muted); }
+.trip-bar button:hover { color: var(--accent); }
+.trip-bar li a { min-width: 44px; color: var(--secondary); }
+.trip-bar li .icon { margin-inline: clamp(8px, 2.8vw, 25px); color: var(--muted); }
+.trip-bar [aria-current] { color: var(--accent); font-weight: 700; position: relative; }
+.trip-bar [aria-current]::after { content: ""; position: absolute; inset: auto 0 -3px; height: 3px; border-radius: 5px; background: currentColor; }
+@media (max-width: 500px) {
+  .trip-bar { justify-content: space-between; padding-inline: 2%; gap: 0; }
+  .trip-bar > a span { display: none; }
+}
+@media (max-width: 365px) {
+  .trip-bar { font-size: 13px; }
+  .trip-bar li .icon { margin-inline: 4px; }
+}
+@media print { .trip-bar { display: none; } }

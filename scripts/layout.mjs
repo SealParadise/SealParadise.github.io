@@ -1,4 +1,4 @@
-import { site, absolute, esc } from './content.mjs'
+import { site, absolute, esc, read } from './content.mjs'
 import { meadow } from './meadow.mjs'
 
 export function icon(name, extra = '') {
@@ -9,6 +9,20 @@ const links = [
   ['/', '首页'], ['/archives/', '归档'], ['/categories/', '分类'],
   ['/tags/', '标签'], ['/friends/', '友链'], ['/about/', '关于']
 ]
+
+// Run the small preference check before painting, without a blocking request.
+const preferences = read('assets/theme.js').trim()
+const landscape = read('assets/landscape.js').trim()
+// Let the home page, postal desk and long web articles paint from the first
+// response. The many short PDF pages and listings share cacheable styles.
+export const inlineStyles = {
+  '/': ['style', 'lighthouse', 'meadow', 'shore'],
+  '/postcards/': ['style', 'postcards', 'festival-books'],
+  reading: ['style', 'article', 'reading']
+}
+const embedded = new Map(Object.entries(inlineStyles).map(([key, styles]) => [
+  key, styles.map(name => read('assets/' + name + '.css').trim()).join('\n')
+]))
 
 const nav = active => links.map(([href, label]) =>
   `<a href="${href}"${active === href ? ' aria-current="page"' : ''}>${label}</a>`).join('')
@@ -53,10 +67,10 @@ export function hero() {
             <strong></strong>
             <p></p>
           </div>
-          <div class="night-stars" hidden>
+          <a href="/observatory/?sky=seal" class="night-stars" hidden aria-label="你那声晚安，变成了海豹座。去观星台连一连" title="去观星台连一连">
             ${constellation()}
-            <p>你那声晚安，变成了海豹座。</p>
-          </div>
+            <p>你那声晚安，变成了<em>海豹座</em>。</p>
+          </a>
         </div>
         <div class="coast-links">
           ${socials()}
@@ -108,7 +122,7 @@ function footer() {
     <div class="wrap footer-inner">
       <span>© 2023–${new Date().getFullYear()} <a href="/about/">${esc(site.author)}</a></span>
       <a href="/" aria-label="回到首页" class="watermark">${icon('waves')}</a>
-      <div><a href="${site.github}" ${external}>GitHub</a><a href="/atom.xml">${icon('rss')}RSS</a></div>
+      <div><a href="/walk/">${icon('compass')}散步图</a><a href="${site.github}" ${external}>GitHub</a><a href="/atom.xml">${icon('rss')}RSS</a></div>
     </div>
   </footer>
   <a href="#top" class="to-top icon-button" aria-label="回到顶部" title="回到顶部" hidden>${icon('up')}</a>
@@ -130,8 +144,15 @@ export function page({ url, title, description, body, active, post, cover, type 
   const demo = post?.demo ? `
   <link rel="stylesheet" href="${post.url}demo.css">
   <script type="module" src="${post.url}demo.js"></script>` : ''
-  const features = url === '/' ? ['lighthouse', 'meadow', 'festival'] : ['fishing', 'postcards'].includes(type) ? [type] : []
-  const styles = post ? ['article'] : features.concat(features.some(f => f === 'festival' || f === 'postcards') ? ['festival-books'] : [])
+  const features = url === '/' ? ['lighthouse', 'meadow', 'shore']
+    : ['fishing', 'postcards', 'library', 'observatory', 'walk', 'missing'].includes(type) ? [type] : []
+  const styles = ['style', ...(post ? ['article'] : features)]
+  const modules = type === 'postcards' ? ['postcard-data', 'postcard-print', 'festival-books']
+    : type === 'library' ? ['marks'] : type === 'walk' ? ['itinerary'] : []
+  const preload = modules.map(name => `\n  <link rel="modulepreload" href="/assets/${name}.js">`).join('')
+  const sheet = embedded.get(post?.headings.length > 1 ? 'reading' : url)
+  const css = sheet ? `<style>${sheet}</style>`
+    : styles.map(style => `<link rel="stylesheet" href="/assets/${style}.css">`).join('\n  ')
   return `<!doctype html>
 <html lang="zh-CN" id="top" class="no-js">
 <head>
@@ -152,10 +173,9 @@ export function page({ url, title, description, body, active, post, cover, type 
   ${url === '/404.html' ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${esc(canonical)}">`}
   <link rel="icon" type="image/svg+xml" href="/assets/seal.svg">
   <link rel="alternate" type="application/atom+xml" title="${esc(site.name)}" href="/atom.xml">
-  <link rel="preload" href="/assets/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
-  <script src="/assets/theme.js"></script>
-  <link rel="stylesheet" href="/assets/style.css">
-  ${styles.map(style => `<link rel="stylesheet" href="/assets/${style}.css">`).join('\n  ')}${demo}
+  <link rel="preload" href="/assets/fonts/nunito-basic.woff2" as="font" type="font/woff2" crossorigin>
+  <script>${preferences}</script>${url === '/' || type === 'fishing' ? `\n  <script>${landscape}</script>` : ''}
+  ${css}${demo}${preload}
   <script src="/assets/site.js" defer></script>
   ${post ? '<script src="/assets/reader.js" defer></script>' : features.map(feature => `<script type="module" src="/assets/${feature}.js"></script>`).join('\n  ')}
 </head>

@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="zh-CN" id="top" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>海风岬散步图 · SealParadise</title>
+  <meta name="description" content="八个小地方，挑三站，和小海豹沿海风岬散个步。也可以把自己的路线折进一张地图，留给朋友。">
+  <meta name="generator" content="SealParadise">
+  <meta name="author" content="Seal">
+  <meta name="theme-color" content="#f5f9fc">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SealParadise">
+  <meta property="og:title" content="海风岬散步图 · SealParadise">
+  <meta property="og:description" content="八个小地方，挑三站，和小海豹沿海风岬散个步。也可以把自己的路线折进一张地图，留给朋友。">
+  <meta property="og:url" content="https://sealparadise.github.io/walk/">
+  <meta property="og:image" content="https://sealparadise.github.io/assets/art/postcards/cape.webp">
+  <link rel="canonical" href="https://sealparadise.github.io/walk/">
+  <link rel="icon" type="image/svg+xml" href="/assets/seal.svg">
+  <link rel="alternate" type="application/atom+xml" title="SealParadise" href="/atom.xml">
+  <link rel="preload" href="/assets/fonts/nunito-basic.woff2" as="font" type="font/woff2" crossorigin>
+  <script>// Apply saved preferences before painting the page.
+(() => {
+  const root = document.documentElement
+  root.classList.remove('no-js')
+  if (/[?&]walk=[a-z.]+\.[123](?:&|$)/.test(location.search)) root.dataset.trip = ''
+  root.dataset.theme = 'light'
+  root.dataset.view = 'list'
+  try {
+    if (localStorage.getItem('seal.theme') === 'dark') root.dataset.theme = 'dark'
+    if (localStorage.getItem('seal.view') === 'grid') root.dataset.view = 'grid'
+  } catch { /* Storage may be disabled. The controls still work for this visit. */ }
+  function restoreFlower() {
+    try {
+      root.toggleAttribute('data-daisy', sessionStorage.getItem('seal.daisy') === '1')
+    } catch { /* The flower can still be worn on this page. */ }
+  }
+  restoreFlower()
+  window.addEventListener('pageshow', event => { if (event.persisted) restoreFlower() })
+})()</script>
+  <link rel="stylesheet" href="/assets/style.css">
+  <link rel="stylesheet" href="/assets/walk.css">
+  <link rel="modulepreload" href="/assets/itinerary.js">
+  <script src="/assets/site.js" defer></script>
+  <script type="module" src="/assets/walk.js"></script>
+</head>
+<body class="walk">
+  <a href="#main" class="skip">跳到正文</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="SealParadise 首页"><img src="/assets/seal.svg" alt="" width="46" height="43">SealParadise</a>
+      <nav id="navigation" aria-label="主导航"><a href="/">首页</a><a href="/archives/">归档</a><a href="/categories/">分类</a><a href="/tags/">标签</a><a href="/friends/">友链</a><a href="/about/">关于</a></nav>
+      <div class="tools">
+
+        <button class="search-button" data-search aria-keyshortcuts="Meta+k Control+k" aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#search"></use></svg><span>搜索文章</span><kbd>⌘ K</kbd></button>
+        <button id="theme" class="icon-button" aria-label="切换深色模式" title="切换深色模式"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#moon"></use></svg><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#sun"></use></svg></button>
+        <button id="menu" class="icon-button" aria-expanded="false" aria-controls="navigation" aria-label="打开导航"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#menu"></use></svg><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#close"></use></svg></button>
+      </div>
+    </div>
+  </header>
+  <main id="main"><div class="wrap coast-walk" data-routes="[[&quot;早班邮差&quot;,&quot;dawn&quot;,&quot;daisy&quot;,&quot;post&quot;],[&quot;借半天闲&quot;,&quot;pond&quot;,&quot;books&quot;,&quot;tide&quot;],[&quot;写一封晚安&quot;,&quot;post&quot;,&quot;sky&quot;,&quot;light&quot;],[&quot;听潮拾花&quot;,&quot;tide&quot;,&quot;pond&quot;,&quot;daisy&quot;],[&quot;山顶的读者&quot;,&quot;books&quot;,&quot;sky&quot;,&quot;dawn&quot;],[&quot;寄一颗星星&quot;,&quot;light&quot;,&quot;sky&quot;,&quot;post&quot;]]">
+    <header class="walk-title">
+      <div><h1><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#compass"></use></svg>海风岬散步图</h1>
+        <p>点地名就能出发。<span>也可以挑三站，画一条自己的小路。</span></p></div>
+      <button type="button" class="btn" data-plan><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#pen"></use></svg>自己选三站</button>
+    </header>
+    <div class="walk-layout">
+      <div class="chart">
+        <svg class="cape-art" viewBox="0 0 800 736" fill="none" stroke-linejoin="round" stroke-linecap="round" role="group" aria-label="海风岬的八处地标">
+    <style>/* Travels inside the SVG so the saved map keeps the same colours. */
+.cape-art {
+  --water-light: #b0e5ec;
+  --water: #77c9d6;
+  --foam: #f9ffff;
+  --glint: #fffbd7;
+  --sea-rim: #b4eee3;
+  --coast: #a98352;
+  --cliff: #d9a76d;
+  --sand: #ffe7ac;
+  --flax: #e1ec9a;
+  --grass: #9fd28a;
+  --slope: #acd17a;
+  --hill: #c9e584;
+  --mountain: #7db899;
+  --peak: #569592;
+  --ground: #70aa64;
+  --leaf: #84b952;
+  --bud: #cde475;
+  --fir: #498f71;
+  --fir-light: #91c87f;
+  --trunk: #3a6a57;
+  --glass: #abe0df;
+  --road: #fff0bd;
+  --ochre: #d5aa65;
+  --pond: #70c7d5;
+  --shore: #deebae;
+  --rock: #a7bdb4;
+  --rock-ink: #557c81;
+  --compass: #204e62;
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+}
+.cape-art .map-night, .cape-art .flag { display: none; }
+[data-theme=dark] .cape-art, .cape-art.evening {
+  --water-light: #305b81;
+  --water: #194568;
+  --foam: #9dd6e8;
+  --glint: #ffe5a0;
+  --sea-rim: #438ca1;
+  --coast: #183b51;
+  --cliff: #887363;
+  --sand: #d5b080;
+  --flax: #669b88;
+  --grass: #456f6f;
+  --slope: #568670;
+  --hill: #7c9b73;
+  --mountain: #497685;
+  --peak: #33556d;
+  --ground: #365754;
+  --leaf: #518664;
+  --bud: #aec674;
+  --fir: #2b625d;
+  --fir-light: #67996c;
+  --trunk: #244a50;
+  --glass: #ffd26b;
+  --road: #d8bc82;
+  --ochre: #916949;
+  --pond: #397893;
+  --shore: #a4b388;
+  --rock: #7e969f;
+  --rock-ink: #2c5775;
+  --compass: #fce3b3;
+}
+[data-theme=dark] .cape-art .map-night, .cape-art.evening .map-night,
+.cape-art [data-index] .flag { display: inline; }
+.cape-art [data-index] .plaque { fill: #ffedaf; stroke: #97472b; }
+@media (max-width: 1100px) {
+  .cape-art .place-name, .cape-art .flag { transform: scale(1.13); }
+}
+@media (max-width: 520px) {
+  .cape-art .place-name { transform: scale(1.31); }
+  .cape-art .flag { transform: scale(1.23); }
+}
+@media (max-width: 395px) {
+  .cape-art .place-name { transform: scale(1.48); }
+  .cape-art .flag { transform: scale(1.32); }
+}
+</style>
+    <defs>
+    <linearGradient id="is-ocean" x1=".2" x2=".35" y2="1">
+      <stop stop-color="var(--water-light)"/><stop offset="1" stop-color="var(--water)"/>
+    </linearGradient>
+    <linearGradient id="is-moor" x2=".25" y2="1">
+      <stop stop-color="var(--flax)"/><stop offset="1" stop-color="var(--grass)"/>
+    </linearGradient>
+    <linearGradient id="is-glass" x2=".86" y2=".3">
+      <stop stop-color="#d7f8ef"/><stop offset=".42" stop-color="#7edfd1"/><stop offset="1" stop-color="#3f97a1"/>
+    </linearGradient>
+    <linearGradient id="is-shine">
+      <stop stop-color="#ffe184" stop-opacity="0"/><stop offset="1" stop-color="#ffec99"/>
+    </linearGradient>
+    <path id="is-land" d="M69 292C46 255 66 221 118 212S164 156 210 127Q257 89 319 111C395 85 429 170 481 166S536 112 622 123C716 128 724 193 698 227C679 263 783 280 744 367Q710 437 631 429C544 420 561 493 484 513C476 574 347 582 325 531C306 484 291 487 258 481Q212 473 193 452C168 441 96 486 69 435Q47 414 72 369Z"/>
+    <path id="is-bay" d="M78 548C94 531 136 511 162 523S224 536 212 564C217 591 191 605 146 601Q68 597 68 569Z"/>
+    <g id="is-wave" fill="none" stroke="var(--foam)" stroke-width="3" stroke-linecap="round">
+      <path d="M-14 1q7 6 14-1 8 7 15 1M-4 10q5 3 11 0"/>
+    </g>
+    <g id="is-spark"><path d="M0-9Q1-1 7 0 1 1 0 9-1 1-7 0-1-1 0-9Z" fill="var(--glint)"/></g>
+    <g id="is-rock" stroke="var(--rock-ink)" stroke-width="2.4">
+      <path d="M-15 4-11-5-5-9 6-8 15 2 12 6H-10Z" fill="var(--rock)"/>
+      <path d="M-12 1-5-6 0-5" stroke="#fff5ce" opacity=".8" fill="none"/>
+    </g>
+    <g id="is-pine" stroke="var(--trunk)" stroke-width="2.8" stroke-linejoin="round">
+      <ellipse rx="17" ry="4.6" fill="var(--ground)" stroke="none" opacity=".58"/>
+      <path d="M0-32V-3" stroke-width="4"/>
+      <path d="M0-58-11-34H-7L-16-21H-10L-20-9Q0-4 20-9L10-21H16L7-34H11Z" fill="var(--fir)"/>
+      <path d="M-10-11-1-23H-7L0-35H-4L1-48" fill="none" stroke="var(--fir-light)"/>
+    </g>
+    <g id="is-tree" stroke="var(--trunk)" stroke-width="2.7">
+      <ellipse rx="18" ry="5" fill="var(--ground)" stroke="none" opacity=".55"/>
+      <path d="M-14-15Q-32-20-19-37C-24-51-9-61 0-56Q16-62 18-43C35-24 19-10 8-14Z" fill="var(--leaf)"/>
+      <path d="M-14-33Q-19-45-5-48" stroke="var(--bud)" stroke-width="5" fill="none"/>
+      <path d="M0-35V-2M0-18 11-30M0-24-8-33" fill="none"/>
+    </g>
+    <g id="is-bush">
+      <path d="M-19-2Q-24-16-10-10-7-28 8-13 22-15 19-2Z" fill="var(--leaf)" stroke="var(--trunk)" stroke-width="2.2"/>
+      <path d="M-12-6h3m7-5h2m5 4h3" stroke="var(--bud)" stroke-width="3"/>
+    </g>
+    <g id="is-blade" stroke="var(--ground)" stroke-width="3.5">
+      <path d="m-5-1-4-5m9 4 1-7m4 9 5-5"/>
+    </g>
+    <g id="is-flower" stroke="none">
+      <path d="M0 2Q-3 10-1 15M-2 12l-6-3" stroke="var(--trunk)" stroke-width="2.5" fill="none"/>
+      <ellipse rx="3.6" ry="5.6" cy="-5" fill="#fffdf1" transform="rotate(0)"/><ellipse rx="3.6" ry="5.6" cy="-5" fill="#fffdf1" transform="rotate(60)"/><ellipse rx="3.6" ry="5.6" cy="-5" fill="#fffdf1" transform="rotate(120)"/><ellipse rx="3.6" ry="5.6" cy="-5" fill="#fffdf1" transform="rotate(180)"/><ellipse rx="3.6" ry="5.6" cy="-5" fill="#fffdf1" transform="rotate(240)"/><ellipse rx="3.6" ry="5.6" cy="-5" fill="#fffdf1" transform="rotate(300)"/>
+      <circle cx="0" cy="0" r="4" fill="#f9b938"/>
+    </g>
+    <g id="is-gull" stroke="#39586c" stroke-width="2.1" stroke-linejoin="round">
+      <path d="M-22-6q15-2 22 6 8-9 21-6Q9-4 0 6-7-3-22-6Z" fill="#fffdf5"/>
+    </g>
+    <g id="is-star" fill="#ffcf59" stroke="#83502d" stroke-width="1.5">
+      <path d="m0-10 3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1Z"/>
+    </g>
+    <g id="is-door" stroke="#53443d" stroke-width="2.6">
+      <path d="M-10 0v-21q10-13 20 0V0Z" fill="#b06b43"/>
+      <path d="M-5-21V-1M3-21V-1" stroke="#d68b53" stroke-width="2"/>
+      <circle cx="6" cy="-10" r="1.5" fill="#ffd376"/>
+    </g>
+    <g id="is-window" stroke="#3a4f5b" stroke-width="2.6">
+      <path d="M-8 0v-20H8V0Z" fill="var(--glass)"/>
+      <path d="M0-19V0M-8-11H8M-11 1H11"/>
+    </g>
+    <g id="is-spot">
+      <ellipse cy="46" rx="86" ry="14" fill="#254938" opacity=".18"/>
+    </g>
+    <g id="is-road">
+      <path d="M111 318Q130 282 194 272T282 159M194 271Q233 337 313 334T387 324M287 145Q324 241 426 222T625 147M389 340Q434 282 421 223M601 157C549 234 580 266 627 332Q591 440 460 443T382 529M395 318Q322 419 382 519M383 514Q322 484 285 414Q254 374 131 365M440 329Q488 329 539 350T655 325M412 493Q495 473 518 488"/>
+    </g>
+    <path id="is-course"/>
+  </defs>
+    <g aria-hidden="true">
+      <rect width="800" height="736" fill="url(#is-ocean)"/>
+    <g stroke="var(--foam)" opacity=".23" fill="none" stroke-width="1.25">
+      <path d="M-42-8q60 360 0 760"/><path d="M56-8q45 360 0 760"/><path d="M154-8q30 360 0 760"/><path d="M252-8q15 360 0 760"/><path d="M350-8q0 360 0 760"/><path d="M448-8q-15 360 0 760"/><path d="M546-8q-30 360 0 760"/><path d="M644-8q-45 360 0 760"/><path d="M742-8q-60 360 0 760"/><path d="M840-8q-75 360 0 760"/>
+      <path d="M-12 14q412 44 830 0"/><path d="M-12 110q412 33 830 0"/><path d="M-12 206q412 22 830 0"/><path d="M-12 302q412 11 830 0"/><path d="M-12 398q412 0 830 0"/><path d="M-12 494q412 -11 830 0"/><path d="M-12 590q412 -22 830 0"/><path d="M-12 686q412 -33 830 0"/><path d="M-12 782q412 -44 830 0"/>
+    </g>
+    <g opacity=".58">
+      <path d="M27 44h4m7 0h2" stroke="var(--foam)" stroke-width="1"/><path d="M240 363h5m7 0h2" stroke="var(--foam)" stroke-width="2"/><path d="M453 682h6m7 0h2" stroke="var(--foam)" stroke-width="3"/><path d="M666 265h7m7 0h2" stroke="var(--foam)" stroke-width="1"/><path d="M79 584h8m7 0h2" stroke="var(--foam)" stroke-width="2"/><path d="M292 167h9m7 0h2" stroke="var(--foam)" stroke-width="3"/><path d="M505 486h10m7 0h2" stroke="var(--foam)" stroke-width="1"/><path d="M718 69h11m7 0h2" stroke="var(--foam)" stroke-width="2"/><path d="M131 388h12m7 0h2" stroke="var(--foam)" stroke-width="3"/><path d="M344 707h13m7 0h2" stroke="var(--foam)" stroke-width="1"/><path d="M557 290h14m7 0h2" stroke="var(--foam)" stroke-width="2"/><path d="M770 609h15m7 0h2" stroke="var(--foam)" stroke-width="3"/><path d="M183 192h16m7 0h2" stroke="var(--foam)" stroke-width="1"/><path d="M396 511h17m7 0h2" stroke="var(--foam)" stroke-width="2"/><path d="M609 94h18m7 0h2" stroke="var(--foam)" stroke-width="3"/><path d="M22 413h19m7 0h2" stroke="var(--foam)" stroke-width="1"/><path d="M235 732h20m7 0h2" stroke="var(--foam)" stroke-width="2"/><path d="M448 315h21m7 0h2" stroke="var(--foam)" stroke-width="3"/><path d="M661 634h4m7 0h2" stroke="var(--foam)" stroke-width="1"/><path d="M74 217h5m7 0h2" stroke="var(--foam)" stroke-width="2"/><path d="M287 536h6m7 0h2" stroke="var(--foam)" stroke-width="3"/><path d="M500 119h7m7 0h2" stroke="var(--foam)" stroke-width="1"/><path d="M713 438h8m7 0h2" stroke="var(--foam)" stroke-width="2"/><path d="M126 21h9m7 0h2" stroke="var(--foam)" stroke-width="3"/><path d="M339 340h10m7 0h2" stroke="var(--foam)" stroke-width="1"/><path d="M552 659h11m7 0h2" stroke="var(--foam)" stroke-width="2"/><path d="M765 242h12m7 0h2" stroke="var(--foam)" stroke-width="3"/><path d="M178 561h13m7 0h2" stroke="var(--foam)" stroke-width="1"/><path d="M391 144h14m7 0h2" stroke="var(--foam)" stroke-width="2"/><path d="M604 463h15m7 0h2" stroke="var(--foam)" stroke-width="3"/><path d="M17 46h16m7 0h2" stroke="var(--foam)" stroke-width="1"/><path d="M230 365h17m7 0h2" stroke="var(--foam)" stroke-width="2"/><path d="M443 684h18m7 0h2" stroke="var(--foam)" stroke-width="3"/><path d="M656 267h19m7 0h2" stroke="var(--foam)" stroke-width="1"/><path d="M69 586h20m7 0h2" stroke="var(--foam)" stroke-width="2"/><path d="M282 169h21m7 0h2" stroke="var(--foam)" stroke-width="3"/><path d="M495 488h4m7 0h2" stroke="var(--foam)" stroke-width="1"/><path d="M708 71h5m7 0h2" stroke="var(--foam)" stroke-width="2"/><path d="M121 390h6m7 0h2" stroke="var(--foam)" stroke-width="3"/><path d="M334 709h7m7 0h2" stroke="var(--foam)" stroke-width="1"/><path d="M547 292h8m7 0h2" stroke="var(--foam)" stroke-width="2"/><path d="M760 611h9m7 0h2" stroke="var(--foam)" stroke-width="3"/><path d="M173 194h10m7 0h2" stroke="var(--foam)" stroke-width="1"/><path d="M386 513h11m7 0h2" stroke="var(--foam)" stroke-width="2"/><path d="M599 96h12m7 0h2" stroke="var(--foam)" stroke-width="3"/><path d="M12 415h13m7 0h2" stroke="var(--foam)" stroke-width="1"/><path d="M225 734h14m7 0h2" stroke="var(--foam)" stroke-width="2"/><path d="M438 317h15m7 0h2" stroke="var(--foam)" stroke-width="3"/><path d="M651 636h16m7 0h2" stroke="var(--foam)" stroke-width="1"/><path d="M64 219h17m7 0h2" stroke="var(--foam)" stroke-width="2"/><path d="M277 538h18m7 0h2" stroke="var(--foam)" stroke-width="3"/><path d="M490 121h19m7 0h2" stroke="var(--foam)" stroke-width="1"/><path d="M703 440h20m7 0h2" stroke="var(--foam)" stroke-width="2"/><path d="M116 23h21m7 0h2" stroke="var(--foam)" stroke-width="3"/><path d="M329 342h4m7 0h2" stroke="var(--foam)" stroke-width="1"/><path d="M542 661h5m7 0h2" stroke="var(--foam)" stroke-width="2"/><path d="M755 244h6m7 0h2" stroke="var(--foam)" stroke-width="3"/><path d="M168 563h7m7 0h2" stroke="var(--foam)" stroke-width="1"/><path d="M381 146h8m7 0h2" stroke="var(--foam)" stroke-width="2"/><path d="M594 465h9m7 0h2" stroke="var(--foam)" stroke-width="3"/><path d="M7 48h10m7 0h2" stroke="var(--foam)" stroke-width="1"/><path d="M220 367h11m7 0h2" stroke="var(--foam)" stroke-width="2"/><path d="M433 686h12m7 0h2" stroke="var(--foam)" stroke-width="3"/><path d="M646 269h13m7 0h2" stroke="var(--foam)" stroke-width="1"/><path d="M59 588h14m7 0h2" stroke="var(--foam)" stroke-width="2"/><path d="M272 171h15m7 0h2" stroke="var(--foam)" stroke-width="3"/><path d="M485 490h16m7 0h2" stroke="var(--foam)" stroke-width="1"/><path d="M698 73h17m7 0h2" stroke="var(--foam)" stroke-width="2"/><path d="M111 392h18m7 0h2" stroke="var(--foam)" stroke-width="3"/><path d="M324 711h19m7 0h2" stroke="var(--foam)" stroke-width="1"/><path d="M537 294h20m7 0h2" stroke="var(--foam)" stroke-width="2"/><path d="M750 613h21m7 0h2" stroke="var(--foam)" stroke-width="3"/><path d="M163 196h4m7 0h2" stroke="var(--foam)" stroke-width="1"/><path d="M376 515h5m7 0h2" stroke="var(--foam)" stroke-width="2"/><path d="M589 98h6m7 0h2" stroke="var(--foam)" stroke-width="3"/><path d="M2 417h7m7 0h2" stroke="var(--foam)" stroke-width="1"/><path d="M215 0h8m7 0h2" stroke="var(--foam)" stroke-width="2"/><path d="M428 319h9m7 0h2" stroke="var(--foam)" stroke-width="3"/><path d="M641 638h10m7 0h2" stroke="var(--foam)" stroke-width="1"/><path d="M54 221h11m7 0h2" stroke="var(--foam)" stroke-width="2"/><path d="M267 540h12m7 0h2" stroke="var(--foam)" stroke-width="3"/><path d="M480 123h13m7 0h2" stroke="var(--foam)" stroke-width="1"/><path d="M693 442h14m7 0h2" stroke="var(--foam)" stroke-width="2"/><path d="M106 25h15m7 0h2" stroke="var(--foam)" stroke-width="3"/><path d="M319 344h16m7 0h2" stroke="var(--foam)" stroke-width="1"/><path d="M532 663h17m7 0h2" stroke="var(--foam)" stroke-width="2"/><path d="M745 246h18m7 0h2" stroke="var(--foam)" stroke-width="3"/><path d="M158 565h19m7 0h2" stroke="var(--foam)" stroke-width="1"/><path d="M371 148h20m7 0h2" stroke="var(--foam)" stroke-width="2"/><path d="M584 467h21m7 0h2" stroke="var(--foam)" stroke-width="3"/><path d="M797 50h4m7 0h2" stroke="var(--foam)" stroke-width="1"/><path d="M210 369h5m7 0h2" stroke="var(--foam)" stroke-width="2"/><path d="M423 688h6m7 0h2" stroke="var(--foam)" stroke-width="3"/>
+    </g>
+    <use href="#is-wave" transform="translate(23 41) rotate(0) scale(0.65)"/><use href="#is-wave" transform="translate(45 155) rotate(0) scale(0.69)"/><use href="#is-wave" transform="translate(132 54) rotate(0) scale(0.9)"/><use href="#is-wave" transform="translate(170 89) rotate(0) scale(0.6)"/><use href="#is-wave" transform="translate(31 246) rotate(0) scale(0.83)"/><use href="#is-wave" transform="translate(75 193) rotate(0) scale(1)"/><use href="#is-wave" transform="translate(459 41) rotate(0) scale(0.65)"/><use href="#is-wave" transform="translate(535 79) rotate(0) scale(0.9)"/><use href="#is-wave" transform="translate(759 260) rotate(0) scale(0.7)"/><use href="#is-wave" transform="translate(742 117) rotate(0) scale(1)"/><use href="#is-wave" transform="translate(764 49) rotate(0) scale(0.7)"/><use href="#is-wave" transform="translate(756 458) rotate(0) scale(1)"/><use href="#is-wave" transform="translate(580 510) rotate(0) scale(0.82)"/><use href="#is-wave" transform="translate(706 704) rotate(0) scale(0.94)"/><use href="#is-wave" transform="translate(661 676) rotate(0) scale(0.6)"/><use href="#is-wave" transform="translate(531 639) rotate(0) scale(1)"/><use href="#is-wave" transform="translate(426 685) rotate(0) scale(0.75)"/><use href="#is-wave" transform="translate(275 676) rotate(0) scale(1)"/><use href="#is-wave" transform="translate(39 657) rotate(0) scale(0.8)"/><use href="#is-wave" transform="translate(227 563) rotate(0) scale(0.65)"/><use href="#is-wave" transform="translate(52 488) rotate(0) scale(1)"/><use href="#is-wave" transform="translate(24 403) rotate(0) scale(0.8)"/>
+    <use href="#is-spark" transform="translate(185 51) rotate(0) scale(1.3)"/><use href="#is-spark" transform="translate(202 41) rotate(0) scale(0.55)"/><use href="#is-spark" transform="translate(367 49) rotate(0) scale(1)"/><use href="#is-spark" transform="translate(486 82) rotate(0) scale(0.8)"/><use href="#is-spark" transform="translate(715 56) rotate(0) scale(0.9)"/><use href="#is-spark" transform="translate(33 322) rotate(0) scale(1)"/><use href="#is-spark" transform="translate(29 572) rotate(0) scale(0.62)"/><use href="#is-spark" transform="translate(57 595) rotate(0) scale(1)"/><use href="#is-spark" transform="translate(224 685) rotate(0) scale(1)"/><use href="#is-spark" transform="translate(506 682) rotate(0) scale(1.25)"/><use href="#is-spark" transform="translate(559 664) rotate(0) scale(0.8)"/><use href="#is-spark" transform="translate(730 510) rotate(0) scale(1)"/><use href="#is-spark" transform="translate(733 530) rotate(0) scale(0.7)"/><use href="#is-spark" transform="translate(604 422) rotate(0) scale(0.7)"/><use href="#is-spark" transform="translate(767 171) rotate(0) scale(1)"/><use href="#is-spark" transform="translate(258 531) rotate(0) scale(0.8)"/>
+    <use href="#is-rock" transform="translate(54 469) rotate(0) scale(1.2)"/><use href="#is-rock" transform="translate(74 474) rotate(0) scale(0.62)"/><use href="#is-rock" transform="translate(38 465) rotate(0) scale(0.63)"/><use href="#is-rock" transform="translate(290 591) rotate(0) scale(1.1)"/><use href="#is-rock" transform="translate(269 600) rotate(0) scale(0.8)"/><use href="#is-rock" transform="translate(718 237) rotate(0) scale(1.2)"/><use href="#is-rock" transform="translate(741 247) rotate(0) scale(0.73)"/><use href="#is-rock" transform="translate(761 238) rotate(0) scale(0.5)"/><use href="#is-rock" transform="translate(557 511) rotate(0) scale(0.72)"/><use href="#is-rock" transform="translate(548 517) rotate(0) scale(0.43)"/>
+    <g stroke="var(--foam)" stroke-width="3" fill="none"><path d="M262 606h31m0-8h22M30 476h36m7 3h10M703 251h19m6 5h30"/></g>
+    <use href="#is-gull" transform="translate(402 68) rotate(9) scale(0.99)"/><use href="#is-gull" transform="translate(440 41) rotate(-4) scale(0.7)"/><use href="#is-gull" transform="translate(475 86) rotate(5) scale(0.49)"/><use href="#is-gull" transform="translate(92 182) rotate(-12) scale(0.67)"/><use href="#is-gull" transform="translate(260 648) rotate(7) scale(0.75)"/><use href="#is-gull" transform="translate(307 629) rotate(8) scale(0.51)"/><use href="#is-gull" transform="translate(746 155) rotate(4) scale(0.7)"/>
+    <g transform="translate(466 668)">
+      <path d="M-62-3q12 13 28 1m58 5q20 5 38-4" fill="none" stroke="var(--foam)" stroke-width="3"/>
+      <g transform="rotate(-9)" stroke="#355667" stroke-width="2.8">
+        <path d="M-27-3H25L15 9H-19Z" fill="#b65f39"/>
+        <path d="M-3-5V-54M-4-47Q-26-30-22-12H-4ZM3-43 22-12H3Z" fill="#fff6d5"/>
+        <path d="m-3-54 16 4-16 5Z" fill="#ef6250"/>
+      </g>
+    </g><g fill="var(--sea-rim)" stroke="var(--foam)" stroke-width="5">
+      <use href="#is-land" transform="translate(0 28) rotate(0) scale(1)"/><use href="#is-bay" transform="translate(0 18) rotate(0) scale(1)"/>
+    </g>
+    <g fill="var(--cliff)">
+    <g stroke="var(--coast)" stroke-width="2">
+      <use href="#is-land" transform="translate(0 12) rotate(0) scale(1)"/><use href="#is-bay" transform="translate(0 7) rotate(0) scale(1)"/>
+    </g></g>
+    <g stroke="var(--coast)" stroke-width="3" fill="var(--sand)"><use href="#is-land" transform="translate(0 5) rotate(0) scale(1)"/><use href="#is-bay" transform="translate(0 3) rotate(0) scale(1)"/></g>
+    <use href="#is-land" fill="url(#is-moor)" stroke="var(--sand)" stroke-width="14"/>
+    <use href="#is-bay" fill="var(--sand)"/>
+    <path d="M121 211Q169 167 216 122Q297 63 356 130T498 175Q551 160 579 137Q519 224 441 209T332 212Q278 253 199 214Z" fill="var(--slope)"/>
+    <path d="M137 176 207 77 230 104 272 27 366 159Q275 147 237 164T137 176Z" fill="var(--mountain)" stroke="var(--trunk)" stroke-width="2.5"/>
+    <path d="M272 30 251 127 366 159ZM207 81 190 153 235 118Z" fill="var(--peak)"/>
+    <path d="M190 102 207 77 226 100 213 98 206 105 202 99ZM238 90 272 29 311 82 285 76 278 87 267 71 259 85 252 80Z" fill="#fff9db"/>
+    <path d="M76 248Q154 199 208 239T327 227Q269 278 178 263T76 265" fill="var(--hill)"/>
+    <path d="M399 288Q454 225 521 249T703 288Q597 342 503 307Q440 293 399 288Z" fill="var(--hill)"/>
+    <path d="M222 397Q274 368 373 440T582 442L509 484Q397 523 320 474T222 397Z" fill="var(--slope)"/>
+    <path d="M633 181Q646 235 686 254L702 287Q656 271 631 252Z" fill="var(--hill)"/>
+    <g fill="none" stroke-linecap="round">
+      <use href="#is-road" stroke="var(--road)" stroke-width="20"/>
+      <use href="#is-road" stroke="var(--ochre)" stroke-width="2.8" stroke-dasharray="3 10"/>
+    </g>
+    <path d="M155 164C111 244 247 200 249 292S207 355 241 426L279 505" fill="none" stroke="var(--water)" stroke-width="20"/>
+    <path d="M165 229Q238 230 240 276M245 474l16 30" stroke="var(--foam)" fill="none" stroke-width="2.8"/>
+    <path d="M38 297Q86 249 160 289C198 298 222 253 258 290S244 380 178 397Q45 441 48 371Q23 345 38 297Z" fill="var(--pond)" stroke="var(--shore)" stroke-width="7"/>
+    <use href="#is-wave" transform="translate(57 311) rotate(0) scale(0.74)"/><use href="#is-wave" transform="translate(75 382) rotate(0) scale(0.78)"/><use href="#is-wave" transform="translate(219 371) rotate(0) scale(0.64)"/><use href="#is-wave" transform="translate(239 315) rotate(0) scale(0.54)"/>
+    <g transform="translate(235 411) rotate(-17)" stroke="#825734" stroke-width="2.3">
+      <rect x="-25" y="-14" width="50" height="28" fill="#efba72" rx="3"/>
+      <path d="M-16-13v26"/><path d="M-8-13v26"/><path d="M0-13v26"/><path d="M8-13v26"/><path d="M16-13v26"/>
+      <path d="M-28-13h56m-56 24h56" stroke-width="5"/>
+    </g>
+    <g transform="translate(511 484) rotate(41)" fill="#ecb86f" stroke="#825734" stroke-width="2.1">
+      <rect y="-14" width="104" height="28" rx="4"/>
+      <path d="M6-13v26"/><path d="M15-13v26"/><path d="M24-13v26"/><path d="M33-13v26"/><path d="M42-13v26"/><path d="M51-13v26"/><path d="M60-13v26"/><path d="M69-13v26"/><path d="M78-13v26"/><path d="M87-13v26"/><path d="M96-13v26"/>
+      <circle cx="12" cy="13" r="4.4"/><circle cx="12" cy="-13" r="4.4"/><circle cx="53" cy="13" r="4.4"/><circle cx="53" cy="-13" r="4.4"/><circle cx="94" cy="13" r="4.4"/><circle cx="94" cy="-13" r="4.4"/>
+    </g>
+    <use href="#is-blade" transform="translate(97 256) rotate(0) scale(1)"/><use href="#is-blade" transform="translate(136 213) rotate(0) scale(0.8)"/><use href="#is-blade" transform="translate(190 233) rotate(0) scale(0.75)"/><use href="#is-blade" transform="translate(304 245) rotate(0) scale(1)"/><use href="#is-blade" transform="translate(314 299) rotate(0) scale(1)"/><use href="#is-blade" transform="translate(461 197) rotate(0) scale(1)"/><use href="#is-blade" transform="translate(381 165) rotate(0) scale(0.8)"/><use href="#is-blade" transform="translate(391 153) rotate(0) scale(0.65)"/><use href="#is-blade" transform="translate(509 203) rotate(0) scale(1)"/><use href="#is-blade" transform="translate(601 264) rotate(0) scale(0.69)"/><use href="#is-blade" transform="translate(682 253) rotate(0) scale(1)"/><use href="#is-blade" transform="translate(708 305) rotate(0) scale(1)"/><use href="#is-blade" transform="translate(550 377) rotate(0) scale(1)"/><use href="#is-blade" transform="translate(448 415) rotate(0) scale(1)"/><use href="#is-blade" transform="translate(535 433) rotate(0) scale(0.75)"/><use href="#is-blade" transform="translate(343 466) rotate(0) scale(0.71)"/><use href="#is-blade" transform="translate(288 457) rotate(0) scale(1)"/><use href="#is-blade" transform="translate(159 446) rotate(0) scale(0.6)"/><use href="#is-blade" transform="translate(475 489) rotate(0) scale(0.7)"/>
+    <use href="#is-pine" transform="translate(136 199) rotate(0) scale(0.76)"/><use href="#is-pine" transform="translate(162 192) rotate(0) scale(1.16)"/><use href="#is-pine" transform="translate(190 202) rotate(0) scale(0.89)"/><use href="#is-pine" transform="translate(213 173) rotate(0) scale(1.11)"/><use href="#is-pine" transform="translate(355 149) rotate(0) scale(0.86)"/><use href="#is-pine" transform="translate(379 139) rotate(0) scale(0.77)"/><use href="#is-pine" transform="translate(400 155) rotate(0) scale(1.07)"/><use href="#is-pine" transform="translate(488 188) rotate(0) scale(0.9)"/><use href="#is-pine" transform="translate(516 179) rotate(0) scale(1.12)"/><use href="#is-pine" transform="translate(545 195) rotate(0) scale(0.93)"/><use href="#is-pine" transform="translate(563 226) rotate(0) scale(0.7)"/><use href="#is-pine" transform="translate(592 238) rotate(0) scale(0.98)"/><use href="#is-pine" transform="translate(688 234) rotate(0) scale(0.72)"/><use href="#is-pine" transform="translate(656 267) rotate(0) scale(0.98)"/><use href="#is-pine" transform="translate(456 260) rotate(0) scale(0.82)"/><use href="#is-pine" transform="translate(476 272) rotate(0) scale(0.72)"/><use href="#is-pine" transform="translate(304 480) rotate(0) scale(0.8)"/><use href="#is-pine" transform="translate(274 397) rotate(0) scale(0.72)"/><use href="#is-pine" transform="translate(292 415) rotate(0) scale(0.88)"/><use href="#is-pine" transform="translate(533 401) rotate(0) scale(1.01)"/><use href="#is-pine" transform="translate(505 431) rotate(0) scale(0.84)"/><use href="#is-pine" transform="translate(560 408) rotate(0) scale(0.85)"/><use href="#is-pine" transform="translate(613 425) rotate(0) scale(0.72)"/>
+    <use href="#is-tree" transform="translate(106 239) rotate(0) scale(0.82)"/><use href="#is-tree" transform="translate(185 253) rotate(0) scale(0.67)"/><use href="#is-tree" transform="translate(271 270) rotate(0) scale(0.84)"/><use href="#is-tree" transform="translate(347 263) rotate(0) scale(0.85)"/><use href="#is-tree" transform="translate(388 270) rotate(0) scale(1.05)"/><use href="#is-tree" transform="translate(474 336) rotate(0) scale(1.11)"/><use href="#is-tree" transform="translate(503 332) rotate(0) scale(0.78)"/><use href="#is-tree" transform="translate(721 325) rotate(0) scale(0.99)"/><use href="#is-tree" transform="translate(717 377) rotate(0) scale(0.77)"/><use href="#is-tree" transform="translate(321 427) rotate(0) scale(0.78)"/><use href="#is-tree" transform="translate(277 452) rotate(0) scale(0.77)"/><use href="#is-tree" transform="translate(450 449) rotate(0) scale(0.72)"/><use href="#is-tree" transform="translate(466 465) rotate(0) scale(0.81)"/><use href="#is-tree" transform="translate(214 451) rotate(0) scale(0.83)"/>
+    <use href="#is-bush" transform="translate(74 259) rotate(0) scale(0.8)"/><use href="#is-bush" transform="translate(204 210) rotate(0) scale(0.94)"/><use href="#is-bush" transform="translate(297 292) rotate(0) scale(0.93)"/><use href="#is-bush" transform="translate(399 165) rotate(0) scale(0.8)"/><use href="#is-bush" transform="translate(389 278) rotate(0) scale(0.75)"/><use href="#is-bush" transform="translate(483 354) rotate(0) scale(1)"/><use href="#is-bush" transform="translate(223 439) rotate(0) scale(1)"/><use href="#is-bush" transform="translate(278 495) rotate(0) scale(1)"/><use href="#is-bush" transform="translate(322 498) rotate(0) scale(1)"/><use href="#is-bush" transform="translate(695 275) rotate(0) scale(0.75)"/><use href="#is-bush" transform="translate(508 449) rotate(0) scale(0.76)"/><use href="#is-bush" transform="translate(714 340) rotate(0) scale(1)"/><use href="#is-bush" transform="translate(567 288) rotate(0) scale(1)"/><use href="#is-bush" transform="translate(565 419) rotate(0) scale(1)"/><use href="#is-bush" transform="translate(484 534) rotate(0) scale(1)"/><use href="#is-bush" transform="translate(178 560) rotate(0) scale(1)"/>
+    <use href="#is-flower" transform="translate(161 249) rotate(0) scale(0.6)"/><use href="#is-flower" transform="translate(201 259) rotate(0) scale(0.7)"/><use href="#is-flower" transform="translate(358 443) rotate(0) scale(0.68)"/><use href="#is-flower" transform="translate(473 380) rotate(0) scale(0.57)"/><use href="#is-flower" transform="translate(340 289) rotate(0) scale(0.57)"/><use href="#is-flower" transform="translate(215 185) rotate(0) scale(0.52)"/><use href="#is-flower" transform="translate(602 293) rotate(0) scale(0.67)"/><use href="#is-flower" transform="translate(560 345) rotate(0) scale(0.64)"/><use href="#is-flower" transform="translate(731 355) rotate(0) scale(0.67)"/><use href="#is-flower" transform="translate(515 300) rotate(0) scale(0.8)"/><use href="#is-flower" transform="translate(510 315) rotate(0) scale(0.45)"/><g id="wind-rose" transform="translate(82 90)" stroke="#376578" stroke-linejoin="round">
+    <circle r="51" fill="#fff7d9" opacity=".85" stroke-width="2.3"/>
+    <circle r="45" fill="none" stroke-width="1.7" stroke-dasharray="2 4"/>
+    <path transform="rotate(0)" d="M0-41 4-5 0 0-4-5Z" fill="#5b9ca1" stroke-width="1.4"/><path transform="rotate(90)" d="M0-41 4-5 0 0-4-5Z" fill="#5b9ca1" stroke-width="1.4"/><path transform="rotate(180)" d="M0-41 4-5 0 0-4-5Z" fill="#5b9ca1" stroke-width="1.4"/><path transform="rotate(270)" d="M0-41 4-5 0 0-4-5Z" fill="#5b9ca1" stroke-width="1.4"/>
+    <path transform="rotate(45)" d="M0-32 4-5 0 0-4-5Z" fill="#eed28b" stroke-width="1.4"/><path transform="rotate(135)" d="M0-32 4-5 0 0-4-5Z" fill="#eed28b" stroke-width="1.4"/><path transform="rotate(225)" d="M0-32 4-5 0 0-4-5Z" fill="#eed28b" stroke-width="1.4"/><path transform="rotate(315)" d="M0-32 4-5 0 0-4-5Z" fill="#eed28b" stroke-width="1.4"/>
+    <text x="0" y="-57" font-family="Georgia,serif" text-anchor="middle" font-size="18" font-weight="bold" stroke="none" fill="var(--compass)">N</text>
+    <g class="needle" transform="rotate(24)" stroke-width="2.5">
+      <path d="M0-48 10 0 0 48-10 0Z" fill="#fff8d3"/>
+      <path d="M0-48 10 0H-10Z" fill="#ec604a"/>
+      <circle cx="0" cy="0" r="5.5" fill="#ffcf5f"/>
+    </g>
+  </g>
+      <use href="#is-course" stroke="#fff7cb" stroke-width="9"/>
+      <use href="#is-course" stroke="#d4543d" stroke-width="5" stroke-dasharray="4 11"/>
+    </g>
+    <a data-stop="sky" data-hint="从一颗星出发，连出一架纸飞机。" href="/observatory/" aria-label="观星台，从一颗星出发，连出一架纸飞机。" transform="translate(280 121)">
+      <rect class="hit" x="-95" y="-87" width="190" height="187" fill="transparent"/>
+      <g class="building" stroke="#2c4b59" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><use href="#is-spot" transform="translate(0 0) rotate(0) scale(1)"/>
+    <path d="M-66 37V11L-50-6H20V40Z" fill="#f4c079"/>
+    <path d="M-76 15-56-11H-33L-38 15Z" fill="#bf734e"/>
+    <path d="M-47 45V-7H43V45Z" fill="#ffe7b1"/>
+    <path d="M14-6H42V41H14Z" fill="#d99e69" stroke="none"/>
+    <path d="M-47-5A45 45 0 0 1 43-5" fill="#527f9d"/>
+    <path d="M-38-10Q-32-41-10-43Q-26-35-28-10Z" fill="#8dcae0" stroke="none"/>
+    <path d="M18-10Q14-42-2-49Q29-47 42-9Z" fill="#385778" stroke="none"/>
+    <path d="m3-22 43-36 11 14-39 34Z" fill="#f3c574"/>
+    <path d="m8-27 37-30" stroke="#fff0c1" stroke-width="4"/>
+    <path d="M-6-26 6-36 27-11 11-7Z" fill="#41677d"/>
+    <path d="M31-55 47-67 67-41 52-30Z" fill="#415876"/>
+    <path d="M43-62 61-39" stroke-width="5" stroke="#9adaef"/>
+    <rect x="-53" y="-10" width="102" height="11" rx="4" fill="#315575"/>
+    <rect x="-53" y="38" width="101" height="9" rx="4" fill="#6a8185"/>
+    <use href="#is-door" transform="translate(-2 38) rotate(0) scale(1)"/>
+    <use href="#is-window" transform="translate(-32 29) rotate(0) scale(0.76)"/><use href="#is-window" transform="translate(27 29) rotate(0) scale(0.76)"/>
+    <use href="#is-pine" transform="translate(-69 47) rotate(0) scale(0.9)"/><use href="#is-bush" transform="translate(59 42) rotate(0) scale(1.15)"/>
+    <use href="#is-star" transform="translate(68 -63) rotate(0) scale(0.84)"/><use href="#is-star" transform="translate(-47 -47) rotate(0) scale(0.85)"/><use href="#is-star" transform="translate(-60 -32) rotate(0) scale(0.5)"/></g>
+      <g transform="translate(0 75)">
+        <g class="place-name">
+          <rect x="-51" y="-19" width="102" height="40" rx="11" fill="#214e62" opacity=".27"/>
+          <rect class="plaque" x="-51" y="-22" width="102" height="40" rx="11" fill="#fffbe9" stroke="#43636b" stroke-width="2.5"/>
+          <text text-anchor="middle" y="6" font-size="22" font-weight="650" fill="#25495a">观星台</text>
+        </g>
+      </g>
+      <g transform="translate(-62 -46)" aria-hidden="true">
+        <g class="flag">
+          <circle cx="0" cy="0" r="24" fill="#b14432"/>
+          <circle r="21" stroke="#fff9de" stroke-width="3.5" fill="#c54831"/>
+          <text x="0" y="8" fill="#fffdf3" text-anchor="middle" font-size="24" font-family="Arial,sans-serif" font-weight="bold"></text>
+        </g>
+      </g>
+    </a><a data-stop="light" data-hint="点亮塔灯，等海上的小船回一封信。" href="/?lighthouse" aria-label="晚安灯塔，点亮塔灯，等海上的小船回一封信。" transform="translate(625 131)">
+      <rect class="hit" x="-95" y="-87" width="190" height="187" fill="transparent"/>
+      <g class="building" stroke="#2c4b59" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><use href="#is-spot" transform="translate(0 0) rotate(0) scale(1)"/>
+    <g class="map-night" stroke="none" fill="url(#is-shine)"><path d="M-4-46-190-104V-32L-2-40Z" opacity=".8"/><path d="M-2-44-139-75V-48Z" opacity=".42"/></g>
+    <path d="M-73 44v-33h79v34Z" fill="#fcf0c8"/>
+    <path d="M-82 13-64-9H-5L8 12Z" fill="#d75338"/>
+    <use href="#is-window" transform="translate(-55 37) rotate(0) scale(0.78)"/><use href="#is-window" transform="translate(-33 37) rotate(0) scale(0.78)"/>
+    <path d="M-16-33 20-34 34 46H-28Z" fill="#fffbe9"/>
+    <path d="M7-29H19L32 45H16Z" fill="#c6d4d1" stroke="none"/>
+    <path d="M-19-14Q1-10 23-14L27 3Q3 8-22 3Z" fill="#f36646"/>
+    <path d="M-29-36H32V-27L22-22H-19L-29-27Z" fill="#b14f3d"/>
+    <path d="M-16-61 20-61V-36H-16Z" fill="#ffde76"/>
+    <path d="M-4-58v20m12-20v20M-29-36v-10h12m36 0h13v10" stroke-width="2.4"/>
+    <path d="M-24-60Q2-93 27-60Z" fill="#f25b40"/>
+    <path d="M2-75v-10" stroke-width="3.5"/>
+    <circle cx="2" cy="-85" r="3.6" fill="#fed064"/>
+    <use href="#is-door" transform="translate(1 44) rotate(0) scale(0.95)"/>
+    <use href="#is-rock" transform="translate(52 39) rotate(0) scale(1.5)"/><use href="#is-rock" transform="translate(73 48) rotate(0) scale(0.86)"/><use href="#is-rock" transform="translate(33 47) rotate(0) scale(0.83)"/>
+    <use href="#is-bush" transform="translate(-65 47) rotate(0) scale(0.93)"/>
+    <use href="#is-gull" transform="translate(60 -21) rotate(9) scale(0.8)"/><use href="#is-gull" transform="translate(83 -41) rotate(-8) scale(0.56)"/></g>
+      <g transform="translate(0 75)">
+        <g class="place-name">
+          <rect x="-62" y="-19" width="124" height="40" rx="11" fill="#214e62" opacity=".27"/>
+          <rect class="plaque" x="-62" y="-22" width="124" height="40" rx="11" fill="#fffbe9" stroke="#43636b" stroke-width="2.5"/>
+          <text text-anchor="middle" y="6" font-size="22" font-weight="650" fill="#25495a">晚安灯塔</text>
+        </g>
+      </g>
+      <g transform="translate(-62 -46)" aria-hidden="true">
+        <g class="flag">
+          <circle cx="0" cy="0" r="24" fill="#b14432"/>
+          <circle r="21" stroke="#fff9de" stroke-width="3.5" fill="#c54831"/>
+          <text x="0" y="8" fill="#fffdf3" text-anchor="middle" font-size="24" font-family="Arial,sans-serif" font-weight="bold"></text>
+        </g>
+      </g>
+    </a><a data-stop="pond" data-hint="等浮漂沉下去，钓一篇旧文上岸。" href="/fishing/" aria-label="虎溪小钓，等浮漂沉下去，钓一篇旧文上岸。" transform="translate(131 328)">
+      <rect class="hit" x="-95" y="-87" width="190" height="187" fill="transparent"/>
+      <g class="building" stroke="#2c4b59" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cy="43" rx="79" ry="10" stroke="none" fill="#317895" opacity=".33"/>
+    <g transform="translate(-12 20)" stroke="#6d503f" fill="#ba7953">
+      <path d="M-45-5V21m32-25v24m36-24v23m38-29v28" stroke-width="6"/>
+      <path d="M-64 4-56-9H62L72 4Z" fill="#df9b5f"/>
+      <path d="M-35-6v9m19-9v9M5-6v9m20-9v9m16-9v9m15-9v9" stroke-width="2"/>
+    </g>
+    <path d="M-55 11v-37h74v38Z" fill="#ffc983"/>
+    <path d="M-52-39v-18h12v20Z" fill="#ce7b47"/>
+    <path d="M-68-19-45-47H13L32-19Z" fill="#d85c3a"/>
+    <path d="M-54-27H18M-48-36H12" fill="none" stroke="#ff9b62"/>
+    <path d="M-39-19-17-44 2-19Z" fill="#fff1be"/>
+    <use href="#is-door" transform="translate(-17 11) rotate(0) scale(0.95)"/><use href="#is-window" transform="translate(-44 0) rotate(0) scale(0.72)"/><use href="#is-window" transform="translate(8 0) rotate(0) scale(0.69)"/>
+    <use href="#is-pine" transform="translate(-67 8) rotate(0) scale(0.98)"/>
+    <path d="M15 6 29-15 45-42" stroke-width="4" stroke="#664433" fill="none"/>
+    <path d="M46-43Q89-45 63 28" fill="none" stroke-width="1.8"/>
+    <g transform="translate(61 29) rotate(18)">
+      <ellipse rx="8" ry="11" fill="#fff3cc"/>
+      <path d="M-8 0A8 11 0 0 1 8 0Z" fill="#e35631"/>
+    </g>
+    <path d="M48 36h26m-23 6h17m-69 4h22" stroke="#fffbdd" fill="none"/>
+    <g transform="translate(-41 44) rotate(-15)" stroke-width="2.4">
+      <path d="M-21 1Q-8-16 10-3L20-9Q18-1 21 9L11 5Q-10 16-21 1Z" fill="#f4954e"/>
+      <circle cx="-12" cy="0" r="1.4" fill="#264c5a"/>
+    </g></g>
+      <g transform="translate(0 75)">
+        <g class="place-name">
+          <rect x="-62" y="-19" width="124" height="40" rx="11" fill="#214e62" opacity=".27"/>
+          <rect class="plaque" x="-62" y="-22" width="124" height="40" rx="11" fill="#fffbe9" stroke="#43636b" stroke-width="2.5"/>
+          <text text-anchor="middle" y="6" font-size="22" font-weight="650" fill="#25495a">虎溪小钓</text>
+        </g>
+      </g>
+      <g transform="translate(-62 -46)" aria-hidden="true">
+        <g class="flag">
+          <circle cx="0" cy="0" r="24" fill="#b14432"/>
+          <circle r="21" stroke="#fff9de" stroke-width="3.5" fill="#c54831"/>
+          <text x="0" y="8" fill="#fffdf3" text-anchor="middle" font-size="24" font-family="Arial,sans-serif" font-weight="bold"></text>
+        </g>
+      </g>
+    </a><a data-stop="books" data-hint="翻一本小书，看看窗边落下的红叶。" href="/library/" aria-label="奚书馆，翻一本小书，看看窗边落下的红叶。" transform="translate(392 314)">
+      <rect class="hit" x="-95" y="-87" width="190" height="187" fill="transparent"/>
+      <g class="building" stroke="#2c4b59" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><use href="#is-spot" transform="translate(0 0) rotate(0) scale(1)"/>
+    <use href="#is-tree" transform="translate(-67 37) rotate(0) scale(1.27)"/><use href="#is-tree" transform="translate(60 36) rotate(0) scale(1.29)"/>
+    <path d="M-59 44V-16H56V44Z" fill="#ffde9c"/>
+    <path d="M-61 22h118M-59-3H55M-58 9H54" stroke="#daa76b" stroke-width="2"/>
+    <path d="M-70-10-49-42H43L68-10Z" fill="#3d8579"/>
+    <path d="M-52-18H54M-49-28H45" fill="none" stroke="#79ba96" stroke-width="3"/>
+    <path d="M-23-14 0-37 24-15V43H-23Z" fill="#fff4ce"/>
+    <path d="M-31-12 0-46 31-12" fill="none" stroke-width="7"/>
+    <path d="M-30-13 0-46 30-13" fill="none" stroke="#56a694" stroke-width="3"/>
+    <rect x="-62" y="38" width="124" height="9" rx="3" fill="#b77855"/>
+    <path d="M-15-17q7-3 15 1 9-4 16-1V-3Q8-5 0-1q-7-4-15-2ZM0-16V-2" fill="#fdf9da" stroke-width="2.4"/>
+    <use href="#is-window" transform="translate(-41 26) rotate(0) scale(1.1)"/><use href="#is-door" transform="translate(0 38) rotate(0) scale(1.17)"/><use href="#is-window" transform="translate(39 26) rotate(0) scale(1.1)"/>
+    <use href="#is-bush" transform="translate(-68 48) rotate(0) scale(0.99)"/><use href="#is-bush" transform="translate(59 47) rotate(0) scale(1.06)"/>
+    <use href="#is-flower" transform="translate(70 36) rotate(0) scale(0.73)"/><use href="#is-flower" transform="translate(55 37) rotate(0) scale(0.54)"/>
+    <path d="M29-45v-23h26l-8 9 8 7H29" fill="#ee8760" stroke-width="2.6"/></g>
+      <g transform="translate(0 75)">
+        <g class="place-name">
+          <rect x="-51" y="-19" width="102" height="40" rx="11" fill="#214e62" opacity=".27"/>
+          <rect class="plaque" x="-51" y="-22" width="102" height="40" rx="11" fill="#fffbe9" stroke="#43636b" stroke-width="2.5"/>
+          <text text-anchor="middle" y="6" font-size="22" font-weight="650" fill="#25495a">奚书馆</text>
+        </g>
+      </g>
+      <g transform="translate(-62 -46)" aria-hidden="true">
+        <g class="flag">
+          <circle cx="0" cy="0" r="24" fill="#b14432"/>
+          <circle r="21" stroke="#fff9de" stroke-width="3.5" fill="#c54831"/>
+          <text x="0" y="8" fill="#fffdf3" text-anchor="middle" font-size="24" font-family="Arial,sans-serif" font-weight="bold"></text>
+        </g>
+      </g>
+    </a><a data-stop="daisy" data-hint="摸摸小海豹的头，三次就有花环啦。" href="/?daisy" aria-label="雏菊坡，摸摸小海豹的头，三次就有花环啦。" transform="translate(651 333)">
+      <rect class="hit" x="-95" y="-87" width="190" height="187" fill="transparent"/>
+      <g class="building" stroke="#2c4b59" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><use href="#is-spot" transform="translate(0 0) rotate(0) scale(1)"/><use href="#is-bush" transform="translate(48 31) rotate(0) scale(1.6)"/><use href="#is-bush" transform="translate(-47 22) rotate(0) scale(1.4)"/>
+    <path d="M23 36Q45 14 59 5T75 2Q76 12 63 25 86 23 78 33 50 47 23 36Z" fill="#dae9ee"/>
+    <path d="M-65 36Q-64 21-64 8C-67-28-48-44-14-43S30-16 36 1Q48 11 62 31 49 42 22 43H-52Z" fill="#fffcf1"/>
+    <path d="M-55 28Q-9 43 28 20L47 35Q9 45-51 38Z" fill="#dbe9ee" stroke="none"/>
+    <path d="M-52 21Q-83 45-58 47L-28 36M7 22Q-22 39-11 47q13 5 34-10" fill="#f8fdff"/>
+    <path d="M-57 4-73-2M-58 10-73 12M17 3 34-2M18 10 38 13" fill="none" stroke-width="2.6"/>
+    <circle cx="-41" cy="0" r="5" fill="#25435a"/><circle cx="-42.4" cy="-1.4" r="1.6" fill="white"/><circle cx="3" cy="0" r="5" fill="#25435a"/><circle cx="1.6" cy="-1.4" r="1.6" fill="white"/>
+    <g stroke="none"><circle cx="-42" cy="1" r="1.8" fill="#fffffa"/><circle cx="2" cy="1" r="1.8" fill="#fffffa"/>
+      <ellipse cx="-46" cy="12" rx="8" ry="5" fill="#ffb49c"/><ellipse cx="10" cy="12" rx="8" ry="5" fill="#ffb49c"/>
+    </g>
+    <path d="M-25 7Q-20 4-14 7L-20 12Z" fill="#3a4f5c"/>
+    <path d="M-20 13q0 7-9 5m9-5q3 8 9 4" fill="none"/>
+    <path d="M-55-29Q-14-54 21-25" stroke="#609358" stroke-width="9" fill="none"/>
+    <g stroke="none">
+      <use href="#is-flower" transform="translate(-48 -35) rotate(-21) scale(0.92)"/><use href="#is-flower" transform="translate(-29 -41) rotate(0) scale(1.23)"/><use href="#is-flower" transform="translate(-9 -41) rotate(0) scale(1.04)"/><use href="#is-flower" transform="translate(8 -34) rotate(0) scale(0.83)"/><use href="#is-flower" transform="translate(66 -18) rotate(-15) scale(0.92)"/><use href="#is-flower" transform="translate(46 -28) rotate(12) scale(0.67)"/><use href="#is-flower" transform="translate(-78 23) rotate(0) scale(0.8)"/>
+    </g>
+    <g transform="translate(40 -46) rotate(21)" stroke-width="2.4" stroke="#965a24">
+      <path d="M-1 4Q-25-6-11-12 1-12 0 1 10-20 15-9 20 0 3 4 14 11 3 12L0 6Q-9 16-10 8Z" fill="#ffad3a"/>
+      <path d="M-1 5V-3"/>
+    </g></g>
+      <g transform="translate(0 75)">
+        <g class="place-name">
+          <rect x="-51" y="-19" width="102" height="40" rx="11" fill="#214e62" opacity=".27"/>
+          <rect class="plaque" x="-51" y="-22" width="102" height="40" rx="11" fill="#fffbe9" stroke="#43636b" stroke-width="2.5"/>
+          <text text-anchor="middle" y="6" font-size="22" font-weight="650" fill="#25495a">雏菊坡</text>
+        </g>
+      </g>
+      <g transform="translate(-62 -46)" aria-hidden="true">
+        <g class="flag">
+          <circle cx="0" cy="0" r="24" fill="#b14432"/>
+          <circle r="21" stroke="#fff9de" stroke-width="3.5" fill="#c54831"/>
+          <text x="0" y="8" fill="#fffdf3" text-anchor="middle" font-size="24" font-family="Arial,sans-serif" font-weight="bold"></text>
+        </g>
+      </g>
+    </a><a data-stop="tide" data-hint="挑个喜欢的日子，收一枚节日邮票。" href="/?festival" aria-label="漂流瓶，挑个喜欢的日子，收一枚节日邮票。" transform="translate(136 553)">
+      <rect class="hit" x="-95" y="-87" width="190" height="187" fill="transparent"/>
+      <g class="building" stroke="#2c4b59" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><use href="#is-spot" transform="translate(0 0) rotate(0) scale(0.82)"/>
+    <use href="#is-rock" transform="translate(55 34) rotate(0) scale(1.1)"/><use href="#is-rock" transform="translate(42 41) rotate(0) scale(0.83)"/>
+    <g transform="translate(-3 -8) rotate(22)">
+      <path d="M-14-53-17-73H16L13-49Z" fill="#d08d4e"/>
+      <path d="M-14-65H0m5 5h8" stroke="#9f6239" stroke-width="2.5"/>
+      <path d="M-16-49V-31Q-42-23-41-3L-36 42C-35 57 34 57 35 43L41-4Q40-23 15-31V-49Z" fill="url(#is-glass)"/>
+      <path d="M-23-5-24 27Q-21 37-10 33L25 29V-4L-12 0Q-20-9-23-5Z" fill="#fff4cd"/>
+      <path d="M-17 2-15 30M-6 8 15 6M-6 15 11 13M-5 22 15 20" stroke="#b4895d" stroke-width="2.3"/>
+      <path d="M-31 6Q-35-14-17-19M-30 13l1 8" stroke="#f3fff0" stroke-width="6" fill="none"/>
+      <rect x="-21" y="-55" width="42" height="13" rx="4" fill="#a8f3e1"/>
+      <path d="M-17-37Q3-32 17-40L18-31Q5-25-17-29Z" fill="#e4553d"/>
+      <g stroke="#8d4236" fill="#ff7251">
+        <path d="M10-35Q35-57 35-39T10-35Q-1-9-11-24T10-35Z"/>
+        <path d="M10-34Q12-16 33-15L44-17L38-23Q23-23 18-36Z"/>
+        <circle cx="12" cy="-34" r="6" fill="#ffac54"/>
+      </g>
+    </g>
+    <g transform="translate(-53 28)" stroke="#963d31" stroke-width="2.6" fill="#f86c49">
+      <path d="M-13 0q-21 1-13-12l5 4 2-4 5 10M11-1q19 4 14-12l-5 4-3-4-5 11"/>
+      <path d="M-16 14q12-15 32 0M-22 9Q-2-8 22 8" fill="none"/>
+      <ellipse cy="1" rx="14" ry="10"/><circle cx="-6" cy="-7" r="2.8" fill="#fff5d9"/><circle cx="6" cy="-7" r="2.8" fill="#fff5d9"/>
+    </g>
+    <use href="#is-star" transform="translate(-71 -36) rotate(11) scale(0.68)"/><use href="#is-star" transform="translate(55 -32) rotate(15) scale(0.76)"/></g>
+      <g transform="translate(0 75)">
+        <g class="place-name">
+          <rect x="-51" y="-19" width="102" height="40" rx="11" fill="#214e62" opacity=".27"/>
+          <rect class="plaque" x="-51" y="-22" width="102" height="40" rx="11" fill="#fffbe9" stroke="#43636b" stroke-width="2.5"/>
+          <text text-anchor="middle" y="6" font-size="22" font-weight="650" fill="#25495a">漂流瓶</text>
+        </g>
+      </g>
+      <g transform="translate(-62 -46)" aria-hidden="true">
+        <g class="flag">
+          <circle cx="0" cy="0" r="24" fill="#b14432"/>
+          <circle r="21" stroke="#fff9de" stroke-width="3.5" fill="#c54831"/>
+          <text x="0" y="8" fill="#fffdf3" text-anchor="middle" font-size="24" font-family="Arial,sans-serif" font-weight="bold"></text>
+        </g>
+      </g>
+    </a><a data-stop="post" data-hint="把沿途的风景，寄给想起的那个人。" href="/postcards/" aria-label="海豹邮局，把沿途的风景，寄给想起的那个人。" transform="translate(382 534)">
+      <rect class="hit" x="-95" y="-87" width="190" height="187" fill="transparent"/>
+      <g class="building" stroke="#2c4b59" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><use href="#is-spot" transform="translate(0 0) rotate(0) scale(1)"/><use href="#is-pine" transform="translate(-66 42) rotate(0) scale(1.11)"/>
+    <path d="M-65 43V-11L-34-36H38V43Z" fill="#ffe2ab"/>
+    <path d="M-55-34v-20h16v21Z" fill="#b05a42"/>
+    <path d="M-74-9-51-42H16L48-9Z" fill="#cc5141"/>
+    <path d="M-60-17H30M-55-28H11" stroke="#f38159"/>
+    <path d="M-32-12-5-42 21-12V44H-32Z" fill="#fff3c4"/>
+    <path d="M-40-12-5-50 29-12" fill="none" stroke-width="8"/>
+    <path d="M-40-12-5-50 29-12" fill="none" stroke="#ef6d51" stroke-width="4"/>
+    <use href="#is-window" transform="translate(-48 25) rotate(0) scale(0.98)"/>
+    <rect x="-22" y="-23" width="33" height="21" rx="3" fill="#fffefa" stroke-width="2.6"/>
+    <path d="m-21-21 16 12 15-13" fill="none" stroke="#ce513e" stroke-width="3"/>
+    <use href="#is-door" transform="translate(-5 41) rotate(0) scale(1.25)"/>
+    <path d="M-68 43h110" stroke-width="6"/>
+    <path d="M-67 42h110" stroke="#cb8650" stroke-width="3"/>
+    <g transform="translate(57 8)" stroke="#8a3d33">
+      <path d="M-17 36v-56Q-15-38 2-37q15 0 16 17v56Z" fill="#dd4e35"/>
+      <path d="M-10-13V27" stroke="#fc9869" stroke-width="4"/>
+      <rect x="-21" y="-24" width="43" height="8" fill="#ff6e4b" rx="3"/>
+      <path d="M-10-7h21" stroke="#4d3b35" stroke-width="5"/>
+      <rect x="-5" y="3" width="13" height="14" fill="#ffdf9a" stroke-width="2"/>
+      <rect x="-21" y="31" width="43" height="7" fill="#bf4937" rx="2"/>
+    </g>
+    <path d="M2-57Q-12-90 51-62" stroke="#877752" stroke-width="2.7" stroke-dasharray="2 6" fill="none"/>
+    <g transform="translate(57 -57) rotate(16)" stroke-width="2.4">
+      <path d="M-17-11H17V11H-17Z" fill="#fffef7"/>
+      <path d="M-16-10 1 3 16-10" stroke="#be5a42" fill="none"/>
+    </g>
+    <use href="#is-bush" transform="translate(-63 43) rotate(0) scale(1)"/></g>
+      <g transform="translate(0 75)">
+        <g class="place-name">
+          <rect x="-62" y="-19" width="124" height="40" rx="11" fill="#214e62" opacity=".27"/>
+          <rect class="plaque" x="-62" y="-22" width="124" height="40" rx="11" fill="#fffbe9" stroke="#43636b" stroke-width="2.5"/>
+          <text text-anchor="middle" y="6" font-size="22" font-weight="650" fill="#25495a">海豹邮局</text>
+        </g>
+      </g>
+      <g transform="translate(-62 -46)" aria-hidden="true">
+        <g class="flag">
+          <circle cx="0" cy="0" r="24" fill="#b14432"/>
+          <circle r="21" stroke="#fff9de" stroke-width="3.5" fill="#c54831"/>
+          <text x="0" y="8" fill="#fffdf3" text-anchor="middle" font-size="24" font-family="Arial,sans-serif" font-weight="bold"></text>
+        </g>
+      </g>
+    </a><a data-stop="dawn" data-hint="坐到小海豹身边，等太阳跳出海面。" href="/observatory/#dawn" aria-label="日出码头，坐到小海豹身边，等太阳跳出海面。" transform="translate(654 560)">
+      <rect class="hit" x="-95" y="-87" width="190" height="187" fill="transparent"/>
+      <g class="building" stroke="#2c4b59" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="var(--foam)" stroke-width="3.2">
+      <path d="M-77 22h15m24 4h24m33-3h48M-69 39h35m25 9h34M40 36h37"/>
+    </g>
+    <g transform="translate(11 5)">
+      <path d="M-56 1A55 55 0 0 1 56 1Z" fill="#ff9d58" stroke="#c97a46"/>
+      <path d="M-43-4A43 43 0 0 1 42-4Z" fill="#ffdc65" stroke="none"/>
+      <g stroke="#ffdc65" stroke-width="5.7" fill="none">
+        <path transform="rotate(-80)" d="M0-68v-14"/><path transform="rotate(-60)" d="M0-68v-8"/><path transform="rotate(-40)" d="M0-68v-14"/><path transform="rotate(-20)" d="M0-68v-8"/><path transform="rotate(0)" d="M0-68v-14"/><path transform="rotate(20)" d="M0-68v-8"/><path transform="rotate(40)" d="M0-68v-14"/><path transform="rotate(60)" d="M0-68v-8"/><path transform="rotate(80)" d="M0-68v-14"/>
+      </g>
+      <path d="M-56 2H57m-94 10h71m-56 11h43m-33 11H9" stroke="#ffe191" stroke-width="6"/>
+    </g>
+    <use href="#is-gull" transform="translate(-55 -49) rotate(-17) scale(0.77)"/><use href="#is-gull" transform="translate(-26 -27) rotate(10) scale(0.59)"/>
+    <g transform="translate(-46 23) rotate(4)" stroke-width="2.9">
+      <path d="M-32-5H32L18 9H-20Z" fill="#dc7050"/>
+      <path d="M-29-4H26" stroke="#fff3b9" stroke-width="3"/>
+      <path d="M-4-58V-6M-5-50Q-27-29-25-12H-5ZM3-42 25-13H3Z" fill="#fffbe0"/>
+      <path d="M-4-61l18 6-18 6Z" fill="#eb5b42"/>
+    </g>
+    <path d="M-77 34q14 6 23 0 14 6 21 0 11 6 18 0" stroke="#fff7d2" fill="none"/></g>
+      <g transform="translate(0 75)">
+        <g class="place-name">
+          <rect x="-62" y="-19" width="124" height="40" rx="11" fill="#214e62" opacity=".27"/>
+          <rect class="plaque" x="-62" y="-22" width="124" height="40" rx="11" fill="#fffbe9" stroke="#43636b" stroke-width="2.5"/>
+          <text text-anchor="middle" y="6" font-size="22" font-weight="650" fill="#25495a">日出码头</text>
+        </g>
+      </g>
+      <g transform="translate(-62 -46)" aria-hidden="true">
+        <g class="flag">
+          <circle cx="0" cy="0" r="24" fill="#b14432"/>
+          <circle r="21" stroke="#fff9de" stroke-width="3.5" fill="#c54831"/>
+          <text x="0" y="8" fill="#fffdf3" text-anchor="middle" font-size="24" font-family="Arial,sans-serif" font-weight="bold"></text>
+        </g>
+      </g>
+    </a>
+  </svg>
+        <button type="button" data-spin aria-label="转动罗盘，换一条路线" title="转一转罗盘，换条路"></button>
+      </div>
+      <div class="route-edit" hidden>
+        <h2>画一条小路</h2>
+        <ol aria-label="已选路线"><li><b>1</b><span>从哪里出发</span><button type="button" hidden><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#close"></use></svg></button></li><li><b>2</b><span>中途去哪儿</span><button type="button" hidden><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#close"></use></svg></button></li><li><b>3</b><span>最后到哪里</span><button type="button" hidden><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#close"></use></svg></button></li></ol>
+        <p role="status"></p>
+        <div><button type="button" data-cancel>取消</button>
+        <button type="button" class="btn primary" data-done>画好了<svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg></button></div>
+      </div>
+      <section class="walk-ticket" aria-labelledby="route-name">
+        <div class="ticket-head">
+          <div><p class="route-owner">小海豹带路</p><h2 id="route-name" aria-live="polite">早班邮差</h2></div>
+          <button type="button" data-route><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#refresh"></use></svg>换条路</button>
+        </div>
+        <ol class="directions"><li><a href="/observatory/#dawn"><b aria-hidden="true">1</b>
+    <span><strong>日出码头</strong><small>坐到小海豹身边，等太阳跳出海面。</small></span><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#right"></use></svg></a></li><li><a href="/?daisy"><b aria-hidden="true">2</b>
+    <span><strong>雏菊坡</strong><small>摸摸小海豹的头，三次就有花环啦。</small></span><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#right"></use></svg></a></li><li><a href="/postcards/"><b aria-hidden="true">3</b>
+    <span><strong>海豹邮局</strong><small>把沿途的风景，寄给想起的那个人。</small></span><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#right"></use></svg></a></li></ol>
+        <div class="walk-print">
+          <button type="button" class="btn" data-share><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#link"></use></svg>复制路线</button>
+          <button type="button" class="btn primary" data-save><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#download"></use></svg>保存散步图</button>
+          <p role="status">地图上的二维码可以带朋友原路走一遍。</p>
+        </div>
+      </section>
+    </div>
+    </div></main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>© 2023–2026 <a href="/about/">Seal</a></span>
+      <a href="/" aria-label="回到首页" class="watermark"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#waves"></use></svg></a>
+      <div><a href="/walk/"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#compass"></use></svg>散步图</a><a href="https://github.com/SealParadise" target="_blank" rel="noopener noreferrer">GitHub</a><a href="/atom.xml"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#rss"></use></svg>RSS</a></div>
+    </div>
+  </footer>
+  <a href="#top" class="to-top icon-button" aria-label="回到顶部" title="回到顶部" hidden><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#up"></use></svg></a>
+  <dialog id="search" aria-label="搜索文章">
+    <div class="search-line">
+      <svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#search"></use></svg><input type="search" aria-label="搜索关键词" placeholder="搜索文章、标签或正文…" autocomplete="off" autofocus>
+      <button aria-label="关闭搜索" class="icon-button" data-close><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#close"></use></svg></button>
+    </div>
+    <p class="search-info" role="status"></p>
+    <div class="results"></div>
+    <div class="shortcuts"><span><kbd>↑</kbd> <kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span></div>
+  </dialog>
+</body>
+</html>

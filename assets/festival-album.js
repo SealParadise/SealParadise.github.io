@@ -1,3 +1,5 @@
+import { savePNG } from './paper.js'
+
 // A full sheet of perforated commemoratives, ready to keep as a PNG.
 const colours = {
   coast: ['#357790', '#c35343', '#fffaeb'],
@@ -133,15 +135,5 @@ export async function saveAlbum(records, { volume, name, line, volumes }) {
   label(line,sheet.width/2,foot,'600 33px '+song,blue)
   label(records.length+'  /  '+records.length,sheet.width-105,foot,'800 33px '+sans,red,'right')
 
-  await saveSheet(sheet, title)
-}
-
-export async function saveSheet(sheet, title) {
-  const blob = await new Promise(resolve => sheet.toBlob(resolve,'image/png'))
-  if (!blob) throw Error('无法生成邮册')
-  const link = document.createElement('a')
-  link.download = title + '.png'
-  link.href = URL.createObjectURL(blob)
-  link.click()
-  setTimeout(() => URL.revokeObjectURL(link.href), 60000)
+  await savePNG(sheet, title)
 }

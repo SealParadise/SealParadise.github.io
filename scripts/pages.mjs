@@ -1,7 +1,9 @@
 import { site, esc, taxonomy } from './content.mjs'
 import { icon, external, socials } from './layout.mjs'
 import { posted, chips, titleBlock, readableTitle } from './listings.mjs'
+import { smallArt } from './covers.mjs'
 import { fishingSource } from './fishing.mjs'
+import { course, lesson } from './shelves.mjs'
 
 function attachment(post) {
   const href = encodeURIComponent(post.pdf)
@@ -10,8 +12,9 @@ function attachment(post) {
       <div class="doc-icon">${icon('file')}</div>
       <div><h2>${esc(post.pdf)}</h2><p>PDF 附件 · ${post.pages ? `${post.pages} 页 · ` : ''}${esc(post.size)}</p></div>
     </div>
+    ${post.summary && !post.text.includes(post.summary) ? `<p class="pdf-intro">${esc(post.summary)}</p>` : ''}
     <div class="pdf-actions">
-      <button class="btn primary" data-preview="${href}" aria-controls="viewer" aria-expanded="false">${icon('eye')}<span>预览 PDF</span></button>
+      <button class="btn primary" data-preview="${href}" data-pages="${post.pages || ''}" aria-controls="viewer" aria-expanded="false">${icon('eye')}<span>预览 PDF</span></button>
       <a class="btn" href="${href}" ${external}>${icon('external')}新窗口打开</a>
       <a class="btn" href="${href}" download>${icon('download')}下载</a>
     </div>
@@ -19,14 +22,49 @@ function attachment(post) {
   </section>`
 }
 
-function contents(post, full = false) {
+const markButton = `<button type="button" class="mark-page" aria-haspopup="dialog" title="在奚书馆夹书签">${icon('bookmark')}<span>夹书签</span></button>`
+const lamp = `<button type="button" class="book-lamp" aria-haspopup="dialog" title="看书灯，调整正文的字号、字体和纸色">${icon('lamp')}<span>书灯</span></button>`
+// Restore only the requested typesetting, before the first line of text is painted.
+const reading = `<script>try {
+  const choice = localStorage.getItem('seal.reading')
+  if (/^(plain|pine|spring) (normal|larger|big) (system|song)$/.test(choice)) document.currentScript.parentElement.dataset.reading = choice
+} catch {}</script>`
+
+function contents(post) {
   return `<nav class="toc" aria-label="本文目录">
-    ${(full ? post.sections : post.headings).map(({ title, id, level }) =>
-      `<a${full && level === 3 ? ' class="subheading"' : ''} href="#${encodeURIComponent(id)}">${esc(title)}</a>`).join('')}
+    ${post.headings.map(({ title, id }) =>
+      `<a href="#${encodeURIComponent(id)}">${esc(title)}</a>`).join('')}
   </nav>`
 }
 
+function series(post, posts, title) {
+  const position = posts.indexOf(post) + 1
+  const items = posts.map(item => {
+    const unit = lesson(item)
+    const length = item.pdf ? item.pages ? item.pages + ' 页' : 'PDF' : '网页正文'
+    const details = [unit.number, length].filter(Boolean).join(' · ')
+    const label = `<b>${esc(unit.title)}</b><small>${esc(details)}</small>`
+    return item === post
+      ? `<li><span aria-current="page">${label}</span></li>`
+      : `<li><a href="${esc(item.url)}" title="${esc(item.title)}">${label}</a></li>`
+  }).join('')
+  return `<details class="panel course-list"${post.headings.length > 1 ? '' : ' open'}>
+    <summary>
+      <img src="${esc(smallArt(post.cover))}" alt="" width="48" height="50" loading="lazy">
+      <span><small>同课连读 · ${position} / ${posts.length}</small><strong>${esc(title)}</strong></span>
+      ${icon('right')}
+    </summary>
+    <nav aria-label="${esc(title)}系列文章">
+      <ol>${items}</ol>
+      <a class="all-courses" href="/library/#catalog">${icon('book')}去奚书馆看其他课程${icon('right')}</a>
+    </nav>
+  </details>`
+}
+
 function related(post, data) {
+  const title = course(post)
+  const seriesPosts = data.courses.get(title)
+  if (seriesPosts.length > 1) return series(post, seriesPosts, title)
   const weight = p => post.tags.reduce((sum, t) => sum + (p.tags.includes(t)
     ? (t === post.category ? .1 : 1 / data.tags.get(t).length * 10) : 0), 0)
   const entries = data.posts.filter(p => p !== post)
@@ -34,7 +72,7 @@ function related(post, data) {
   if (!entries.length) return ''
   return `<section class="side-panel panel related">
     <h2 class="side-title">${icon('book')}更多文章</h2>
-    ${entries.map(p => `<a href="${p.url}"><img src="${p.cover}" loading="lazy" width="70" height="53" alt="">
+    ${entries.map(p => `<a href="${p.url}"><img src="${esc(smallArt(p.cover))}" loading="lazy" width="70" height="53" alt="">
       <span>${readableTitle(p)}</span></a>`).join('')}
   </section>`
 }
@@ -56,12 +94,15 @@ export function article(post, index, data) {
         <span>${esc(post.title)}</span>
       </nav>
       <article class="reader panel">
+        ${hasContents ? reading : ''}
         <header>
           <h1 id="${esc(post.headingId)}">${readableTitle(post, post.heading)}</h1>
-          <div class="byline">${posted(post)}<a class="author" href="/about/"><img alt="" src="${site.avatar}" width="24" height="24">${esc(site.author)}</a></div>
+          <div class="byline">${posted(post)}<a class="author" href="/about/"><img alt="" src="${esc(smallArt(site.avatar))}" width="24" height="24">${esc(site.author)}</a>${markButton}</div>
           <div class="chips">${chips(post, true)}</div>
         </header>
-        ${hasContents ? `<details class="compact-toc"><summary>文章目录</summary>${contents(post)}</details>` : ''}
+        ${hasContents ? `<div class="compact-reading">
+          <details class="compact-toc"><summary>文章目录</summary>${contents(post)}</details>${lamp}
+        </div>` : ''}
         <div id="articleContent" class="prose">${post.html}</div>
         ${post.url === fishingSource ? `<a class="try-fishing" href="/fishing/">
           ${icon('fish')}和海豹去虎溪钓鱼${icon('arrow')}
@@ -77,19 +118,20 @@ export function article(post, index, data) {
       ${siblings(index, data.posts)}
     </div>
     <aside class="sidebar reading-sidebar">
-      ${hasContents ? `<section class="side-panel panel desktop-toc"><h2 class="side-title">${icon('list')}文章目录</h2>${contents(post)}
-        ${post.sections.length > post.headings.length ? '<button class="toc-more" data-chapters aria-haspopup="dialog">查看全部小节</button>' : ''}</section>` : ''}
+      ${hasContents ? `<section class="side-panel panel desktop-toc"><div class="toc-title"><h2 class="side-title">${icon('list')}文章目录</h2>${markButton}</div>${contents(post)}
+        <div class="toc-options"><button class="toc-more" data-chapters aria-haspopup="dialog">查看全部小节</button>${lamp}</div></section>` : ''}
       ${related(post, data)}
     </aside>
   </div>
-  ${hasContents ? `<dialog id="chapters" aria-label="全文目录">
-    <div class="chapter-title"><h2>全文目录</h2><button class="icon-button" aria-label="关闭目录" data-close>${icon('close')}</button></div>
-    ${contents(post, true)}
+  ${hasContents ? `<dialog id="chapters" data-sample="${esc(site.description)}" aria-label="全文目录">
+    <div class="chapter-title"><h2>全文目录</h2>${markButton}${lamp}<button class="icon-button" aria-label="关闭目录" data-close>${icon('close')}</button></div>
+    <nav class="toc" aria-label="全部小节"></nav>
+    <p class="chapter-note" role="status"></p>
   </dialog>` : ''}
-  <dialog class="lightbox" aria-label="查看大图">
+  ${post.html.includes('<img ') ? `<dialog class="lightbox" aria-label="查看大图">
     <button aria-label="关闭大图" class="icon-button" data-close>${icon('close')}</button>
     <img alt="">
-  </dialog>`
+  </dialog>` : ''}`
 }
 
 function statistics(posts, categories, tags) {
@@ -162,9 +204,19 @@ export function friends() {
   </div>`
 }
 
-export function notFound() {
+export function notFound(posts) {
+  const destinations = [
+    ['/walk/', 'compass', '沿海边逛逛', '海风岬散步图'],
+    ['/library/#catalog', 'book', '按课程找文章', '奚书馆'],
+    ['/archives/', 'archive', '按时间找文章', '文章归档']
+  ]
+  const directory = posts.map(p => [p.url, p.title, p.pdf || ''])
   return `<div class="coast lost"><div class="wrap">
-    <div><h1>404</h1><p>抱歉，您找的页面不存在。</p>
+    <div><h1>404</h1><p>没找到这一页。还好，小海豹认路。</p>
     <div class="pdf-actions"><a href="/" class="btn primary">返回首页</a><button class="btn" data-search>${icon('search')}搜索文章</button></div></div>
-  </div></div>`
+  </div></div>
+  <nav class="wrap signposts" aria-label="海边指路牌" data-directory="${esc(JSON.stringify(directory))}">
+    ${destinations.map(([href, symbol, label, place]) => `<a href="${href}" class="panel">
+      <span>${icon(symbol)}</span><div><small>${label}</small><strong>${place}</strong></div>${icon('right')}</a>`).join('')}
+  </nav>`
 }

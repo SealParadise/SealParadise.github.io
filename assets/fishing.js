@@ -1,5 +1,4 @@
 import { paintLake } from './fishing-scene.js'
-import { saveCard } from './fishing-card.js'
 
 const find = s => document.querySelector(s)
 const pond = find('.pond')
@@ -72,6 +71,7 @@ function landFish(caught) {
 function readLetter(item, fresh, completed) {
   const heading = album.open ? '虎溪鱼笺' : completed ? '全册集齐' : fresh ? '新鱼笺' : '又见面了'
   find('.letter-index').textContent = heading + '  ·  No. ' + item.number
+  item.image.loading = 'eager'
   find('.portrait').src = item.image.src
   find('.portrait').alt = item.image.alt
   find('#fish-name').textContent = item.name
@@ -99,6 +99,7 @@ async function download(items, dialog) {
   const status = dialog.querySelector('.save-info')
   status.textContent = ''
   try {
+    const { saveCard } = await import('./fishing-card.js')
     await saveCard(items, find('.fishery').dataset.verse, find('.brand').textContent.trim())
   } catch {
     status.textContent = '保存失败，请确认插画加载完毕后重试。'
@@ -206,6 +207,6 @@ document.addEventListener('keydown', e => {
 updateJournal()
 find('[data-plate]').before(journal)
 find('.album-button').hidden = false
-find('.pond-controls').hidden = false
+find('.pond-controls').inert = false
 message()
 wake()
