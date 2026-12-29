@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict'
+import { serialize } from 'parse5'
 import { attribute as attr, elements, textOf } from './html.mjs'
 import { read } from './content.mjs'
 import { places, routes, tickets } from './walk.mjs'
+import { hats } from './booth-pups.mjs'
 import { readTicket, stationLink } from '../assets/itinerary.js'
 
 export function checkWalk(nodes) {
@@ -54,4 +56,37 @@ export function checkWalk(nodes) {
     assert(!readTicket(new URL('/library/?walk=' + invalid, origin)))
   }
   for (const [title, ...stops] of routes) assert(title && codes.has(stops.join('.')), title + ' 路线有误')
+}
+
+// A shared photo can select drawings that the initial HTML never references.
+export function checkBooth(nodes) {
+  const booth = nodes.find(n => attr(n, 'data-trips'))
+  assert.deepEqual(JSON.parse(attr(booth, 'data-trips')), routes.map(route => route.slice(1)))
+  const stations = JSON.parse(attr(booth, 'data-stations'))
+  const art = nodes.find(n => attr(n, 'class') === 'negatives')
+  const ids = new Set([...elements(art)].map(n => attr(n, 'id')))
+  // The download renders these definitions in a separate, self-contained SVG.
+  const svg = serialize(art)
+  assert.doesNotMatch(svg, /NaN|undefined|<script|<image/, '请检查合照插图')
+  for (const [, id] of svg.matchAll(/(?:href="|url\()#([^")]+)/g)) assert(ids.has(id), id)
+  assert(ids.has('pup-little'))
+  for (const { id, name } of places) {
+    assert.equal(stations[id].name, name)
+    assert(stations[id].guest?.trim() && ids.has('view-' + id) && ids.has('guest-' + id), name)
+  }
+  const groups = nodes.filter(n => attr(n, 'data-pup'))
+  assert.deepEqual(groups.map(n => attr(n, 'data-pup')), ['white', 'grey'])
+  for (const group of groups) {
+    const items = [...elements(group)].filter(n => attr(n, 'data-item'))
+    assert.deepEqual(items.map(item => attr(item, 'data-item')).sort(), Object.keys(hats).sort())
+    assert.equal(items.filter(item => attr(item, 'aria-pressed') === 'true').length, 1)
+    for (const item of items) {
+      const id = attr(item, 'data-item')
+      assert.match(id, /^[a-z][a-z0-9-]*$/)
+      assert(attr(item, 'aria-label') && ids.has('wear-' + id), id)
+    }
+  }
+  for (const name of ['shot', 'portrait', 'print']) {
+    for (let i = 0; i < 3; i++) assert(ids.has(name + '-' + i), name)
+  }
 }

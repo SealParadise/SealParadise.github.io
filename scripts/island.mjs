@@ -4,8 +4,12 @@ import { read } from './content.mjs'
 const sheet = read('assets/island.css')
 const repeat = (n, draw) => Array.from({ length: n }, (_, i) => draw(i)).join('')
 const dot = (x, y, r, color) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${color}"/>`
-const use = (name, x, y, scale = 1, angle = 0) =>
-  `<use href="#is-${name}" transform="translate(${x} ${y}) rotate(${angle}) scale(${scale})"/>`
+function use(name, x, y, scale = 1, angle = 0) {
+  let transform = `translate(${x} ${y})`
+  if (angle) transform += ` rotate(${angle})`
+  if (scale !== 1) transform += ` scale(${scale})`
+  return `<use href="#is-${name}" transform="${transform}"/>`
+}
 const scatter = (name, spots) => spots.map(p => use(name, ...p)).join('')
 
 function definitions() {
@@ -88,11 +92,12 @@ function sea() {
       ${repeat(10, i => `<path d="M${-42+i*98}-8q${(4-i)*15} 360 0 760"/>`)}
       ${repeat(9, i => `<path d="M-12 ${14+96*i}q412 ${(4-i)*11} 830 0"/>`)}
     </g>
-    <g opacity=".58">
-      ${repeat(93, i => {
+    <g opacity=".58" stroke="var(--foam)">
+      ${repeat(3, weight => `<path stroke-width="${weight+1}" d="${repeat(31, n => {
+        const i = n*3 + weight
         const x = (i*213+27)%800, y = (i*319+44)%736
-        return `<path d="M${x} ${y}h${i%18+4}m7 0h2" stroke="var(--foam)" stroke-width="${i%3+1}"/>`
-      })}
+        return `M${x} ${y}h${i%18+4}m7 0h2`
+      })}"/>`)}
     </g>
     ${scatter('wave', [[23,41,.65],[45,155,.69],[132,54,.9],[170,89,.6],[31,246,.83],[75,193],[459,41,.65],[535,79,.9],[759,260,.7],[742,117],[764,49,.7],[756,458],[580,510,.82],[706,704,.94],[661,676,.6],[531,639],[426,685,.75],[275,676],[39,657,.8],[227,563,.65],[52,488],[24,403,.8]])}
     ${scatter('spark', [[185,51,1.3],[202,41,.55],[367,49],[486,82,.8],[715,56,.9],[33,322],[29,572,.62],[57,595],[224,685],[506,682,1.25],[559,664,.8],[730,510],[733,530,.7],[604,422,.7],[767,171],[258,531,.8]])}

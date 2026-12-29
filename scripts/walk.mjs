@@ -1,5 +1,5 @@
 import { esc } from './content.mjs'
-import { icon } from './layout.mjs'
+import { camera, icon } from './layout.mjs'
 import { island } from './island.mjs'
 import { places } from '../assets/itinerary.js'
 
@@ -64,6 +64,7 @@ export function walk() {
           <button type="button" class="btn primary" data-save>${icon('download')}保存散步图</button>
           <p role="status">地图上的二维码可以带朋友原路走一遍。</p>
         </div>
+        <a class="trip-photo" href="/booth/">${camera}沿这三站拍合照${icon('right')}</a>
       </section>
     </div>
     </div>`

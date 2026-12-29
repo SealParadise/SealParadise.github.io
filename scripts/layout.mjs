@@ -5,6 +5,12 @@ export function icon(name, extra = '') {
   return `<svg class="icon ${extra}" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#${name}"></use></svg>`
 }
 
+// Only the booth and its two invitations need a camera.
+export const camera = `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+  <path d="M4 7h3l2-3h6l2 3h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/>
+  <circle cx="12" cy="13" r="4"/><path d="M18.5 10h.1"/>
+</svg>`
+
 const links = [
   ['/', '首页'], ['/archives/', '归档'], ['/categories/', '分类'],
   ['/tags/', '标签'], ['/friends/', '友链'], ['/about/', '关于']
@@ -13,10 +19,12 @@ const links = [
 // Run the small preference check before painting, without a blocking request.
 const preferences = read('assets/theme.js').trim()
 const landscape = read('assets/landscape.js').trim()
-// Let the home page, postal desk and long web articles paint from the first
-// response. The many short PDF pages and listings share cacheable styles.
+// Let these pages paint from the first response. The many short PDF pages
+// and listings share cacheable styles.
 export const inlineStyles = {
   '/': ['style', 'lighthouse', 'meadow', 'shore'],
+  '/friends/': ['style', 'friends'],
+  '/booth/': ['style', 'booth'],
   '/postcards/': ['style', 'postcards', 'festival-books'],
   reading: ['style', 'article', 'reading']
 }
@@ -145,7 +153,7 @@ export function page({ url, title, description, body, active, post, cover, type 
   <link rel="stylesheet" href="${post.url}demo.css">
   <script type="module" src="${post.url}demo.js"></script>` : ''
   const features = url === '/' ? ['lighthouse', 'meadow', 'shore']
-    : ['fishing', 'postcards', 'library', 'observatory', 'walk', 'missing'].includes(type) ? [type] : []
+    : ['fishing', 'postcards', 'library', 'observatory', 'walk', 'booth', 'missing'].includes(type) ? [type] : []
   const styles = ['style', ...(post ? ['article'] : features)]
   const modules = type === 'postcards' ? ['postcard-data', 'postcard-print', 'festival-books']
     : type === 'library' ? ['marks'] : type === 'walk' ? ['itinerary'] : []

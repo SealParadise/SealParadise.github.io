@@ -6,6 +6,7 @@ import { esc } from './content.mjs'
 
 export const landscapes = ['coast', 'moonlight', 'fishing/day', 'fishing/night']
   .flatMap(name => [name, name + '-small'])
+  .concat('friends')
 
 // Thumbnails are an optional, offline optimisation. A new or replaced painting
 // immediately falls back to the original, even on a machine without cwebp.

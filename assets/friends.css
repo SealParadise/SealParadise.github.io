@@ -1,0 +1,33 @@
+.photo-invite { position: relative; display: block; }
+.photo-invite span {
+  position: absolute;
+  right: 4%;
+  bottom: 8%;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #633c2b;
+  background: #fff9ed;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 8px 14px;
+  box-shadow: 0 2px 9px #66392138;
+}
+.photo-invite .icon { color: #b44530; font-size: 18px; }
+.nose-heart {
+  position: absolute;
+  bottom: 59%;
+  left: 50%;
+  width: clamp(21px, 3.8%, 34px);
+  opacity: 0;
+  transform: translate(-50%, 30%) scale(.45);
+  transition: .32s ease-out;
+}
+.photo-invite:is(:hover, :focus-visible, :active) .nose-heart {
+  opacity: 1;
+  transform: translate(-50%, -40%) rotate(9deg);
+}
+@media (max-width: 580px) {
+  .photo-invite span { padding: 6px 11px; font-size: 13px; bottom: 6%; }
+}

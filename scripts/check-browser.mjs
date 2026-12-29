@@ -31,7 +31,8 @@ try {
       await page.goto(site.origin + path, { waitUntil: 'networkidle' })
       await page.evaluate(() => document.fonts.ready)
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), path)
-      assert(!files.some(file => /(?:\.pdf|book-codes\.json|\/routes\/[^/]+\.json|\/(?:surf|paper|search|backup|outline|lamp|loupe|bookmark)\.(?:xml|js|css))$/i.test(file)), path)
+      assert(!files.some(file => /(?:\.pdf|book-codes\.json|\/routes\/[^/]+\.json|\/(?:surf|paper|booth-print|search|backup|outline|lamp|loupe|bookmark)\.(?:xml|js|css))$/i.test(file)), path)
+      if (!path.startsWith('/booth/')) assert(!files.some(file => file.startsWith('/assets/booth.')), path)
     }
     const print = async (button, w, h) => {
       const [file] = await Promise.all([page.waitForEvent('download'), get(button).click()])
@@ -46,6 +47,8 @@ try {
     assert(!files.some(file => /\/(?:festival-panel\.html|itinerary\.js|festival\.js|dawn.*\.js)$/.test(file)))
     await page.keyboard.press('/')
     await get('.search-filters').waitFor()
+    await get('#search input').fill('合照')
+    assert.equal(await get('.results a').first().getAttribute('href'), '/booth/')
     await get('#search input').fill('早安')
     assert.equal(await get('.results a').first().getAttribute('href'), '/observatory/#dawn')
     await get('#search input').press('Enter')
@@ -61,6 +64,9 @@ try {
     for (const id of ['books', 'sky', 'dawn']) await get('[data-stop=' + id + ']').click()
     await get('[data-done]').click()
     assert(page.url().endsWith('#via=books.sky.dawn'))
+    const booth = await get('.trip-photo').getAttribute('href')
+    assert.equal(booth, '/booth/#via=books.sky.dawn')
+    // At 1440px the pointer lands on Save's edge as the route editor closes.
     if (!mobile) await print('[data-save]', 1800, 2400)
     await get('.directions a').first().click()
     await get('.trip-bar').waitFor()
@@ -73,6 +79,53 @@ try {
     await get('.sky-prize').waitFor()
     await page.waitForLoadState('networkidle')
     assert(!files.includes('/assets/dawn.js'))
+
+    await open(booth)
+    assert(!files.includes('/assets/itinerary.js'))
+    assert(await get('#theme').isVisible() && await get('.studio-head .photo-map').isVisible())
+    assert.deepEqual(await get('[data-frame] span').allTextContents(), ['奚书馆', '观星台', '日出码头'])
+    await get('[data-cycle=white]').click()
+    await get('.shutter').click()
+    await get('#photos[open]').waitFor()
+    assert.equal(await get('.little-guest').getAttribute('href'), '#pup-little')
+    assert.equal(await get('[data-pick][aria-pressed=true]').getAttribute('data-pick'), '2')
+    await get('[data-pick="1"]').click()
+    // Exercise the manual fallback without using the system clipboard.
+    await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { value: undefined }))
+    await get('[data-copy-photo]').click()
+    const share = await get('#photos input:visible').inputValue()
+    assert.equal(share, site.origin + '/booth/#photo=books.sky.dawn.mail.mail.2')
+    assert(!files.some(file => /\/(booth-print|paper)\.js$/.test(file)))
+    await page.keyboard.press('Escape')
+    await page.waitForURL(site.origin + booth)
+    await open('/friends/')
+    assert.equal(await get('.photo-invite').getAttribute('href'), '/booth/')
+    assert.equal(files.filter(file => /\/friends\.(avif|webp)$/.test(file)).length, 1)
+    await open(share.slice(site.origin.length))
+    await get('#photos[open]').waitFor()
+    assert.equal(await get('.portraits button > svg > use').first().getAttribute('href'), '#portrait-1')
+    assert.equal(await get('#photos .photo-map').getAttribute('href'), '/walk/#via=books.sky.dawn')
+    if (mobile) await print('[data-export="strip"]', 1440, 2880)
+    else {
+      await print('[data-export="0"]', 960, 960)
+      await page.emulateMedia({ media: 'print' })
+      assert(await get('.film').isVisible() && !await get('.photo-actions').isVisible())
+      await page.emulateMedia({ media: 'screen' })
+    }
+    await page.keyboard.press('Escape')
+    await page.waitForURL(site.origin + booth)
+    assert(await get('[data-frame="1"]').evaluate(button => button === document.activeElement))
+    // Printing straight from the viewfinder must use the new pose and hats.
+    await get('[data-frame="0"]').click()
+    await get('[data-pup=grey] [data-item=bow]').click()
+    await page.emulateMedia({ media: 'print' })
+    assert(await get('.film').isVisible())
+    assert.equal(await get('.little-guest').getAttribute('href'), null)
+    assert.equal(await get('.portraits button > svg > use').first().getAttribute('href'), '#portrait-0')
+    await page.emulateMedia({ media: 'screen' })
+    await open('/booth/#photo=books.books.dawn.mail.mail.2')
+    assert(!await get('#photos').isVisible())
+    assert.equal(await get('.backdrop').first().getAttribute('href'), '#view-dawn')
 
     const article = posts.find(p => p.headings.length > 1)
     await open(article.url)
@@ -124,6 +177,7 @@ try {
     ['/', '.thumb img', Math.min(pageSize, posts.length)],
     ['/library/', '[data-post] > a', posts.length],
     ['/walk/', '.cape-art a', places.length],
+    ['/booth/', '.proofs a', 3],
     ['/observatory/', '.star-story', stars.length],
     ['/fishing/', '#journal img', fish.length],
     ['/postcards/', '.full-art', scenes.length]
@@ -142,7 +196,7 @@ try {
   }
   assert.deepEqual(errors.filter(error => !blockedModules.has(error)), [])
   await context.close()
-  console.log('320px · 关闭 JavaScript 时的封面、书目、地图、星图故事、鱼图鉴与明信片检查通过。')
+  console.log('320px · 关闭 JavaScript 时的封面、书目、地图、合照、星图故事、鱼图鉴与明信片检查通过。')
 } finally {
   await browser.close()
   site?.close()

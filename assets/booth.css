@@ -1,0 +1,459 @@
+/* On a slow connection these controls shift while their buttons are still
+   arriving. The next sibling marks the end of each row. */
+.booth .site-header:not(:has(+ *)) :is(nav, .tools),
+.studio-head:not(:has(+ *)), .studio-layout:not(:has(+ *)) { visibility: hidden; }
+.studio {
+  --booth-ink: #166b70;
+  --booth-tint: #e5f6f1;
+  --song: "Songti SC", STSong, "Noto Serif CJK SC", SimSun, serif;
+  width: min(92%, 1110px);
+  margin-block: clamp(27px, 4vw, 48px) 46px;
+}
+[data-theme=dark] .studio { --booth-ink: #7ddbc8; --booth-tint: #1c4046; }
+.negatives { position: absolute; pointer-events: none; }
+.studio-head, .studio h1, .costume-head, .costume-head button, .photo-map, .photo-story, .shutter {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.studio-head { gap: 12px 24px; margin-bottom: 24px; }
+.studio h1 { gap: 12px; font: 850 34px/1.4 var(--song); letter-spacing: .065em; }
+.studio h1 .icon { color: var(--booth-ink); font-size: 31px; }
+.studio-head p, .photo-story { color: var(--secondary); font-size: 15px; }
+.studio-head a { margin-left: auto; font-size: 14px; min-height: 44px; }
+.photo-map { color: var(--booth-ink); }
+.studio-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(365px, 1fr);
+  gap: clamp(24px, 3vw, 38px);
+  align-items: center;
+}
+
+/* A mint enamel camera, with the film counter below the viewfinder. */
+.camera {
+  isolation: isolate;
+  padding: 0 3% 2.6%;
+  color: #174750;
+  background: linear-gradient(110deg, #b8e6d9, #8accc1 38%, #87c7c0 72%, #6cadab);
+  border: 1px solid #518986;
+  border-radius: 28px;
+  box-shadow: inset 0 2px 2px #f5fffc, inset 0 -5px 0 #3e7e826e, 0 9px 20px -7px #234c5e45;
+}
+.camera-back, .camera-back i, .camera-back b, .camera-route, .camera-route button { display: flex; align-items: center; }
+.camera-back { padding: 0 1%; height: 54px; gap: 16px; }
+.camera-back span {
+  font: 900 20px/1 Nunito, sans-serif;
+  letter-spacing: -.7px;
+  text-shadow: 0 1px #ffffff85;
+  padding-right: 18px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.camera-back i {
+  width: 43px;
+  height: 22px;
+  justify-content: center;
+  background: #305661;
+  border-radius: 6px;
+  box-shadow: 0 2px #ffffff91, 0 -1px #34747b, inset 0 2px 3px #1d323c;
+}
+.camera-back i::before {
+  content: "";
+  width: 20px;
+  height: 12px;
+  border-radius: 3px;
+  background: linear-gradient(130deg, #77b6ce 36%, #c4f8f7 36% 49%, #77b6ce 49%);
+  box-shadow: 0 0 0 2px #15323b;
+}
+.camera-back b {
+  margin-left: auto;
+  flex-shrink: 0;
+  width: 52px;
+  height: 17px;
+  background: repeating-linear-gradient(90deg, #366e73 0 3px, #caf5de88 3px 4px, transparent 4px 8px);
+}
+.camera-back b::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  margin-left: -30px;
+  border: 2px solid #386872;
+  border-radius: 50%;
+  background: #ec6247;
+  box-shadow: 0 1px #f3f9e5;
+}
+.viewfinder {
+  position: relative;
+  margin-inline: 1%;
+  border-radius: 13px;
+  overflow: hidden;
+  background: #193543;
+  box-shadow: 0 0 0 7px #1d3843, 0 1px 0 9px #dbfff58c, 0 -1px 0 9px #55948d;
+}
+.viewfinder svg, .film button svg, .proofs svg { display: block; width: 100%; height: auto; }
+[data-cycle] { position: absolute; top: 12%; bottom: 7%; width: 41%; border-radius: 32%; }
+[data-cycle=white] { left: 5%; }
+[data-cycle=grey] { right: 5%; }
+[data-cycle]:focus-visible { outline: 4px dashed #174750; box-shadow: 0 0 0 9px #fffbed; }
+.camera-route { gap: 4px; margin: 4% 0 0; }
+.camera-route button {
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  flex: 1;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 15px;
+}
+.camera-route button:focus-visible { outline-color: #113349; outline-offset: 1px; }
+.camera-route b { font: 850 15px Nunito, sans-serif; }
+.camera-route button:hover { background: #ffffff4f; color: #153333; }
+.camera-route [aria-pressed=true] {
+  color: #713f2f;
+  background: #fffbef;
+  box-shadow: 0 3px 0 #3b666b8a, inset 0 -2px 0 #f5dcac;
+}
+.camera-route [aria-pressed=true] b { color: #be482b; }
+.camera-route [data-trip-next] { flex: 0 0 44px; font-size: 20px; border-radius: 50%; }
+.camera-route [data-trip-next] .icon { transition: transform .28s; }
+.camera-route [data-trip-next]:hover .icon { transform: rotate(60deg); }
+[data-theme=dark] .camera {
+  color: #e4fff7;
+  background: linear-gradient(115deg, #427683, #215463);
+  border-color: #63929e;
+  box-shadow: inset 0 2px 1px #cee9e359, inset 0 -5px 0 #133d49;
+}
+[data-theme=dark] .camera-back span { text-shadow: 0 1px #122f3e; }
+[data-theme=dark] .camera-back b { filter: brightness(1.45); }
+[data-theme=dark] .camera-route button:hover { background: var(--booth-tint); color: #fff9e2; }
+[data-theme=dark] .camera-route button:focus-visible { outline-color: #ffeaa9; }
+
+.costumes { padding: clamp(20px, 2.3vw, 32px); }
+.costume-head { justify-content: space-between; }
+.costume-head h2 { font: 800 23px/1.5 var(--song); letter-spacing: .06em; }
+.costume-head button { font-size: 14px; color: var(--booth-ink); min-height: 44px; }
+.costume-head button:hover, .photo-story a:hover, .develop .photo-map:hover { text-decoration: underline; text-underline-offset: 5px; }
+.accessories { border: 0; min-inline-size: 0; margin: 21px 0 0; padding: 0; }
+.accessories legend { padding: 0; margin-bottom: 9px; }
+.accessories strong { color: var(--ink); font-weight: 600; }
+.accessories span { color: var(--secondary); font-size: 14px; margin-left: 12px; }
+.accessories div { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 7px; }
+.accessories button {
+  display: grid;
+  place-items: center;
+  background: var(--quiet);
+  color: var(--muted);
+  aspect-ratio: 1;
+  border-radius: 13px;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.accessories button svg, .portraits button > svg { pointer-events: none; transition: transform .18s; }
+.accessories button:hover svg, .portraits button:hover > svg { transform: translateY(-3px); }
+.accessories button[aria-pressed=true] {
+  background: var(--booth-tint);
+  color: var(--booth-ink);
+  box-shadow: inset 0 0 0 2px var(--booth-ink);
+}
+.accessories button svg { display: block; width: 78%; }
+.shutter {
+  margin-top: 34px;
+  gap: 10px;
+  width: 100%;
+  min-height: 52px;
+  border-radius: 14px;
+  color: white;
+  background: #af432e;
+  box-shadow: 0 4px 0 #813227, inset 0 2px 1px #fc9174;
+  font-size: 17px;
+  letter-spacing: .08em;
+  font-weight: 650;
+  justify-content: center;
+}
+.shutter .icon { font-size: 22px; }
+.shutter:hover { background: #bf4b33; color: white; }
+.shutter:active { box-shadow: 0 1px 0 #813227, inset 0 3px 0 #813227; }
+.costumes p { color: var(--muted); text-align: center; margin-top: 17px; font-size: 13px; }
+.photo-story { margin: 29px auto 0; justify-content: center; font-size: 14px; }
+.photo-story .icon { font-size: 17px; }
+.photo-story .icon:last-child { margin-left: 7px; }
+.no-js .studio-layout, .no-js .studio-head p { display: none; }
+.proofs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 282px), 1fr)); gap: 20px; }
+.proofs a { background: var(--surface); padding: 12px; text-align: center; border-radius: 12px; }
+.proofs strong { display: block; color: var(--ink); margin-top: 10px; }
+/* Three selectable exposures. Keep the paper warm even at night. */
+#photos { max-width: min(94vw, 780px); width: 100%; max-height: 93dvh; overscroll-behavior: contain; }
+.develop {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(216px, min(35vw, 38dvh, 320px)) minmax(0, 1fr);
+  grid-template-rows: 1fr auto auto 1fr;
+  align-items: center;
+  column-gap: clamp(22px, 3.2vw, 47px);
+  text-align: center;
+  padding: 32px;
+  background: linear-gradient(105deg, var(--booth-tint), transparent 60%);
+}
+.develop [data-close] { position: absolute; top: 12px; right: 12px; z-index: 1; }
+.develop [data-close] .icon { max-width: 28px; max-height: 28px; }
+.develop [data-close]:focus-visible { outline-offset: -1px; }
+.film {
+  grid-area: 1 / 1 / -1;
+  background: #fffaf0;
+  padding: 12px 12px 6px;
+  box-shadow: 0 7px 21px #17333526, 0 0 0 1px #cca57055;
+  transform: rotate(-2deg);
+}
+.film button {
+  display: block;
+  position: relative;
+  width: 100%;
+  border-radius: 2px;
+  color: #fff;
+}
+.film button + button { margin-top: 11px; }
+.film button span {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  padding: 2px 7px;
+  background: #12354edb;
+  font-size: 12px;
+  border-top-right-radius: 7px;
+}
+.film button[aria-pressed=true] { box-shadow: 0 0 0 3px #c2452f; }
+.film button[aria-pressed=true] span { background: #b23e28; }
+.film button:focus-visible { outline-color: #143954; outline-offset: 3px; }
+.film strong { display: block; margin-top: 6px; color: #214d5c; text-align: center; font: 900 17px/1.6 Nunito, sans-serif; }
+.film .icon { color: #30767b; margin-right: 5px; }
+.print-head { align-self: end; }
+.print-head h2 { margin-top: 10px; padding-inline: 24px; font: 850 29px/1.45 var(--song); letter-spacing: .055em; text-wrap: balance; }
+.visitor { color: var(--secondary); font-size: 15px; margin: 10px auto 22px; text-wrap: balance; }
+.photo-actions, .portraits > div, .portraits button span { display: flex; justify-content: center; align-items: center; }
+.photo-actions { flex-wrap: wrap; gap: 10px; }
+.photo-actions button { min-height: 44px; font-size: 14px; padding-inline: 13px; }
+.photo-actions .btn.primary:hover { transform: none; }
+.souvenirs input { width: 100%; padding: 7px 9px; background: var(--quiet); border: 1px solid var(--line); border-radius: 7px; margin-top: 10px; }
+.souvenirs [role=status] { font-size: 13px; min-height: 2em; margin-top: 7px; color: var(--booth-ink); }
+.portraits { border-top: 1px dashed var(--muted); padding-top: 22px; margin-top: 7px; }
+.portraits h3 { font: 750 20px/1.5 var(--song); }
+.portraits p { font-size: 14px; color: var(--muted); margin: 6px 0 18px; }
+.portraits > div { gap: 22px; }
+.portraits button { width: min(36%, 125px); color: var(--booth-ink); }
+.portraits svg:not(.icon) { display: block; width: 100%; aspect-ratio: 1; border-radius: 50%; box-shadow: 0 0 0 3px var(--surface), 0 0 0 4px var(--line); }
+.portraits button span { gap: 5px; font-size: 14px; margin-top: 9px; }
+.develop .photo-map { align-self: start; justify-content: center; margin: 25px auto 0; min-height: 40px; font-size: 15px; }
+@media (prefers-reduced-motion: no-preference) {
+  #photos[open] .film button { animation: develop .5s ease-out backwards; }
+  #photos[open] .film button:nth-child(2) { animation-delay: .18s; }
+  #photos[open] .film button:nth-child(3) { animation-delay: .36s; }
+  @keyframes develop { from { opacity: .18; transform: translateY(-6px); } }
+}
+
+@media (max-width: 975px) {
+  .studio-layout { gap: 22px; grid-template-columns: minmax(0, 1.6fr) 340px; }
+  .studio-head { column-gap: 15px; }
+  .studio h1 { font-size: 29px; }
+  .studio-head p { font-size: 14px; }
+  .studio-head a { padding-inline: 11px; }
+  .costumes { padding: 18px; }
+  .costume-head h2 { font-size: 21px; }
+  .accessories { margin-top: 13px; }
+  .accessories div { gap: 6px; }
+  .camera-route button { font-size: 14px; gap: 5px; }
+  .camera-route b { font-size: 13px; }
+  .shutter { margin-top: 23px; }
+}
+@media (max-width: 875px) {
+  .studio { max-width: 624px; }
+  .studio-layout { grid-template-columns: 100%; }
+  .studio-head { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+  .studio-head p { grid-row: 2; grid-column: 1 / -1; }
+  .costumes { padding: 20px 6%; }
+  .accessories div { gap: 10px; }
+  .accessories button { max-height: 65px; }
+}
+@media (max-width: 730px) {
+  .develop { padding: 23px; column-gap: 26px; }
+  .photo-actions { gap: 7px; }
+  .photo-actions button { padding-inline: 9px; gap: 5px; }
+  .print-head h2 { font-size: 24px; }
+  .visitor { font-size: 14px; margin-bottom: 14px; }
+  .develop .photo-map { margin-top: 16px; }
+}
+@media (max-width: 630px) {
+  #photos { max-width: min(94vw, 428px); }
+  .develop {
+    grid-template-columns: minmax(0, 1fr) 30%;
+    grid-template-rows: auto;
+    column-gap: 14px;
+    padding: 18px 16px 12px;
+  }
+  .print-head, .souvenirs, .develop .photo-map { grid-column: 1 / -1; }
+  .film { grid-area: 2 / 1; width: min(100%, max(160px, 31dvh)); margin-inline: auto; padding: 9px 9px 4px; }
+  .film button + button { margin-top: 9px; }
+  .film strong { font-size: 14px; margin-top: 4px; }
+  .film button span { padding: 1px 6px; }
+  .print-head h2 { font-size: 22px; margin-top: 1px; padding-inline: 36px; }
+  .souvenirs { margin-top: 20px; }
+  .souvenirs [role=status] { min-height: 1.6em; margin-block: 5px 0; }
+  .visitor { margin: 6px 0 21px; font-size: 13px; min-height: 2em; }
+  .portraits { grid-area: 2 / 2; padding: 0; margin-top: 0; border: 0; }
+  .portraits h3 { font-size: 17px; }
+  .portraits p { font-size: 12px; margin: 5px 0 18px; }
+  .portraits p span { display: none; }
+  .portraits > div { flex-direction: column; gap: 23px; }
+  .portraits button { width: min(96%, clamp(56px, 12dvh, 100px)); }
+  .develop .photo-map { margin-top: 0; font-size: 14px; }
+  .develop [data-close] { top: 7px; right: 7px; }
+}
+@media (max-width: 520px), (max-width: 730px) and (max-height: 550px) {
+  .studio { margin-top: 21px; margin-bottom: 26px; }
+  .studio-layout { gap: 18px; }
+  .studio-head { margin-bottom: 15px; }
+  .studio h1 { font-size: clamp(21px, 6vw, 27px); gap: 7px; letter-spacing: .03em; }
+  .studio h1 .icon { font-size: 23px; }
+  .studio-head a { font-size: 13px; gap: 5px; padding: 7px 10px; min-height: 40px; }
+  .camera { border-radius: 19px; }
+  .camera-back { height: 40px; gap: 10px; }
+  .camera-back span { font-size: 16px; }
+  .camera-back i { width: 33px; height: 18px; }
+  .camera-back i::before { width: 16px; height: 9px; }
+  .camera-back b { width: 36px; height: 13px; }
+  .viewfinder { margin-inline: 1.5%; border-radius: 9px; box-shadow: 0 0 0 5px #1d3843, 0 1px 0 6px #dbfff58c, 0 -1px 0 6px #55948d; }
+  .camera-route { gap: 2px; }
+  .camera-route button { font-size: 13px; gap: 4px; min-height: 42px; }
+  .camera-route b { font-size: 12px; }
+  .costumes { padding: 11px 14px 15px; }
+  .costume-head h2 { font-size: 19px; }
+  .costume-head button { font-size: 13px; gap: 4px; }
+  .accessories { margin-top: 8px; }
+  .accessories + .accessories { margin-top: 15px; }
+  .accessories legend { margin-bottom: 6px; }
+  .accessories strong { font-size: 15px; }
+  .accessories span { font-size: 13px; }
+  .accessories button { border-radius: 10px; }
+  .accessories div { gap: 6px; }
+  .shutter { min-height: 46px; font-size: 16px; margin-top: 21px; }
+  .costumes p { margin-top: 13px; }
+  .photo-story { font-size: 13px; margin-top: 19px; }
+}
+@media (max-width: 365px) {
+  .studio-head a .icon, .photo-story > .icon { display: none; }
+  .studio-head a { padding-inline: 7px; }
+  .costumes { padding-inline: 10px; }
+  .accessories div { gap: 4px; }
+  .photo-actions button { padding-inline: 7px; }
+  .photo-actions .icon { display: none; }
+  .develop { padding: 12px; }
+  .visitor { margin: 7px 0 13px; }
+  .portraits p { max-width: 6em; text-wrap: balance; margin-inline: auto; }
+}
+@media (max-width: 365px), (max-width: 705px) and (max-height: 550px) {
+  .camera-route b { display: none; }
+}
+@media (max-width: 630px) and (max-height: 700px) {
+  #photos { max-height: calc(100dvh - 16px); }
+  .film { width: min(100%, max(136px, 28dvh)); }
+  .souvenirs { margin-top: 15px; }
+  .souvenirs [role=status] { min-height: 4px; }
+  .portraits > div { gap: 12px; }
+}
+@media (max-height: 530px) and (orientation: portrait) {
+  .develop { padding-block: 9px; }
+  .visitor { margin: 5px auto 8px; min-height: 0; }
+  .souvenirs { margin-top: 10px; }
+  .souvenirs [role=status]:empty { min-height: 0; margin: 0; }
+}
+/* Keep the hats beside the viewfinder on phones turned sideways. */
+@media (min-width: 550px) and (max-width: 975px) and (max-height: 550px) {
+  .studio { max-width: none; margin-block: 12px; }
+  .studio-head { display: flex; margin-bottom: 12px; }
+  .studio h1 { font-size: clamp(21px, 3.4vw, 29px); }
+  .studio-head p { font-size: 13px; }
+  .studio-layout { grid-template-columns: minmax(0, 1fr) clamp(238px, 40vw, 312px); gap: 2vw; }
+  .costumes { padding: 9px clamp(10px, 1.7vw, 15px); }
+  .costume-head button { min-height: 36px; }
+  .camera-route button { font-size: 13px; }
+  .camera-back { height: 38px; }
+  .accessories, .accessories + .accessories { margin-top: 6px; }
+  .accessories legend { margin-bottom: 5px; }
+  .accessories div { gap: 4px; }
+  .shutter { margin-top: 14px; min-height: 42px; }
+  .costumes p { margin-top: 9px; }
+}
+@media (min-width: 480px) and (max-height: 670px) and (orientation: landscape) {
+  #photos { max-width: min(96vw, 780px); max-height: calc(100dvh - 12px); }
+  .develop {
+    grid-template-columns: clamp(133px, 42dvh, min(32vw, 226px)) minmax(0, 1fr) minmax(85px, 18%);
+    grid-template-rows: 1fr auto 1fr;
+    padding: 13px 16px;
+    column-gap: 10px;
+  }
+  .print-head, .souvenirs, .develop .photo-map { grid-column: 2; }
+  .print-head h2 { margin-top: 0; font-size: min(3.8vw, 21px); padding-inline: 0; }
+  .visitor { font-size: 13px; margin: 6px 0 12px; }
+  .film { grid-area: 1 / 1 / -1; padding: 7px 7px 3px; width: 100%; }
+  .film button + button { margin-top: 7px; }
+  .film strong { font-size: 13px; margin-top: 4px; }
+  .film button span { font-size: 11px; padding: 1px 4px; }
+  .souvenirs { margin: 0; }
+  .photo-actions button { padding: 7px 8px; gap: 5px; }
+  .develop .photo-map { margin-top: 0; }
+  .portraits { grid-area: 1 / 3 / -1; padding: 35px 0 0; margin: 0; border: 0; }
+  .portraits h3 { display: none; }
+  .portraits p { font-size: 12px; margin: 3px 0 11px; }
+  .portraits p span { display: none; }
+  .portraits > div { flex-direction: column; gap: 10px; }
+  .portraits button { width: min(85%, 20dvh); }
+  .portraits button span { margin-top: 4px; }
+  .develop [data-close] { top: 4px; right: 6px; }
+}
+@media (max-height: 550px) {
+  .booth .site-header { position: static; }
+}
+@media (forced-colors: active) {
+  .studio [aria-pressed=true] { outline: 2px solid Highlight; }
+  .studio button:focus-visible { outline: 3px dashed ButtonText; }
+}
+
+/* At 100% scale the strip and the two round cut-outs fit on a 4 × 6 print. */
+@media print {
+  @page { margin: 6mm; }
+  :root[data-theme] { color-scheme: light; background: white; }
+  body.booth { display: block; min-height: 0; background: white; }
+  .booth :is(.site-header, .site-footer, .to-top, .studio-head, .studio-layout, .photo-story, .proofs),
+  .develop :is([data-close], .print-head, .souvenirs, .photo-map, .portraits p, .portraits span) { display: none; }
+  .studio { margin: 0; width: auto; }
+  #photos {
+    display: block;
+    position: static;
+    width: 86mm;
+    max-width: none;
+    max-height: none;
+    margin: 0 auto;
+    overflow: visible;
+    background: white;
+    box-shadow: none;
+    print-color-adjust: exact;
+  }
+  #photos::backdrop { display: none; }
+  .develop { display: flex; gap: 6mm; padding: 1mm 0; background: none; }
+  .film, .portraits button { outline: .2mm dashed #82949b; }
+  .film { width: 50mm; margin: 0; padding: 2mm; box-shadow: none; transform: none; }
+  .film button[data-pick] { margin: 0; box-shadow: none; animation: none !important; }
+  .film button[data-pick] span {
+    position: static;
+    display: block;
+    color: #214d5c;
+    background: none;
+    padding: 0;
+    font-size: 8pt;
+    line-height: 5mm;
+  }
+  .film strong { font-size: 10pt; margin-top: 0; }
+  .portraits { padding: 0; margin: 0; border: 0; }
+  .portraits h3 { display: block; color: #214d5c; font-size: 11pt; margin-bottom: 5mm; }
+  .portraits > div { flex-direction: column; gap: 6mm; }
+  .portraits button { width: 30mm; border-radius: 50%; outline-offset: .7mm; }
+  .portraits svg:not(.icon) { box-shadow: none; transform: none !important; }
+}

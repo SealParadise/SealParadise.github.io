@@ -117,8 +117,22 @@
 .walk-print::before { border-radius: 0 15px 15px 0; border-left: none; right: calc(100% + clamp(21px, 2.3vw, 32px) - 12px); }
 .walk-print::after { border-radius: 15px 0 0 15px; border-right: none; left: calc(100% + clamp(21px, 2.3vw, 32px) - 12px); }
 .walk-print .btn { flex: 1 1 auto; font-size: 15px; padding: 10px 8px; }
+.coast-walk .btn.primary:hover { transform: none; }
 .walk-print input { width: 100%; border-radius: 8px; background: var(--quiet); border: 1px solid var(--line); padding: 8px; }
 .walk-print p { width: 100%; font-size: 13px; color: var(--muted); text-align: center; }
+.trip-photo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  margin: 8px auto -10px;
+  font-size: 15px;
+  font-weight: 550;
+  color: var(--accent);
+}
+.trip-photo .icon:first-child { font-size: 19px; }
+.trip-photo:hover { text-decoration: underline; text-underline-offset: 4px; }
 .route-edit {
   grid-column: 2;
   grid-row: 1;
@@ -187,7 +201,7 @@
   .walk-print .icon { display: none; }
 }
 @media print {
-  .site-header, .site-footer, .to-top, .walk-title button, [data-spin], [data-route], .walk-print { display: none !important; }
+  .site-header, .site-footer, .to-top, .walk-title button, [data-spin], [data-route], .walk-print, .trip-photo { display: none !important; }
   .coast-walk { margin-top: 0; width: 100%; }
   .walk-layout { display: block; }
   .chart { max-width: 565px; margin: auto; }

@@ -10,7 +10,7 @@ import { books, festivals, stampPath } from './festivals.mjs'
 import { scenes } from './postcards.mjs'
 import { checkLibrary, checkSearch, courseChecks } from './check-library.mjs'
 import { checkSky } from './check-sky.mjs'
-import { checkWalk } from './check-walk.mjs'
+import { checkBooth, checkWalk } from './check-walk.mjs'
 import { stars } from './constellations.mjs'
 import { prepare } from '../assets/festival-stage.js'
 import { festivalsOn, nextDates, untilMidnight, solarTerms, solarDates, calendarYear } from '../assets/festival-calendar.js'
@@ -66,6 +66,7 @@ for (const path of paths) {
   checkCourse(path, nodes)
   if (path === '/library/') checkLibrary(nodes, posts)
   if (path === '/walk/') checkWalk(nodes)
+  if (path === '/booth/') checkBooth(nodes)
   if (path === '/404.html') {
     const nav = nodes.find(n => attr(n, 'data-directory'))
     const directory = JSON.parse(attr(nav, 'data-directory'))
@@ -81,7 +82,7 @@ for (const path of paths) {
     }
   }
   assert(!nodes.some(n => ['script', 'link'].includes(n.tagName) &&
-    /(?:search\.xml|\/(?:search|lamp|outline|loupe|bookmark|backup|surf|paper|book-print|star-print|walk-print)\.(?:css|js)|\/routes\/[^/]+\.json|book-codes\.json|\.pdf)$/i
+    /(?:search\.xml|\/(?:search|lamp|outline|loupe|bookmark|backup|surf|paper|book-print|star-print|walk-print|booth-print)\.(?:css|js)|\/routes\/[^/]+\.json|book-codes\.json|\.pdf)$/i
       .test(attr(n, 'src') || attr(n, 'href'))), path + ' 提前加载了按需功能')
   if (path === '/postcards/' || path === '/library/') {
     assert(!html.includes('data-qr=') && !html.includes('book-codes.json'), '保存图片时再载入二维码')

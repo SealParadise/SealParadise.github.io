@@ -9,6 +9,7 @@ import { library } from './library.mjs'
 import { shelves, lesson } from './shelves.mjs'
 import { observatory } from './observatory.mjs'
 import { walk, itinerary, tickets } from './walk.mjs'
+import { booth } from './booth.mjs'
 import { stars, starPath, starStamp } from './constellations.mjs'
 import { postcards, qr } from './postcards.mjs'
 import { books, stampPath, festivalPanel } from './festivals.mjs'
@@ -64,6 +65,7 @@ add('/fishing/', fishing(posts))
 add('/library/', library(data))
 add('/observatory/', observatory())
 add('/walk/', walk())
+add('/booth/', booth())
 add('/postcards/', postcards(data))
 add('/404.html', { title: '找不到页面', type: 'missing', body: notFound(posts) })
 

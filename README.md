@@ -4,8 +4,9 @@
 
 - 按日期浏览[文章归档](https://sealparadise.github.io/archives/)，或到[奚书馆](https://sealparadise.github.io/library/)按课程选读、查看书签。按 `/` 搜索，也可以[订阅更新](https://sealparadise.github.io/atom.xml)。
 - 打开[海风岬散步图](https://sealparadise.github.io/walk/)，去[虎溪小钓](https://sealparadise.github.io/fishing/)，在[观星台](https://sealparadise.github.io/observatory/)等日出，再到[海豹邮局](https://sealparadise.github.io/postcards/)寄张明信片。
+- 点点[友链](https://sealparadise.github.io/friends/)里碰鼻尖的海豹，就能找到[海风照相亭](https://sealparadise.github.io/booth/)。也可以在散步图上选好三站，沿途拍一组三连照。挑一格存成一对头像，或用浏览器打印，沿虚线剪下相纸和头像。
 
-书签和收藏保存在当前浏览器。分享链接中的明信片内容和日出昵称对持有链接的人可见，请勿填写隐私信息。
+书签和收藏保存在当前浏览器。照相亭只拍插画，无需打开摄像头。分享链接中的明信片内容和日出昵称对持有链接的人可见，请勿填写隐私信息。
 
 ## 本地预览
 

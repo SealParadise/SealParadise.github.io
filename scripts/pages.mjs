@@ -1,5 +1,5 @@
 import { site, esc, taxonomy } from './content.mjs'
-import { icon, external, socials } from './layout.mjs'
+import { camera, icon, external, socials } from './layout.mjs'
 import { posted, chips, titleBlock, readableTitle } from './listings.mjs'
 import { smallArt } from './covers.mjs'
 import { fishingSource } from './fishing.mjs'
@@ -194,7 +194,17 @@ export function about({ posts, categories, tags }) {
 export function friends() {
   return `<div class="wrap narrow">
     ${titleBlock('link', '友情链接')}
-    <img class="friend-art" src="/assets/art/friends.webp" alt="夕阳下相伴的两只海豹" width="1620" height="540">
+    <a class="photo-invite" href="/booth/">
+      <picture>
+        <source type="image/avif" srcset="/assets/art/friends.avif 1620w" sizes="min(92vw, 900px)">
+        <img class="friend-art" src="/assets/art/friends.webp" alt="夕阳下相伴的两只海豹" width="1620" height="540">
+      </picture>
+      <span>${camera}拍张合照</span>
+      <svg class="nose-heart" aria-hidden="true" viewBox="0 0 40 36">
+        <path d="M20 33C14 27 2 20 2 11S14-2 20 7C26-2 38 1 38 11S26 27 20 33Z" fill="#ec6754" stroke="#fff9e8" stroke-width="3"/>
+        <path d="M8 11q0-4 4-4" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+    </a>
     <div id="friends-link">${site.friends.map(friend =>
       `<a class="panel friend" href="${esc(friend.url)}" ${external}>
         <img width="76" height="76" src="${esc(friend.avatar)}" alt="">
