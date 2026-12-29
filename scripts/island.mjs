@@ -26,6 +26,11 @@ function definitions() {
     <linearGradient id="is-shine">
       <stop stop-color="#ffe184" stop-opacity="0"/><stop offset="1" stop-color="#ffec99"/>
     </linearGradient>
+    <pattern id="is-ripples" width="273" height="237" patternUnits="userSpaceOnUse" stroke="var(--foam)">
+      <path d="M27 44h8m7 0h2M88 207h13M186 146h20m7 0h2M212 16h13"/>
+      <path stroke-width="2" d="M18 164h15m7 0h2M239 106h19M81 76h7m7 0h2M133 126h12"/>
+      <path stroke-width="3" d="M148 54h15m7 0h2M209 196h9M52 120h13m7 0h2"/>
+    </pattern>
     <path id="is-land" d="M69 292C46 255 66 221 118 212S164 156 210 127Q257 89 319 111C395 85 429 170 481 166S536 112 622 123C716 128 724 193 698 227C679 263 783 280 744 367Q710 437 631 429C544 420 561 493 484 513C476 574 347 582 325 531C306 484 291 487 258 481Q212 473 193 452C168 441 96 486 69 435Q47 414 72 369Z"/>
     <path id="is-bay" d="M78 548C94 531 136 511 162 523S224 536 212 564C217 591 191 605 146 601Q68 597 68 569Z"/>
     <g id="is-wave" fill="none" stroke="var(--foam)" stroke-width="3" stroke-linecap="round">
@@ -92,19 +97,13 @@ function sea() {
       ${repeat(10, i => `<path d="M${-42+i*98}-8q${(4-i)*15} 360 0 760"/>`)}
       ${repeat(9, i => `<path d="M-12 ${14+96*i}q412 ${(4-i)*11} 830 0"/>`)}
     </g>
-    <g opacity=".58" stroke="var(--foam)">
-      ${repeat(3, weight => `<path stroke-width="${weight+1}" d="${repeat(31, n => {
-        const i = n*3 + weight
-        const x = (i*213+27)%800, y = (i*319+44)%736
-        return `M${x} ${y}h${i%18+4}m7 0h2`
-      })}"/>`)}
-    </g>
+    <rect width="800" height="736" fill="url(#is-ripples)" opacity=".58"/>
     ${scatter('wave', [[23,41,.65],[45,155,.69],[132,54,.9],[170,89,.6],[31,246,.83],[75,193],[459,41,.65],[535,79,.9],[759,260,.7],[742,117],[764,49,.7],[756,458],[580,510,.82],[706,704,.94],[661,676,.6],[531,639],[426,685,.75],[275,676],[39,657,.8],[227,563,.65],[52,488],[24,403,.8]])}
     ${scatter('spark', [[185,51,1.3],[202,41,.55],[367,49],[486,82,.8],[715,56,.9],[33,322],[29,572,.62],[57,595],[224,685],[506,682,1.25],[559,664,.8],[730,510],[733,530,.7],[604,422,.7],[767,171],[258,531,.8]])}
     ${scatter('rock', [[54,469,1.2],[74,474,.62],[38,465,.63],[290,591,1.1],[269,600,.8],[718,237,1.2],[741,247,.73],[761,238,.5],[557,511,.72],[548,517,.43]])}
     <g stroke="var(--foam)" stroke-width="3" fill="none"><path d="M262 606h31m0-8h22M30 476h36m7 3h10M703 251h19m6 5h30"/></g>
     ${scatter('gull', [[402,68,.99,9],[440,41,.7,-4],[475,86,.49,5],[92,182,.67,-12],[260,648,.75,7],[307,629,.51,8],[746,155,.7,4]])}
-    <g transform="translate(466 668)">
+    <g transform="translate(496 681) scale(1.15)">
       <path d="M-62-3q12 13 28 1m58 5q20 5 38-4" fill="none" stroke="var(--foam)" stroke-width="3"/>
       <g transform="rotate(-9)" stroke="#355667" stroke-width="2.8">
         <path d="M-27-3H25L15 9H-19Z" fill="#b65f39"/>

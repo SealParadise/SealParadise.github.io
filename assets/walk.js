@@ -95,7 +95,9 @@ function draw(ids) {
 
 function show(ids) {
   path = ids
-  find('.trip-photo')?.setAttribute('href', '/booth/' + fragment(ids))
+  for (const link of root.querySelectorAll('.trip-photo, .embark')) {
+    link.setAttribute('href', link.pathname + fragment(ids))
+  }
   current = presets.findIndex(([, ...list]) => key(list) === key(path))
   title.textContent = current < 0 ? '三站小旅行' : presets[current][0]
   find('.route-owner').textContent = current < 0 ? '自选路线' : '小海豹带路'

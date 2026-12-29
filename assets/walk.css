@@ -40,6 +40,32 @@
 [data-spin] { position: absolute; width: 14%; aspect-ratio: 1; top: 4.6%; left: 3.25%; border-radius: 50%; }
 [data-spin]:focus-visible { outline: 3px solid #124970; outline-offset: 2px; }
 [data-theme=dark] [data-spin]:focus-visible { outline-color: #ffe18a; }
+/* Keep the boat clear of all eight stops. */
+.embark {
+  position: absolute;
+  right: 32%;
+  bottom: 0;
+  width: 26%;
+  height: 13.5%;
+  display: flex;
+  justify-content: end;
+  align-items: center;
+  padding-right: 13%;
+}
+.embark span {
+  white-space: nowrap;
+  color: #773926;
+  font-size: clamp(12px, 1.25vw, 14px);
+  font-weight: 600;
+  background: #fff9da;
+  border-radius: 8px 4px 4px 8px;
+  padding: 1px 6px;
+  rotate: -6deg;
+  box-shadow: 0 2px 0 #16516a52;
+}
+.embark:hover span, .embark:focus-visible span { background: #ffdc86; }
+.embark:focus-visible { outline-color: #b34022; outline-offset: -4px; }
+[data-spin]:disabled + .embark { display: none; }
 .walk-ticket {
   --punch: var(--paper);
   position: relative;
@@ -201,7 +227,18 @@
   .walk-print .icon { display: none; }
 }
 @media print {
-  .site-header, .site-footer, .to-top, .walk-title button, [data-spin], [data-route], .walk-print, .trip-photo { display: none !important; }
+  @page { margin: 10mm; }
+  :root[data-theme] {
+    color-scheme: light;
+    --paper: white;
+    --surface: white;
+    --text: #234;
+    --ink: #123;
+    --secondary: #456;
+    --muted: #456;
+    --accent: #167;
+  }
+  .site-header, .site-footer, .to-top, .walk-title button, [data-spin], [data-route], .walk-print, .trip-photo, .embark { display: none !important; }
   .coast-walk { margin-top: 0; width: 100%; }
   .walk-layout { display: block; }
   .chart { max-width: 565px; margin: auto; }

@@ -1,0 +1,1567 @@
+<!doctype html>
+<html lang="zh-CN" id="top" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>海风号 · 海豹邮船 · SealParadise</title>
+  <meta name="description" content="帮小白转动海图上的航道，收齐沿途的信，开船去灯塔。八个港口，八封回信，每封都夹着一篇旧文。">
+  <meta name="generator" content="SealParadise">
+  <meta name="author" content="Seal">
+  <meta name="theme-color" content="#f5f9fc">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SealParadise">
+  <meta property="og:title" content="海风号 · 海豹邮船 · SealParadise">
+  <meta property="og:description" content="帮小白转动海图上的航道，收齐沿途的信，开船去灯塔。八个港口，八封回信，每封都夹着一篇旧文。">
+  <meta property="og:url" content="https://sealparadise.github.io/voyage/">
+  <meta property="og:image" content="https://sealparadise.github.io/assets/art/postcards/cape.webp">
+  <link rel="canonical" href="https://sealparadise.github.io/voyage/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%20fill%3D%22white%22%20stroke%3D%22%23143955%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%0A%20%20%3Cpath%20d%3D%22M3%2026Q4%207%2016%207T29%2026Q16%2032%203%2026Z%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M10%2016v1m12-1v1%22%20stroke-width%3D%223%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M15%2019h2l-1%201zM12%2022q2%202%204-1%202%203%204%201%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M7%2021h2m14%200h2%22%20stroke%3D%22%23ff967b%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M2%2027Q0%2017%209%2027M23%2027Q32%2017%2030%2027%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M1%2027q4%204%208%200%204%204%207%200%204%204%208%200%204%204%207%200%22%20stroke%3D%22%231c97ce%22%20fill%3D%22none%22%2F%3E%0A%20%20%3Cg%20transform%3D%22rotate(-9%2016%206)%22%3E%0A%20%20%20%20%3Cpath%20d%3D%22M9%2010Q1%203%2012%203h8q11%200%203%207Z%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M9%209h14q-2%205-14%201Z%22%20fill%3D%22%23143955%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%2216%22%20cy%3D%228%22%20r%3D%222.3%22%20fill%3D%22%23efa62e%22%20stroke%3D%22none%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%3C%2Fsvg%3E">
+  <link rel="alternate" type="application/atom+xml" title="SealParadise" href="/atom.xml">
+  <link rel="preload" href="/assets/fonts/nunito-basic.woff2" as="font" type="font/woff2" crossorigin>
+  <script>// Apply saved preferences before painting the page.
+(() => {
+  const root = document.documentElement
+  root.classList.remove('no-js')
+  if (/[?&]walk=[a-z.]+\.[123](?:&|$)/.test(location.search)) root.dataset.trip = ''
+  root.dataset.theme = 'light'
+  root.dataset.view = 'list'
+  try {
+    if (localStorage.getItem('seal.theme') === 'dark') root.dataset.theme = 'dark'
+    if (localStorage.getItem('seal.view') === 'grid') root.dataset.view = 'grid'
+  } catch { /* Storage may be disabled. The controls still work for this visit. */ }
+  function restoreFlower() {
+    try {
+      root.toggleAttribute('data-daisy', sessionStorage.getItem('seal.daisy') === '1')
+    } catch { /* The flower can still be worn on this page. */ }
+  }
+  restoreFlower()
+  window.addEventListener('pageshow', event => { if (event.persisted) restoreFlower() })
+})()</script>
+  <style>@font-face {
+  font-family: Nunito;
+  src: url("/assets/fonts/nunito-basic.woff2") format("woff2");
+  font-weight: 200 1000;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0020-007E, U+00A0, U+00A9, U+00B0, U+00B7, U+00D7, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2212;
+}
+@font-face {
+  font-family: Nunito;
+  src: url("/assets/fonts/nunito.woff2") format("woff2");
+  font-weight: 200 1000;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+00A1-00A8, U+00AA-00AF, U+00B1-00B6, U+00B8-00D6, U+00D8-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+2009, U+200B, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2215;
+}
+
+:root {
+  --paper: #f5f9fc;
+  --surface: #fff;
+  --quiet: #f3f7fb;
+  --ink: #16334c;
+  --text: #344e64;
+  --secondary: #546d81;
+  --muted: #556e83;
+  --line: #e2ebf2;
+  --accent: #076fa8;
+  --bright: #168fcf;
+  --tint: #e9f6ff;
+  --shadow: 0 3px 16px rgb(31 77 110 / 4%);
+  --hover-shadow: 0 7px 22px rgb(31 77 110 / 9%);
+  --radius: 19px;
+  --bar: 74px;
+  --width: 1160px;
+  --coast-webp: url('/assets/art/coast.webp');
+  --coast-avif: url('/assets/art/coast.avif');
+  --coast: var(--coast-webp);
+  --sky: #c1e6ff;
+  --sky-text: #143c5a;
+  --sky-accent: #087dbb;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #0d1926;
+  --surface: #162738;
+  --quiet: #203446;
+  --ink: #e5f4ff;
+  --text: #d5e5f1;
+  --secondary: #acc1d1;
+  --muted: #a2b7ca;
+  --line: #2a4153;
+  --accent: #77cdff;
+  --bright: #65c3f9;
+  --tint: #193e56;
+  --shadow: 0 2px 14px rgb(0 0 0 / 9%);
+  --hover-shadow: 0 6px 24px rgb(0 0 0 / 18%);
+  --coast-webp: url('/assets/art/moonlight.webp');
+  --coast-avif: url('/assets/art/moonlight.avif');
+  --sky: #051c43;
+  --sky-text: #f2faff;
+  --sky-accent: #86defc;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--bar) + 22px); }
+html:has(dialog[open]) { overflow: hidden; }
+body {
+  margin: 0;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  color: var(--text);
+  background: var(--paper);
+  font: 400 16px/1.65 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+main { flex: 1; }
+h1, h2, h3, h4, h5, h6, p, blockquote { margin: 0; }
+h1, h2, h3, h4, h5, h6 { color: var(--ink); line-height: 1.45; text-wrap: pretty; }
+img { display: block; max-width: 100%; height: auto; }
+button, input { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+a, button { transition: color .16s, background-color .16s, box-shadow .16s, transform .18s; }
+a:hover, button:hover { color: var(--accent); }
+a, button, summary { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid var(--bright); outline-offset: 4px; border-radius: 5px; }
+::selection { background: #a1dbff; color: #10334a; }
+[hidden], .no-js .tools, .no-js .view-switch, .no-js [data-search] { display: none !important; }
+
+.icon { flex: none; vertical-align: middle; width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; }
+.icon-button { width: 39px; height: 39px; border-radius: 50%; display: inline-grid; place-items: center; font-size: 22px; }
+.icon-button:hover { background: var(--tint); }
+.wrap { width: min(var(--width), 90%); margin-inline: auto; }
+.skip { position: fixed; z-index: 50; top: -80px; left: 12px; padding: 10px 20px; border-radius: 10px; background: var(--surface); }
+.skip:focus { top: 12px; }
+
+/* Navigation */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background-color: var(--surface);
+  box-shadow: 0 1px 0 rgb(30 75 110 / 6%);
+}
+@media screen { [data-trip] .site-header { margin-bottom: 44px; } }
+.header-inner, .brand, #navigation, .tools, .search-button { display: flex; align-items: center; }
+.header-inner { height: var(--bar); justify-content: space-between; gap: 24px; }
+.brand { color: var(--ink); font: 900 25px/1 Nunito, sans-serif; letter-spacing: -.9px; gap: 8px; }
+.brand img { width: 45px; transition: transform .23s; }
+.brand:hover img { transform: rotate(-9deg); }
+[data-theme=light][data-daisy] .brand { position: relative; }
+[data-theme=light][data-daisy] .brand::after {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: -9%;
+  height: 46%;
+  aspect-ratio: 1;
+  background: url('/assets/art/daisy.svg') center / contain no-repeat;
+  pointer-events: none;
+}
+#navigation { align-self: stretch; gap: clamp(24px, 2.6vw, 40px); }
+#navigation a { display: grid; position: relative; align-items: center; height: 100%; font-size: 16px; font-weight: 500; }
+#navigation a[aria-current] { color: var(--accent); font-weight: 650; }
+#navigation a[aria-current]::after { content: ""; position: absolute; inset: auto 5% 12px; height: 3px; background: var(--bright); border-radius: 3px; }
+.tools { gap: 17px; }
+.search-button { padding: 0 12px 0 15px; width: 172px; height: 38px; color: var(--muted); background: var(--quiet); font-size: 14px; gap: 9px; border-radius: 20px; }
+.search-button:hover { background: var(--tint); }
+.search-button .icon { font-size: 18px; }
+kbd { border-radius: 5px; border: 1px solid var(--line); padding: 2px 5px; background: var(--surface); font: 600 12px/1.2 Nunito, sans-serif; }
+.search-button kbd { margin-left: auto; }
+#menu, #theme svg:last-of-type, [data-theme="dark"] #theme svg:first-of-type,
+#menu[aria-expanded="true"] svg:first-of-type, #menu[aria-expanded="false"] svg:last-of-type { display: none; }
+[data-theme="dark"] #theme svg:last-of-type { display: block; }
+
+/* Match the single image preload in theme.js. Older browsers keep WebP. */
+@supports (background-image: image-set(url("") type("image/avif"))) {
+  :root { --coast: image-set(var(--coast-avif) type("image/avif"), var(--coast-webp) type("image/webp")); }
+}
+/* Morning and evening on the headland */
+.coast {
+  position: relative;
+  background: var(--sky) var(--coast) center 51% / cover no-repeat;
+  color: var(--sky-text);
+}
+.coast .wrap { display: flex; align-items: center; height: clamp(325px, 26.5vw, 460px); }
+.greeting { padding: 0 0 14px 1%; }
+.greeting h1 {
+  color: inherit;
+  font-size: clamp(42px, 3.65vw, 63px);
+  line-height: 1.25;
+  font-weight: 750;
+  white-space: nowrap;
+  letter-spacing: .005em;
+}
+.greeting h1 span { display: inline-block; position: relative; color: var(--sky-accent); font: 900 1.24em/1 Nunito, sans-serif; letter-spacing: -.04em; }
+.greeting h1 svg { position: absolute; width: 104%; height: 23%; left: 0; top: 93%; color: #189cd9; }
+[data-theme="dark"] .greeting h1 svg { color: var(--sky-accent); }
+.greeting p { font-size: clamp(17px, 1.32vw, 21px); font-weight: 500; margin: 22px 0 25px 2px; letter-spacing: .055em; }
+.socials { display: flex; align-items: center; gap: 14px; }
+.socials a {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  font-size: 21px;
+  background: var(--quiet);
+}
+.greeting .socials a { background: color-mix(in srgb, var(--surface) 86%, transparent); border-color: #ffffff70; color: var(--sky-text); box-shadow: 0 2px 9px #1440670d; }
+.socials a:hover { transform: translateY(-3px); background: var(--surface); color: var(--accent); box-shadow: var(--hover-shadow); }
+.socials a:last-child .icon { font-size: 20px; }
+
+/* The callout points to the seal in each of the two masthead compositions. */
+.fish-invite {
+  position: absolute;
+  right: 41%;
+  top: 40%;
+  display: flex;
+  align-items: center;
+  padding: 9px 12px 9px 16px;
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 22px;
+  font-size: 15px;
+  font-weight: 600;
+  box-shadow: 0 4px 18px #13416924;
+  rotate: -4deg;
+}
+.fish-invite::after {
+  content: "";
+  position: absolute;
+  width: 17px;
+  height: 14px;
+  bottom: -5px;
+  right: 8px;
+  background: inherit;
+  clip-path: polygon(0 0, 74% 0, 100% 100%, 30% 60%);
+}
+.fish-invite .icon:first-child { margin-right: 8px; font-size: 23px; color: #ed7949; rotate: -12deg; }
+.fish-invite .icon:last-child { color: var(--accent); }
+.fish-invite:is(:hover, :focus-visible) { transform: translateY(-4px) rotate(4deg); box-shadow: 0 6px 22px #13416936; }
+@media (max-width: 980px) {
+  .fish-invite { right: 40%; top: 46%; font-size: 14px; padding: 8px 10px 8px 13px; }
+}
+@media (min-width: 621px) and (max-width: 730px) {
+  .fish-invite { right: 41%; top: 52%; }
+}
+@media (max-width: 620px) {
+  .coast-links { display: flex; align-items: center; gap: clamp(16px, 6vw, 30px); }
+  .fish-invite { position: relative; inset: auto; font-size: 13px; padding-block: 7px; }
+  .fish-invite::after { right: 34%; }
+  .fish-invite .icon:first-child { font-size: 20px; margin-right: 6px; }
+}
+
+/* A small airmail card sits beside the latest posts, above them on phones. */
+.with-post .post-invite {
+  --mail-paper: #fffaf0;
+  position: relative;
+  isolation: isolate;
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  height: 118px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  background: var(--mail-paper);
+  color: #225472;
+}
+.post-invite img, .post-invite::before, .post-invite::after { position: absolute; inset: 0; height: 100%; width: 100%; }
+.post-invite img { z-index: -2; object-fit: cover; object-position: 68% 54%; transition: transform .4s; }
+.post-invite::before { content: ""; z-index: -1; background: linear-gradient(98deg, var(--mail-paper) 34%, transparent 59%); }
+.post-invite::after { content: ""; height: 5px; background: repeating-linear-gradient(-55deg, #dd6650 0 11px, #fff9eb 11px 22px, #4588ad 22px 33px, #fff9eb 33px 44px); }
+.post-invite span { margin: 4px 0 0 8%; font-size: 14px; }
+.post-invite strong { display: block; font-size: 21px; letter-spacing: .045em; margin-bottom: 3px; color: var(--ink); }
+.post-invite .icon { vertical-align: -.15em; font-size: 16px; }
+.with-post .post-invite:hover { transform: translateY(-2px); box-shadow: var(--hover-shadow); }
+.post-invite:hover img { transform: scale(1.055); }
+[data-theme="dark"] .post-invite { --mail-paper: #1d3346; color: var(--accent); }
+[data-theme="dark"] .post-invite img { filter: brightness(.78); }
+@media (min-width: 981px) {
+  .two-columns.with-post { grid-template-rows: auto 1fr; row-gap: 20px; }
+  .with-post #indexCard { grid-column: 1; grid-row: 1/3; }
+}
+@media (max-width: 980px) {
+  .with-post .post-invite { grid-column: 1; height: 88px; }
+  .post-invite img { width: min(100%, 284px); left: auto; object-position: 80% 69%; }
+  .post-invite::before { background: linear-gradient(98deg, var(--mail-paper) max(36%, 100% - 270px), transparent max(58%, 100% - 138px)); }
+  .post-invite span { margin-left: 23px; }
+  .post-invite strong { font-size: 19px; margin-bottom: 0; }
+  .two-columns.with-post { row-gap: 20px; }
+}
+
+/* Article index */
+.two-columns { display: grid; grid-template-columns: minmax(0, 1fr) 288px; align-items: start; gap: 30px; margin-block: 42px 72px; }
+.two-columns > * { min-width: 0; }
+.home-layout { margin-top: 35px; }
+.section-head, .section-head > :first-child, .view-switch, .side-title, .side-title a { display: flex; align-items: center; }
+.section-head { justify-content: space-between; margin-bottom: 18px; min-height: 36px; }
+.section-head > :first-child { gap: 12px; font-size: 24px; letter-spacing: .02em; }
+.section-head .icon:not(.icon-button *) { color: var(--bright); font-size: 27px; }
+.view-switch { gap: 5px; }
+.view-switch .icon-button { font-size: 20px; color: var(--muted); width: 35px; height: 33px; border-radius: 8px; }
+.view-switch .icon-button[aria-pressed="true"], .view-switch .icon-button:hover { color: var(--accent); background: color-mix(in srgb, var(--bright) 12%, var(--surface)); }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.feed { display: grid; gap: 19px; }
+.post-card {
+  display: grid;
+  grid-template-columns: 29% minmax(0, 1fr);
+  position: relative;
+  gap: 25px;
+  min-width: 0;
+  padding: 18px;
+  transition: border-color .2s, box-shadow .2s;
+}
+.thumb { position: relative; background: var(--quiet); overflow: hidden; border-radius: 12px; min-height: 152px; }
+.thumb img { position: absolute; inset: 0; height: 100%; width: 100%; object-fit: cover; transition: transform .4s; }
+.post-preview { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 2px 5px 2px 0; min-width: 0; }
+.title-part { display: inline-block; max-width: 100%; }
+.post-preview h2 { font-size: 21px; line-height: 1.48; margin-block: 6px; font-weight: 680; }
+.post-preview h2 a::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
+.post-preview p { color: var(--secondary); font-size: 15px; line-height: 1.75; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+.meta, .meta > *, .chips, .chip, .tag-cloud { display: flex; align-items: center; }
+.meta { font: 550 14px/1.4 Nunito, sans-serif; color: var(--muted); gap: 15px; }
+.meta > * { gap: 6px; }
+.meta a { font: 400 13px/1.5 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; }
+.meta .icon { font-size: 15px; }
+.post-preview .meta a, .post-preview .chip { position: relative; z-index: 1; }
+.chips, .tag-cloud { flex-wrap: wrap; gap: 8px; }
+.post-preview .chips { margin-top: 13px; }
+.chip { width: fit-content; padding: 4px 10px; line-height: 1.4; color: var(--accent); background: var(--tint); border-radius: 7px; font-size: 13px; font-weight: 450; }
+.chip span { font-family: Nunito, sans-serif; margin-right: 4px; opacity: 1; }
+.chip:hover, .tag-cloud .chip:hover, .months .chip:hover { background: var(--accent); color: var(--surface); }
+@media (hover: hover) {
+  .post-card:hover, .post-card:focus-within { box-shadow: var(--hover-shadow); border-color: color-mix(in srgb, var(--bright) 25%, var(--line)); }
+  .post-card:has(h2 a:hover) .thumb img { transform: scale(1.045); }
+}
+[data-view="grid"]:root .feed { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+[data-view="grid"]:root .post-card { display: flex; flex-direction: column; gap: 16px; }
+[data-view="grid"]:root .thumb { aspect-ratio: 1.9; min-height: 0; }
+[data-view="grid"]:root .post-preview { flex: 1; justify-content: start; }
+[data-view="grid"]:root .post-preview .chips { margin-top: auto; padding-top: 15px; }
+[data-view="grid"]:root .post-preview h2 { font-size: 19px; }
+
+/* Sidebar */
+.sidebar { display: grid; gap: 20px; }
+.side-panel { padding: 23px 24px; }
+.side-title, .side-title a { width: 100%; gap: 10px; font-size: 18px; font-weight: 650; }
+.side-title .icon:first-child, .page-title .icon { color: var(--bright); font-size: 1.18em; }
+.side-title .icon + .icon { margin-left: auto; color: var(--muted); font-size: 16px; }
+.categories { margin: 14px -8px -8px; }
+.category { display: flex; align-items: center; padding: 10px 8px; gap: 11px; font-size: 15px; border-radius: 9px; }
+.sky { --folder: #57acf5; }
+.mint { --folder: #48c5af; }
+.apricot { --folder: #ffb457; }
+.lilac { --folder: #ab98ed; }
+.category .icon, .category-card .icon:first-child { font-size: 21px; color: var(--folder); }
+.category span, .label-row span { margin-left: auto; min-width: 28px; text-align: center; padding: 2px 6px; border-radius: 8px; color: var(--secondary); background: var(--quiet); font: 650 13px/1.34 Nunito, sans-serif; }
+.category:hover, .label-row:hover { background: var(--quiet); }
+.category:hover span, .label-row:hover span { background: var(--surface); }
+.tag-cloud { margin-top: 18px; gap: 10px 8px; }
+.tag-cloud .chip, .months .chip { color: var(--secondary); background: var(--quiet); font-size: 13px; padding: 6px 10px; }
+.everyday { background: linear-gradient(var(--surface) 25%, transparent 160%), var(--tint); }
+.everyday p { margin-top: 12px; color: var(--secondary); font-size: 15px; line-height: 1.85; }
+.everyday a { display: inline-flex; align-items: center; gap: 7px; margin-top: 10px; min-height: 34px; font-size: 14px; color: var(--accent); }
+.everyday a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* Archives and taxonomies */
+.pagination { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; margin-top: 32px; }
+.pagination a { display: grid; place-items: center; min-width: 40px; height: 40px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; font: 750 16px Nunito, sans-serif; padding: 0 5px; }
+.pagination a:hover, .pagination a[aria-current] { color: var(--surface); border-color: var(--accent); background: var(--accent); }
+.back { display: flex; align-items: center; gap: 4px; margin-bottom: 14px; color: var(--secondary); font-size: 14px; width: fit-content; }
+.narrow { max-width: 900px; margin-block: 48px 80px; }
+.page-title { display: flex; align-items: center; gap: 12px 18px; flex-wrap: wrap; margin: 0 0 24px; }
+.page-title h1 { display: flex; align-items: center; gap: 12px; font-size: 28px; }
+.page-title p { font-size: 15px; color: var(--secondary); }
+.timeline { padding: 6px 30px 18px; }
+.timeline h2 { padding: 23px 0 11px; font-size: 21px; color: var(--accent); }
+.row { display: flex; align-items: center; position: relative; gap: 24px; border-bottom: 1px solid var(--line); padding: 18px 0; }
+.row:last-child { border: 0; }
+.row time { flex: none; font: 650 15px Nunito, sans-serif; color: var(--muted); width: 46px; }
+.entry-title { font-weight: 520; color: var(--ink); }
+.entry-title::after { position: absolute; content: ""; inset: 0; }
+.row .icon { margin-left: auto; font-size: 16px; color: var(--muted); }
+.row:hover .icon { color: var(--accent); }
+.year-nav { margin-top: 18px; }
+.year-nav > a { display: flex; align-items: center; justify-content: space-between; font-weight: 600; }
+.year-nav span { color: var(--muted); font-size: 14px; font-weight: 400; }
+.months { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.all-categories, .all-tags { display: grid; gap: 22px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.category-card { padding: 26px; position: relative; }
+.category-card .icon:first-child { font-size: 30px; margin-right: 12px; }
+.category-card h2 { font-size: 22px; display: inline; vertical-align: middle; }
+.category-card span { color: var(--muted); margin-left: 12px; vertical-align: middle; font-size: 14px; }
+.category-card p { color: var(--secondary); margin-top: 18px; line-height: 2; font-size: 14px; }
+.category-card .icon:last-child { position: absolute; top: 34px; right: 23px; color: var(--muted); font-size: 18px; }
+.category-card:hover, .friend:hover { box-shadow: var(--hover-shadow); transform: translateY(-2px); }
+.category-card:hover h2, .category-card:hover .icon:last-child, .project:hover h3, .friend:hover h2 { color: var(--accent); }
+.all-tags { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 24px; gap: 8px 20px; }
+.label-row { display: flex; align-items: center; gap: 8px; border-radius: 10px; padding: 11px; font-size: 15px; }
+.label-row .icon { color: var(--bright); }
+
+/* About & friends */
+.profile, .about-section { padding: 34px 38px; }
+.id-card, .friend, .project, .contact, .contact a, .counts { display: flex; align-items: center; }
+.id-card { gap: 26px; }
+.id-card .avatar { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; }
+.id-card h2 { font: 900 32px/1.5 Nunito, sans-serif; }
+.id-card p, .friend p, .project p { color: var(--secondary); font-size: 15px; }
+.id-card .socials { margin-left: auto; }
+.profile blockquote { margin: 28px 0; background: var(--tint); padding: 16px 24px; border-radius: 11px; line-height: 1.8; }
+.profile small { display: block; color: var(--secondary); font: 550 15px/1.65 Nunito, sans-serif; }
+.counts a { flex: 1; text-align: center; font-size: 14px; }
+.counts a + a { border-left: 1px solid var(--line); }
+.counts strong { font: 800 28px/1.2 Nunito, sans-serif; display: block; color: var(--accent); }
+.contact { padding-top: 24px; margin-top: 24px; border-top: 1px solid var(--line); font-size: 14px; gap: 12px 28px; justify-content: center; flex-wrap: wrap; }
+.contact a { gap: 7px; }
+.about-section { margin-top: 24px; }
+.about-section > h2 { margin-bottom: 16px; font-size: 22px; }
+.project { padding: 18px 0; gap: 16px; }
+.project + .project { border-top: 1px solid var(--line); }
+.project .icon:first-child { font-size: 26px; }
+.project .icon:last-child { margin-left: auto; }
+.about-section h3 { font-size: 18px; }
+.about-section > h3 { margin: 24px 0 14px; }
+.skills { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 36px; font-size: 15px; }
+.skills span { float: right; color: var(--secondary); font-size: 14px; }
+progress { display: block; margin-top: 7px; width: 100%; height: 8px; border-radius: 5px; border: none; appearance: none; overflow: hidden; background-color: var(--quiet); }
+progress::-webkit-progress-bar { background-color: var(--quiet); }
+progress::-webkit-progress-value { background-color: var(--bright); border-radius: 5px; }
+progress::-moz-progress-bar { background-color: var(--bright); border-radius: 5px; }
+.friend { gap: 20px; padding: 28px; margin-bottom: 20px; }
+.friend img { border-radius: 50%; height: 76px; object-fit: cover; }
+.friend h2 { font-size: 20px; }
+.friend span { margin-left: auto; color: var(--accent); font-size: 14px; }
+.friend .icon { margin-left: 4px; }
+
+/* Controls, footer and missing pages */
+.btn { display: inline-flex; gap: 8px; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 11px; padding: 9px 16px; font-size: 15px; font-weight: 530; background: var(--surface); color: var(--text); }
+.btn .icon { font-size: 17px; }
+.btn:hover { border-color: var(--bright); color: var(--accent); }
+.btn.primary { border-color: var(--accent); background: var(--accent); color: var(--surface); }
+.btn.primary:hover { box-shadow: 0 3px 12px #0a8cc12a; transform: translateY(-1px); }
+.pdf-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.lost .wrap { height: clamp(388px, 37vw, 680px); }
+.lost h1 { font: 1000 84px/1 Nunito, sans-serif; color: inherit; }
+.lost p { margin: 12px 0 24px; font-size: 19px; }
+.site-footer { color: var(--secondary); border-top: 1px solid var(--line); background: var(--surface); font: 600 14px Nunito, sans-serif; }
+.footer-inner, .footer-inner div, .footer-inner div a { display: flex; align-items: center; justify-content: space-between; }
+.footer-inner { min-height: 90px; gap: 18px; }
+.footer-inner div { gap: 20px; }
+.footer-inner div a { gap: 5px; }
+.footer-inner .watermark { font-size: 26px; color: var(--bright); }
+@media (max-width: 490px) {
+  .footer-inner, .footer-inner div { gap: 13px; }
+  .footer-inner [href="/walk/"] .icon { display: none; }
+}
+.to-top { position: fixed; bottom: 26px; right: 22px; z-index: 8; width: 44px; height: 44px; border: 1px solid var(--line); box-shadow: var(--hover-shadow); color: var(--accent); background: var(--surface); }
+
+/* Search */
+dialog { padding: 0; border: 0; color: var(--text); background: var(--surface); border-radius: var(--radius); box-shadow: 0 20px 80px #1026393d; }
+dialog::backdrop { background: rgb(10 31 51 / 40%); backdrop-filter: blur(5px); }
+#search { margin: min(12svh, 110px) auto auto; width: min(660px, 94vw); max-width: none; }
+#search[open] { display: flex; flex-direction: column; max-height: min(76svh, 670px); }
+.search-line { display: flex; align-items: center; gap: 16px; padding: 16px 22px; border-bottom: 1px solid var(--line); }
+.search-line > .icon { color: var(--accent); font-size: 24px; }
+.search-line input { flex: 1; width: 100%; min-width: 0; font-size: 18px; padding: 4px 0; border: 0; outline: none; background: transparent; }
+.search-line input::placeholder { color: var(--muted); }
+.search-filters { display: flex; gap: 6px; padding: 12px 22px 0; flex-wrap: wrap; }
+.search-filters button { color: var(--secondary); padding: 6px 13px; background: var(--quiet); border-radius: 22px; font-size: 14px; }
+.search-filters button[aria-pressed=true] { color: var(--surface); background: var(--accent); }
+.search-filters button:hover { box-shadow: inset 0 0 0 1px var(--accent); }
+.search-info { color: var(--secondary); font-weight: 500; font-size: 14px; padding: 15px 26px 10px; }
+.results { overflow-y: auto; padding: 0 13px 13px; overscroll-behavior: contain; }
+.results a { display: block; border-radius: 12px; padding: 14px; line-height: 1.6; }
+.results a[aria-selected=true], .results a:hover, .results a:focus { background: var(--tint); color: var(--accent); outline-offset: -3px; }
+.results strong { font-size: 16px; display: block; }
+.results small { font-size: 13px; color: var(--secondary); }
+.results p { font-size: 14px; color: var(--secondary); margin-top: 3px; overflow-wrap: anywhere; }
+.search-jump { display: block; font-size: 14px; color: var(--accent); margin-top: 5px; overflow-wrap: anywhere; }
+.results .search-stop { display: flex; align-items: center; gap: 10px; color: var(--accent); }
+.search-stop small { margin-left: auto; }
+.results .search-stop .icon { font-size: 20px; }
+.results mark { background: #ffe99e; color: #5a3b02; border-radius: 2px; }
+.shortcuts { display: flex; gap: 18px; padding: 12px 26px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); }
+.shortcuts kbd { background: var(--quiet); }
+
+@media (min-width: 1750px) {
+  .coast .wrap { height: 26vw; }
+}
+@media (max-width: 1150px) {
+  :root { --bar: 68px; }
+  .wrap { width: 92%; }
+  .brand { font-size: 23px; }
+  .brand img { width: 41px; }
+  .tools { gap: 10px; }
+  .search-button { width: 146px; gap: 7px; padding-inline: 11px; }
+  .two-columns { gap: 22px; grid-template-columns: minmax(0, 1fr) 260px; }
+  .side-panel { padding: 21px; }
+  .post-card { gap: 18px; padding: 15px; }
+  .post-preview h2 { font-size: 19px; }
+  .post-preview p { font-size: 14px; }
+  .greeting { padding-bottom: 26px; }
+  .greeting p { margin: 18px 0; }
+  .socials a { width: 39px; height: 39px; font-size: 20px; }
+}
+@media (max-width: 980px) {
+  .two-columns { grid-template-columns: minmax(0, 1fr); gap: 30px; margin-block: 28px 54px; }
+  .sidebar { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .everyday { grid-column: 1 / -1; }
+  .search-button { border-radius: 50%; width: 39px; height: 39px; padding: 0; justify-content: center; background: none; color: var(--text); }
+  .search-button kbd { display: none; }
+  .search-button span { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
+  .search-button .icon { font-size: 22px; }
+  .coast .wrap { height: clamp(275px, 33vw, 320px); }
+  .coast { background-position: 55% 50%; }
+  .greeting h1 { font-size: clamp(32px, 4.7vw, 42px); }
+  .greeting p { font-size: 16px; }
+  .lost .wrap { height: 360px; }
+  .all-tags { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .post-card { padding: 17px; gap: 22px; }
+}
+@media (max-width: 800px) {
+  .brand { font-size: 21px; gap: 6px; }
+  #navigation { gap: 21px; }
+  #navigation a { font-size: 15px; }
+  .tools { gap: 4px; }
+  .id-card { gap: 15px; }
+  .id-card .socials { gap: 10px; }
+  .all-categories { gap: 15px; }
+  .category-card { padding: 20px; }
+  .category-card .icon:last-child { top: 29px; }
+}
+@media (max-width: 730px) {
+  :root { --bar: 62px; --radius: 16px; }
+  .wrap { width: 91%; }
+  .header-inner { gap: 4px; }
+  .brand img { width: 39px; }
+  .tools { gap: 1px; margin-right: -7px; }
+  #menu { display: grid; }
+  #navigation { display: none; }
+  #navigation.open, .no-js #navigation {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+    gap: 6px;
+    padding: 12px 4.5% 18px;
+  }
+  #navigation.open { position: absolute; top: 100%; left: 0; right: 0; box-shadow: 0 18px 20px #19345014; border-radius: 0 0 16px 16px; }
+  #navigation a { justify-content: center; height: 44px; border-radius: 10px; }
+  #navigation a[aria-current] { background: var(--tint); }
+  #navigation a[aria-current]::after { display: none; }
+  .no-js .site-header { position: static; }
+  .no-js .header-inner { flex-wrap: wrap; height: auto; padding-top: 8px; }
+  .no-js #navigation { width: 100%; }
+  .greeting { padding: 0 0 28px; }
+  .greeting h1 { font-size: 32px; }
+  .greeting p { font-size: 15px; margin: 16px 0; letter-spacing: .015em; }
+  .socials { gap: 10px; }
+  .socials a { width: 37px; height: 37px; font-size: 19px; }
+  .sidebar { gap: 16px; }
+  .post-card { padding: 14px; gap: 16px; grid-template-columns: 31% 1fr; }
+  .post-preview h2 { font-size: 18px; }
+  .meta { font-size: 13px; }
+  .post-preview .chips { margin-top: 10px; }
+  .post-preview .chip { font-size: 12px; padding-inline: 7px; }
+  .thumb { min-height: 135px; }
+  .section-head { margin-bottom: 13px; }
+  .section-head > :first-child { font-size: 21px; gap: 9px; }
+  .section-head .icon:not(.icon-button *) { font-size: 23px; }
+  .narrow { margin-block: 28px 48px; }
+  .page-title { gap: 8px 14px; margin-bottom: 17px; }
+  .page-title h1 { font-size: 23px; }
+  .page-title p { font-size: 14px; }
+  .all-categories { grid-template-columns: minmax(0, 1fr); }
+  .all-tags { padding: 14px; gap: 5px; }
+  .label-row { font-size: 14px; padding: 10px 7px; }
+  .timeline { padding: 2px 19px 12px; }
+  .row { gap: 12px; padding: 15px 0; }
+  .row time { font-size: 14px; width: 43px; }
+  .entry-title { font-size: 15px; }
+  .id-card { flex-direction: column; text-align: center; }
+  .id-card .socials { margin: 0; }
+  .profile, .about-section { padding: 24px; }
+  .profile blockquote { margin: 20px 0; padding: 14px; }
+  .friend { padding: 16px; gap: 14px; }
+  .friend img { width: 58px; height: 58px; }
+  .friend h2 { font-size: 17px; }
+  .friend span { font-size: 13px; }
+  .to-top { right: 14px; bottom: 18px; }
+  .shortcuts { display: none; }
+  #search { margin-top: 4svh; }
+  #search[open] { max-height: 85dvh; }
+  .search-line { gap: 10px; padding: 10px 14px; }
+  .search-line input { font-size: 16px; }
+  .search-filters { padding: 10px 12px 0; gap: 5px; }
+  .search-filters button { padding: 7px 9px; font-size: 13px; }
+  .search-info { padding: 12px 17px 6px; }
+  .results { padding-inline: 7px; }
+  .results a { padding: 10px; }
+  .results strong { font-size: 15px; }
+}
+
+@media (max-width: 620px) {
+  :root { --coast-webp: url('/assets/art/coast-small.webp'); --coast-avif: url('/assets/art/coast-small.avif'); }
+  :root[data-theme="dark"] { --coast-webp: url('/assets/art/moonlight-small.webp'); --coast-avif: url('/assets/art/moonlight-small.avif'); }
+  .coast { background-position: center 78%; }
+  .coast .wrap { height: clamp(284px, 82vw, 403px); align-items: flex-start; }
+  .greeting { padding: clamp(29px, 9vw, 47px) 0 0 4px; }
+  .greeting h1 { font-size: clamp(28px, 8.2vw, 38px); }
+  .greeting p { margin: 14px 0 16px 1px; font-size: clamp(14px, 3.9vw, 17px); letter-spacing: .03em; }
+  .greeting .socials { gap: 12px; }
+  .greeting .socials a { width: 35px; height: 35px; font-size: 18px; }
+  .greeting .socials a:last-child .icon { font-size: 17px; }
+  .two-columns { margin-top: 22px; }
+  .section-head { margin-bottom: 12px; }
+  .section-head > :first-child { font-size: 20px; }
+  .feed, [data-view="grid"]:root .feed { gap: 14px; grid-template-columns: minmax(0, 1fr); }
+  .post-card { padding: 13px; gap: 13px; grid-template-columns: 31% 1fr; align-items: center; }
+  .post-preview { padding: 1px 0; }
+  .post-preview h2 { margin-block: 5px; font-size: 17px; }
+  .post-preview p { font-size: 13px; line-height: 1.6; }
+  .meta { gap: 10px; font-size: 12px; }
+  .meta a { font-size: 12px; }
+  .meta > * { gap: 4px; }
+  .meta .icon { font-size: 13px; }
+  .thumb { min-height: 0; aspect-ratio: 1; border-radius: 10px; }
+  :root[data-view="list"] .post-preview .chips { display: none; }
+  :root[data-view="grid"] .post-card { align-items: stretch; gap: 12px; }
+  :root[data-view="grid"] .post-preview h2 { font-size: 18px; }
+  :root[data-view="grid"] .post-preview p { font-size: 14px; }
+  .sidebar, .skills { grid-template-columns: minmax(0, 1fr); }
+  .categories { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 10px; }
+  .category { gap: 7px; }
+  .all-tags { grid-template-columns: minmax(0, 1fr); padding: 12px 16px; }
+  .pagination { margin-top: 24px; gap: 5px; }
+  .pagination a { border-radius: 10px; min-width: 33px; height: 36px; font-size: 14px; }
+  .lost .wrap { padding-top: 24px; }
+  .lost h1 { font-size: 54px; }
+  .lost p { margin: 4px 0 12px; font-size: 16px; }
+  .lost .btn { font-size: 13px; padding: 7px 10px; }
+  .footer-inner { min-height: 76px; font-size: 13px; }
+}
+@media (max-width: 400px) {
+  .brand { font-size: 20px; }
+  .tools .icon-button, .search-button { width: 36px; }
+  .post-preview h2 { font-size: 16px; }
+  .post-card { padding: 12px; }
+  .category { padding-inline: 5px; }
+  .footer-inner .watermark { display: none; }
+}
+@media (max-width: 350px) {
+  .brand { font-size: 18px; gap: 4px; }
+  .brand img { width: 35px; }
+  .coast-links { gap: 12px; }
+  .fish-invite { padding-inline: 9px; }
+  .fish-invite .icon:last-child { display: none; }
+  .pagination a { min-width: 31px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; }
+}
+
+.friend-art { width: 100%; height: clamp(175px, 30vw, 286px); object-fit: cover; border-radius: var(--radius); margin-bottom: 22px; }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; border-top: 1px solid var(--line); padding-top: 20px; }
+.bars + .bars { margin-top: 22px; }
+.bars h3 { font-weight: 550; font-size: 16px; margin-bottom: 8px; }
+.bars a { display: grid; grid-template-columns: 37% 1fr 26px; gap: 10px; align-items: center; font-size: 14px; padding-block: 5px; border-radius: 6px; }
+.bars a:hover i i { background: var(--accent); }
+.bars i { display: block; height: 8px; border-radius: 4px; background: var(--quiet); }
+.bars i i { background: #61b4e8; min-width: 3px; }
+.bars + .bars i i { background: #55c7ae; }
+.bars b { text-align: right; font: 750 15px Nunito, sans-serif; }
+@media (max-width: 720px) {
+  .stats { grid-template-columns: minmax(0,1fr); gap: 22px; }
+  .bars a { font-size: 13px; grid-template-columns: minmax(90px, 36%) 1fr 22px; }
+}
+.mail-voyage {
+  --air: #79c6ed;
+  --horizon: #ffedc5;
+  --tide: #7fdfde;
+  --deep: #309db5;
+  --ridge: #87b9bd;
+  --foam: #f0ffff;
+  --sea-ink: #133f58;
+  --route: #176278;
+  --tint-sea: #dff6f5;
+  --stamp: #186676;
+  --coral: #b8422a;
+  margin-block: clamp(22px, 4vh, 40px) clamp(40px, 6vw, 78px);
+  max-width: 1060px;
+}
+[data-theme=dark] .mail-voyage {
+  --air: #132a55;
+  --horizon: #86729b;
+  --tide: #457f9a;
+  --deep: #22516e;
+  --ridge: #2c4f6c;
+  --foam: #acddeb;
+  --route: #0b344c;
+  --tint-sea: #1c4050;
+  --stamp: #7bdedf;
+  --coral: #ffac8a;
+}
+.sea-drawings { display: block; position: absolute; }
+.voyage-heading, .voyage-heading h1, .logbook header, .passage, .chart-head, .chart-head h2, .chart-tools,
+.chart-tools button, .passage > *, .reply-actions, .reply-actions button, .mail-slip a { display: flex; align-items: center; }
+.voyage-heading { gap: 10px 22px; margin-bottom: clamp(18px, 3vh, 30px); }
+.voyage-heading h1 { font-size: clamp(24px, 2.8vw, 32px); gap: 11px; }
+.voyage-heading h1 .icon { color: var(--stamp); font-size: 1.12em; }
+.voyage-heading p { font-size: 16px; color: var(--secondary); }
+.voyage-heading .btn { margin-left: auto; font-size: 15px; color: var(--stamp); }
+.navigation-table {
+  display: grid;
+  grid-template-columns: minmax(0, 1.26fr) minmax(350px, 1fr);
+  gap: clamp(26px, 4vw, 56px);
+  /* Keep the chart still as the browser receives the letters. */
+  align-items: start;
+}
+
+/* A brass rim holds the chart. All the space between the squares belongs
+   to a button too, so adjoining channels have no dead spots. */
+.sea-chart {
+  justify-self: center;
+  width: 100%;
+  max-width: max(246px, 100svh - var(--bar) - 120px);
+  background: linear-gradient(145deg, #25556a, #16394f);
+  border-radius: 25px;
+  box-shadow: inset 0 0 0 1px #102d41, inset 0 3px 0 #80a4af, 0 4px 0 #112f43, 0 12px 24px #2446541f;
+  color: #fff9db;
+  padding: 0 15px;
+}
+.chart-head, .chart-tools, .logbook header, .passage, .reply-actions { justify-content: space-between; gap: 8px; }
+.chart-head { min-height: 62px; }
+.chart-head h2 { gap: 10px; font-size: 21px; color: #fff9e7; letter-spacing: .05em; }
+.chart-head small { font: 850 16px/1 Nunito,sans-serif; letter-spacing: .08em; color: #ffd578; }
+.chart-head button { width: 44px; height: 44px; display: grid; place-items: center; font-size: 22px; border-radius: 50%; }
+.chart-head button:hover, .chart-tools button:hover { color: white; background: #ffffff1f; }
+.sea-chart :focus-visible { outline-color: #ffdc76; outline-offset: 1px; }
+.chart-edge {
+  position: relative;
+  overflow: hidden;
+  border-radius: 13px;
+  margin: 3px;
+  aspect-ratio: 1;
+  box-shadow: 0 0 0 2px #253d49, 0 0 0 5px #eab464, 0 0 0 6px #755339;
+  background: linear-gradient(160deg, var(--tide), var(--deep));
+}
+.waterways, .chart-edge > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.waterways {
+  display: grid;
+  grid-template-columns: repeat(var(--side), minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  isolation: isolate;
+}
+.waterways > * { min-width: 0; min-height: 0; position: relative; }
+.waterways > button {
+  touch-action: manipulation;
+  background-color: #e3fffc31;
+  box-shadow: inset 0 2px 1px #eafffe9c, inset 0 -3px 0 #19596e45, 0 0 0 1px #21596e40;
+  border-radius: 12%;
+}
+.waterways button:is(:focus-visible, :active), .waterways button.guide {
+  outline: 3px solid #fff6ac;
+  outline-offset: -4px;
+  background-color: #fff9ce6b;
+}
+.waterways button:focus-visible { outline: 4px solid #213d57; box-shadow: inset 0 0 0 7px #fff6b0; }
+.waterways .guide::after {
+  content: "↻";
+  position: absolute;
+  top: 8%;
+  right: 8%;
+  font: 700 clamp(15px, 3.8vw, 24px)/1.2 Arial,sans-serif;
+  width: 1.2em;
+  color: #fff6ac;
+  background: #17586b;
+  border-radius: 50%;
+}
+@media (hover:hover) {
+  .waterways button:not([aria-disabled=true]):hover { background-color: #fffede6b; }
+}
+.waterways button[aria-disabled=true] { cursor: default; }
+.waterways svg { display: block; width: 100%; height: 100%; overflow: hidden; }
+.afloat { display: grid; place-items: center; align-content: center; gap: 10px; }
+.afloat span { padding: 6px 13px; color: #173e55; background: #fff6d5; border-radius: 12px; }
+.afloat:hover span { text-decoration: underline; text-underline-offset: 4px; }
+.afloat svg { width: 42%; height: auto; }
+.waterways:has(.afloat) + .mailboat, .passage .back-chart { display: none; }
+.navigation-table:has(.afloat) :is(.sea-chart button, [data-invite], .log-note, .delivery-count) { visibility: hidden; }
+.waterways > div:nth-child(3n+1) .ripples { transform: translate(-14px, -4px) scale(.78); }
+.waterways > div:nth-child(4n) .ripples { transform: translate(8px, 10px) scale(.64); }
+.channel-line {
+  transform: rotate(var(--turn, 0deg));
+  transition: transform .18s cubic-bezier(.2,.72,.24,1.12);
+  fill: none;
+}
+.banks { stroke: var(--route); stroke-width: 26; }
+.lane { stroke: #dcfcff; stroke-width: 20; }
+.wake { stroke: #3185a0; stroke-width: 3.5; stroke-dasharray: 7 7; }
+.connected .banks { stroke: #773920; }
+.connected .lane { stroke: #ffce69; }
+.connected .wake { stroke: #b45129; stroke-width: 4; stroke-dasharray: 14 6; }
+.buoy { fill: #fffded; stroke: #82432f; stroke-width: 2.4; }
+.connected .buoy { fill: #fff0a5; stroke-width: 3.5; }
+.waterways:not(.departed) .pier { display: none; }
+.mailboat { pointer-events: none; }
+.chart-tools { min-height: 62px; padding-top: 4px; }
+.chart-tools button { flex: none; font-size: 15px; font-weight: 550; gap: 7px; padding: 5px 10px; min-height: 42px; border-radius: 12px; }
+.chart-tools .icon { font-size: 18px; }
+.chart-tools p { font-size: 14px; line-height: 1.3; text-align: center; text-wrap: balance; color: #deeff6; }
+.chart-tools [data-help], .chart-tools [data-letter] { color: #ffdc84; }
+
+/* The harbour log doubles as a little reader if scripts are unavailable. */
+.logbook { --gutter: clamp(20px, 2.2vw, 30px); overflow: hidden; }
+.wheelhouse { display: block; width: 100%; height: auto; }
+.ship-wheel { transition: transform .32s ease-out; }
+.at-night, [data-theme=dark] .at-noon, .sea-daisy, .logbook .mail-slip { display: none; }
+[data-theme=dark] .at-night { display: inline; }
+[data-daisy] .sea-daisy, .homecoming .sea-daisy { display: inline; }
+.cabin-guest { transform: translateY(140px); transition: transform .48s ease-out; }
+.together .cabin-guest, .no-js .cabin-guest, .mail-voyage:is(:target, .reading-mail) .cabin-guest { transform: none; }
+.voyage-line, .outbound, .reply { white-space: pre-line; }
+.voyage-line {
+  padding: 17px var(--gutter);
+  font-size: 16px;
+  line-height: 1.85;
+  text-wrap: balance;
+  background: var(--quiet);
+  color: var(--text);
+  min-height: calc(3.7em + 34px);
+}
+.logbook header { margin: 21px var(--gutter) 14px; }
+.logbook h2 { font-size: 19px; }
+.delivery-count { min-width: 2.4em; font: 800 16px/1.4 Nunito, sans-serif; color: var(--stamp); }
+.logbook ol {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 13px 9px;
+  list-style: none;
+  margin: 0;
+  padding: 0 calc(var(--gutter) - 5px);
+}
+.port {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: 6px 0;
+  border-radius: 12px;
+  background: var(--quiet);
+  color: var(--text);
+  font-size: 13px;
+  position: relative;
+}
+.port svg { width: 46px; height: 46px; }
+.port:disabled { cursor: default; }
+.port:enabled:hover, .port[aria-current] { color: var(--stamp); background: var(--tint-sea); box-shadow: inset 0 0 0 2px var(--stamp); }
+.port[aria-current] { font-weight: 650; }
+.port.delivered::before {
+  content: attr(data-stamp);
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 22px;
+  border-radius: 50%;
+  background: #b7452b;
+  color: white;
+  font: 650 13px/22px sans-serif;
+  rotate: -10deg;
+}
+.log-note { margin: 16px var(--gutter) 19px; font-size: 13px; color: var(--muted); }
+.log-note span { display: inline-block; }
+.passage { flex-wrap: wrap; border-top: 1px dashed var(--line); padding: 8px var(--gutter); }
+.passage > * { color: var(--accent); font-size: 14px; gap: 7px; min-height: 44px; font-weight: 550; }
+.passage .icon { font-size: 18px; }
+.passage a { color: var(--coral); }
+.passage a .icon:last-child { font-size: 15px; }
+.passage > :hover, .reply-actions [data-again]:hover { text-decoration: underline; text-underline-offset: 4px; }
+.chart-url { width: calc(100% - 2 * var(--gutter)); margin-inline: var(--gutter); padding: 9px; border: 1px solid var(--line); border-radius: 10px; }
+.copy-status:not(:empty) { margin: 4px var(--gutter) 16px; font-size: 14px; color: var(--secondary); }
+
+/* Keep the paper and the postmark warm even after sunset. */
+#landfall { width: min(460px, 92vw); max-width: none; max-height: 90dvh; color: #254052; background: #fffaf0; }
+.mail-paper {
+  position: relative;
+  padding: 40px clamp(22px, 6vw, 36px) 21px;
+  background: repeating-linear-gradient(125deg, #ce553c 0 18px, transparent 18px 29px, #397f95 29px 47px, transparent 47px 58px) top / 100% 6px no-repeat;
+}
+.mail-paper .icon-button { position: absolute; top: 15px; right: 12px; color: #365161; }
+.mail-paper .icon-button:hover { background: #f0e6d4; }
+#letter-title { color: #19465b; font-size: 24px; text-align: center; margin: 12px 0 24px; }
+.postmark {
+  margin: 0 auto;
+  width: 78px;
+  height: 78px;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1px;
+  color: #bd4934;
+  rotate: -11deg;
+  border: 4px double;
+  border-radius: 50%;
+  font-size: 13px;
+  letter-spacing: .08em;
+}
+.postmark svg { width: 36px; height: 36px; }
+.mail-paper :focus-visible { outline-color: #137ba2; }
+.reply { line-height: 2; text-wrap: pretty; }
+.reply::first-letter { color: var(--coral); font-weight: 700; }
+.mail-paper .reply::first-letter { color: #b3402b; }
+.sender { text-align: right; font-size: 15px; margin: 14px 0 20px; }
+.mail-slip a { gap: 11px; font-size: 15px; color: var(--accent); padding-block: 12px; }
+.mail-slip a .icon { font-size: 19px; }
+.mail-slip a .icon:last-child { margin-left: auto; }
+.mail-slip a small { display: block; margin-top: 1px; }
+.mail-slip a span { text-wrap: pretty; }
+.mail-paper .mail-slip a { background: #f9edd6; color: #784528; padding: 13px 15px; border-radius: 11px; }
+.mail-paper .mail-slip a:hover { background: #f4e1ba; }
+.last-secret { margin-top: 15px; color: #96462d; font-size: 14px; }
+.last-secret summary { padding-block: 9px; cursor: pointer; }
+.last-secret p { display: flex; gap: 5px; justify-content: center; padding: 5px 0; }
+.last-secret span {
+  border: 1px solid;
+  width: 1.75em;
+  line-height: 1.65;
+  border-radius: 50%;
+  text-align: center;
+  font-weight: 650;
+  rotate: -6deg;
+}
+.last-secret span:nth-child(even) { rotate: 7deg; }
+.reply-actions { margin-top: 23px; }
+.reply-actions button { gap: 6px; min-height: 44px; font-size: 15px; }
+.reply-actions .btn.primary { color: white; border-color: #12667b; background: #12667b; }
+.reply-actions [data-again]:hover { color: #04576e; }
+@media (max-width: 960px) {
+  .navigation-table { gap: 22px; }
+  .logbook { --gutter: 17px; }
+  .voyage-line { font-size: 15px; padding-block: 14px; }
+  .logbook header { margin-block: 14px 10px; }
+  .logbook ol { gap: 10px 7px; }
+  .log-note { margin-block: 14px; }
+  .port svg { width: 40px; height: 40px; }
+}
+@media (max-width: 820px) {
+  .voyage .to-top { display: none; }
+  .mail-voyage { max-width: 530px; }
+  .voyage-heading { flex-wrap: wrap; }
+  .voyage-heading p { order: 1; width: 100%; font-size: 15px; }
+  .voyage-heading .btn { min-height: 38px; padding: 6px 11px; font-size: 14px; }
+  .navigation-table { grid-template-columns: minmax(0, 1fr); gap: 25px; }
+  .logbook header { margin-top: 18px; }
+  .port svg { width: 48px; height: 48px; }
+}
+@media (max-width: 540px) {
+  .mail-voyage { width: 92%; margin-top: 17px; }
+  .voyage-heading { margin-bottom: 15px; gap: 7px; }
+  .voyage-heading h1 { gap: 8px; }
+  .sea-chart { padding-inline: 10px; border-radius: 19px; }
+  .chart-head { min-height: 51px; }
+  .chart-head h2 { font-size: 18px; }
+  .chart-head small { font-size: 15px; }
+  .chart-edge { border-radius: 9px; }
+  .chart-tools { gap: 4px; min-height: 53px; }
+  .chart-tools button { font-size: 14px; padding-inline: 5px; gap: 4px; }
+  .chart-tools p { font-size: 13px; }
+  .port svg { width: 43px; height: 43px; }
+  .port { font-size: 12px; }
+  .mail-paper { padding-top: 28px; }
+  #letter-title { font-size: 21px; margin: 10px 0 15px; }
+}
+/* The return link may carry a #via fragment on both boat pages. */
+@media (max-width: 490px) {
+  .footer-inner [href*="/walk/"] .icon { display: none; }
+}
+@media (max-width: 365px) {
+  .voyage-heading p { font-size: 14px; }
+  .chart-tools .icon { display: none; }
+  .chart-tools button { font-size: 13px; }
+  .chart-tools p { font-size: 12px; }
+  .logbook { --gutter: 12px; }
+  .passage > * { font-size: 13px; }
+  .reply-actions .btn { padding-inline: 10px; }
+  .mail-paper { padding-inline: 17px; }
+  .reply { font-size: 15px; }
+  .last-secret { font-size: 13px; }
+}
+/* Give the whole chart room in a short landscape window, even when the
+   log is taller. Let the navigation scroll away with the heading. */
+@media (max-height: 545px) and (min-width: 565px) {
+  .mail-voyage { margin-top: 14px; width: 94%; max-width: 920px; }
+  .voyage-heading { display: grid; grid-template-columns: auto 1fr auto; gap: 8px 14px; margin-bottom: 13px; }
+  .voyage-heading h1 { font-size: 22px; }
+  .voyage-heading p { order: 0; width: auto; font-size: 14px; }
+  .voyage-heading .btn { font-size: 14px; padding: 6px 9px; }
+  .navigation-table {
+    grid-template-columns: clamp(248px, 50%, max(248px, 100svh - 98px)) minmax(0, 1fr);
+    gap: 20px;
+  }
+  .sea-chart { position: sticky; top: 4px; }
+  .logbook { --gutter: 12px; }
+  .logbook header { margin-block: 11px; }
+  .port { font-size: 12px; }
+  .port svg { width: 35px; height: 35px; }
+  .voyage-line { font-size: 14px; padding-block: 12px; min-height: 0; }
+  .passage > * { font-size: 13px; }
+}
+@media (max-height: 545px) {
+  html:has(.mail-voyage) { scroll-padding-top: 4px; }
+  .voyage .site-header { position: relative; }
+  .sea-chart { max-width: max(246px, 100svh - 90px); padding-inline: 9px; border-radius: 18px; }
+  .chart-head, .chart-tools { min-height: 44px; gap: 2px; padding: 0; }
+  .chart-head h2 { font-size: 17px; }
+  .chart-tools button { padding-inline: 1px; font-size: 13px; }
+  .chart-tools .icon { display: none; }
+  .chart-tools p { font-size: 12px; }
+  .waterways .guide::after { font-size: 15px; }
+  #landfall { width: min(540px, 92vw); max-height: 94dvh; }
+  .mail-paper { padding: 14px clamp(17px, 5vw, 28px) 10px; }
+  .postmark { display: none; }
+  #letter-title { font-size: 19px; margin-block: 4px 8px; }
+  .reply { line-height: 1.7; }
+  .sender, .reply-actions, .last-secret { margin-block: 6px 0; }
+  .sender { margin-bottom: 7px; }
+  .last-secret summary { padding-block: 6px; }
+  .mail-paper .mail-slip a { padding-block: 7px; }
+}
+@media (max-height: 340px) {
+  .last-secret p { padding-block: 0; }
+  .reply { line-height: 1.5; }
+  .sender { font-size: 14px; margin-block: 4px; }
+}
+/* The letters are also available if a module is slow or fails to load. */
+:is(.no-js, .reading-mail, .mail-voyage:target) :is(.sea-chart, .voyage-line, #sailing-tip, .port, .delivery-count, .log-note, [data-invite]) { display: none; }
+:is(.no-js, .reading-mail, .mail-voyage:target) .navigation-table { display: block; max-width: 640px; margin: auto; }
+:is(.no-js, .reading-mail, .mail-voyage:target) .logbook ol { display: block; padding-inline: var(--gutter); }
+:is(.no-js, .reading-mail, .mail-voyage:target) .logbook .mail-slip { display: block; padding-block: 24px 12px; border-top: 1px dashed var(--line); }
+:is(.no-js, .reading-mail, .mail-voyage:target) .outbound { color: var(--muted); margin-block: 8px 14px; }
+:is(.no-js, .reading-mail, .mail-voyage:target) .sender { margin-bottom: 0; }
+.mail-voyage:is(:target, .reading-mail) .back-chart { display: flex; }
+@media (forced-colors: active) {
+  .chart-edge, .wheelhouse, .port svg, .postmark svg { forced-color-adjust: none; }
+  .port[aria-current] { outline: 2px solid Highlight; }
+}</style>
+  <link rel="modulepreload" href="/assets/channel.js">
+  <script src="/assets/site.js" defer></script>
+  <script type="module" src="/assets/voyage.js"></script>
+</head>
+<body class="voyage">
+  <a href="#main" class="skip">跳到正文</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="SealParadise 首页"><img src="/assets/seal.svg" alt="" width="46" height="43">SealParadise</a>
+      <nav id="navigation" aria-label="主导航"><a href="/">首页</a><a href="/archives/">归档</a><a href="/categories/">分类</a><a href="/tags/">标签</a><a href="/friends/">友链</a><a href="/about/">关于</a></nav>
+      <div class="tools">
+
+        <button class="search-button" data-search aria-keyshortcuts="Meta+k Control+k" aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#search"></use></svg><span>搜索文章</span><kbd>⌘ K</kbd></button>
+        <button id="theme" class="icon-button" aria-label="切换深色模式" title="切换深色模式"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#moon"></use></svg><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#sun"></use></svg></button>
+        <button id="menu" class="icon-button" aria-expanded="false" aria-controls="navigation" aria-label="打开导航"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#menu"></use></svg><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#close"></use></svg></button>
+      </div>
+    </div>
+  </header>
+  <main id="main"><div class="wrap mail-voyage" id="letters">
+    <svg class="sea-drawings" width="0" height="0" aria-hidden="true"><defs>
+    <radialGradient id="sea-fur" cx=".42" cy=".34" r=".68">
+      <stop stop-color="white"/><stop offset=".6" stop-color="#fffcf1"/><stop offset="1" stop-color="#add7e6"/>
+    </radialGradient>
+    <g id="sea-eye">
+      <ellipse rx="10" ry="11" fill="#1b3041"/>
+      <path d="M-6 5q5 5 12 0" stroke="#547385" stroke-width="2.5" fill="none"/>
+      <circle cx="-3" cy="-4" r="3.4" fill="white"/><circle cx="4.5" cy="1" r="1.7" fill="#d4f6ff"/>
+    </g>
+    <g id="sea-cheek" stroke-linecap="round">
+      <ellipse cx="-53" cy="18" rx="15" ry="8" fill="#ffab90" opacity=".8"/>
+      <path d="M-28 16Q-63 10-94 17M-25 24Q-61 24-95 39M-23 30Q-52 37-77 56" fill="none" stroke="#466172" stroke-width="2"/>
+      <path d="M-47-19q6-5 13-3" stroke="#829ba6" stroke-width="3.5" fill="none"/>
+    </g>
+    <g id="sea-face">
+      <use href="#sea-cheek" transform="translate(0 0)"/><g transform="scale(-1 1)"><use href="#sea-cheek" transform="translate(0 0)"/></g>
+      <path d="M-3 13C-23 1-41 22-28 36Q-15 47 0 38Q20 47 30 34C40 17 18 3-3 13Z" fill="#fffdf3"/>
+      <path d="M-20 19h.1m7 5h.1M20 19h.1m-7 5h.1" stroke="#956e58" stroke-width="3" stroke-linecap="round"/>
+      <path d="M-20 29Q-4 39 0 23Q5 39 20 29M0 23v-7" stroke="#18364a" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+      <path d="M-12 11C-14 3 14 3 12 11Q9 18 0 19Q-10 17-12 11Z" fill="#1e3545"/>
+      <path d="M-6 10q1-2 6-2" stroke="#a0b0b6" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+    </g>
+    <g id="sea-paw" stroke="#223f50" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M-16 1Q-11-24 13-12Q29-3 13 13Q5 21-9 18Q-23 15-16 1Z" fill="url(#sea-fur)"/>
+      <path d="M-10 15l3-6m4 8 4-7" stroke="#84acbc" stroke-width="2.5"/>
+    </g>
+    <g id="sea-cap" stroke="#1e3d50" stroke-width="4" stroke-linejoin="round">
+      <path d="M-46 1C-89-27-34-50 7-49Q66-48 61-21Q59-6 42 1Z" fill="#fffdef"/>
+      <path d="M-48-25Q-28-41 14-38" stroke="white" stroke-width="7" stroke-linecap="round" fill="none"/>
+      <path d="M-46-9Q-4-18 46-10V6Q1-1-45 6Z" fill="#2e6380"/>
+      <path d="M-41 6Q-2 35 44 6Q0-3-41 6" fill="#19354d"/>
+      <path d="M-42 1Q0-8 41 1" stroke="#ffc560" stroke-width="3.4" fill="none"/>
+      <circle r="16" cy="-23" fill="#214660" stroke="#eaad48" stroke-width="3"/>
+      <g stroke="#ffe18a" stroke-width="2.7" fill="none" stroke-linecap="round">
+        <circle cy="-30" r="3"/><path d="M0-27v14m-5-10H5m-14 4q9 12 18 0m-18 0v4m18-4v4"/>
+      </g>
+    </g>
+    <path id="sea-coat" d="M-92 102Q-76 58-79 2C-79-92 73-103 80 2Q77 57 94 102Z" stroke="#244354" stroke-width="4"/>
+    <g id="sea-captain">
+      <use href="#sea-coat" fill="url(#sea-fur)"/>
+      <path d="M-64 65Q-19 98 56 72L65 99H-64Z" fill="#bedfea" opacity=".56"/>
+      <use href="#sea-face" transform="translate(0 0)"/><use href="#sea-eye" transform="translate(-36 1)"/><use href="#sea-eye" transform="translate(36 1)"/><use href="#sea-cap" transform="translate(-8 -63) rotate(-9)"/>
+      <path d="M-68 58Q-7 84 74 55L79 70Q10 105-73 76Z" fill="#245273" stroke="#1e4056" stroke-width="3"/>
+      <path d="M-65 66Q0 92 72 63" stroke="#fcf6da" stroke-width="3" fill="none"/>
+      <path d="M-10 78L8 77 18 103H-21Z" fill="#ef5c45" stroke="#953a30" stroke-width="3"/>
+    </g>
+    <g id="sea-mate">
+      <use href="#sea-coat" fill="#c1dbe2"/>
+      <g fill="#789db1">
+        <ellipse cx="-45" cy="-44" rx="11" ry="6" transform="rotate(-20 -45 -44)"/>
+        <circle cx="-26" cy="-54" r="4"/><ellipse cx="41" cy="-51" rx="10" ry="6" transform="rotate(20 41 -51)"/>
+        <ellipse cx="57" cy="-33" rx="7" ry="5"/><circle cx="56" cy="44" r="6"/>
+        <ellipse cx="-48" cy="48" rx="8" ry="5"/><circle cx="-63" cy="-19" r="4"/>
+      </g>
+      <use href="#sea-face" transform="translate(0 0)"/>
+      <path d="M-47 5q10-15 21 0M26 5q10-15 21 0" stroke="#213a4b" stroke-width="5.2" stroke-linecap="round" fill="none"/>
+      <path d="M-78 62Q3 94 73 56L77 78Q12 115-80 82Z" fill="#ee6446" stroke="#a83c36" stroke-width="3"/>
+      <path d="m-57 76 12 3m11 2 9 2m12 1 9 1" stroke="#ffce73" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <g id="sea-letter" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+      <rect x="-18" y="-12.5" width="36" height="25" rx="3.5" fill="#fffae9" stroke="#6d4832"/>
+      <path d="m-15-10 15 12 15-12M-15 9l9-8m12 0 9 8" stroke="#d17d54" stroke-width="2" fill="none"/>
+      <circle r="4.7" cy="2" fill="#e45738" stroke="#b93b2b" stroke-width="1.4"/>
+    </g>
+    <path id="sea-bird" d="M-21-6Q-7-6 0 1Q7-6 22-6Q7-2 0 6Q-9-2-21-6Z" fill="#fffced" stroke="#3c6076" stroke-width="1.8" stroke-linejoin="round"/>
+    <path id="sea-spark" d="M0-9Q1-1 7 0 1 1 0 9-1 1-7 0-1-1 0-9Z"/>
+    <path id="sea-cloud" d="M-89 0Q-78-16-56-14Q-42-40-13-26C0-70 59-53 59-23Q80-24 88 0Z"/>
+    <g id="sea-boat" stroke-linejoin="round" stroke-linecap="round">
+      <g stroke="#233f55" stroke-width="3.8">
+        <path d="M-21-76v114" stroke-width="5"/>
+        <path d="M-22-78q17 6 37-2l-6 10 7 8q-18 7-38 1Z" fill="#ee5941"/>
+        <path d="M-28-57Q-75-21-75 18H-28Z" fill="#fffcdf"/>
+        <path d="M-28-43Q-57-16-61 16H-73Q-64-24-28-54Z" fill="#f59a62" stroke="none"/>
+        <path d="M-15-52 38 14H-15Z" fill="#ffda81"/>
+      </g>
+      <use href="#sea-captain" transform="translate(30 -3) rotate(6) scale(0.46)"/>
+      <path d="M-89 19Q4 32 91 11Q74 59 46 64H-53Q-76 55-89 19Z" stroke="#183952" stroke-width="5" fill="#386782"/>
+      <path d="M-84 24Q7 36 86 16L80 30Q2 48-78 38Z" fill="#ffe6a6"/>
+      <path d="M-75 43Q3 56 78 36Q72 53 51 65H-52Z" fill="#e35f40" stroke="#183952" stroke-width="3.8"/>
+      <path d="M-86 19Q0 33 91 11" fill="none" stroke="#213d50" stroke-width="6"/>
+      <use href="#sea-paw" transform="translate(14 22) rotate(-4) scale(0.45)"/><use href="#sea-paw" transform="translate(54 17) rotate(-8) scale(0.45)"/>
+      <g stroke="#243d51" stroke-width="3" fill="#ffe9a5">
+        <circle cx="-48" cy="34" r="6.5"/><circle cx="-25" cy="35" r="6.5"/>
+      </g>
+      <use href="#sea-letter" transform="translate(15 43) rotate(-5) scale(0.86)"/>
+      <g stroke="#fffcf1" fill="none" stroke-width="5">
+        <path d="M-96 58q13 11 27 0 16 12 29 0 14 12 29 0 13 11 26 0 14 11 30 0 16 11 27 0 12 9 22 0"/>
+        <path d="M-65 76h25m16-1h5m23 3h43m18-5h8"/>
+      </g>
+    </g><g id="sea-beacon" stroke="#25495a" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M-40 24Q-32 8-11 16 15 5 35 22L44 36H-44Z" fill="#76b971"/>
+      <path d="M-44 32-36 20-23 25-11 17 10 27 32 20 45 32 39 38H-41Z" fill="#b9ac82"/>
+      <path d="M-39 31-34 26-27 29M26 28l6-3 5 5" fill="none" stroke="#ffebaf"/>
+      <path d="M-16 30-9-13H10L17 30Z" fill="#fffce9"/>
+      <path d="M6-12 10-12 17 29H8Z" fill="#cedde2" stroke="none"/>
+      <path d="M-11-2H12L14 10H-13Z" fill="#ed6549"/>
+      <path d="M-5 29V20q5-6 10 0v9Z" fill="#ac6849" stroke-width="2"/>
+      <rect x="-11" y="-32" width="22" height="17" rx="2" fill="#ffe078"/>
+      <path d="M0-39V-45M-17-32-4-41H4L17-32Z" fill="#f05b43"/>
+      <path d="M-4-31v13m8-13v13" stroke-width="2"/>
+      <path d="M-15-18H15V-12H-15Z" fill="#e6684e"/>
+      <path d="M-46 37h86m-60 6H9m7-1h13" fill="none" stroke="#fcffeb" stroke-width="3"/>
+    </g><g id="sea-foam" fill="none" stroke="var(--foam)" stroke-width="3.2" stroke-linecap="round">
+      <path d="M-15-3q7 6 15 0t15 0M-7 6q7-4 14 0"/>
+    </g>
+    <g id="sea-pine" stroke="#315f5a" stroke-width="2.4" stroke-linejoin="round">
+      <path d="M0 2V-16" stroke-width="4.5"/>
+      <path d="M0-55-12-32H-8L-17-20H-11L-21-6Q0-2 20-6L11-20H16L8-32H12Z" fill="#348569"/>
+      <path d="M-12-10-4-23h-4l7-12h-3l4-13" fill="none" stroke="#8ec780" stroke-linecap="round"/>
+    </g>
+    <g id="sea-i">
+      <ellipse cy="22" rx="43" ry="14" fill="var(--foam)"/>
+      <path d="M-41 21Q-36 3-16 9Q-2-2 24 10Q42 13 39 24Q5 40-41 21Z" fill="#fdd797" stroke="#94603a" stroke-width="2.4"/>
+      <path d="M-34 17Q-26 7-10 7Q0 1 18 9L30 17Q8 25-34 17Z" fill="#95c868"/>
+      <use href="#sea-pine" transform="translate(15 15) scale(0.81)"/><use href="#sea-pine" transform="translate(-10 14)"/>
+      <path d="M-22 22h7m15 4h3m10-5h11" stroke="#fff5c6" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <g id="sea-r" stroke-linejoin="round" stroke-linecap="round">
+      <ellipse cy="13" rx="36" ry="9" fill="var(--foam)"/>
+      <g fill="#8ca4a6" stroke="#426576" stroke-width="2">
+        <path d="M-31 10-25-9-12-14 3-8 11 12Z"/>
+        <path d="M0 16 12-1 24 3 32 15Z"/>
+      </g>
+      <path d="m-25 1 5-9 8-2m24 17 3-3 6 2" fill="none" stroke="#fff3c7" stroke-width="3"/>
+      <use href="#sea-bird" transform="translate(-8 -19) rotate(-10) scale(0.74)"/><use href="#sea-bird" transform="translate(16 -29) rotate(8) scale(0.48)"/>
+    </g>
+    <g id="sea-b">
+      <ellipse cy="18" rx="26" ry="7" fill="var(--foam)"/>
+      <g transform="rotate(8)" stroke="#324e60" stroke-linejoin="round" stroke-width="2.4">
+        <path d="M-6 7-3-10H3L6 7Z" fill="#fff6d4"/>
+        <path d="M0-10v-15"/>
+        <path d="M-14 17Q-23 3 0 3T14 17Z" fill="#f25f37"/>
+        <path d="M-15 12H15" stroke="#ffefb5" stroke-width="4"/>
+        <circle cy="-14" r="5" fill="#ffce62"/>
+      </g>
+      <use href="#sea-foam" transform="translate(4 19) scale(0.82)"/>
+    </g>
+    <g id="sea-w" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cy="19" rx="38" ry="7" fill="var(--foam)"/>
+      <path d="M-37-7Q-40-25-16-10Q-17-27-3-30Q3-11-14-4L7 7C12-16 47-10 40 14Q30 25 5 22Q-12 21-17-4Z" stroke="#27516d" stroke-width="2.6" fill="#5399b7"/>
+      <path d="M-11 4Q14 22 38 11Q31 27-1 19Z" fill="#fff7db"/>
+      <path d="M24 17Q21 21 11 13Q19 11 23 13" fill="#5dabbc" stroke="#254564" stroke-width="2.3"/>
+      <circle cx="29" cy="7" r="2.7" fill="#1e435b"/>
+      <path d="M29 11h4" stroke="#ffa08b" stroke-width="3"/>
+      <path d="M20-16Q19-27 12-25m12 8q1-15 12-14" stroke="#fffde7" stroke-width="3.2" fill="none"/>
+      <circle cx="7" cy="-21" r="2" fill="#fffde7"/><use href="#sea-foam" transform="translate(8 23) scale(1.35)"/>
+    </g>
+    <g id="sea-f" stroke-linecap="round">
+      <g transform="rotate(-25)">
+        <path d="M-17-2Q-3-27 23-8Q24 8-15 5Q-22 20-31 11Q-24 2-32-13Q-23-15-17-2Z" fill="#ffbd4d" stroke="#94522f" stroke-width="2.5"/>
+        <path d="M-11-5q8-5 13-1m-11 5 5 1" stroke="#feec9a" stroke-width="3" fill="none"/>
+        <circle cx="14" cy="-7" r="2.6" fill="#433a3a"/>
+        <path d="m3-1-5 12 12-5" fill="#ee8750" stroke="#b25832" stroke-width="2"/>
+      </g>
+      <path d="M-15 22l3-5m-14 2-2-6M0-22l-4-6m37 18 4-3" stroke="var(--foam)" stroke-width="3"/>
+      <use href="#sea-foam" transform="translate(-8 26) scale(1.2)"/>
+    </g>
+    <g id="sea-p" stroke-linejoin="round">
+      <path d="M-40 15-12 7 30 11 39 24 16 33-28 29Z" fill="#9ce5f6" stroke="#3e7e90" stroke-width="2.7"/>
+      <path d="M-39 15-12 7 30 11 36 19 13 25-28 22Z" fill="#fffef6"/>
+      <g fill="#203b54" stroke="#1c3851" stroke-width="2.4">
+        <path d="M-17 8Q-22-33 1-32Q22-32 16 9Q0 23-17 8Z"/>
+        <path d="M-16-9Q-23 1-28-10Q-29 4-15 3M15-10Q23-9 25 7L15 1"/>
+      </g>
+      <ellipse cy="2" rx="12.5" ry="12" fill="#fff9e9"/>
+      <path d="M0-18Q-12-28-11-14L-7-6H7Q16-31 0-18" fill="#fff9e9"/>
+      <path d="M-6-11 0-15 7-11 0-8Z" fill="#f3a338"/>
+      <path d="M-6-15v.2m12-.2v.2" stroke="#143755" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M-15-5Q0 1 16-5M8-4l10 13" stroke="#e55539" fill="none" stroke-width="5"/>
+      <ellipse cx="-9" cy="14" rx="7" ry="3" fill="#f2a53d"/><ellipse cx="9" cy="14" rx="7" ry="3" fill="#f2a53d"/>
+    </g>
+    <g id="sea-c" stroke-linejoin="round" stroke-linecap="round" stroke="#8f4335" stroke-width="2.5">
+      <ellipse cy="19" rx="41" ry="11" fill="#ffe3a1" stroke="#b57b44"/>
+      <path d="M-11-2-26-7M-15 5-24 8-29 14M-12 9-19 15-20 20M11-2 26-7M15 5 24 8 29 14M12 9 19 15 20 20" fill="none"/>
+      <path d="M-26-4Q-45-5-35-24L-29-15-21-25Q-12-7-26-4ZM26-4Q45-5 35-24L29-15 21-25Q12-7 26-4Z" fill="#fa6846"/>
+      <ellipse cy="4" rx="19" ry="12.5" fill="#ff8052"/>
+      <circle cx="-8" cy="-7" r="5.8" fill="#fff8de"/><circle cx="-8" cy="-7" r="2.6" fill="#224355" stroke="none"/><circle cx="8" cy="-7" r="5.8" fill="#fff8de"/><circle cx="8" cy="-7" r="2.6" fill="#224355" stroke="none"/>
+      <path d="M-4 5q4 5 8 0" fill="none"/>
+    </g><g id="sea-helm" stroke="#814430" stroke-width="4.5">
+      <g transform="rotate(0)">
+        <path d="M-5 0V-95Q-12-116 0-118Q12-116 5-95V0Z" fill="#cb7039"/>
+        <path d="M-1-109v12" stroke="#ffca79" stroke-linecap="round"/>
+      </g><g transform="rotate(45)">
+        <path d="M-5 0V-95Q-12-116 0-118Q12-116 5-95V0Z" fill="#cb7039"/>
+        <path d="M-1-109v12" stroke="#ffca79" stroke-linecap="round"/>
+      </g><g transform="rotate(90)">
+        <path d="M-5 0V-95Q-12-116 0-118Q12-116 5-95V0Z" fill="#cb7039"/>
+        <path d="M-1-109v12" stroke="#ffca79" stroke-linecap="round"/>
+      </g><g transform="rotate(135)">
+        <path d="M-5 0V-95Q-12-116 0-118Q12-116 5-95V0Z" fill="#cb7039"/>
+        <path d="M-1-109v12" stroke="#ffca79" stroke-linecap="round"/>
+      </g><g transform="rotate(180)">
+        <path d="M-5 0V-95Q-12-116 0-118Q12-116 5-95V0Z" fill="#cb7039"/>
+        <path d="M-1-109v12" stroke="#ffca79" stroke-linecap="round"/>
+      </g><g transform="rotate(225)">
+        <path d="M-5 0V-95Q-12-116 0-118Q12-116 5-95V0Z" fill="#cb7039"/>
+        <path d="M-1-109v12" stroke="#ffca79" stroke-linecap="round"/>
+      </g><g transform="rotate(270)">
+        <path d="M-5 0V-95Q-12-116 0-118Q12-116 5-95V0Z" fill="#cb7039"/>
+        <path d="M-1-109v12" stroke="#ffca79" stroke-linecap="round"/>
+      </g><g transform="rotate(315)">
+        <path d="M-5 0V-95Q-12-116 0-118Q12-116 5-95V0Z" fill="#cb7039"/>
+        <path d="M-1-109v12" stroke="#ffca79" stroke-linecap="round"/>
+      </g>
+      <circle r="78" stroke-width="23" fill="none"/><circle r="78" stroke="#d58546" stroke-width="15" fill="none"/>
+      <circle r="82" stroke="#ffcd79" stroke-width="4" fill="none"/>
+      <circle r="23" fill="#edac53"/><circle r="12" fill="#fff293"/>
+    </g><g id="hat-daisy" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+      <g fill="#84c47c" stroke="#34685d">
+        <path d="M3 5Q-64 30-81-25Q-35-40 3 5ZM-4 11Q53 26 70-31Q28-34-4 11Z"/>
+        <path d="M-58-13-6 8 47-12" fill="none" stroke-width="3"/>
+      </g>
+      <g stroke="#956e46" fill="#fffdf3">
+        <ellipse cy="-29" rx="14" ry="27" transform="rotate(0)"/><ellipse cy="-29" rx="14" ry="27" transform="rotate(36)"/><ellipse cy="-29" rx="14" ry="27" transform="rotate(72)"/><ellipse cy="-29" rx="14" ry="27" transform="rotate(108)"/><ellipse cy="-29" rx="14" ry="27" transform="rotate(144)"/><ellipse cy="-29" rx="14" ry="27" transform="rotate(180)"/><ellipse cy="-29" rx="14" ry="27" transform="rotate(216)"/><ellipse cy="-29" rx="14" ry="27" transform="rotate(252)"/><ellipse cy="-29" rx="14" ry="27" transform="rotate(288)"/><ellipse cy="-29" rx="14" ry="27" transform="rotate(324)"/>
+      </g>
+      <circle r="23" fill="#ffbc39" stroke="#b76829"/>
+      <path d="M-11-7Q-8-14 2-13" fill="none" stroke="#fff29a" stroke-width="6"/>
+      <path d="M2 9h.5m9-11h.5" stroke="#e78c25"/>
+    </g>
+    <g id="sea-glint" fill="#fff6bf">
+      <use href="#sea-spark" transform="translate(-5 -2) scale(1.1)"/><use href="#sea-spark" transform="translate(7 -9) scale(0.55)"/><use href="#sea-spark" transform="translate(8 8) scale(0.4)"/>
+    </g>
+    <g id="sea-pier" stroke="#714836" stroke-width="2.4" stroke-linejoin="round">
+      <path d="M-51-12H-1V14H-51" fill="#d59157"/>
+      <path d="M-51-9H-3" stroke="#ffd994"/>
+      <path d="M-39-12V14M-26-12V14M-13-12V14" opacity=".64"/>
+      <circle cx="-7" cy="-12" r="5" fill="#ffcc80"/>
+      <circle cx="-7" cy="14" r="5" fill="#ffcc80"/>
+    </g>
+    <path id="sea-bend" d="M0-50V-26Q0 0 26 0H50"/>
+    <path id="sea-straight" d="M0-50V50"/>
+    <path id="sea-dock" d="M0 0H50"/>
+    <path id="sea-end" d="M-50 0H0"/>
+    <linearGradient id="sea-sky" x2="0" y2="1">
+      <stop stop-color="var(--air)"/><stop offset="1" stop-color="var(--horizon)"/>
+    </linearGradient>
+    <linearGradient id="sea-swell" x2="0" y2="1">
+      <stop stop-color="var(--tide)"/><stop offset="1" stop-color="var(--deep)"/>
+    </linearGradient>
+  </defs></svg>
+    <header class="voyage-heading">
+      <h1><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+  <path d="M3 16h18l-3.5 4h-11ZM11 2v11H3zM14 5v8h6z"/>
+  <path d="M2 21q2.5 2 5 0t5 0 5 0 5 0"/>
+</svg>海风号</h1>
+      <p id="sailing-tip">轻点航道让它转向，帮小白把信送到灯塔。</p>
+      <a href="/walk/" class="btn"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#compass"></use></svg>散步图</a>
+    </header>
+    <div class="navigation-table">
+      <section class="sea-chart" aria-labelledby="port-name">
+    <div class="chart-head">
+      <button type="button" data-sail="-1" aria-label="上一张海图"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#left"></use></svg></button>
+      <h2 id="port-name" aria-live="polite" aria-atomic="true"><small>01</small><span>红帽灯塔</span></h2>
+      <button type="button" data-sail="1" aria-label="下一张海图"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#right"></use></svg></button>
+    </div>
+    <div class="chart-edge">
+      <svg viewBox="0 0 400 400" aria-hidden="true">
+    <path d="M0 0H400V18Q284 60 207 48T0 90ZM0 245Q132 128 229 184T400 107V160Q317 252 210 214T0 306Z" fill="var(--foam)" opacity=".085"/>
+    <path d="M0 347Q52 292 140 342T310 331Q366 291 400 310V400H0Z" fill="var(--sea-ink)" opacity=".08"/>
+    <path d="M9 11h4m5 0h1M148 104h11m5 0h1M287 197h5m5 0h1M50 290h12m5 0h1M189 383h6m5 0h1M328 95h13m5 0h1M91 188h7m5 0h1M230 281h14m5 0h1M369 374h8m5 0h1M132 86h15m5 0h1M271 179h9m5 0h1M34 272h16m5 0h1M173 365h10m5 0h1M312 77h4m5 0h1M75 170h11m5 0h1M214 263h5m5 0h1M353 356h12m5 0h1M116 68h6m5 0h1M255 161h13m5 0h1M18 254h7m5 0h1M157 347h14m5 0h1M296 59h8m5 0h1M59 152h15m5 0h1M198 245h9m5 0h1M337 338h16m5 0h1M100 50h10m5 0h1M239 143h4m5 0h1M378 236h11m5 0h1M141 329h5m5 0h1M280 41h12m5 0h1M43 134h6m5 0h1M182 227h13m5 0h1M321 320h7m5 0h1M84 32h14m5 0h1M223 125h8m5 0h1"
+      stroke="var(--foam)" stroke-width="2.3" opacity=".42" stroke-linecap="round"/>
+  </svg>
+      <div class="waterways" role="group" aria-label="转动航道" aria-describedby="sailing-tip">
+        <a class="afloat" href="#letters">
+          <svg viewBox="-105 -100 210 200" aria-hidden="true"><use href="#sea-boat" transform="translate(0 0)"/></svg>
+          <span>海图还在路上，先读回信</span>
+        </a>
+      </div>
+      <svg class="mailboat" aria-hidden="true">
+        <path d="" fill="none"/>
+        <g><use href="#sea-boat" transform="scale(.48)"/></g>
+      </svg>
+    </div>
+    <div class="chart-tools">
+      <button type="button" data-reset><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#refresh"></use></svg>重来</button>
+      <p role="status" aria-atomic="true"></p>
+      <button type="button" data-help><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#spark"></use></svg>帮我接一格</button>
+      <button type="button" data-letter hidden aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#mail"></use></svg>看回信</button>
+    </div>
+  </section>
+      <section class="logbook panel" aria-labelledby="voyage-log">
+        <svg class="wheelhouse" viewBox="0 0 600 260" aria-hidden="true">
+    <rect width="600" height="144" fill="url(#sea-sky)"/>
+    <g class="at-noon">
+      <circle cx="91" cy="82" r="49" fill="#fff7c7" opacity=".57"/>
+      <circle cx="91" cy="82" r="39" fill="#fff8d4"/>
+      <g fill="#fffdf0"><use href="#sea-cloud" transform="translate(23 95) scale(0.77)"/><use href="#sea-cloud" transform="translate(179 101) scale(0.85)"/><use href="#sea-cloud" transform="translate(541 73) scale(1.3)"/></g>
+      <use href="#sea-bird" transform="translate(122 40) rotate(-12)"/><use href="#sea-bird" transform="translate(160 57) rotate(9) scale(0.69)"/>
+    </g>
+    <g class="at-night" fill="#fff2ab">
+      <path d="M81 32A33 33 0 1 0 119 73A32 32 0 0 1 81 32"/>
+      <use href="#sea-spark" transform="translate(23 7) scale(0.77)"/><use href="#sea-spark" transform="translate(156 67) scale(0.31)"/><use href="#sea-spark" transform="translate(289 29) scale(0.31)"/><use href="#sea-spark" transform="translate(422 89) scale(0.31)"/><use href="#sea-spark" transform="translate(555 51) scale(0.77)"/><use href="#sea-spark" transform="translate(88 13) scale(0.31)"/><use href="#sea-spark" transform="translate(221 73) scale(0.31)"/><use href="#sea-spark" transform="translate(354 35) scale(0.31)"/><use href="#sea-spark" transform="translate(487 95) scale(0.77)"/><use href="#sea-spark" transform="translate(20 57) scale(0.31)"/><use href="#sea-spark" transform="translate(153 19) scale(0.31)"/><use href="#sea-spark" transform="translate(286 79) scale(0.31)"/><use href="#sea-spark" transform="translate(419 41) scale(0.77)"/><use href="#sea-spark" transform="translate(552 101) scale(0.31)"/><use href="#sea-spark" transform="translate(85 63) scale(0.31)"/><use href="#sea-spark" transform="translate(218 25) scale(0.31)"/><use href="#sea-spark" transform="translate(351 85) scale(0.77)"/><use href="#sea-spark" transform="translate(484 47) scale(0.31)"/><use href="#sea-spark" transform="translate(17 9) scale(0.31)"/><use href="#sea-spark" transform="translate(150 69) scale(0.31)"/><use href="#sea-spark" transform="translate(283 31) scale(0.77)"/><use href="#sea-spark" transform="translate(416 91) scale(0.31)"/>
+    </g>
+    <path d="M0 116Q32 110 70 125Q126 76 186 120Q261 89 300 127Q325 111 400 116V146H0Z" fill="var(--ridge)"/>
+    <rect y="136" width="600" height="124" fill="url(#sea-swell)"/>
+    <path d="M0 145h7m7 0h3M101 182h26m7 0h3M202 219h8m7 0h3M303 172h27m7 0h3M404 209h9m7 0h3M505 162h28m7 0h3M10 199h10m7 0h3M111 152h29m7 0h3M212 189h11m7 0h3M313 226h30m7 0h3M414 179h12m7 0h3M515 216h31m7 0h3M20 169h13m7 0h3M121 206h32m7 0h3M222 159h14m7 0h3M323 196h33m7 0h3M424 149h15m7 0h3M525 186h34m7 0h3M30 223h16m7 0h3M131 176h35m7 0h3M232 213h17m7 0h3M333 166h36m7 0h3M434 203h18m7 0h3M535 156h37m7 0h3M40 193h19m7 0h3M141 146h38m7 0h3M242 183h20m7 0h3M343 220h39m7 0h3M444 173h21m7 0h3M545 210h40m7 0h3M50 163h22m7 0h3M151 200h41m7 0h3M252 153h23m7 0h3M353 190h42m7 0h3M454 227h24m7 0h3M555 180h43m7 0h3M60 217h25m7 0h3M161 170h7m7 0h3M262 207h26m7 0h3M363 160h8m7 0h3M464 197h27m7 0h3M565 150h9m7 0h3M70 187h28m7 0h3M171 224h10m7 0h3M272 177h29m7 0h3" stroke="var(--foam)" stroke-width="3.2" opacity=".63" stroke-linecap="round"/>
+    <use href="#sea-beacon" transform="translate(41 119) scale(0.65)"/>
+    <g fill="#fffed1"><use href="#sea-spark" transform="translate(101 149)"/><use href="#sea-spark" transform="translate(130 178) scale(0.7)"/><use href="#sea-spark" transform="translate(211 150) scale(0.6)"/></g>
+    <path d="M562-8Q509 64 563 178L614 197V-8Z" fill="#fff7d1" stroke="#8b5b38" stroke-width="3"/>
+    <path d="M591-5Q547 71 583 183" stroke="#ef774b" stroke-width="22" fill="none"/>
+    <path d="M555-6V215" stroke="#66452f" stroke-width="16"/>
+    <path d="M554-6V215" stroke="#e2a359" stroke-width="9"/>
+    <path d="M179-4Q337 116 557 14" stroke="#774330" stroke-width="3" fill="none"/>
+    <path transform="translate(207 16) rotate(25)" d="M-15-1 1 31 15-1Z" fill="#f45e4b" stroke="#694535" stroke-width="2.2"/><path transform="translate(248 34) rotate(18)" d="M-15-1 1 31 15-1Z" fill="#fff1b0" stroke="#694535" stroke-width="2.2"/><path transform="translate(289 46) rotate(10)" d="M-15-1 1 31 15-1Z" fill="#34949e" stroke="#694535" stroke-width="2.2"/><path transform="translate(330 55) rotate(4)" d="M-15-1 1 31 15-1Z" fill="#f45e4b" stroke="#694535" stroke-width="2.2"/><path transform="translate(371 55) rotate(-5)" d="M-15-1 1 31 15-1Z" fill="#ffbf48" stroke="#694535" stroke-width="2.2"/>
+    <use href="#sea-captain" transform="translate(416 129) rotate(-5) scale(1.03)"/>
+    <use class="sea-daisy" href="#hat-daisy" transform="translate(360 67) rotate(-20) scale(.32)"/>
+    <g class="cabin-guest"><use href="#sea-mate" transform="translate(204 147) rotate(10) scale(0.78)"/></g>
+    <g transform="translate(0 19)">
+      <path d="M-5 212Q303 129 606 189V243H-5Z" fill="#d58546" stroke="#794431" stroke-width="5"/>
+      <path d="M-5 222Q303 139 606 199" fill="none" stroke="#ffcf86" stroke-width="13"/>
+      <path d="M20 228Q230 168 600 213" fill="none" stroke="#8c4c33" stroke-width="4"/>
+      <g transform="translate(406 272)"><g class="ship-wheel"><use href="#sea-helm" transform="translate(0 0) rotate(22)"/></g></g>
+      <use href="#sea-paw" transform="translate(345 202) rotate(-14) scale(1.26)"/><use href="#sea-paw" transform="translate(465 201) rotate(12) scale(1.26)"/>
+      <g class="cabin-guest"><use href="#sea-paw" transform="translate(175 177) rotate(-5) scale(0.85)"/><use href="#sea-paw" transform="translate(240 169) rotate(7) scale(0.85)"/></g>
+    </g>
+  </svg>
+        <p class="voyage-line">今天是小白第一次掌舵。
+斑斑说，认准那顶红帽子就好。</p>
+        <header><h2 id="voyage-log">航海日志</h2><span class="delivery-count">0 / 8</span></header>
+        <ol><li data-port="clock" data-chart=".┌─Li─.rS┐.w.b.." data-mail="">
+    <button type="button" class="port" data-stamp="这" disabled>
+      <svg viewBox="-50 -50 100 100" aria-hidden="true"><use href="#sea-beacon" transform="translate(0 0)"/></svg>
+      <span>红帽灯塔</span>
+    </button>
+    <div class="mail-slip">
+      <h3><small>01</small> 红帽灯塔</h3>
+      <p class="outbound">今天是小白第一次掌舵。
+斑斑说，认准那顶红帽子就好。</p>
+      <p class="reply">这座塔的钟，我偷偷拨慢了一分钟。
+这样你挥完手，我还来得及挥回去。</p>
+      <p class="sender">—— 守塔的斑斑</p>
+      <a href="/2024/02/25/web-kai-fa-ji-zhu-shi-yan-yi/"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#book"></use></svg><span>网页时钟<small>Web开发技术实验一</small></span><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#right"></use></svg></a>
+    </div>
+  </li>
+<li data-port="hat" data-chart="r.└L┌┐─fS┘│..└┐i" data-mail="">
+    <button type="button" class="port" data-stamp="一" disabled>
+      <svg viewBox="-50 -50 100 100" aria-hidden="true"><use href="#sea-f" transform="translate(0 0)"/></svg>
+      <span>草帽渡口</span>
+    </button>
+    <div class="mail-slip">
+      <h3><small>02</small> 草帽渡口</h3>
+      <p class="outbound">虎溪的风借走了一顶草帽。
+小白追到海边，只看见一条金尾巴。</p>
+      <p class="reply">一顶草帽，翻过来就是一条船。
+借到明天，行吗？还有九条小鱼在排队。</p>
+      <p class="sender">—— 虎溪龙鲤</p>
+      <a href="/2024/07/12/shu-zi-dong-hua-yu-you-xi-she-ji-you-xi-ce-hua-shu/"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#book"></use></svg><span>虎溪谷物语<small>数字动画与游戏设计游戏策划书</small></span><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#right"></use></svg></a>
+    </div>
+  </li>
+<li data-port="leaf" data-chart="i└┐..─│fS┐┌Lb└┐." data-mail="5">
+    <button type="button" class="port" data-stamp="回" disabled>
+      <svg viewBox="-50 -50 100 100" aria-hidden="true"><use href="#sea-i" transform="translate(0 0)"/></svg>
+      <span>枫叶浅滩</span>
+    </button>
+    <div class="mail-slip">
+      <h3><small>03</small> 枫叶浅滩</h3>
+      <p class="outbound">书馆的信箱里躺着一片湿漉漉的枫叶。
+信呢？还浮在海上。</p>
+      <p class="reply">回信湿透了，墨点鳟的借书卡倒还好。
+签名那一栏，留了一小排泡泡。</p>
+      <p class="sender">—— 奚书馆的管理员</p>
+      <a href="/2023/10/30/ruan-jian-zong-he-shi-jian-she-ji-bao-gao/"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#book"></use></svg><span>奚书馆的完整设计<small>软件综合实践设计报告</small></span><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#right"></use></svg></a>
+    </div>
+  </li>
+<li data-port="ice" data-chart="r┌┐p.─└LS┌┐┐p└│┐" data-mail="14">
+    <button type="button" class="port" data-stamp="换" disabled>
+      <svg viewBox="-50 -50 100 100" aria-hidden="true"><use href="#sea-p" transform="translate(0 0)"/></svg>
+      <span>黑白冰港</span>
+    </button>
+    <div class="mail-slip">
+      <h3><small>04</small> 黑白冰港</h3>
+      <p class="outbound">岸上站着一排穿礼服的小客人。
+哪位约了小白来量身高？</p>
+      <p class="reply">换了三把尺子，喙长和鳍长都没变。
+可我明明长高了半颗纽扣呀！</p>
+      <p class="sender">—— 冰港最矮的企鹅</p>
+      <a href="/2024/02/25/ren-gong-zhi-neng-dao-lun-shi-yan-si/"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#book"></use></svg><span>用决策树辨认企鹅<small>人工智能导论实验四</small></span><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#right"></use></svg></a>
+    </div>
+  </li>
+<li data-port="coin" data-chart="└─│┌.┘┘c│rS┐.─..│b┌Lf└─┐." data-mail="2">
+    <button type="button" class="port" data-stamp="我" disabled>
+      <svg viewBox="-50 -50 100 100" aria-hidden="true"><use href="#sea-c" transform="translate(0 0)"/></svg>
+      <span>贝壳集市</span>
+    </button>
+    <div class="mail-slip">
+      <h3><small>05</small> 贝壳集市</h3>
+      <p class="outbound">一只小螃蟹攥着一角钱，
+排在买邮票的队伍里。</p>
+      <p class="reply">我用两枚五分换了十枚一分。
+晃晃信封听，一角钱变得好响！</p>
+      <p class="sender">—— 横着走的小顾客</p>
+      <a href="/2023/10/30/suan-fa-she-ji-yu-fen-xi-shang-ji-lian-xi-2/"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#book"></use></svg><span>换零钱与九宫格<small>算法设计与分析上机练习2</small></span><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#right"></use></svg></a>
+    </div>
+  </li>
+<li data-port="moon" data-chart=".└│┐.S┐┘─┌b┌┐└┘w.─┌L.f└┐." data-mail="1 22">
+    <button type="button" class="port" data-stamp="来" disabled>
+      <svg viewBox="-50 -50 100 100" aria-hidden="true"><use href="#sea-w" transform="translate(0 0)"/></svg>
+      <span>月亮锚地</span>
+    </button>
+    <div class="mail-slip">
+      <h3><small>06</small> 月亮锚地</h3>
+      <p class="outbound">月亮收到了两封信，一封从天上来，
+另一封还在往下滴水。</p>
+      <p class="reply">来信说，卫星刚绕完一圈。
+我也在水里绕了一圈。看，水纹还在。</p>
+      <p class="sender">—— 月白纱</p>
+      <a href="/2023/10/30/shu-xue-shi-yan-di-liu-zhou-zuo-ye/"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#book"></use></svg><span>卫星轨道与盐水稀释<small>数学实验第六周作业</small></span><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#right"></use></svg></a>
+    </div>
+  </li>
+<li data-port="pine" data-chart="i└┌..S┐─.i└│┘┐.─└┘┐L┌─│└b" data-mail="7 21">
+    <button type="button" class="port" data-stamp="接" disabled>
+      <svg viewBox="-50 -50 100 100" aria-hidden="true"><use href="#sea-r" transform="translate(0 0)"/></svg>
+      <span>松针群岛</span>
+    </button>
+    <div class="mail-slip">
+      <h3><small>07</small> 松针群岛</h3>
+      <p class="outbound">海图上有三条路，风催小白抄近道。
+松树说，别落下两座小岛的信。</p>
+      <p class="reply">接两封信，得绕一点路。
+最短的那条我用铅笔画。你这条，用金笔。</p>
+      <p class="sender">—— 画海图的斑斑</p>
+      <a href="/2023/10/30/shu-ju-jie-gou-yu-suan-fa-shi-yan-liu/"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#book"></use></svg><span>最短路径与最小生成树<small>数据结构与算法实验六</small></span><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#right"></use></svg></a>
+    </div>
+  </li>
+<li data-port="photo" data-chart=".└┐└L┘│─┌┐└│─┘┐S┌└┘┐c┌│─┐" data-mail="7 22">
+    <button type="button" class="port" data-stamp="你" disabled>
+      <svg viewBox="-50 -50 100 100" aria-hidden="true"><use href="#sea-boat" transform="translate(0 0) scale(0.53)"/></svg>
+      <span>东西两岸</span>
+    </button>
+    <div class="mail-slip">
+      <h3><small>08</small> 东西两岸</h3>
+      <p class="outbound">东岸和西岸各寄来一张合影。
+咦，怎么都有一只戴花的小海豹？</p>
+      <p class="reply">你把两张照片叠在窗玻璃上试试。
+看，两朵雏菊，刚好合成一朵。</p>
+      <p class="sender">—— 海豹邮局</p>
+      <a href="/2026/12/28/llm-multi-agent-systems/"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#book"></use></svg><span>基于大语言模型的多智能体系统工作流程与原理</span><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#right"></use></svg></a>
+    </div>
+  </li></ol>
+        <p class="log-note">点图选港口，盖过章的回信可以重读。<span>邮戳只保存在当前浏览器。</span></p>
+        <div class="passage">
+          <button type="button" data-invite><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#link"></use></svg>复制海图链接</button>
+          <a class="back-chart" href="/voyage/">回海图</a>
+          <a href="/voyage/theatre/"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#mail"></use></svg>纸剧场<svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#right"></use></svg></a>
+        </div>
+        <input class="chart-url" type="text" readonly aria-label="手动复制海图链接" hidden>
+        <p class="copy-status" role="status"></p>
+      </section>
+    </div>
+    <dialog id="landfall" aria-labelledby="letter-title">
+    <div class="mail-paper">
+      <form method="dialog">
+        <button class="icon-button" data-close aria-label="收好回信"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#close"></use></svg></button>
+      </form>
+      <div class="postmark" aria-hidden="true"><svg></svg><b>海风号</b></div>
+      <h2 id="letter-title" tabindex="-1"></h2>
+      <div class="opened-letter mail-slip">
+        <p class="reply"></p>
+        <p class="sender"></p>
+        <a href="#letters"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#book"></use></svg><span></span><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#right"></use></svg></a>
+      </div>
+      <details class="last-secret">
+        <summary>把八封回信的第一个字连起来…</summary>
+        <p><span>这</span><span>一</span><span>回</span><span>换</span><span>我</span><span>来</span><span>接</span><span>你</span></p>
+      </details>
+      <div class="reply-actions">
+        <button type="button" data-again><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#refresh"></use></svg>再开一次</button>
+        <button type="button" class="btn primary" data-next>下一航 <svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#arrow"></use></svg></button>
+        <a class="btn primary" href="/voyage/theatre/" hidden>拆最后一封 <svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#mail"></use></svg></a>
+      </div>
+    </div>
+  </dialog>
+  </div></main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>© 2023–2026 <a href="/about/">Seal</a></span>
+      <a href="/" aria-label="回到首页" class="watermark"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#waves"></use></svg></a>
+      <div><a href="/walk/"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#compass"></use></svg>散步图</a><a href="https://github.com/SealParadise" target="_blank" rel="noopener noreferrer">GitHub</a><a href="/atom.xml"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#rss"></use></svg>RSS</a></div>
+    </div>
+  </footer>
+  <a href="#top" class="to-top icon-button" aria-label="回到顶部" title="回到顶部" hidden><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#up"></use></svg></a>
+  <dialog id="search" aria-label="搜索文章">
+    <div class="search-line">
+      <svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#search"></use></svg><input type="search" aria-label="搜索关键词" placeholder="搜索文章、标签或正文…" autocomplete="off" autofocus>
+      <button aria-label="关闭搜索" class="icon-button" data-close><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#close"></use></svg></button>
+    </div>
+    <p class="search-info" role="status"></p>
+    <div class="results"></div>
+    <div class="shortcuts"><span><kbd>↑</kbd> <kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span></div>
+  </dialog>
+</body>
+</html>

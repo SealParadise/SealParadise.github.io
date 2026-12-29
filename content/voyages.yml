@@ -1,0 +1,135 @@
+# S 是向右开的小船，L 是左边靠岸的灯塔。六种航道顺时针旋转。
+# 图上方为第 1 行，左边为 A 列。mail 标出沿途要收的信。
+# . 浪花，i 松岛，b 浮标，w 鲸，f 鱼，p 企鹅，c 螃蟹，r 礁石。
+# id 会留在读者的航海日志和分享链接里。
+# 八封回信的首字也是邮戳，连起来读是小白捎给领航员的话。
+- id: clock
+  name: 红帽灯塔
+  line: |-
+    今天是小白第一次掌舵。
+    斑斑说，认准那顶红帽子就好。
+  from: 守塔的斑斑
+  note: |-
+    这座塔的钟，我偷偷拨慢了一分钟。
+    这样你挥完手，我还来得及挥回去。
+  post: /2024/02/25/web-kai-fa-ji-zhu-shi-yan-yi/
+  chart: |-
+    .┌─L
+    i─.r
+    S┐.w
+    .b..
+- id: hat
+  name: 草帽渡口
+  line: |-
+    虎溪的风借走了一顶草帽。
+    小白追到海边，只看见一条金尾巴。
+  from: 虎溪龙鲤
+  note: |-
+    一顶草帽，翻过来就是一条船。
+    借到明天，行吗？还有九条小鱼在排队。
+  post: /2024/07/12/shu-zi-dong-hua-yu-you-xi-she-ji-you-xi-ce-hua-shu/
+  chart: |-
+    r.└L
+    ┌┐─f
+    S┘│.
+    .└┐i
+- id: leaf
+  name: 枫叶浅滩
+  line: |-
+    书馆的信箱里躺着一片湿漉漉的枫叶。
+    信呢？还浮在海上。
+  from: 奚书馆的管理员
+  note: |-
+    回信湿透了，墨点鳟的借书卡倒还好。
+    签名那一栏，留了一小排泡泡。
+  post: /2023/10/30/ruan-jian-zong-he-shi-jian-she-ji-bao-gao/
+  mail: [B2]
+  chart: |-
+    i└┐.
+    .─│f
+    S┐┌L
+    b└┐.
+- id: ice
+  name: 黑白冰港
+  line: |-
+    岸上站着一排穿礼服的小客人。
+    哪位约了小白来量身高？
+  from: 冰港最矮的企鹅
+  note: |-
+    换了三把尺子，喙长和鳍长都没变。
+    可我明明长高了半颗纽扣呀！
+  post: /2024/02/25/ren-gong-zhi-neng-dao-lun-shi-yan-si/
+  mail: [C4]
+  chart: |-
+    r┌┐p
+    .─└L
+    S┌┐┐
+    p└│┐
+- id: coin
+  name: 贝壳集市
+  line: |-
+    一只小螃蟹攥着一角钱，
+    排在买邮票的队伍里。
+  from: 横着走的小顾客
+  note: |-
+    我用两枚五分换了十枚一分。
+    晃晃信封听，一角钱变得好响！
+  post: /2023/10/30/suan-fa-she-ji-yu-fen-xi-shang-ji-lian-xi-2/
+  mail: [C1]
+  chart: |-
+    └─│┌.
+    ┘┘c│r
+    S┐.─.
+    .│b┌L
+    f└─┐.
+- id: moon
+  name: 月亮锚地
+  line: |-
+    月亮收到了两封信，一封从天上来，
+    另一封还在往下滴水。
+  from: 月白纱
+  note: |-
+    来信说，卫星刚绕完一圈。
+    我也在水里绕了一圈。看，水纹还在。
+  post: /2023/10/30/shu-xue-shi-yan-di-liu-zhou-zuo-ye/
+  mail: [B1, C5]
+  chart: |-
+    .└│┐.
+    S┐┘─┌
+    b┌┐└┘
+    w.─┌L
+    .f└┐.
+- id: pine
+  name: 松针群岛
+  line: |-
+    海图上有三条路，风催小白抄近道。
+    松树说，别落下两座小岛的信。
+  from: 画海图的斑斑
+  note: |-
+    接两封信，得绕一点路。
+    最短的那条我用铅笔画。你这条，用金笔。
+  post: /2023/10/30/shu-ju-jie-gou-yu-suan-fa-shi-yan-liu/
+  mail: [C2, B5]
+  chart: |-
+    i└┌..
+    S┐─.i
+    └│┘┐.
+    ─└┘┐L
+    ┌─│└b
+- id: photo
+  name: 东西两岸
+  line: |-
+    东岸和西岸各寄来一张合影。
+    咦，怎么都有一只戴花的小海豹？
+  from: 海豹邮局
+  note: |-
+    你把两张照片叠在窗玻璃上试试。
+    看，两朵雏菊，刚好合成一朵。
+  post: /2026/12/28/llm-multi-agent-systems/
+  mail: [C2, C5]
+  chart: |-
+    .└┐└L
+    ┘│─┌┐
+    └│─┘┐
+    S┌└┘┐
+    c┌│─┐

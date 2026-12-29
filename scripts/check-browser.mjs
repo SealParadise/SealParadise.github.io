@@ -6,6 +6,7 @@ import { readPosts } from './content.mjs'
 import { pageSize } from './listings.mjs'
 import { stars } from './constellations.mjs'
 import { places } from './walk.mjs'
+import { voyages } from './voyage.mjs'
 import { fish } from './fishing.mjs'
 import { scenes } from './postcards.mjs'
 
@@ -26,6 +27,7 @@ try {
     const errors = await checkRequests(page, site.origin)
     page.on('request', req => files.push(new URL(req.url()).pathname))
     const get = selector => page.locator(selector)
+    const scheme = () => page.evaluate(() => getComputedStyle(document.documentElement).colorScheme)
     const open = async path => {
       files.length = 0
       await page.goto(site.origin + path, { waitUntil: 'networkidle' })
@@ -33,6 +35,7 @@ try {
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), path)
       assert(!files.some(file => /(?:\.pdf|book-codes\.json|\/routes\/[^/]+\.json|\/(?:surf|paper|booth-print|search|backup|outline|lamp|loupe|bookmark)\.(?:xml|js|css))$/i.test(file)), path)
       if (!path.startsWith('/booth/')) assert(!files.some(file => file.startsWith('/assets/booth.')), path)
+      if (!path.startsWith('/voyage/')) assert(!files.some(file => /\/(?:voyage|theatre|channel)\./.test(file)), path)
     }
     const print = async (button, w, h) => {
       const [file] = await Promise.all([page.waitForEvent('download'), get(button).click()])
@@ -49,6 +52,8 @@ try {
     await get('.search-filters').waitFor()
     await get('#search input').fill('合照')
     assert.equal(await get('.results a').first().getAttribute('href'), '/booth/')
+    await get('#search input').fill('登船')
+    assert.equal(await get('.results a').first().getAttribute('href'), '/voyage/')
     await get('#search input').fill('早安')
     assert.equal(await get('.results a').first().getAttribute('href'), '/observatory/#dawn')
     await get('#search input').press('Enter')
@@ -61,6 +66,7 @@ try {
 
     await open('/walk/')
     await get('[data-plan]').click()
+    assert(!await get('.embark').isVisible())
     for (const id of ['books', 'sky', 'dawn']) await get('[data-stop=' + id + ']').click()
     await get('[data-done]').click()
     assert(page.url().endsWith('#via=books.sky.dawn'))
@@ -127,6 +133,65 @@ try {
     assert(!await get('#photos').isVisible())
     assert.equal(await get('.backdrop').first().getAttribute('href'), '#view-dawn')
 
+    await open('/walk/#via=books.sky.dawn')
+    if (!mobile) await get('#theme').click()
+    await page.emulateMedia({ media: 'print' })
+    assert.equal(await scheme(), 'light')
+    assert(!await get('.embark').isVisible() && await get('.walk-ticket').isVisible())
+    await page.emulateMedia({ media: 'screen' })
+    await get('.embark').click()
+    await page.waitForURL(site.origin + '/voyage/#via=books.sky.dawn', { waitUntil: 'networkidle' })
+    assert.equal(await get('.voyage-heading a').evaluate(a => a.hash), '#via=books.sky.dawn')
+    assert.equal(await get('.site-footer a[href*="/walk/"]').evaluate(a => a.hash), '#via=books.sky.dawn')
+    assert(!files.includes('/assets/theatre.js'))
+    const embarked = files.length
+    await get('.waterways .guide').press('Enter')
+    await get('.waterways .guide').click()
+    for (const [i, port] of voyages.entries()) {
+      if (i > 0) {
+        await get('#landfall [data-next]').click()
+        for (let n = 0; n < port.board.length && await get('[data-help]').isVisible(); n++) {
+          await get('[data-help]').click()
+        }
+      }
+      await get('#landfall[open]').waitFor()
+      assert.equal(await get('.opened-letter a').getAttribute('href'), port.post)
+      assert.equal(await get('.port.delivered').count(), i + 1)
+    }
+    await get('.last-secret summary').click()
+    assert.equal(await get('.last-secret p').textContent(), '这一回换我来接你')
+    assert.deepEqual(files.slice(embarked), [], '切换海图和拆信时不应再发出请求')
+    await get('.reply-actions a').click()
+    const lastChart = '#chart=' + voyages.at(-1).id + '&via=books.sky.dawn'
+    await page.waitForURL(site.origin + '/voyage/theatre/' + lastChart)
+    assert.equal(await get('.toy-heading a').evaluate(a => a.hash), lastChart)
+    await get('[data-shore="100"]').click()
+    assert(await get('.home-note').isVisible())
+    await get('.tab-controls input').press('Home')
+    assert(await get('.pull-tip').isVisible())
+    assert(!files.includes('/assets/paper.js'))
+    if (mobile) await print('.workshop-tools [data-save]', 3120, 2088)
+    await page.emulateMedia({ media: 'print' })
+    assert(await get('.cut-sheet').isVisible() && !await get('.toy-desk').isVisible())
+    assert.equal(await scheme(), 'light', '深色模式打印图纸时页边也应是白色')
+    await page.emulateMedia({ media: 'screen' })
+    if (!mobile) {
+      assert.equal(await scheme(), 'dark')
+      await get('#theme').click()
+    }
+    await open('/voyage/#chart=leaf&via=books.sky.dawn')
+    assert.equal(await get('.port.delivered').count(), voyages.length)
+    await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { value: undefined }))
+    await get('[data-invite]').click()
+    assert.equal(await get('.chart-url').inputValue(), site.origin + '/voyage/#chart=leaf')
+    await page.evaluate(id => localStorage.removeItem('seal.voyage.' + id), voyages[1].id)
+    await open('/walk/#via=books.sky.dawn')
+    await get('.embark').click()
+    await page.waitForURL(site.origin + '/voyage/#via=books.sky.dawn')
+    assert.equal(await get('#port-name span').textContent(), voyages[1].name)
+    await open('/voyage/#chart=' + voyages[2].id)
+    assert.equal(await get('#port-name span').textContent(), voyages[2].name)
+
     const article = posts.find(p => p.headings.length > 1)
     await open(article.url)
     await get(mobile ? '.chapter-button' : '.toc-more').click()
@@ -178,6 +243,8 @@ try {
     ['/library/', '[data-post] > a', posts.length],
     ['/walk/', '.cape-art a', places.length],
     ['/booth/', '.proofs a', 3],
+    ['/voyage/', '.mail-slip a', voyages.length],
+    ['/voyage/theatre/', '.paper-stage', 1],
     ['/observatory/', '.star-story', stars.length],
     ['/fishing/', '#journal img', fish.length],
     ['/postcards/', '.full-art', scenes.length]
@@ -196,7 +263,7 @@ try {
   }
   assert.deepEqual(errors.filter(error => !blockedModules.has(error)), [])
   await context.close()
-  console.log('320px · 关闭 JavaScript 时的封面、书目、地图、合照、星图故事、鱼图鉴与明信片检查通过。')
+  console.log('320px · 关闭 JavaScript 时的封面、书目、地图、合照、回信、纸剧场、星图故事、鱼图鉴与明信片检查通过。')
 } finally {
   await browser.close()
   site?.close()

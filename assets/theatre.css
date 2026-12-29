@@ -1,0 +1,102 @@
+.paper-port { max-width: 1150px; margin-block: clamp(22px, 5vw, 45px) clamp(40px, 7vw, 88px); }
+.puppets { display: block; position: absolute; }
+.toy-heading, .toy-heading h1, .tab-controls, .tab-controls button, .workshop-tools { display: flex; align-items: center; }
+.toy-heading { justify-content: space-between; gap: 10px; margin-bottom: clamp(22px, 3.2vw, 39px); }
+.toy-heading h1 { font-size: clamp(24px, 2.8vw, 32px); gap: 11px; }
+.toy-heading h1 .icon { font-size: 1.13em; }
+.toy-heading .btn, .toy-heading h1 .icon { color: var(--accent); }
+.toy-desk {
+  display: grid;
+  align-items: start;
+  gap: clamp(24px, 4vw, 54px);
+  grid-template-columns: minmax(0, 2.1fr) minmax(315px, 1fr);
+}
+.paper-stage { width: 100%; height: auto; display: block; touch-action: pan-y pinch-zoom; cursor: grab; user-select: none; }
+.paper-stage:active { cursor: grabbing; }
+.paper-window { filter: drop-shadow(0 4px 5px #1644672b); forced-color-adjust: none; }
+[data-theme=dark] .paper-window { filter: drop-shadow(0 5px 7px #020d1680); }
+.tab-controls { margin: 21px auto 8px; gap: 16px; width: 92%; }
+.tab-controls input { min-width: 30px; flex: 1; height: 44px; margin: 0; cursor: ew-resize; accent-color: #1684a9; }
+.tab-controls button { min-height: 44px; flex: none; gap: 5px; color: var(--accent); font-weight: 550; }
+.tab-controls button:first-child { color: #af442c; }
+[data-theme=dark] .tab-controls button:first-child { color: #ffab8c; }
+.tab-controls button:hover { text-decoration: underline; text-underline-offset: 4px; }
+.toy-letter { text-align: center; text-wrap: balance; color: var(--ink); font-size: 18px; margin-top: 7px; }
+.home-note span { display: inline-block; margin-left: .65em; }
+.toy-letter:not(.docked) .home-note, .docked .pull-tip { display: none; }
+.paper-workshop { position: relative; padding: clamp(23px, 2.5vw, 34px) clamp(22px, 2.2vw, 30px) 24px; }
+.paper-workshop::before {
+  content: "";
+  position: absolute;
+  inset: 0 18px auto;
+  height: 5px;
+  background: repeating-linear-gradient(115deg, #5098b2 0 14px, transparent 14px 24px, #e97f60 24px 38px, transparent 38px 48px);
+}
+.paper-workshop h2 { font-size: 23px; margin-bottom: 8px; }
+.paper-workshop p { font-size: 15px; color: var(--secondary); }
+.paper-workshop ol { margin: 22px 0; padding-left: 24px; }
+.paper-workshop li { padding-left: 4px; font-size: 15px; line-height: 1.85; text-wrap: balance; }
+.paper-workshop li::marker { font: 800 16px Nunito,sans-serif; color: var(--accent); }
+.paper-workshop li + li { margin-top: 11px; }
+.workshop-tools { flex-wrap: wrap; gap: 10px; }
+.workshop-tools .btn { flex: 1 1 max-content; padding: 10px 7px; }
+.paper-workshop .workshop-note { min-height: 1.65em; margin-top: 14px; font-size: 13px; }
+.no-js .tab-controls, .no-js .workshop-tools, .cut-sheet { display: none; }
+.paper-port:not(.ready) :is(.tab-controls, .workshop-tools) { visibility: hidden; }
+.paper-port:not(.ready) .paper-stage { touch-action: auto; cursor: default; }
+.no-js .paper-stage .moving-strip { transform: translateX(var(--distance)); }
+.no-js .toy-letter .home-note { display: inline; }
+.no-js .pull-tip { display: none; }
+@media (max-width: 900px) {
+  .theatre .to-top { display: none; }
+  .paper-port { max-width: 640px; }
+  .toy-desk { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .tab-controls { margin-top: 13px; }
+  .toy-letter { font-size: 16px; }
+  .paper-workshop h2 { font-size: 20px; }
+  .paper-workshop ol { margin-block: 16px 20px; }
+}
+@media (max-width: 540px) {
+  .toy-heading { margin-bottom: 19px; }
+  .toy-heading h1 { font-size: clamp(19px, 5.4vw, 23px); gap: 7px; }
+  .toy-heading .btn { font-size: 14px; padding: 7px 11px; }
+  .tab-controls { gap: 10px; margin-block: 9px 0; width: 100%; }
+  .tab-controls button, .toy-letter { font-size: 14px; }
+  .paper-workshop li { font-size: 14px; }
+  .paper-workshop li + li { margin-top: 6px; }
+  .workshop-tools .btn { font-size: 14px; }
+}
+@media (max-width: 490px) {
+  .footer-inner [href*="/walk/"] .icon { display: none; }
+}
+@media (max-width: 360px) {
+  .toy-heading .btn .icon { display: none; }
+  .toy-letter { font-size: 13px; }
+}
+@media screen and (max-height: 545px) {
+  html:has(.paper-port) { scroll-padding-top: 8px; }
+  .theatre .site-header { position: relative; }
+  .paper-port { margin-top: 14px; }
+  .toy-heading { margin-bottom: 12px; }
+  .toy-heading h1 { font-size: 21px; }
+  .toy-heading .btn { font-size: 14px; padding: 6px 9px; }
+  .puppet-show { max-width: max(290px, 180svh - 197px); width: 100%; margin-inline: auto; }
+  .tab-controls { margin-block: 8px 0; width: 100%; gap: 10px; }
+  .toy-letter, .tab-controls button { font-size: 14px; }
+  .paper-workshop { padding: 20px 16px; }
+  .paper-workshop li, .workshop-tools .btn { font-size: 14px; }
+}
+@media screen and (max-height: 545px) and (min-width: 675px) {
+  .paper-port { max-width: 1000px; width: 94%; }
+  .toy-desk { grid-template-columns: minmax(0, 1.55fr) minmax(252px, 1fr); gap: 20px; }
+  .puppet-show { position: sticky; top: 8px; }
+}
+@page { size: A4 landscape; margin: 10mm; }
+@media print {
+  /* The browser also uses the root colour scheme for the page margins. */
+  :root[data-theme] { color-scheme: light; }
+  html, body { display: block; min-height: 0; background: white; margin: 0; }
+  .site-header, .site-footer, .skip, .to-top, .toy-heading, .toy-desk, dialog, .trip-bar { display: none !important; }
+  .paper-port { width: 100%; margin: 0; max-width: none; }
+  .cut-sheet { display: block; width: min(100%, 260mm); margin-inline: auto; height: auto; print-color-adjust: exact; }
+}

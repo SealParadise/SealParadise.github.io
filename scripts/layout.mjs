@@ -25,12 +25,23 @@ export const inlineStyles = {
   '/': ['style', 'lighthouse', 'meadow', 'shore'],
   '/friends/': ['style', 'friends'],
   '/booth/': ['style', 'booth'],
+  '/voyage/': ['style', 'voyage'],
+  '/voyage/theatre/': ['style', 'theatre'],
   '/postcards/': ['style', 'postcards', 'festival-books'],
   reading: ['style', 'article', 'reading']
 }
 const embedded = new Map(Object.entries(inlineStyles).map(([key, styles]) => [
   key, styles.map(name => read('assets/' + name + '.css').trim()).join('\n')
 ]))
+
+// Only hint at modules imported when the page starts. Keep optional
+// actions, such as the paper theatre's PNG download, out of this list.
+const modulePreloads = {
+  postcards: ['postcard-data', 'postcard-print', 'festival-books'],
+  library: ['marks'],
+  walk: ['itinerary'],
+  voyage: ['channel']
+}
 
 const nav = active => links.map(([href, label]) =>
   `<a href="${href}"${active === href ? ' aria-current="page"' : ''}>${label}</a>`).join('')
@@ -145,7 +156,7 @@ function footer() {
   </dialog>`
 }
 
-export function page({ url, title, description, body, active, post, cover, type = '' }) {
+export function page({ url, title, description, body, active, post, cover, type = '', favicon = '/assets/seal.svg' }) {
   const full = title ? `${title} · ${site.name}` : site.name
   const summary = description || site.description
   const canonical = absolute(url)
@@ -153,10 +164,9 @@ export function page({ url, title, description, body, active, post, cover, type 
   <link rel="stylesheet" href="${post.url}demo.css">
   <script type="module" src="${post.url}demo.js"></script>` : ''
   const features = url === '/' ? ['lighthouse', 'meadow', 'shore']
-    : ['fishing', 'postcards', 'library', 'observatory', 'walk', 'booth', 'missing'].includes(type) ? [type] : []
+    : ['fishing', 'postcards', 'library', 'observatory', 'walk', 'booth', 'voyage', 'theatre', 'missing'].includes(type) ? [type] : []
   const styles = ['style', ...(post ? ['article'] : features)]
-  const modules = type === 'postcards' ? ['postcard-data', 'postcard-print', 'festival-books']
-    : type === 'library' ? ['marks'] : type === 'walk' ? ['itinerary'] : []
+  const modules = modulePreloads[type] || []
   const preload = modules.map(name => `\n  <link rel="modulepreload" href="/assets/${name}.js">`).join('')
   const sheet = embedded.get(post?.headings.length > 1 ? 'reading' : url)
   const css = sheet ? `<style>${sheet}</style>`
@@ -179,7 +189,7 @@ export function page({ url, title, description, body, active, post, cover, type 
   <meta property="og:url" content="${esc(canonical)}">
   <meta property="og:image" content="${absolute(cover || '/assets/art/coast.webp')}">
   ${url === '/404.html' ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${esc(canonical)}">`}
-  <link rel="icon" type="image/svg+xml" href="/assets/seal.svg">
+  <link rel="icon" type="image/svg+xml" href="${esc(favicon)}">
   <link rel="alternate" type="application/atom+xml" title="${esc(site.name)}" href="/atom.xml">
   <link rel="preload" href="/assets/fonts/nunito-basic.woff2" as="font" type="font/woff2" crossorigin>
   <script>${preferences}</script>${url === '/' || type === 'fishing' ? `\n  <script>${landscape}</script>` : ''}

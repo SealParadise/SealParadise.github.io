@@ -7,6 +7,9 @@ import { hats } from './booth-pups.mjs'
 import { readTicket, stationLink } from '../assets/itinerary.js'
 
 export function checkWalk(nodes) {
+  const embark = nodes.find(n => attr(n, 'class') === 'embark')
+  assert.equal(attr(embark, 'href'), '/voyage/')
+  assert(attr(embark, 'aria-label').includes(textOf(embark)))
   const ids = places.map(p => p.id)
   assert.equal(new Set(ids).size, ids.length)
   const signs = nodes.filter(n => attr(n, 'data-stop'))

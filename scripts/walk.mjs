@@ -44,6 +44,7 @@ export function walk() {
       <div class="chart">
         ${island(places)}
         <button type="button" data-spin aria-label="转动罗盘，换一条路线" title="转一转罗盘，换条路"></button>
+        <a class="embark" href="/voyage/" aria-label="登船，和小白开着海风号去送信"><span>登船</span></a>
       </div>
       <div class="route-edit" hidden>
         <h2>画一条小路</h2>

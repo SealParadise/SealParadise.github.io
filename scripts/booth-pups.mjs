@@ -15,7 +15,7 @@ export const hats = {
   wool: { size: 134, fit: 'translate(-12 -122) rotate(-8) scale(1 .88)' }
 }
 
-function wardrobe() {
+export function daisyPin() {
   return `<g id="hat-daisy" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
       <g fill="#84c47c" stroke="#34685d">
         <path d="M3 5Q-64 30-81-25Q-35-40 3 5ZM-4 11Q53 26 70-31Q28-34-4 11Z"/>
@@ -27,7 +27,11 @@ function wardrobe() {
       <circle r="23" fill="#ffbc39" stroke="#b76829"/>
       <path d="M-11-7Q-8-14 2-13" fill="none" stroke="#fff29a" stroke-width="6"/>
       <path d="M2 9h.5m9-11h.5" stroke="#e78c25"/>
-    </g>
+    </g>`
+}
+
+function wardrobe() {
+  return `${daisyPin()}
     <g id="hat-mail" stroke="#183954" stroke-linejoin="round" stroke-linecap="round" stroke-width="5">
       <path d="M-94 7C-144-19-111-67-63-81Q-16-103 35-93C134-79 154-14 96 8Z" fill="#355a83"/>
       <path d="M-104-29Q-89-70-14-80" fill="none" stroke="#6388ae" stroke-width="9"/>

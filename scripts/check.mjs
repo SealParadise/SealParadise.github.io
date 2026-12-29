@@ -11,6 +11,8 @@ import { scenes } from './postcards.mjs'
 import { checkLibrary, checkSearch, courseChecks } from './check-library.mjs'
 import { checkSky } from './check-sky.mjs'
 import { checkBooth, checkWalk } from './check-walk.mjs'
+import { checkTheatre, checkVoyage } from './check-voyage.mjs'
+import { captainIcon } from './vessel.mjs'
 import { stars } from './constellations.mjs'
 import { prepare } from '../assets/festival-stage.js'
 import { festivalsOn, nextDates, untilMidnight, solarTerms, solarDates, calendarYear } from '../assets/festival-calendar.js'
@@ -67,6 +69,10 @@ for (const path of paths) {
   if (path === '/library/') checkLibrary(nodes, posts)
   if (path === '/walk/') checkWalk(nodes)
   if (path === '/booth/') checkBooth(nodes)
+  if (path === '/voyage/') checkVoyage(nodes)
+  else assert.doesNotMatch(html, /\/assets\/(?:voyage|channel)\./, path + ' 提前加载了海图')
+  if (path === '/voyage/theatre/') checkTheatre(nodes)
+  else assert(!html.includes('/assets/theatre.'), path + ' 提前加载了纸剧场')
   if (path === '/404.html') {
     const nav = nodes.find(n => attr(n, 'data-directory'))
     const directory = JSON.parse(attr(nav, 'data-directory'))
@@ -179,6 +185,10 @@ for (const path of paths) {
     for (const name of ['src', 'href', 'data-preview', 'data-painting', 'poster']) {
       const raw = attr(node, name)
       if (!raw) continue
+      if (tag === 'link' && attr(node, 'rel') === 'icon' && path.startsWith('/voyage/')) {
+        assert.equal(raw, captainIcon)
+        continue
+      }
       const target = new URL(raw, url)
       if (tag !== 'a' && attr(node, 'rel') !== 'canonical') {
         assert.equal(target.origin, site.url, `外部资源 ${path} → ${raw}`)
