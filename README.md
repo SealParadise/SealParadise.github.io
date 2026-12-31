@@ -3,11 +3,12 @@
 [Seal 的个人博客](https://sealparadise.github.io/)，收录课程笔记、实验报告和项目实践。站点使用 Node.js 从 Markdown 文件生成静态网页，由 GitHub Pages 托管。
 
 - 按日期浏览[文章归档](https://sealparadise.github.io/archives/)，或到[奚书馆](https://sealparadise.github.io/library/)按课程选读、查看书签。按 `/` 搜索，也可以[订阅更新](https://sealparadise.github.io/atom.xml)。
+- 归档页的[海风慢车](https://sealparadise.github.io/train/)给你留了靠窗的位子。擦亮车窗，沿途读六篇旧文。集齐六颗星，还有一班夜车。在雾上画一笔，把链接发给朋友，对方就能看见你落笔的顺序。保存的车票上有通往原文的二维码。
 - 打开[海风岬散步图](https://sealparadise.github.io/walk/)，去[虎溪小钓](https://sealparadise.github.io/fishing/)，在[观星台](https://sealparadise.github.io/observatory/)等日出，再到[海豹邮局](https://sealparadise.github.io/postcards/)寄张明信片。
 - 点点[友链](https://sealparadise.github.io/friends/)里碰鼻尖的海豹，就能找到[海风照相亭](https://sealparadise.github.io/booth/)。也可以在散步图上选好三站，沿途拍一组三连照。挑一格存成一对头像，或用浏览器打印，沿虚线剪下相纸和头像。
 - 点散步图南边的小船，登上[海风号](https://sealparadise.github.io/voyage/)。转动航道，帮小白把信送到灯塔。八封回信各夹着一篇旧文。下次登船，会从第一个没盖章的港口继续。拉一拉[纸剧场](https://sealparadise.github.io/voyage/theatre/)的纸条，还能让小船靠岸。用一张 A4 纸就能把它带回家。
 
-书签、收藏和收到的邮戳保存在当前浏览器。照相亭只拍插画，无需打开摄像头。分享链接中的明信片内容和日出昵称对持有链接的人可见，请勿填写隐私信息。
+书签、收藏、慢车星星和收到的邮戳保存在当前浏览器。照相亭只拍插画，无需打开摄像头。分享链接中的明信片内容、雾窗画和日出昵称对持有链接的人可见，请勿填写隐私信息。
 
 ## 本地预览
 
@@ -29,6 +30,8 @@ npm run dev
 站点资料和友链在 [content/site.yml](content/site.yml)，书单和互动文案在 [content/](content/)，页面模板在 [scripts/](scripts/)，样式、前端脚本和插画在 [assets/](assets/)。直接修改生成的 HTML 会在下次构建时被覆盖。
 
 海风号的海图、回信和旧文链接都在 [content/voyages.yml](content/voyages.yml)。修改时请保留港口的 `id`，以便已有邮戳和分享链接继续生效。`npm test` 会检查每张海图能否收齐信件并抵达灯塔。
+
+慢车的站名、故事和旧文链接在 [content/train.yml](content/train.yml)。六站按文章发表月份排列，最后是夜班车。修改时请保留车站的 `id`，以便以前的星星和雾窗画还能找到原来的风景。
 
 ## 构建与发布
 

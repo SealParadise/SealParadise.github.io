@@ -11,6 +11,11 @@ export const camera = `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
   <circle cx="12" cy="13" r="4"/><path d="M18.5 10h.1"/>
 </svg>`
 
+export const trainIcon = `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+  <rect x="4" y="3" width="16" height="15" rx="4"/>
+  <path d="M4 11h16M12 3v8M8 14.5h.5m7 0h.5M8 18l-3 4m11-4 3 4M7 20.5h10"/>
+</svg>`
+
 const links = [
   ['/', '首页'], ['/archives/', '归档'], ['/categories/', '分类'],
   ['/tags/', '标签'], ['/friends/', '友链'], ['/about/', '关于']
@@ -25,6 +30,7 @@ export const inlineStyles = {
   '/': ['style', 'lighthouse', 'meadow', 'shore'],
   '/friends/': ['style', 'friends'],
   '/booth/': ['style', 'booth'],
+  '/train/': ['style', 'train'],
   '/voyage/': ['style', 'voyage'],
   '/voyage/theatre/': ['style', 'theatre'],
   '/postcards/': ['style', 'postcards', 'festival-books'],
@@ -45,6 +51,7 @@ const modulePreloads = {
   postcards: ['postcard-data', 'postcard-print', 'festival-books'],
   library: ['marks'],
   walk: ['itinerary'],
+  train: ['train', 'mist'],
   voyage: ['channel']
 }
 

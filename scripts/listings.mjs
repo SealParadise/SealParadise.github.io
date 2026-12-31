@@ -1,5 +1,5 @@
 import { site, esc, read, taxonomy, groupBy } from './content.mjs'
-import { icon, hero } from './layout.mjs'
+import { icon, hero, trainIcon } from './layout.mjs'
 import { coverImage, smallArt } from './covers.mjs'
 import { festivalDialog } from './festivals.mjs'
 
@@ -135,8 +135,8 @@ export function home(posts, n, data) {
   </div>`
 }
 
-export function titleBlock(symbol, title, detail = '') {
-  return `<div class="page-title"><h1>${icon(symbol)}${esc(title)}</h1>${detail ? `<p>${esc(detail)}</p>` : ''}</div>`
+export function titleBlock(symbol, title, detail = '', action = '') {
+  return `<div class="page-title"><h1>${icon(symbol)}${esc(title)}</h1>${detail ? `<p>${esc(detail)}</p>` : ''}${action}</div>`
 }
 
 export function listing(posts, base, n, total, title, data) {
@@ -145,10 +145,12 @@ export function listing(posts, base, n, total, title, data) {
   const label = isArchive ? '文章归档' : isTag ? '全部标签' : '全部分类'
   const parent = '/' + base.split('/')[1] + '/'
   const symbol = isArchive ? 'archive' : isTag ? 'tags' : 'folder'
+  const pass = base === '/archives/' && n === 1
+    ? `<a class="chip" style="margin:-6px 0 -6px auto;min-height:44px;gap:5px" href="/train/" title="坐海风慢车，沿途读六篇旧文">${trainIcon}海风慢车</a>` : ''
   return `<div class="wrap two-columns">
     <section>
       ${base !== parent ? `<a class="back" href="${parent}">${icon('left')}${label}</a>` : ''}
-      ${titleBlock(symbol, title, `共 ${total} 篇文章`)}
+      ${titleBlock(symbol, title, pass ? `${total} 篇` : `共 ${total} 篇文章`, pass)}
       <div class="timeline panel">${[...groupBy(posts, 'year')].map(([year, entries]) =>
         `<h2><a href="/archives/${year}/">${year} 年</a></h2>
         ${entries.map(post => `<div class="row">

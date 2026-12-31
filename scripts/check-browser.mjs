@@ -7,6 +7,7 @@ import { pageSize } from './listings.mjs'
 import { stars } from './constellations.mjs'
 import { places } from './walk.mjs'
 import { voyages } from './voyage.mjs'
+import { stations } from './train.mjs'
 import { fish } from './fishing.mjs'
 import { scenes } from './postcards.mjs'
 import { encodeCard } from '../assets/postcard-data.js'
@@ -36,6 +37,9 @@ try {
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), path)
       assert(!files.some(file => /(?:\.pdf|book-codes\.json|\/routes\/[^/]+\.json|\/(?:surf|paper|booth-print|search|backup|outline|lamp|loupe|bookmark)\.(?:xml|js|css))$/i.test(file)), path)
       if (!path.startsWith('/booth/')) assert(!files.some(file => file.startsWith('/assets/booth.')), path)
+      if (!path.startsWith('/train/')) assert(!files.some(file => /^\/assets\/(?:train|mist)[.-]/.test(file)), path)
+      if (!path.startsWith('/train/#mist=')) assert(!files.includes('/assets/train-sketch.js'), path)
+      assert(!files.includes('/assets/train-print.js'), path)
       if (!path.startsWith('/voyage/')) assert(!files.some(file => /\/(?:voyage|theatre|channel)\./.test(file)), path)
     }
     const print = async (button, w, h) => {
@@ -55,6 +59,8 @@ try {
     assert.equal(await get('.results a').first().getAttribute('href'), '/booth/')
     await get('#search input').fill('登船')
     assert.equal(await get('.results a').first().getAttribute('href'), '/voyage/')
+    await get('#search input').fill('擦雾')
+    assert.equal(await get('.results a').first().getAttribute('href'), '/train/')
     await get('#search input').fill('早安')
     assert.equal(await get('.results a').first().getAttribute('href'), '/observatory/#dawn')
     await get('#search input').press('Enter')
@@ -193,6 +199,85 @@ try {
     await open('/voyage/#chart=' + voyages[2].id)
     assert.equal(await get('#port-name span').textContent(), voyages[2].name)
 
+    await open('/archives/')
+    assert.equal(await get('.page-title a').getAttribute('href'), '/train/')
+    await open('/train/')
+    const boarded = files.length
+    assert.deepEqual(files.filter(file => /^\/assets\/(?:train|mist)\.js$/.test(file)).sort(),
+      ['/assets/mist.js', '/assets/train.js'])
+    const ticketHeight = () => get('.rail-ticket').evaluate(ticket => ticket.offsetHeight)
+    const initialHeight = await ticketHeight()
+    const signWidth = () => get('.car-header h2').evaluate(sign => sign.offsetWidth)
+    const initialWidth = await signWidth()
+    const pane = await get('.rail-glass canvas').boundingBox()
+    if (mobile) {
+      for (const x of [.1, .25, .4, .55, .7]) {
+        await page.touchscreen.tap(pane.x + pane.width * x, pane.y + pane.height / 2)
+      }
+    } else {
+      await page.mouse.move(pane.x + 30, pane.y + 90)
+      await page.mouse.down()
+      await page.mouse.move(pane.x + pane.width - 35, pane.y + 90)
+      await page.mouse.up()
+    }
+    await get('.rail-glass.clear').waitFor()
+    await get('[data-fog]').click()
+    await get('[data-wipe]').press('Enter')
+    assert.equal(await get('.punched').count(), 1)
+    for (const [i, station] of stations.slice(0, -1).entries()) {
+      if (i === 1) {
+        await get('[data-forward]').press('Enter')
+        await page.keyboard.press('Tab')
+        assert(await get('[data-wipe]').evaluate(node => document.activeElement === node), '从车票换站后可直接擦窗')
+        await page.keyboard.press('Enter')
+      } else if (i) {
+        await get('[data-next]').click()
+        await get('[data-wipe]').press('Enter')
+      }
+      assert.equal(await get('.station-note:visible .rail-reading').getAttribute('href'), station.post)
+      assert.equal(await get('.punched').count(), i + 1)
+      assert.equal(await ticketHeight(), initialHeight, '换站后车票按钮应留在原位')
+    }
+    await get('[data-forward]').click()
+    assert.equal(await get('.station-note:visible').getAttribute('data-station'), 'night')
+    assert.equal(await ticketHeight(), initialHeight)
+    assert.equal(await signWidth(), initialWidth, '夜班车的站牌不应挤动换站按钮')
+    assert.deepEqual(files.slice(boarded), [], '擦亮车窗和换站不需要新请求')
+    await get('[data-sketch]').press('Enter')
+    await get('[data-shape=seal]').click()
+    await get('[data-shape=heart]').click()
+    await get('#mist [data-undo]').click()
+    await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { value: undefined }))
+    await get('#mist [data-copy]').click()
+    const drawing = await get('.mist-url:visible').inputValue()
+    assert(drawing.startsWith(site.origin + '/train/#mist=night.v1-'))
+    assert(!files.includes('/assets/book-codes.json'))
+    if (mobile) {
+      await page.setViewportSize({ width: 844, height: 390 })
+      assert(await get('#mist').evaluate(n => n.scrollHeight <= n.clientHeight && n.scrollWidth <= n.clientWidth),
+        '横屏画画时，工具应在画板旁边')
+      await print('#mist [data-save]', 1800, 1220)
+      await page.setViewportSize({ width: 390, height: 844 })
+    }
+    await page.keyboard.press('Escape')
+    await open('/train/#stop=ice')
+    assert.equal(await get('.punched').count(), stations.length - 1)
+    assert(await get('.rail-glass.clear').isVisible())
+    await open(drawing.slice(site.origin.length))
+    assert(await get('#mist[open] [data-play]').isEnabled())
+    if (!mobile) {
+      // Start a new drawing while the previous ticket waits for its QR plate.
+      await page.route('**/book-codes.json', async route => {
+        await get('#mist [data-erase]').click()
+        await route.continue()
+      }, { times: 1 })
+      await print('#mist [data-save]', 1800, 1220)
+      assert(await get('#mist [data-undo]').isDisabled())
+      assert.match(await get('.mist-hint').textContent(), /画一笔/)
+    }
+    await page.keyboard.press('Escape')
+    await page.waitForURL(site.origin + '/train/#stop=night')
+
     const article = posts.find(p => p.headings.length > 1)
     await open(article.url)
     await get(mobile ? '.chapter-button' : '.toc-more').click()
@@ -254,6 +339,7 @@ try {
     ['/library/', '[data-post] > a', posts.length],
     ['/walk/', '.cape-art a', places.length],
     ['/booth/', '.proofs a', 3],
+    ['/train/', '.station-note .rail-reading', stations.length],
     ['/voyage/', '.mail-slip a', voyages.length],
     ['/voyage/theatre/', '.paper-stage', 1],
     ['/observatory/', '.star-story', stars.length],
@@ -274,7 +360,7 @@ try {
   }
   assert.deepEqual(errors.filter(error => !blockedModules.has(error)), [])
   await context.close()
-  console.log('320px · 关闭 JavaScript 时的封面、书目、地图、合照、回信、纸剧场、星图故事、鱼图鉴与明信片检查通过。')
+  console.log('320px · 关闭 JavaScript 时的封面、书目、地图、合照、慢车、回信、纸剧场、星图故事、鱼图鉴与明信片检查通过。')
 } finally {
   await browser.close()
   site?.close()

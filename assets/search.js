@@ -5,6 +5,7 @@ export const stops = [
   ['海风号 · 海豹邮船', '/voyage/', '航海 航道 海图 出海 登船 小船 送信 拼图 领航', 'compass'],
   ['海风号纸剧场', '/voyage/theatre/', '拉纸条 手工 剪纸 打印 图纸 靠岸', 'mail'],
   ['海风照相亭', '/booth/', '海豹 合影 合照 拍照 三连拍 大头贴 相片 相纸 头像 照片', 'postcard'],
+  ['海风慢车', '/train/', '火车 列车 车票 车站 旧文 车窗 擦雾 雾窗 画画 涂鸦 夜班车', 'archive'],
   ['奚书馆', '/library/', '书单 借书 借书卡 纸书签', 'book'],
   ['我的书架', '/library/#shelf', '书签 继续阅读 接着读', 'bookmark'],
   ['海豹邮局', '/postcards/', '明信片 寄信 写信 邮票', 'postcard'],

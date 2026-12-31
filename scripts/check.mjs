@@ -12,6 +12,7 @@ import { checkLibrary, checkSearch, courseChecks } from './check-library.mjs'
 import { checkSky } from './check-sky.mjs'
 import { checkBooth, checkWalk } from './check-walk.mjs'
 import { checkTheatre, checkVoyage } from './check-voyage.mjs'
+import { checkTrain } from './check-train.mjs'
 import { captainIcon } from './vessel.mjs'
 import { stars } from './constellations.mjs'
 import { prepare } from '../assets/festival-stage.js'
@@ -69,6 +70,8 @@ for (const path of paths) {
   if (path === '/library/') checkLibrary(nodes, posts)
   if (path === '/walk/') checkWalk(nodes)
   if (path === '/booth/') checkBooth(nodes)
+  if (path === '/train/') checkTrain(nodes, posts)
+  else assert.doesNotMatch(html, /\/assets\/(?:train|mist)\./, path + ' 提前加载了慢车')
   if (path === '/voyage/') checkVoyage(nodes)
   else assert.doesNotMatch(html, /\/assets\/(?:voyage|channel)\./, path + ' 提前加载了海图')
   if (path === '/voyage/theatre/') checkTheatre(nodes)
@@ -88,7 +91,7 @@ for (const path of paths) {
     }
   }
   assert(!nodes.some(n => ['script', 'link'].includes(n.tagName) &&
-    /(?:search\.xml|\/(?:search|lamp|outline|loupe|bookmark|backup|surf|paper|book-print|star-print|walk-print|booth-print)\.(?:css|js)|\/routes\/[^/]+\.json|book-codes\.json|\.pdf)$/i
+    /(?:search\.xml|\/(?:search|lamp|outline|loupe|bookmark|backup|surf|paper|book-print|star-print|walk-print|booth-print|train-print|train-sketch)\.(?:css|js)|\/routes\/[^/]+\.json|book-codes\.json|\.pdf)$/i
       .test(attr(n, 'src') || attr(n, 'href'))), path + ' 提前加载了按需功能')
   if (path === '/postcards/' || path === '/library/') {
     assert(!html.includes('data-qr=') && !html.includes('book-codes.json'), '保存图片时再载入二维码')
@@ -185,7 +188,7 @@ for (const path of paths) {
     for (const name of ['src', 'href', 'data-preview', 'data-painting', 'poster']) {
       const raw = attr(node, name)
       if (!raw) continue
-      if (tag === 'link' && attr(node, 'rel') === 'icon' && path.startsWith('/voyage/')) {
+      if (tag === 'link' && attr(node, 'rel') === 'icon' && (path.startsWith('/voyage/') || path === '/train/')) {
         assert.equal(raw, captainIcon)
         continue
       }
@@ -259,6 +262,7 @@ assert(links.get('/').includes('/postcards/'))
 assert(links.get('/').includes('/library/'))
 assert(links.get('/').includes('/observatory/'))
 assert(links.get('/').includes('/walk/'))
+assert(links.get('/archives/').includes('/train/'))
 checkSky(posts)
 assert(links.get('/fishing/').includes('/postcards/'))
 const landscapes = new Set(scenes.map(p => p.id))

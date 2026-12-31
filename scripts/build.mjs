@@ -10,6 +10,7 @@ import { shelves, lesson } from './shelves.mjs'
 import { observatory } from './observatory.mjs'
 import { walk, itinerary, tickets } from './walk.mjs'
 import { booth } from './booth.mjs'
+import { train } from './train.mjs'
 import { voyage } from './voyage.mjs'
 import { theatre } from './theatre.mjs'
 import { stars, starPath, starStamp } from './constellations.mjs'
@@ -68,6 +69,7 @@ add('/library/', library(data))
 add('/observatory/', observatory())
 add('/walk/', walk())
 add('/booth/', booth())
+add('/train/', train(posts))
 add('/voyage/', voyage(posts))
 add('/voyage/theatre/', theatre())
 add('/postcards/', postcards(data))
