@@ -18,6 +18,9 @@
   <link rel="canonical" href="https://sealparadise.github.io/postcards/">
   <link rel="icon" type="image/svg+xml" href="/assets/seal.svg">
   <link rel="alternate" type="application/atom+xml" title="SealParadise" href="/atom.xml">
+  <link rel="modulepreload" href="/assets/postcard-data.js">
+  <link rel="modulepreload" href="/assets/postcard-print.js">
+  <link rel="modulepreload" href="/assets/festival-books.js">
   <link rel="preload" href="/assets/fonts/nunito-basic.woff2" as="font" type="font/woff2" crossorigin>
   <script>// Apply saved preferences before painting the page.
 (() => {
@@ -138,7 +141,6 @@ a, button, summary { -webkit-tap-highlight-color: transparent; }
 .skip { position: fixed; z-index: 50; top: -80px; left: 12px; padding: 10px 20px; border-radius: 10px; background: var(--surface); }
 .skip:focus { top: 12px; }
 
-/* Navigation */
 .site-header {
   position: sticky;
   top: 0;
@@ -177,11 +179,9 @@ kbd { border-radius: 5px; border: 1px solid var(--line); padding: 2px 5px; backg
 #menu[aria-expanded="true"] svg:first-of-type, #menu[aria-expanded="false"] svg:last-of-type { display: none; }
 [data-theme="dark"] #theme svg:last-of-type { display: block; }
 
-/* Match the single image preload in theme.js. Older browsers keep WebP. */
 @supports (background-image: image-set(url("") type("image/avif"))) {
   :root { --coast: image-set(var(--coast-avif) type("image/avif"), var(--coast-webp) type("image/webp")); }
 }
-/* Morning and evening on the headland */
 .coast {
   position: relative;
   background: var(--sky) var(--coast) center 51% / cover no-repeat;
@@ -217,7 +217,6 @@ kbd { border-radius: 5px; border: 1px solid var(--line); padding: 2px 5px; backg
 .socials a:hover { transform: translateY(-3px); background: var(--surface); color: var(--accent); box-shadow: var(--hover-shadow); }
 .socials a:last-child .icon { font-size: 20px; }
 
-/* The callout points to the seal in each of the two masthead compositions. */
 .fish-invite {
   position: absolute;
   right: 41%;
@@ -259,7 +258,6 @@ kbd { border-radius: 5px; border: 1px solid var(--line); padding: 2px 5px; backg
   .fish-invite .icon:first-child { font-size: 20px; margin-right: 6px; }
 }
 
-/* A small airmail card sits beside the latest posts, above them on phones. */
 .with-post .post-invite {
   --mail-paper: #fffaf0;
   position: relative;
@@ -299,7 +297,6 @@ kbd { border-radius: 5px; border: 1px solid var(--line); padding: 2px 5px; backg
   .two-columns.with-post { row-gap: 20px; }
 }
 
-/* Article index */
 .two-columns { display: grid; grid-template-columns: minmax(0, 1fr) 288px; align-items: start; gap: 30px; margin-block: 42px 72px; }
 .two-columns > * { min-width: 0; }
 .home-layout { margin-top: 35px; }
@@ -350,7 +347,6 @@ kbd { border-radius: 5px; border: 1px solid var(--line); padding: 2px 5px; backg
 [data-view="grid"]:root .post-preview .chips { margin-top: auto; padding-top: 15px; }
 [data-view="grid"]:root .post-preview h2 { font-size: 19px; }
 
-/* Sidebar */
 .sidebar { display: grid; gap: 20px; }
 .side-panel { padding: 23px 24px; }
 .side-title, .side-title a { width: 100%; gap: 10px; font-size: 18px; font-weight: 650; }
@@ -373,7 +369,6 @@ kbd { border-radius: 5px; border: 1px solid var(--line); padding: 2px 5px; backg
 .everyday a { display: inline-flex; align-items: center; gap: 7px; margin-top: 10px; min-height: 34px; font-size: 14px; color: var(--accent); }
 .everyday a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
-/* Archives and taxonomies */
 .pagination { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; margin-top: 32px; }
 .pagination a { display: grid; place-items: center; min-width: 40px; height: 40px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; font: 750 16px Nunito, sans-serif; padding: 0 5px; }
 .pagination a:hover, .pagination a[aria-current] { color: var(--surface); border-color: var(--accent); background: var(--accent); }
@@ -408,7 +403,6 @@ kbd { border-radius: 5px; border: 1px solid var(--line); padding: 2px 5px; backg
 .label-row { display: flex; align-items: center; gap: 8px; border-radius: 10px; padding: 11px; font-size: 15px; }
 .label-row .icon { color: var(--bright); }
 
-/* About & friends */
 .profile, .about-section { padding: 34px 38px; }
 .id-card, .friend, .project, .contact, .contact a, .counts { display: flex; align-items: center; }
 .id-card { gap: 26px; }
@@ -443,7 +437,6 @@ progress::-moz-progress-bar { background-color: var(--bright); border-radius: 5p
 .friend span { margin-left: auto; color: var(--accent); font-size: 14px; }
 .friend .icon { margin-left: 4px; }
 
-/* Controls, footer and missing pages */
 .btn { display: inline-flex; gap: 8px; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 11px; padding: 9px 16px; font-size: 15px; font-weight: 530; background: var(--surface); color: var(--text); }
 .btn .icon { font-size: 17px; }
 .btn:hover { border-color: var(--bright); color: var(--accent); }
@@ -465,7 +458,6 @@ progress::-moz-progress-bar { background-color: var(--bright); border-radius: 5p
 }
 .to-top { position: fixed; bottom: 26px; right: 22px; z-index: 8; width: 44px; height: 44px; border: 1px solid var(--line); box-shadow: var(--hover-shadow); color: var(--accent); background: var(--surface); }
 
-/* Search */
 dialog { padding: 0; border: 0; color: var(--text); background: var(--surface); border-radius: var(--radius); box-shadow: 0 20px 80px #1026393d; }
 dialog::backdrop { background: rgb(10 31 51 / 40%); backdrop-filter: blur(5px); }
 #search { margin: min(12svh, 110px) auto auto; width: min(660px, 94vw); max-width: none; }
@@ -685,7 +677,6 @@ dialog::backdrop { background: rgb(10 31 51 / 40%); backdrop-filter: blur(5px); 
   .stats { grid-template-columns: minmax(0,1fr); gap: 22px; }
   .bars a { font-size: 13px; grid-template-columns: minmax(90px, 36%) 1fr 22px; }
 }
-/* The desk follows the site's day and night palette. The paper keeps its ink. */
 .postcards main {
   overflow-x: clip;
   background: linear-gradient(153deg, color-mix(in srgb, var(--tint) 84%, var(--paper)) 0%, var(--paper) 61%);
@@ -847,7 +838,6 @@ dialog::backdrop { background: rgb(10 31 51 / 40%); backdrop-filter: blur(5px); 
 .imprint { margin-top: 2px; }
 .imprint:active { transform: translateY(2px); }
 
-/* A stamped card and its enclosure share the same view on both ends. */
 .post-office:not([data-mode=write]) { max-width: min(690px, max(545px, 90svh - 142px)); }
 .post-office:not([data-mode=write]) .postal-desk { grid-template-columns: minmax(0, 1fr); gap: 28px; }
 .post-office:not([data-mode=write]) .sheet { rotate: 0deg; }
@@ -1094,7 +1084,6 @@ dialog::backdrop { background: rgb(10 31 51 / 40%); backdrop-filter: blur(5px); 
   .book-picker button { font-size: 12px; }
 }
 
-/* Each season reads across one row, in the same order at the post office. */
 .book-picker [data-book=terms] {
   grid-column: 1 / -1;
   display: flex;
@@ -1133,9 +1122,6 @@ dialog::backdrop { background: rgb(10 31 51 / 40%); backdrop-filter: blur(5px); 
   #season-stamps #volume-terms button, #volume-terms button { font-size: 12px; }
   #season-stamps #volume-terms button { padding-inline: 2px; }
 }</style>
-  <link rel="modulepreload" href="/assets/postcard-data.js">
-  <link rel="modulepreload" href="/assets/postcard-print.js">
-  <link rel="modulepreload" href="/assets/festival-books.js">
   <script src="/assets/site.js" defer></script>
   <script type="module" src="/assets/postcards.js"></script>
 </head>
@@ -1156,7 +1142,18 @@ dialog::backdrop { background: rgb(10 31 51 / 40%); backdrop-filter: blur(5px); 
   <main id="main"><div class="wrap post-office" data-mode="write">
     <header class="office-head">
       <div>
-        <h1 tabindex="-1">海豹邮局<span aria-hidden="true"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#postbox"></use></svg></span></h1>
+        <h1 tabindex="-1">海豹邮局<span aria-hidden="true"><svg class="icon" aria-hidden="true" viewBox="0 0 38 40">
+    <g stroke="#8f392a" stroke-width="1.35">
+      <path d="M7 11h24v25H7Z" fill="#e85841"/>
+      <path d="M15 6v-1a4 3 0 0 1 8 0v1" fill="#f5ad4c"/>
+      <path d="M5 11Q6 4 19 4T33 11v1H5Z" fill="#fc7961"/>
+      <path d="M6 35h26v3H6Z" fill="#ae4234"/>
+      <rect x="10" y="15" width="18" height="3" rx="1.4" fill="#273e53"/>
+      <rect x="12" y="21" width="14" height="10" rx="1.5" fill="#fff6da"/>
+      <path d="m13 22 6 5 6-5" stroke="#d76f47"/>
+      <path d="M9.5 22v9m1-23 3-1" stroke="#ffb398"/>
+    </g>
+  </svg></span></h1>
         <p id="office-note">选一处风景，托小海豹把想念捎给远方的人。</p>
       </div>
       <button type="button" class="sample-link" hidden><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#mail"></use></svg>小海豹的来信<svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#right"></use></svg></button>

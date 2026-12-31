@@ -160,7 +160,6 @@ a, button, summary { -webkit-tap-highlight-color: transparent; }
 .skip { position: fixed; z-index: 50; top: -80px; left: 12px; padding: 10px 20px; border-radius: 10px; background: var(--surface); }
 .skip:focus { top: 12px; }
 
-/* Navigation */
 .site-header {
   position: sticky;
   top: 0;
@@ -199,11 +198,9 @@ kbd { border-radius: 5px; border: 1px solid var(--line); padding: 2px 5px; backg
 #menu[aria-expanded="true"] svg:first-of-type, #menu[aria-expanded="false"] svg:last-of-type { display: none; }
 [data-theme="dark"] #theme svg:last-of-type { display: block; }
 
-/* Match the single image preload in theme.js. Older browsers keep WebP. */
 @supports (background-image: image-set(url("") type("image/avif"))) {
   :root { --coast: image-set(var(--coast-avif) type("image/avif"), var(--coast-webp) type("image/webp")); }
 }
-/* Morning and evening on the headland */
 .coast {
   position: relative;
   background: var(--sky) var(--coast) center 51% / cover no-repeat;
@@ -239,7 +236,6 @@ kbd { border-radius: 5px; border: 1px solid var(--line); padding: 2px 5px; backg
 .socials a:hover { transform: translateY(-3px); background: var(--surface); color: var(--accent); box-shadow: var(--hover-shadow); }
 .socials a:last-child .icon { font-size: 20px; }
 
-/* The callout points to the seal in each of the two masthead compositions. */
 .fish-invite {
   position: absolute;
   right: 41%;
@@ -281,7 +277,6 @@ kbd { border-radius: 5px; border: 1px solid var(--line); padding: 2px 5px; backg
   .fish-invite .icon:first-child { font-size: 20px; margin-right: 6px; }
 }
 
-/* A small airmail card sits beside the latest posts, above them on phones. */
 .with-post .post-invite {
   --mail-paper: #fffaf0;
   position: relative;
@@ -321,7 +316,6 @@ kbd { border-radius: 5px; border: 1px solid var(--line); padding: 2px 5px; backg
   .two-columns.with-post { row-gap: 20px; }
 }
 
-/* Article index */
 .two-columns { display: grid; grid-template-columns: minmax(0, 1fr) 288px; align-items: start; gap: 30px; margin-block: 42px 72px; }
 .two-columns > * { min-width: 0; }
 .home-layout { margin-top: 35px; }
@@ -372,7 +366,6 @@ kbd { border-radius: 5px; border: 1px solid var(--line); padding: 2px 5px; backg
 [data-view="grid"]:root .post-preview .chips { margin-top: auto; padding-top: 15px; }
 [data-view="grid"]:root .post-preview h2 { font-size: 19px; }
 
-/* Sidebar */
 .sidebar { display: grid; gap: 20px; }
 .side-panel { padding: 23px 24px; }
 .side-title, .side-title a { width: 100%; gap: 10px; font-size: 18px; font-weight: 650; }
@@ -395,7 +388,6 @@ kbd { border-radius: 5px; border: 1px solid var(--line); padding: 2px 5px; backg
 .everyday a { display: inline-flex; align-items: center; gap: 7px; margin-top: 10px; min-height: 34px; font-size: 14px; color: var(--accent); }
 .everyday a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
-/* Archives and taxonomies */
 .pagination { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; margin-top: 32px; }
 .pagination a { display: grid; place-items: center; min-width: 40px; height: 40px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; font: 750 16px Nunito, sans-serif; padding: 0 5px; }
 .pagination a:hover, .pagination a[aria-current] { color: var(--surface); border-color: var(--accent); background: var(--accent); }
@@ -430,7 +422,6 @@ kbd { border-radius: 5px; border: 1px solid var(--line); padding: 2px 5px; backg
 .label-row { display: flex; align-items: center; gap: 8px; border-radius: 10px; padding: 11px; font-size: 15px; }
 .label-row .icon { color: var(--bright); }
 
-/* About & friends */
 .profile, .about-section { padding: 34px 38px; }
 .id-card, .friend, .project, .contact, .contact a, .counts { display: flex; align-items: center; }
 .id-card { gap: 26px; }
@@ -465,7 +456,6 @@ progress::-moz-progress-bar { background-color: var(--bright); border-radius: 5p
 .friend span { margin-left: auto; color: var(--accent); font-size: 14px; }
 .friend .icon { margin-left: 4px; }
 
-/* Controls, footer and missing pages */
 .btn { display: inline-flex; gap: 8px; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 11px; padding: 9px 16px; font-size: 15px; font-weight: 530; background: var(--surface); color: var(--text); }
 .btn .icon { font-size: 17px; }
 .btn:hover { border-color: var(--bright); color: var(--accent); }
@@ -487,7 +477,6 @@ progress::-moz-progress-bar { background-color: var(--bright); border-radius: 5p
 }
 .to-top { position: fixed; bottom: 26px; right: 22px; z-index: 8; width: 44px; height: 44px; border: 1px solid var(--line); box-shadow: var(--hover-shadow); color: var(--accent); background: var(--surface); }
 
-/* Search */
 dialog { padding: 0; border: 0; color: var(--text); background: var(--surface); border-radius: var(--radius); box-shadow: 0 20px 80px #1026393d; }
 dialog::backdrop { background: rgb(10 31 51 / 40%); backdrop-filter: blur(5px); }
 #search { margin: min(12svh, 110px) auto auto; width: min(660px, 94vw); max-width: none; }
@@ -788,7 +777,6 @@ dialog::backdrop { background: rgb(10 31 51 / 40%); backdrop-filter: blur(5px); 
 [data-signal=reply] .reflection { opacity: .8; }
 [data-signal=stars] .boat { opacity: .55; }
 
-/* Keep the label and the picture inside a single keyboard and touch target. */
 .signal {
   position: absolute;
   left: var(--lamp-x);
@@ -845,7 +833,6 @@ dialog::backdrop { background: rgb(10 31 51 / 40%); backdrop-filter: blur(5px); 
 .signal:active .signal-bubble { transform: translateY(1px); }
 [data-signal=reply] .signal { left: var(--boat-x); top: var(--boat-y); }
 
-/* Only the greeting changes, leaving the social links and fishing trip available. */
 .coast[data-signal] .introduction { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .night-letter { margin-bottom: clamp(15px, 1.6vw, 24px); }
 .night-letter > span { display: flex; align-items: center; gap: 8px; color: var(--gold); font-size: clamp(14px, 1.1vw, 17px); letter-spacing: .12em; }
@@ -911,7 +898,6 @@ dialog::backdrop { background: rgb(10 31 51 / 40%); backdrop-filter: blur(5px); 
   @keyframes sky-wink { 0%, 26% { opacity: .12; } 100% { opacity: .92; } }
   @keyframes sea-shimmer { to { background-position: 0 10px; } }
 }
-/* Mirror the painting's cover size and position, including its cropped edges. */
 .meadow {
   position: absolute;
   inset: 0;
@@ -1020,7 +1006,6 @@ dialog::backdrop { background: rgb(10 31 51 / 40%); backdrop-filter: blur(5px); 
   @keyframes flutter { 52% { transform: scaleX(.32); } }
   @keyframes open-flower { from { transform: scale(.12) rotate(-32deg); opacity: 0; } }
 }
-/* Only today's bottles and the loading state travel with the coast. */
 .festive-tide {
   position: absolute;
   inset: 0;
@@ -1083,7 +1068,6 @@ dialog::backdrop { background: rgb(10 31 51 / 40%); backdrop-filter: blur(5px); 
   .fest-trim { left: auto; right: 0; width: 30%; transform: scaleX(-1); transform-origin: center; }
 }
 
-/* Allow a third bottle at the foot of a narrow coast (e.g. 2027-08-08). */
 @media (max-width: 980px) {
   .festive-tide.triple { padding-left: 9%; gap: 1%; }
   .triple .shore-bottle { width: clamp(49px, 10vw, 56px); }
@@ -1125,7 +1109,6 @@ dialog::backdrop { background: rgb(10 31 51 / 40%); backdrop-filter: blur(5px); 
   .festival-wait[data-page=game] { --opening: calc(225px + 52vw); }
 }
 
-/* A single strip of destinations under the existing postcard. */
 .shore-visits {
   grid-column: 2;
   grid-row: 1;

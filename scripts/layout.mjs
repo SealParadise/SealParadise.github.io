@@ -30,8 +30,13 @@ export const inlineStyles = {
   '/postcards/': ['style', 'postcards', 'festival-books'],
   reading: ['style', 'article', 'reading']
 }
+// Leave standalone section headings in the source, out of each copy sent
+// with a page. Keep inline comments, multiline blocks and /*! notices */.
+function embed(name) {
+  return read('assets/' + name + '.css').replace(/^[ \t]*\/\* [^*\n]+ \*\/[ \t]*\r?\n/gm, '').trim()
+}
 const embedded = new Map(Object.entries(inlineStyles).map(([key, styles]) => [
-  key, styles.map(name => read('assets/' + name + '.css').trim()).join('\n')
+  key, styles.map(embed).join('\n')
 ]))
 
 // Only hint at modules imported when the page starts. Keep optional
@@ -170,6 +175,8 @@ export function page({ url, title, description, body, active, post, cover, type 
   const styles = ['style', ...(post ? ['article'] : features)]
   const modules = modulePreloads[type] || []
   const preload = modules.map(name => `\n  <link rel="modulepreload" href="/assets/${name}.js">`).join('')
+  // Let the browser find startup modules before long inline styles.
+  // With external stylesheets, keep the CSS request first.
   const sheet = embedded.get(post?.headings.length > 1 ? 'reading' : url)
   const css = sheet ? `<style>${sheet}</style>`
     : styles.map(style => `<link rel="stylesheet" href="/assets/${style}.css">`).join('\n  ')
@@ -192,10 +199,10 @@ export function page({ url, title, description, body, active, post, cover, type 
   <meta property="og:image" content="${absolute(cover || '/assets/art/coast.webp')}">
   ${url === '/404.html' ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${esc(canonical)}">`}
   <link rel="icon" type="image/svg+xml" href="${esc(favicon)}">
-  <link rel="alternate" type="application/atom+xml" title="${esc(site.name)}" href="/atom.xml">
+  <link rel="alternate" type="application/atom+xml" title="${esc(site.name)}" href="/atom.xml">${sheet ? preload : ''}
   <link rel="preload" href="/assets/fonts/nunito-basic.woff2" as="font" type="font/woff2" crossorigin>
   <script>${preferences}</script>${url === '/' || type === 'fishing' ? `\n  <script>${landscape}</script>` : ''}
-  ${css}${demo}${preload}
+  ${css}${demo}${sheet ? '' : preload}
   <script src="/assets/site.js" defer></script>
   ${post ? '<script src="/assets/reader.js" defer></script>' : features.map(feature => `<script type="module" src="/assets/${feature}.js"></script>`).join('\n  ')}
 </head>

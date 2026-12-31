@@ -11,6 +11,20 @@ import { limits } from '../assets/postcard-data.js'
 export const scenes = parse(read('content/postcards.yml'))
 const art = '/assets/art/postcards/'
 
+// Only the post office needs this illustration. Keep it off the shared icon sheet.
+const postbox = `<svg class="icon" aria-hidden="true" viewBox="0 0 38 40">
+    <g stroke="#8f392a" stroke-width="1.35">
+      <path d="M7 11h24v25H7Z" fill="#e85841"/>
+      <path d="M15 6v-1a4 3 0 0 1 8 0v1" fill="#f5ad4c"/>
+      <path d="M5 11Q6 4 19 4T33 11v1H5Z" fill="#fc7961"/>
+      <path d="M6 35h26v3H6Z" fill="#ae4234"/>
+      <rect x="10" y="15" width="18" height="3" rx="1.4" fill="#273e53"/>
+      <rect x="12" y="21" width="14" height="10" rx="1.5" fill="#fff6da"/>
+      <path d="m13 22 6 5 6-5" stroke="#d76f47"/>
+      <path d="M9.5 22v9m1-23 3-1" stroke="#ffb398"/>
+    </g>
+  </svg>`
+
 function sceneChoice(item) {
   return `<button type="button" data-scene="${esc(item.id)}" data-default-stamp="${esc(item.stamp)}" data-notes="${esc(JSON.stringify(item.notes))}"
       data-alt="${esc(item.alt)}" data-post="${esc(item.post)}" aria-pressed="false">
@@ -88,7 +102,7 @@ export function postcards({ posts, categories }) {
     body: `<div class="wrap post-office" data-mode="write">
     <header class="office-head">
       <div>
-        <h1 tabindex="-1">海豹邮局<span aria-hidden="true">${icon('postbox')}</span></h1>
+        <h1 tabindex="-1">海豹邮局<span aria-hidden="true">${postbox}</span></h1>
         <p id="office-note">选一处风景，托小海豹把想念捎给远方的人。</p>
       </div>
       <button type="button" class="sample-link" hidden>${icon('mail')}小海豹的来信${icon('right')}</button>
