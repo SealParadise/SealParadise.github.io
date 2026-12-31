@@ -136,10 +136,12 @@ function constellation() {
     </svg>`
 }
 
+// Use the blog's publication time zone for the entire build, including at New Year.
+const year = new Intl.DateTimeFormat('en', { year: 'numeric', timeZone: 'Asia/Shanghai' }).format()
 function footer() {
   return `<footer class="site-footer">
     <div class="wrap footer-inner">
-      <span>© 2023–${new Date().getFullYear()} <a href="/about/">${esc(site.author)}</a></span>
+      <span>© 2023–${year} <a href="/about/">${esc(site.author)}</a></span>
       <a href="/" aria-label="回到首页" class="watermark">${icon('waves')}</a>
       <div><a href="/walk/">${icon('compass')}散步图</a><a href="${site.github}" ${external}>GitHub</a><a href="/atom.xml">${icon('rss')}RSS</a></div>
     </div>
