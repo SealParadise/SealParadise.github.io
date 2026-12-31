@@ -9,6 +9,7 @@ import { places } from './walk.mjs'
 import { voyages } from './voyage.mjs'
 import { fish } from './fishing.mjs'
 import { scenes } from './postcards.mjs'
+import { encodeCard } from '../assets/postcard-data.js'
 
 const posts = readPosts()
 const browser = await launch()
@@ -213,6 +214,16 @@ try {
     assert(!files.some(file => /\.pdf$/i.test(file)))
     await open('/?festival=moon')
     await get('.festival-game[data-story=moon] .festival-stage svg').first().waitFor()
+    const letter = scenes[0]
+    await open('/postcards/' + encodeCard({
+      scene: letter.id, stamp: letter.stamp, post: letter.post,
+      to: '旅客', from: '小白', note: '一路好风。', date: '2027-01-01'
+    }))
+    const stamps = await get('.postage img').evaluateAll(images => images.map(image => new URL(image.src).pathname))
+    assert.deepEqual(files.filter(file => stamps.includes(file)), [stamps[0]], '收信时只要随信的一枚邮票')
+    await get('.envelope').click()
+    await get('#save-postcard:enabled').waitFor()
+    assert.equal(await get('.attachment').getAttribute('href'), letter.post)
     await open('/postcards/?sky=seal')
     await get('.postal-desk').waitFor()
     assert.equal(await get('[data-scene][aria-pressed=true]').getAttribute('data-scene'), 'stars')

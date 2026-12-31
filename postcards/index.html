@@ -893,6 +893,7 @@ dialog::backdrop { background: rgb(10 31 51 / 40%); backdrop-filter: blur(5px); 
   #season-stamps .catch-list button:is(:first-child, :nth-child(8)) { grid-column: 2 / span 2; }
   .pick-postage { gap: 6px; }
 }
+.post-office[data-mode=pending] .post-gallery { display: none; }
 .post-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 .post-gallery > p { grid-column: 1 / -1; }
 .post-gallery article { background: var(--surface); padding: 14px 14px 20px; border-radius: 12px; box-shadow: var(--shadow); }
@@ -1140,6 +1141,15 @@ dialog::backdrop { background: rgb(10 31 51 / 40%); backdrop-filter: blur(5px); 
     </div>
   </header>
   <main id="main"><div class="wrap post-office" data-mode="write">
+    <script>
+      if (location.hash.startsWith('#v1.')) {
+        const office = document.currentScript.parentElement
+        office.dataset.mode = 'pending'
+        document.addEventListener('DOMContentLoaded', () => {
+          if (office.dataset.mode === 'pending') office.dataset.mode = 'write'
+        }, { once: true })
+      }
+    </script>
     <header class="office-head">
       <div>
         <h1 tabindex="-1">海豹邮局<span aria-hidden="true"><svg class="icon" aria-hidden="true" viewBox="0 0 38 40">
@@ -1182,22 +1192,22 @@ dialog::backdrop { background: rgb(10 31 51 / 40%); backdrop-filter: blur(5px); 
         <div class="landscapes" role="group" aria-label="选择风景">
           <button type="button" data-scene="cape" data-default-stamp="lighthouse" data-notes="[&quot;今天的海好蓝。\n我挑了最亮的那一小块，寄给你。&quot;,&quot;海鸥在信封上踩了两个脚印。\n它说，这封信也有它的一份。&quot;,&quot;这里的钟每天慢五分钟。\n刚好够我们去岸边坐一会儿。&quot;]"
       data-alt="戴着邮差帽的小海豹捧着一封信，红邮筒背后是一片晴朗的蓝海。" data-post="/2024/02/25/web-kai-fa-ji-zhu-shi-yan-yi/" aria-pressed="false">
-    <img src="/assets/thumbs/cape-b2e7e5a2-288.webp" width="288" height="125" alt="">
+    <img src="/assets/thumbs/cape-b2e7e5a2-288.webp" fetchpriority="low" width="288" height="125" alt="">
     <span>海风岬</span><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg>
   </button>
 <button type="button" data-scene="huxi" data-default-stamp="farm" data-notes="[&quot;虎溪的晚霞落进了水里。\n小鱼抢着送信，说它认得你家。&quot;,&quot;我在桥头等你。要是认不出我，\n就找那顶系着红丝带的草帽。&quot;,&quot;鱼没钓到，倒是钓起一整个黄昏。\n分你一半。&quot;]"
       data-alt="虎溪落日下，戴草帽的小海豹和跃出湖面的金色龙鲤碰了碰鼻尖。" data-post="/2024/07/12/shu-zi-dong-hua-yu-you-xi-she-ji-you-xi-ce-hua-shu/" aria-pressed="false">
-    <img src="/assets/thumbs/huxi-21f69406-288.webp" width="288" height="125" alt="">
+    <img src="/assets/thumbs/huxi-21f69406-288.webp" fetchpriority="low" width="288" height="125" alt="">
     <span>虎溪谷</span><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg>
   </button>
 <button type="button" data-scene="library" data-default-stamp="library" data-notes="[&quot;雨一时半会儿停不了。\n靠窗的两个座位，我都占好了。&quot;,&quot;夹在书里的那片叶子有点皱了。\n上次和你散步，还是秋天。&quot;,&quot;今天只读了半页书。\n另外半页，留给了一个很长的梦。&quot;]"
       data-alt="窗外下着雨，小海豹枕着翻开的书，在奚书馆的绿台灯下睡着了。" data-post="/2023/10/30/ruan-jian-zong-he-shi-jian-she-ji-bao-gao/" aria-pressed="false">
-    <img src="/assets/thumbs/library-5f8df1fa-288.webp" width="288" height="125" alt="">
+    <img src="/assets/thumbs/library-5f8df1fa-288.webp" fetchpriority="low" width="288" height="125" alt="">
     <span>奚书馆</span><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg>
   </button>
 <button type="button" data-scene="stars" data-default-stamp="observatory" data-notes="[&quot;刚才看见一颗流星。\n我没来得及许愿，倒是想起了你。&quot;,&quot;纸飞机飞得很慢。\n它路过你窗前时，替我说晚安。&quot;,&quot;今晚山顶的风很大，\n把满天星星吹得一闪一闪的。&quot;]"
       data-alt="系红围巾的小海豹在观星台旁放飞纸飞机，背后是灯火和银河。" data-post="/2023/10/30/shu-xue-shi-yan-di-liu-zhou-zuo-ye/" aria-pressed="false">
-    <img src="/assets/thumbs/stars-8562daaf-288.webp" width="288" height="125" alt="">
+    <img src="/assets/thumbs/stars-8562daaf-288.webp" fetchpriority="low" width="288" height="125" alt="">
     <span>观星台</span><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg>
   </button>
         </div>
@@ -1222,16 +1232,16 @@ dialog::backdrop { background: rgb(10 31 51 / 40%); backdrop-filter: blur(5px); 
           </div>
           <div class="postage" role="group" aria-labelledby="stamp-label">
             <button type="button" class="stamp-choice" data-stamp="lighthouse" aria-pressed="false" title="灯塔">
-    <img src="/assets/thumbs/lighthouse-bc4e4153-320.webp" fetchpriority="low" alt="灯塔邮票" width="70" height="60">
+    <img src="/assets/thumbs/lighthouse-bc4e4153-320.webp" loading="lazy" fetchpriority="low" alt="灯塔邮票" width="70" height="60">
   </button>
 <button type="button" class="stamp-choice" data-stamp="farm" aria-pressed="false" title="农舍">
-    <img src="/assets/thumbs/farm-d3dbd1a7-320.webp" fetchpriority="low" alt="农舍邮票" width="70" height="60">
+    <img src="/assets/thumbs/farm-d3dbd1a7-320.webp" loading="lazy" fetchpriority="low" alt="农舍邮票" width="70" height="60">
   </button>
 <button type="button" class="stamp-choice" data-stamp="library" aria-pressed="false" title="书馆">
-    <img src="/assets/thumbs/library-c6a1bcce-320.webp" fetchpriority="low" alt="书馆邮票" width="70" height="60">
+    <img src="/assets/thumbs/library-c6a1bcce-320.webp" loading="lazy" fetchpriority="low" alt="书馆邮票" width="70" height="60">
   </button>
 <button type="button" class="stamp-choice" data-stamp="observatory" aria-pressed="false" title="星夜">
-    <img src="/assets/thumbs/observatory-c0e4bd0a-320.webp" fetchpriority="low" alt="星夜邮票" width="70" height="60">
+    <img src="/assets/thumbs/observatory-c0e4bd0a-320.webp" loading="lazy" fetchpriority="low" alt="星夜邮票" width="70" height="60">
   </button>
           </div>
         </div>
@@ -1763,7 +1773,7 @@ dialog::backdrop { background: rgb(10 31 51 / 40%); backdrop-filter: blur(5px); 
     <p>开启 JavaScript 就能写明信片，也可以在这里看画、读文章。</p>
     <article>
       <a class="full-art" data-art="cape" href="/assets/art/postcards/cape.webp" data-painting="/assets/thumbs/cape-b2e7e5a2-1120.webp">
-        <img src="/assets/thumbs/cape-b2e7e5a2-288.webp" width="288" height="125" alt="戴着邮差帽的小海豹捧着一封信，红邮筒背后是一片晴朗的蓝海。">
+        <img src="/assets/thumbs/cape-b2e7e5a2-288.webp" fetchpriority="low" width="288" height="125" alt="戴着邮差帽的小海豹捧着一封信，红邮筒背后是一片晴朗的蓝海。">
       </a>
       <h2>海风岬</h2>
       <p>今天的海好蓝。
@@ -1772,7 +1782,7 @@ dialog::backdrop { background: rgb(10 31 51 / 40%); backdrop-filter: blur(5px); 
     </article>
 <article>
       <a class="full-art" data-art="huxi" href="/assets/art/postcards/huxi.webp" data-painting="/assets/thumbs/huxi-21f69406-1120.webp">
-        <img src="/assets/thumbs/huxi-21f69406-288.webp" width="288" height="125" alt="虎溪落日下，戴草帽的小海豹和跃出湖面的金色龙鲤碰了碰鼻尖。">
+        <img src="/assets/thumbs/huxi-21f69406-288.webp" fetchpriority="low" width="288" height="125" alt="虎溪落日下，戴草帽的小海豹和跃出湖面的金色龙鲤碰了碰鼻尖。">
       </a>
       <h2>虎溪谷</h2>
       <p>虎溪的晚霞落进了水里。
@@ -1781,7 +1791,7 @@ dialog::backdrop { background: rgb(10 31 51 / 40%); backdrop-filter: blur(5px); 
     </article>
 <article>
       <a class="full-art" data-art="library" href="/assets/art/postcards/library.webp" data-painting="/assets/thumbs/library-5f8df1fa-1120.webp">
-        <img src="/assets/thumbs/library-5f8df1fa-288.webp" width="288" height="125" alt="窗外下着雨，小海豹枕着翻开的书，在奚书馆的绿台灯下睡着了。">
+        <img src="/assets/thumbs/library-5f8df1fa-288.webp" fetchpriority="low" width="288" height="125" alt="窗外下着雨，小海豹枕着翻开的书，在奚书馆的绿台灯下睡着了。">
       </a>
       <h2>奚书馆</h2>
       <p>雨一时半会儿停不了。
@@ -1790,7 +1800,7 @@ dialog::backdrop { background: rgb(10 31 51 / 40%); backdrop-filter: blur(5px); 
     </article>
 <article>
       <a class="full-art" data-art="stars" href="/assets/art/postcards/stars.webp" data-painting="/assets/thumbs/stars-8562daaf-1120.webp">
-        <img src="/assets/thumbs/stars-8562daaf-288.webp" width="288" height="125" alt="系红围巾的小海豹在观星台旁放飞纸飞机，背后是灯火和银河。">
+        <img src="/assets/thumbs/stars-8562daaf-288.webp" fetchpriority="low" width="288" height="125" alt="系红围巾的小海豹在观星台旁放飞纸飞机，背后是灯火和银河。">
       </a>
       <h2>观星台</h2>
       <p>刚才看见一颗流星。

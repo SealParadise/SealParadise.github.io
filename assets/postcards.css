@@ -216,6 +216,8 @@
   #season-stamps .catch-list button:is(:first-child, :nth-child(8)) { grid-column: 2 / span 2; }
   .pick-postage { gap: 6px; }
 }
+/* A shared letter opens at envelope width. Keep the gallery as a fallback. */
+.post-office[data-mode=pending] .post-gallery { display: none; }
 .post-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 .post-gallery > p { grid-column: 1 / -1; }
 .post-gallery article { background: var(--surface); padding: 14px 14px 20px; border-radius: 12px; box-shadow: var(--shadow); }

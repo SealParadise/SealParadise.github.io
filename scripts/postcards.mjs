@@ -25,17 +25,21 @@ const postbox = `<svg class="icon" aria-hidden="true" viewBox="0 0 38 40">
     </g>
   </svg>`
 
+function preview({ id }, alt = '') {
+  return `<img src="${smallArt(art + id + '.webp')}" fetchpriority="low" width="288" height="125" alt="${esc(alt)}">`
+}
+
 function sceneChoice(item) {
   return `<button type="button" data-scene="${esc(item.id)}" data-default-stamp="${esc(item.stamp)}" data-notes="${esc(JSON.stringify(item.notes))}"
       data-alt="${esc(item.alt)}" data-post="${esc(item.post)}" aria-pressed="false">
-    <img src="${smallArt(art + item.id + '.webp')}" width="288" height="125" alt="">
+    ${preview(item)}
     <span>${esc(item.name)}</span>${icon('check')}
   </button>`
 }
 
 function regularStamp({ stamp, stampName }) {
   return `<button type="button" class="stamp-choice" data-stamp="${esc(stamp)}" aria-pressed="false" title="${esc(stampName)}">
-    <img src="${esc(smallArt(coverPath(stamp), 320))}" fetchpriority="low" alt="${esc(stampName)}邮票" width="70" height="60">
+    <img src="${esc(smallArt(coverPath(stamp), 320))}" loading="lazy" fetchpriority="low" alt="${esc(stampName)}邮票" width="70" height="60">
   </button>`
 }
 
@@ -84,7 +88,7 @@ function gallery(posts) {
     <p>开启 JavaScript 就能写明信片，也可以在这里看画、读文章。</p>
     ${scenes.map(item => `<article>
       <a class="full-art" data-art="${item.id}" href="${art}${item.id}.webp" data-painting="${smallArt(art + item.id + '.webp', 1120)}">
-        <img src="${smallArt(art + item.id + '.webp')}" width="288" height="125" alt="${esc(item.alt)}">
+        ${preview(item, item.alt)}
       </a>
       <h2>${esc(item.name)}</h2>
       <p>${esc(item.notes[0])}</p>
@@ -100,6 +104,15 @@ export function postcards({ posts, categories }) {
     description: '从海风岬、虎溪谷、奚书馆或观星台寄一张明信片。写几句话，贴一枚邮票，还能捎上一篇博客文章。',
     cover: art + scenes[0].id + '.webp',
     body: `<div class="wrap post-office" data-mode="write">
+    <script>
+      if (location.hash.startsWith('#v1.')) {
+        const office = document.currentScript.parentElement
+        office.dataset.mode = 'pending'
+        document.addEventListener('DOMContentLoaded', () => {
+          if (office.dataset.mode === 'pending') office.dataset.mode = 'write'
+        }, { once: true })
+      }
+    </script>
     <header class="office-head">
       <div>
         <h1 tabindex="-1">海豹邮局<span aria-hidden="true">${postbox}</span></h1>

@@ -57,6 +57,12 @@ function writing() {
   }
 }
 
+function loadStamp(postage) {
+  const image = postage.querySelector('img')
+  image.loading = 'eager'
+  return image
+}
+
 // In particular, never fetch an image or create a link from arbitrary text
 // in a received message. Resolve its IDs against the static page instead.
 function paint() {
@@ -66,8 +72,7 @@ function paint() {
   const { image, place, button, src, original } = scenes.get(card.scene)
   if (!image.src) image.src = src
   const postage = stamps.get(card.stamp)
-  const picture = postage.querySelector('img')
-  picture.loading = 'eager'
+  const picture = loadStamp(postage)
   const enclosure = articles.get(card.post)
   const title = enclosure?.textContent
   const hasFish = fish.has(card.stamp)
@@ -227,6 +232,8 @@ function display(mode, moveFocus = true) {
     envelope.classList.remove('opening')
     const item = scenes.get(letter.scene)
     if (!item.image.src) item.image.src = item.src
+    // Prepare just the enclosed stamp while the envelope is still sealed.
+    loadStamp(stamps.get(letter.stamp))
     envelope.querySelector('.peek').src = item.button.querySelector('img').src
     envelope.querySelector('.address').textContent = '给 ' + letter.to
   } else {
