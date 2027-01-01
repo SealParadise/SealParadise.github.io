@@ -4,9 +4,18 @@
   <subtitle>山中何事？松花酿酒，春水煎茶。</subtitle>
   <link href="https://sealparadise.github.io/atom.xml" rel="self"/>
   <link href="https://sealparadise.github.io/"/>
-  <updated>2026-12-27T16:59:24.000Z</updated>
+  <updated>2027-01-01T12:02:14.000Z</updated>
   <id>http://sealparadise.github.io/</id>
   <author><name>Seal</name></author>
+  <entry>
+    <title>银联、Visa 和万事达卡有什么区别？</title>
+    <link href="https://sealparadise.github.io/2027/01/01/unionpay-visa-mastercard/"/>
+    <id>http://sealparadise.github.io/2027/01/01/unionpay-visa-mastercard/</id>
+    <published>2027-01-01T12:02:14.000Z</published>
+    <updated>2027-01-01T12:02:14.000Z</updated>
+    <summary>一只海豹玩偶，付 10,000 日元还是 540 元人民币？顺着这张小票算一算换汇的成本，再看看白天刷过的卡，为什么晚上订阅海外服务却被拒了。</summary>
+    <category term="生活笔记"/><category term="银行卡"/><category term="跨境支付"/>
+  </entry>
   <entry>
     <title>基于大语言模型的多智能体系统工作流程与原理</title>
     <link href="https://sealparadise.github.io/2026/12/28/llm-multi-agent-systems/"/>
@@ -176,15 +185,6 @@
     <published>2024-02-25T06:39:04.000Z</published>
     <updated>2024-02-25T06:44:02.828Z</updated>
     <summary>选择省份后，城市和区县列表随之更新，通过 Ajax 异步请求和三个下拉框完成地区选择，无需刷新整页。</summary>
-    <category term="大三上"/><category term="实验报告"/><category term="Web开发技术"/>
-  </entry>
-  <entry>
-    <title>Web开发技术实验四</title>
-    <link href="https://sealparadise.github.io/2024/02/25/web-kai-fa-ji-zhu-shi-yan-si/"/>
-    <id>http://sealparadise.github.io/2024/02/25/web-kai-fa-ji-zhu-shi-yan-si/</id>
-    <published>2024-02-25T06:38:53.000Z</published>
-    <updated>2024-02-25T06:43:32.175Z</updated>
-    <summary>用 C# 编写一个数字排序服务，再从 ASP.NET 网页发送一组数字，接收并显示排序结果。</summary>
     <category term="大三上"/><category term="实验报告"/><category term="Web开发技术"/>
   </entry>
 </feed>

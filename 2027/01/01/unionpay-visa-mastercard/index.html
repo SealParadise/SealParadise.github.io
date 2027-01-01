@@ -1,0 +1,1229 @@
+<!doctype html>
+<html lang="zh-CN" id="top" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>银联、Visa 和万事达卡有什么区别？ · SealParadise</title>
+  <meta name="description" content="一只海豹玩偶，付 10,000 日元还是 540 元人民币？顺着这张小票算一算换汇的成本，再看看白天刷过的卡，为什么晚上订阅海外服务却被拒了。">
+  <meta name="generator" content="SealParadise">
+  <meta name="author" content="Seal">
+  <meta name="theme-color" content="#f5f9fc">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="SealParadise">
+  <meta property="og:title" content="银联、Visa 和万事达卡有什么区别？ · SealParadise">
+  <meta property="og:description" content="一只海豹玩偶，付 10,000 日元还是 540 元人民币？顺着这张小票算一算换汇的成本，再看看白天刷过的卡，为什么晚上订阅海外服务却被拒了。">
+  <meta property="og:url" content="https://sealparadise.github.io/2027/01/01/unionpay-visa-mastercard/">
+  <meta property="og:image" content="https://sealparadise.github.io/assets/art/atm.webp">
+  <link rel="canonical" href="https://sealparadise.github.io/2027/01/01/unionpay-visa-mastercard/">
+  <link rel="icon" type="image/svg+xml" href="/assets/seal.svg">
+  <link rel="alternate" type="application/atom+xml" title="SealParadise" href="/atom.xml">
+  <link rel="preload" href="/assets/fonts/nunito-basic.woff2" as="font" type="font/woff2" crossorigin>
+  <script>// Apply saved preferences before painting the page.
+(() => {
+  const root = document.documentElement
+  root.classList.remove('no-js')
+  if (/[?&]walk=[a-z.]+\.[123](?:&|$)/.test(location.search)) root.dataset.trip = ''
+  root.dataset.theme = 'light'
+  root.dataset.view = 'list'
+  try {
+    if (localStorage.getItem('seal.theme') === 'dark') root.dataset.theme = 'dark'
+    if (localStorage.getItem('seal.view') === 'grid') root.dataset.view = 'grid'
+  } catch { /* Storage may be disabled. The controls still work for this visit. */ }
+  function restoreFlower() {
+    try {
+      root.toggleAttribute('data-daisy', sessionStorage.getItem('seal.daisy') === '1')
+    } catch { /* The flower can still be worn on this page. */ }
+  }
+  restoreFlower()
+  window.addEventListener('pageshow', event => { if (event.persisted) restoreFlower() })
+})()</script>
+  <style>@font-face {
+  font-family: Nunito;
+  src: url("/assets/fonts/nunito-basic.woff2") format("woff2");
+  font-weight: 200 1000;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0020-007E, U+00A0, U+00A9, U+00B0, U+00B7, U+00D7, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2212;
+}
+@font-face {
+  font-family: Nunito;
+  src: url("/assets/fonts/nunito.woff2") format("woff2");
+  font-weight: 200 1000;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+00A1-00A8, U+00AA-00AF, U+00B1-00B6, U+00B8-00D6, U+00D8-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+2009, U+200B, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2215;
+}
+
+:root {
+  --paper: #f5f9fc;
+  --surface: #fff;
+  --quiet: #f3f7fb;
+  --ink: #16334c;
+  --text: #344e64;
+  --secondary: #546d81;
+  --muted: #556e83;
+  --line: #e2ebf2;
+  --accent: #076fa8;
+  --bright: #168fcf;
+  --tint: #e9f6ff;
+  --shadow: 0 3px 16px rgb(31 77 110 / 4%);
+  --hover-shadow: 0 7px 22px rgb(31 77 110 / 9%);
+  --radius: 19px;
+  --bar: 74px;
+  --width: 1160px;
+  --coast-webp: url('/assets/art/coast.webp');
+  --coast-avif: url('/assets/art/coast.avif');
+  --coast: var(--coast-webp);
+  --sky: #c1e6ff;
+  --sky-text: #143c5a;
+  --sky-accent: #087dbb;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #0d1926;
+  --surface: #162738;
+  --quiet: #203446;
+  --ink: #e5f4ff;
+  --text: #d5e5f1;
+  --secondary: #acc1d1;
+  --muted: #a2b7ca;
+  --line: #2a4153;
+  --accent: #77cdff;
+  --bright: #65c3f9;
+  --tint: #193e56;
+  --shadow: 0 2px 14px rgb(0 0 0 / 9%);
+  --hover-shadow: 0 6px 24px rgb(0 0 0 / 18%);
+  --coast-webp: url('/assets/art/moonlight.webp');
+  --coast-avif: url('/assets/art/moonlight.avif');
+  --sky: #051c43;
+  --sky-text: #f2faff;
+  --sky-accent: #86defc;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--bar) + 22px); }
+html:has(dialog[open]) { overflow: hidden; }
+body {
+  margin: 0;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  color: var(--text);
+  background: var(--paper);
+  font: 400 16px/1.65 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+main { flex: 1; }
+h1, h2, h3, h4, h5, h6, p, blockquote { margin: 0; }
+h1, h2, h3, h4, h5, h6 { color: var(--ink); line-height: 1.45; text-wrap: pretty; }
+img { display: block; max-width: 100%; height: auto; }
+button, input { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+a, button { transition: color .16s, background-color .16s, box-shadow .16s, transform .18s; }
+a:hover, button:hover { color: var(--accent); }
+a, button, summary { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid var(--bright); outline-offset: 4px; border-radius: 5px; }
+::selection { background: #a1dbff; color: #10334a; }
+[hidden], .no-js .tools, .no-js .view-switch, .no-js [data-search] { display: none !important; }
+
+.icon { flex: none; vertical-align: middle; width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; }
+.icon-button { width: 39px; height: 39px; border-radius: 50%; display: inline-grid; place-items: center; font-size: 22px; }
+.icon-button:hover { background: var(--tint); }
+.wrap { width: min(var(--width), 90%); margin-inline: auto; }
+.skip { position: fixed; z-index: 50; top: -80px; left: 12px; padding: 10px 20px; border-radius: 10px; background: var(--surface); }
+.skip:focus { top: 12px; }
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background-color: var(--surface);
+  box-shadow: 0 1px 0 rgb(30 75 110 / 6%);
+}
+@media screen { [data-trip] .site-header { margin-bottom: 44px; } }
+.header-inner, .brand, #navigation, .tools, .search-button { display: flex; align-items: center; }
+.header-inner { height: var(--bar); justify-content: space-between; gap: 24px; }
+.brand { color: var(--ink); font: 900 25px/1 Nunito, sans-serif; letter-spacing: -.9px; gap: 8px; }
+.brand img { width: 45px; transition: transform .23s; }
+.brand:hover img { transform: rotate(-9deg); }
+[data-theme=light][data-daisy] .brand { position: relative; }
+[data-theme=light][data-daisy] .brand::after {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: -9%;
+  height: 46%;
+  aspect-ratio: 1;
+  background: url('/assets/art/daisy.svg') center / contain no-repeat;
+  pointer-events: none;
+}
+#navigation { align-self: stretch; gap: clamp(24px, 2.6vw, 40px); }
+#navigation a { display: grid; position: relative; align-items: center; height: 100%; font-size: 16px; font-weight: 500; }
+#navigation a[aria-current] { color: var(--accent); font-weight: 650; }
+#navigation a[aria-current]::after { content: ""; position: absolute; inset: auto 5% 12px; height: 3px; background: var(--bright); border-radius: 3px; }
+.tools { gap: 17px; }
+.search-button { padding: 0 12px 0 15px; width: 172px; height: 38px; color: var(--muted); background: var(--quiet); font-size: 14px; gap: 9px; border-radius: 20px; }
+.search-button:hover { background: var(--tint); }
+.search-button .icon { font-size: 18px; }
+kbd { border-radius: 5px; border: 1px solid var(--line); padding: 2px 5px; background: var(--surface); font: 600 12px/1.2 Nunito, sans-serif; }
+.search-button kbd { margin-left: auto; }
+#menu, #theme svg:last-of-type, [data-theme="dark"] #theme svg:first-of-type,
+#menu[aria-expanded="true"] svg:first-of-type, #menu[aria-expanded="false"] svg:last-of-type { display: none; }
+[data-theme="dark"] #theme svg:last-of-type { display: block; }
+
+@supports (background-image: image-set(url("") type("image/avif"))) {
+  :root { --coast: image-set(var(--coast-avif) type("image/avif"), var(--coast-webp) type("image/webp")); }
+}
+.coast {
+  position: relative;
+  background: var(--sky) var(--coast) center 51% / cover no-repeat;
+  color: var(--sky-text);
+}
+.coast .wrap { display: flex; align-items: center; height: clamp(325px, 26.5vw, 460px); }
+.greeting { padding: 0 0 14px 1%; }
+.greeting h1 {
+  color: inherit;
+  font-size: clamp(42px, 3.65vw, 63px);
+  line-height: 1.25;
+  font-weight: 750;
+  white-space: nowrap;
+  letter-spacing: .005em;
+}
+.greeting h1 span { display: inline-block; position: relative; color: var(--sky-accent); font: 900 1.24em/1 Nunito, sans-serif; letter-spacing: -.04em; }
+.greeting h1 svg { position: absolute; width: 104%; height: 23%; left: 0; top: 93%; color: #189cd9; }
+[data-theme="dark"] .greeting h1 svg { color: var(--sky-accent); }
+.greeting p { font-size: clamp(17px, 1.32vw, 21px); font-weight: 500; margin: 22px 0 25px 2px; letter-spacing: .055em; }
+.socials { display: flex; align-items: center; gap: 14px; }
+.socials a {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  font-size: 21px;
+  background: var(--quiet);
+}
+.greeting .socials a { background: color-mix(in srgb, var(--surface) 86%, transparent); border-color: #ffffff70; color: var(--sky-text); box-shadow: 0 2px 9px #1440670d; }
+.socials a:hover { transform: translateY(-3px); background: var(--surface); color: var(--accent); box-shadow: var(--hover-shadow); }
+.socials a:last-child .icon { font-size: 20px; }
+
+.fish-invite {
+  position: absolute;
+  right: 41%;
+  top: 40%;
+  display: flex;
+  align-items: center;
+  padding: 9px 12px 9px 16px;
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 22px;
+  font-size: 15px;
+  font-weight: 600;
+  box-shadow: 0 4px 18px #13416924;
+  rotate: -4deg;
+}
+.fish-invite::after {
+  content: "";
+  position: absolute;
+  width: 17px;
+  height: 14px;
+  bottom: -5px;
+  right: 8px;
+  background: inherit;
+  clip-path: polygon(0 0, 74% 0, 100% 100%, 30% 60%);
+}
+.fish-invite .icon:first-child { margin-right: 8px; font-size: 23px; color: #ed7949; rotate: -12deg; }
+.fish-invite .icon:last-child { color: var(--accent); }
+.fish-invite:is(:hover, :focus-visible) { transform: translateY(-4px) rotate(4deg); box-shadow: 0 6px 22px #13416936; }
+@media (max-width: 980px) {
+  .fish-invite { right: 40%; top: 46%; font-size: 14px; padding: 8px 10px 8px 13px; }
+}
+@media (min-width: 621px) and (max-width: 730px) {
+  .fish-invite { right: 41%; top: 52%; }
+}
+@media (max-width: 620px) {
+  .coast-links { display: flex; align-items: center; gap: clamp(16px, 6vw, 30px); }
+  .fish-invite { position: relative; inset: auto; font-size: 13px; padding-block: 7px; }
+  .fish-invite::after { right: 34%; }
+  .fish-invite .icon:first-child { font-size: 20px; margin-right: 6px; }
+}
+
+.with-post .post-invite {
+  --mail-paper: #fffaf0;
+  position: relative;
+  isolation: isolate;
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  height: 118px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  background: var(--mail-paper);
+  color: #225472;
+}
+.post-invite img, .post-invite::before, .post-invite::after { position: absolute; inset: 0; height: 100%; width: 100%; }
+.post-invite img { z-index: -2; object-fit: cover; object-position: 68% 54%; transition: transform .4s; }
+.post-invite::before { content: ""; z-index: -1; background: linear-gradient(98deg, var(--mail-paper) 34%, transparent 59%); }
+.post-invite::after { content: ""; height: 5px; background: repeating-linear-gradient(-55deg, #dd6650 0 11px, #fff9eb 11px 22px, #4588ad 22px 33px, #fff9eb 33px 44px); }
+.post-invite span { margin: 4px 0 0 8%; font-size: 14px; }
+.post-invite strong { display: block; font-size: 21px; letter-spacing: .045em; margin-bottom: 3px; color: var(--ink); }
+.post-invite .icon { vertical-align: -.15em; font-size: 16px; }
+.with-post .post-invite:hover { transform: translateY(-2px); box-shadow: var(--hover-shadow); }
+.post-invite:hover img { transform: scale(1.055); }
+[data-theme="dark"] .post-invite { --mail-paper: #1d3346; color: var(--accent); }
+[data-theme="dark"] .post-invite img { filter: brightness(.78); }
+@media (min-width: 981px) {
+  .two-columns.with-post { grid-template-rows: auto 1fr; row-gap: 20px; }
+  .with-post #indexCard { grid-column: 1; grid-row: 1/3; }
+}
+@media (max-width: 980px) {
+  .with-post .post-invite { grid-column: 1; height: 88px; }
+  .post-invite img { width: min(100%, 284px); left: auto; object-position: 80% 69%; }
+  .post-invite::before { background: linear-gradient(98deg, var(--mail-paper) max(36%, 100% - 270px), transparent max(58%, 100% - 138px)); }
+  .post-invite span { margin-left: 23px; }
+  .post-invite strong { font-size: 19px; margin-bottom: 0; }
+  .two-columns.with-post { row-gap: 20px; }
+}
+
+.two-columns { display: grid; grid-template-columns: minmax(0, 1fr) 288px; align-items: start; gap: 30px; margin-block: 42px 72px; }
+.two-columns > * { min-width: 0; }
+.home-layout { margin-top: 35px; }
+.section-head, .section-head > :first-child, .view-switch, .side-title, .side-title a { display: flex; align-items: center; }
+.section-head { justify-content: space-between; margin-bottom: 18px; min-height: 36px; }
+.section-head > :first-child { gap: 12px; font-size: 24px; letter-spacing: .02em; }
+.section-head .icon:not(.icon-button *) { color: var(--bright); font-size: 27px; }
+.view-switch { gap: 5px; }
+.view-switch .icon-button { font-size: 20px; color: var(--muted); width: 35px; height: 33px; border-radius: 8px; }
+.view-switch .icon-button[aria-pressed="true"], .view-switch .icon-button:hover { color: var(--accent); background: color-mix(in srgb, var(--bright) 12%, var(--surface)); }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.feed { display: grid; gap: 19px; }
+.post-card {
+  display: grid;
+  grid-template-columns: 29% minmax(0, 1fr);
+  position: relative;
+  gap: 25px;
+  min-width: 0;
+  padding: 18px;
+  transition: border-color .2s, box-shadow .2s;
+}
+.thumb { position: relative; background: var(--quiet); overflow: hidden; border-radius: 12px; min-height: 152px; }
+.thumb img { position: absolute; inset: 0; height: 100%; width: 100%; object-fit: cover; transition: transform .4s; }
+.post-preview { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 2px 5px 2px 0; min-width: 0; }
+.title-part { display: inline-block; max-width: 100%; }
+.post-preview h2 { font-size: 21px; line-height: 1.48; margin-block: 6px; font-weight: 680; }
+.post-preview h2 a::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
+.post-preview p { color: var(--secondary); font-size: 15px; line-height: 1.75; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+.meta, .meta > *, .chips, .chip, .tag-cloud { display: flex; align-items: center; }
+.meta { font: 550 14px/1.4 Nunito, sans-serif; color: var(--muted); gap: 15px; }
+.meta > * { gap: 6px; }
+.meta a { font: 400 13px/1.5 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; }
+.meta .icon { font-size: 15px; }
+.post-preview .meta a, .post-preview .chip { position: relative; z-index: 1; }
+.chips, .tag-cloud { flex-wrap: wrap; gap: 8px; }
+.post-preview .chips { margin-top: 13px; }
+.chip { width: fit-content; padding: 4px 10px; line-height: 1.4; color: var(--accent); background: var(--tint); border-radius: 7px; font-size: 13px; font-weight: 450; }
+.chip span { font-family: Nunito, sans-serif; margin-right: 4px; opacity: 1; }
+.chip:hover, .tag-cloud .chip:hover, .months .chip:hover { background: var(--accent); color: var(--surface); }
+@media (hover: hover) {
+  .post-card:hover, .post-card:focus-within { box-shadow: var(--hover-shadow); border-color: color-mix(in srgb, var(--bright) 25%, var(--line)); }
+  .post-card:has(h2 a:hover) .thumb img { transform: scale(1.045); }
+}
+[data-view="grid"]:root .feed { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+[data-view="grid"]:root .post-card { display: flex; flex-direction: column; gap: 16px; }
+[data-view="grid"]:root .thumb { aspect-ratio: 1.9; min-height: 0; }
+[data-view="grid"]:root .post-preview { flex: 1; justify-content: start; }
+[data-view="grid"]:root .post-preview .chips { margin-top: auto; padding-top: 15px; }
+[data-view="grid"]:root .post-preview h2 { font-size: 19px; }
+
+.sidebar { display: grid; gap: 20px; }
+.side-panel { padding: 23px 24px; }
+.side-title, .side-title a { width: 100%; gap: 10px; font-size: 18px; font-weight: 650; }
+.side-title .icon:first-child, .page-title .icon { color: var(--bright); font-size: 1.18em; }
+.side-title .icon + .icon { margin-left: auto; color: var(--muted); font-size: 16px; }
+.categories { margin: 14px -8px -8px; }
+.category { display: flex; align-items: center; padding: 10px 8px; gap: 11px; font-size: 15px; border-radius: 9px; }
+.sky { --folder: #57acf5; }
+.mint { --folder: #48c5af; }
+.apricot { --folder: #ffb457; }
+.lilac { --folder: #ab98ed; }
+.category .icon, .category-card .icon:first-child { font-size: 21px; color: var(--folder); }
+.category span, .label-row span { margin-left: auto; min-width: 28px; text-align: center; padding: 2px 6px; border-radius: 8px; color: var(--secondary); background: var(--quiet); font: 650 13px/1.34 Nunito, sans-serif; }
+.category:hover, .label-row:hover { background: var(--quiet); }
+.category:hover span, .label-row:hover span { background: var(--surface); }
+.tag-cloud { margin-top: 18px; gap: 10px 8px; }
+.tag-cloud .chip, .months .chip { color: var(--secondary); background: var(--quiet); font-size: 13px; padding: 6px 10px; }
+.everyday { background: linear-gradient(var(--surface) 25%, transparent 160%), var(--tint); }
+.everyday p { margin-top: 12px; color: var(--secondary); font-size: 15px; line-height: 1.85; }
+.everyday a { display: inline-flex; align-items: center; gap: 7px; margin-top: 10px; min-height: 34px; font-size: 14px; color: var(--accent); }
+.everyday a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+.pagination { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; margin-top: 32px; }
+.pagination a { display: grid; place-items: center; min-width: 40px; height: 40px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; font: 750 16px Nunito, sans-serif; padding: 0 5px; }
+.pagination a:hover, .pagination a[aria-current] { color: var(--surface); border-color: var(--accent); background: var(--accent); }
+.back { display: flex; align-items: center; gap: 4px; margin-bottom: 14px; color: var(--secondary); font-size: 14px; width: fit-content; }
+.narrow { max-width: 900px; margin-block: 48px 80px; }
+.page-title { display: flex; align-items: center; gap: 12px 18px; flex-wrap: wrap; margin: 0 0 24px; }
+.page-title h1 { display: flex; align-items: center; gap: 12px; font-size: 28px; }
+.page-title p { font-size: 15px; color: var(--secondary); }
+.timeline { padding: 6px 30px 18px; }
+.timeline h2 { padding: 23px 0 11px; font-size: 21px; color: var(--accent); }
+.row { display: flex; align-items: center; position: relative; gap: 24px; border-bottom: 1px solid var(--line); padding: 18px 0; }
+.row:last-child { border: 0; }
+.row time { flex: none; font: 650 15px Nunito, sans-serif; color: var(--muted); width: 46px; }
+.entry-title { font-weight: 520; color: var(--ink); }
+.entry-title::after { position: absolute; content: ""; inset: 0; }
+.row .icon { margin-left: auto; font-size: 16px; color: var(--muted); }
+.row:hover .icon { color: var(--accent); }
+.year-nav { margin-top: 18px; }
+.year-nav > a { display: flex; align-items: center; justify-content: space-between; font-weight: 600; }
+.year-nav span { color: var(--muted); font-size: 14px; font-weight: 400; }
+.months { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.all-categories, .all-tags { display: grid; gap: 22px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.category-card { padding: 26px; position: relative; }
+.category-card .icon:first-child { font-size: 30px; margin-right: 12px; }
+.category-card h2 { font-size: 22px; display: inline; vertical-align: middle; }
+.category-card span { color: var(--muted); margin-left: 12px; vertical-align: middle; font-size: 14px; }
+.category-card p { color: var(--secondary); margin-top: 18px; line-height: 2; font-size: 14px; }
+.category-card .icon:last-child { position: absolute; top: 34px; right: 23px; color: var(--muted); font-size: 18px; }
+.category-card:hover, .friend:hover { box-shadow: var(--hover-shadow); transform: translateY(-2px); }
+.category-card:hover h2, .category-card:hover .icon:last-child, .project:hover h3, .friend:hover h2 { color: var(--accent); }
+.all-tags { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 24px; gap: 8px 20px; }
+.label-row { display: flex; align-items: center; gap: 8px; border-radius: 10px; padding: 11px; font-size: 15px; }
+.label-row .icon { color: var(--bright); }
+
+.profile, .about-section { padding: 34px 38px; }
+.id-card, .friend, .project, .contact, .contact a, .counts { display: flex; align-items: center; }
+.id-card { gap: 26px; }
+.id-card .avatar { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; }
+.id-card h2 { font: 900 32px/1.5 Nunito, sans-serif; }
+.id-card p, .friend p, .project p { color: var(--secondary); font-size: 15px; }
+.id-card .socials { margin-left: auto; }
+.profile blockquote { margin: 28px 0; background: var(--tint); padding: 16px 24px; border-radius: 11px; line-height: 1.8; }
+.profile small { display: block; color: var(--secondary); font: 550 15px/1.65 Nunito, sans-serif; }
+.counts a { flex: 1; text-align: center; font-size: 14px; }
+.counts a + a { border-left: 1px solid var(--line); }
+.counts strong { font: 800 28px/1.2 Nunito, sans-serif; display: block; color: var(--accent); }
+.contact { padding-top: 24px; margin-top: 24px; border-top: 1px solid var(--line); font-size: 14px; gap: 12px 28px; justify-content: center; flex-wrap: wrap; }
+.contact a { gap: 7px; }
+.about-section { margin-top: 24px; }
+.about-section > h2 { margin-bottom: 16px; font-size: 22px; }
+.project { padding: 18px 0; gap: 16px; }
+.project + .project { border-top: 1px solid var(--line); }
+.project .icon:first-child { font-size: 26px; }
+.project .icon:last-child { margin-left: auto; }
+.about-section h3 { font-size: 18px; }
+.about-section > h3 { margin: 24px 0 14px; }
+.skills { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 36px; font-size: 15px; }
+.skills span { float: right; color: var(--secondary); font-size: 14px; }
+progress { display: block; margin-top: 7px; width: 100%; height: 8px; border-radius: 5px; border: none; appearance: none; overflow: hidden; background-color: var(--quiet); }
+progress::-webkit-progress-bar { background-color: var(--quiet); }
+progress::-webkit-progress-value { background-color: var(--bright); border-radius: 5px; }
+progress::-moz-progress-bar { background-color: var(--bright); border-radius: 5px; }
+.friend { gap: 20px; padding: 28px; margin-bottom: 20px; }
+.friend img { border-radius: 50%; height: 76px; object-fit: cover; }
+.friend h2 { font-size: 20px; }
+.friend span { margin-left: auto; color: var(--accent); font-size: 14px; }
+.friend .icon { margin-left: 4px; }
+
+.btn { display: inline-flex; gap: 8px; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 11px; padding: 9px 16px; font-size: 15px; font-weight: 530; background: var(--surface); color: var(--text); }
+.btn .icon { font-size: 17px; }
+.btn:hover { border-color: var(--bright); color: var(--accent); }
+.btn.primary { border-color: var(--accent); background: var(--accent); color: var(--surface); }
+.btn.primary:hover { box-shadow: 0 3px 12px #0a8cc12a; transform: translateY(-1px); }
+.pdf-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.lost .wrap { height: clamp(388px, 37vw, 680px); }
+.lost h1 { font: 1000 84px/1 Nunito, sans-serif; color: inherit; }
+.lost p { margin: 12px 0 24px; font-size: 19px; }
+.site-footer { color: var(--secondary); border-top: 1px solid var(--line); background: var(--surface); font: 600 14px Nunito, sans-serif; }
+.footer-inner, .footer-inner div, .footer-inner div a { display: flex; align-items: center; justify-content: space-between; }
+.footer-inner { min-height: 90px; gap: 18px; }
+.footer-inner div { gap: 20px; }
+.footer-inner div a { gap: 5px; }
+.footer-inner .watermark { font-size: 26px; color: var(--bright); }
+@media (max-width: 490px) {
+  .footer-inner, .footer-inner div { gap: 13px; }
+  .footer-inner [href="/walk/"] .icon { display: none; }
+}
+.to-top { position: fixed; bottom: 26px; right: 22px; z-index: 8; width: 44px; height: 44px; border: 1px solid var(--line); box-shadow: var(--hover-shadow); color: var(--accent); background: var(--surface); }
+
+dialog { padding: 0; border: 0; color: var(--text); background: var(--surface); border-radius: var(--radius); box-shadow: 0 20px 80px #1026393d; }
+dialog::backdrop { background: rgb(10 31 51 / 40%); backdrop-filter: blur(5px); }
+#search { margin: min(12svh, 110px) auto auto; width: min(660px, 94vw); max-width: none; }
+#search[open] { display: flex; flex-direction: column; max-height: min(76svh, 670px); }
+.search-line { display: flex; align-items: center; gap: 16px; padding: 16px 22px; border-bottom: 1px solid var(--line); }
+.search-line > .icon { color: var(--accent); font-size: 24px; }
+.search-line input { flex: 1; width: 100%; min-width: 0; font-size: 18px; padding: 4px 0; border: 0; outline: none; background: transparent; }
+.search-line input::placeholder { color: var(--muted); }
+.search-filters { display: flex; gap: 6px; padding: 12px 22px 0; flex-wrap: wrap; }
+.search-filters button { color: var(--secondary); padding: 6px 13px; background: var(--quiet); border-radius: 22px; font-size: 14px; }
+.search-filters button[aria-pressed=true] { color: var(--surface); background: var(--accent); }
+.search-filters button:hover { box-shadow: inset 0 0 0 1px var(--accent); }
+.search-info { color: var(--secondary); font-weight: 500; font-size: 14px; padding: 15px 26px 10px; }
+.results { overflow-y: auto; padding: 0 13px 13px; overscroll-behavior: contain; }
+.results a { display: block; border-radius: 12px; padding: 14px; line-height: 1.6; }
+.results a[aria-selected=true], .results a:hover, .results a:focus { background: var(--tint); color: var(--accent); outline-offset: -3px; }
+.results strong { font-size: 16px; display: block; }
+.results small { font-size: 13px; color: var(--secondary); }
+.results p { font-size: 14px; color: var(--secondary); margin-top: 3px; overflow-wrap: anywhere; }
+.search-jump { display: block; font-size: 14px; color: var(--accent); margin-top: 5px; overflow-wrap: anywhere; }
+.results .search-stop { display: flex; align-items: center; gap: 10px; color: var(--accent); }
+.search-stop small { margin-left: auto; }
+.results .search-stop .icon { font-size: 20px; }
+.results mark { background: #ffe99e; color: #5a3b02; border-radius: 2px; }
+.shortcuts { display: flex; gap: 18px; padding: 12px 26px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); }
+.shortcuts kbd { background: var(--quiet); }
+
+@media (min-width: 1750px) {
+  .coast .wrap { height: 26vw; }
+}
+@media (max-width: 1150px) {
+  :root { --bar: 68px; }
+  .wrap { width: 92%; }
+  .brand { font-size: 23px; }
+  .brand img { width: 41px; }
+  .tools { gap: 10px; }
+  .search-button { width: 146px; gap: 7px; padding-inline: 11px; }
+  .two-columns { gap: 22px; grid-template-columns: minmax(0, 1fr) 260px; }
+  .side-panel { padding: 21px; }
+  .post-card { gap: 18px; padding: 15px; }
+  .post-preview h2 { font-size: 19px; }
+  .post-preview p { font-size: 14px; }
+  .greeting { padding-bottom: 26px; }
+  .greeting p { margin: 18px 0; }
+  .socials a { width: 39px; height: 39px; font-size: 20px; }
+}
+@media (max-width: 980px) {
+  .two-columns { grid-template-columns: minmax(0, 1fr); gap: 30px; margin-block: 28px 54px; }
+  .sidebar { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .everyday { grid-column: 1 / -1; }
+  .search-button { border-radius: 50%; width: 39px; height: 39px; padding: 0; justify-content: center; background: none; color: var(--text); }
+  .search-button kbd { display: none; }
+  .search-button span { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
+  .search-button .icon { font-size: 22px; }
+  .coast .wrap { height: clamp(275px, 33vw, 320px); }
+  .coast { background-position: 55% 50%; }
+  .greeting h1 { font-size: clamp(32px, 4.7vw, 42px); }
+  .greeting p { font-size: 16px; }
+  .lost .wrap { height: 360px; }
+  .all-tags { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .post-card { padding: 17px; gap: 22px; }
+}
+@media (max-width: 800px) {
+  .brand { font-size: 21px; gap: 6px; }
+  #navigation { gap: 21px; }
+  #navigation a { font-size: 15px; }
+  .tools { gap: 4px; }
+  .id-card { gap: 15px; }
+  .id-card .socials { gap: 10px; }
+  .all-categories { gap: 15px; }
+  .category-card { padding: 20px; }
+  .category-card .icon:last-child { top: 29px; }
+}
+@media (max-width: 730px) {
+  :root { --bar: 62px; --radius: 16px; }
+  .wrap { width: 91%; }
+  .header-inner { gap: 4px; }
+  .brand img { width: 39px; }
+  .tools { gap: 1px; margin-right: -7px; }
+  #menu { display: grid; }
+  #navigation { display: none; }
+  #navigation.open, .no-js #navigation {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+    gap: 6px;
+    padding: 12px 4.5% 18px;
+  }
+  #navigation.open { position: absolute; top: 100%; left: 0; right: 0; box-shadow: 0 18px 20px #19345014; border-radius: 0 0 16px 16px; }
+  #navigation a { justify-content: center; height: 44px; border-radius: 10px; }
+  #navigation a[aria-current] { background: var(--tint); }
+  #navigation a[aria-current]::after { display: none; }
+  .no-js .site-header { position: static; }
+  .no-js .header-inner { flex-wrap: wrap; height: auto; padding-top: 8px; }
+  .no-js #navigation { width: 100%; }
+  .greeting { padding: 0 0 28px; }
+  .greeting h1 { font-size: 32px; }
+  .greeting p { font-size: 15px; margin: 16px 0; letter-spacing: .015em; }
+  .socials { gap: 10px; }
+  .socials a { width: 37px; height: 37px; font-size: 19px; }
+  .sidebar { gap: 16px; }
+  .post-card { padding: 14px; gap: 16px; grid-template-columns: 31% 1fr; }
+  .post-preview h2 { font-size: 18px; }
+  .meta { font-size: 13px; }
+  .post-preview .chips { margin-top: 10px; }
+  .post-preview .chip { font-size: 12px; padding-inline: 7px; }
+  .thumb { min-height: 135px; }
+  .section-head { margin-bottom: 13px; }
+  .section-head > :first-child { font-size: 21px; gap: 9px; }
+  .section-head .icon:not(.icon-button *) { font-size: 23px; }
+  .narrow { margin-block: 28px 48px; }
+  .page-title { gap: 8px 14px; margin-bottom: 17px; }
+  .page-title h1 { font-size: 23px; }
+  .page-title p { font-size: 14px; }
+  .all-categories { grid-template-columns: minmax(0, 1fr); }
+  .all-tags { padding: 14px; gap: 5px; }
+  .label-row { font-size: 14px; padding: 10px 7px; }
+  .timeline { padding: 2px 19px 12px; }
+  .row { gap: 12px; padding: 15px 0; }
+  .row time { font-size: 14px; width: 43px; }
+  .entry-title { font-size: 15px; }
+  .id-card { flex-direction: column; text-align: center; }
+  .id-card .socials { margin: 0; }
+  .profile, .about-section { padding: 24px; }
+  .profile blockquote { margin: 20px 0; padding: 14px; }
+  .friend { padding: 16px; gap: 14px; }
+  .friend img { width: 58px; height: 58px; }
+  .friend h2 { font-size: 17px; }
+  .friend span { font-size: 13px; }
+  .to-top { right: 14px; bottom: 18px; }
+  .shortcuts { display: none; }
+  #search { margin-top: 4svh; }
+  #search[open] { max-height: 85dvh; }
+  .search-line { gap: 10px; padding: 10px 14px; }
+  .search-line input { font-size: 16px; }
+  .search-filters { padding: 10px 12px 0; gap: 5px; }
+  .search-filters button { padding: 7px 9px; font-size: 13px; }
+  .search-info { padding: 12px 17px 6px; }
+  .results { padding-inline: 7px; }
+  .results a { padding: 10px; }
+  .results strong { font-size: 15px; }
+}
+
+@media (max-width: 620px) {
+  :root { --coast-webp: url('/assets/art/coast-small.webp'); --coast-avif: url('/assets/art/coast-small.avif'); }
+  :root[data-theme="dark"] { --coast-webp: url('/assets/art/moonlight-small.webp'); --coast-avif: url('/assets/art/moonlight-small.avif'); }
+  .coast { background-position: center 78%; }
+  .coast .wrap { height: clamp(284px, 82vw, 403px); align-items: flex-start; }
+  .greeting { padding: clamp(29px, 9vw, 47px) 0 0 4px; }
+  .greeting h1 { font-size: clamp(28px, 8.2vw, 38px); }
+  .greeting p { margin: 14px 0 16px 1px; font-size: clamp(14px, 3.9vw, 17px); letter-spacing: .03em; }
+  .greeting .socials { gap: 12px; }
+  .greeting .socials a { width: 35px; height: 35px; font-size: 18px; }
+  .greeting .socials a:last-child .icon { font-size: 17px; }
+  .two-columns { margin-top: 22px; }
+  .section-head { margin-bottom: 12px; }
+  .section-head > :first-child { font-size: 20px; }
+  .feed, [data-view="grid"]:root .feed { gap: 14px; grid-template-columns: minmax(0, 1fr); }
+  .post-card { padding: 13px; gap: 13px; grid-template-columns: 31% 1fr; align-items: center; }
+  .post-preview { padding: 1px 0; }
+  .post-preview h2 { margin-block: 5px; font-size: 17px; }
+  .post-preview p { font-size: 13px; line-height: 1.6; }
+  .meta { gap: 10px; font-size: 12px; }
+  .meta a { font-size: 12px; }
+  .meta > * { gap: 4px; }
+  .meta .icon { font-size: 13px; }
+  .thumb { min-height: 0; aspect-ratio: 1; border-radius: 10px; }
+  :root[data-view="list"] .post-preview .chips { display: none; }
+  :root[data-view="grid"] .post-card { align-items: stretch; gap: 12px; }
+  :root[data-view="grid"] .post-preview h2 { font-size: 18px; }
+  :root[data-view="grid"] .post-preview p { font-size: 14px; }
+  .sidebar, .skills { grid-template-columns: minmax(0, 1fr); }
+  .categories { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 10px; }
+  .category { gap: 7px; }
+  .all-tags { grid-template-columns: minmax(0, 1fr); padding: 12px 16px; }
+  .pagination { margin-top: 24px; gap: 5px; }
+  .pagination a { border-radius: 10px; min-width: 33px; height: 36px; font-size: 14px; }
+  .lost .wrap { padding-top: 24px; }
+  .lost h1 { font-size: 54px; }
+  .lost p { margin: 4px 0 12px; font-size: 16px; }
+  .lost .btn { font-size: 13px; padding: 7px 10px; }
+  .footer-inner { min-height: 76px; font-size: 13px; }
+}
+@media (max-width: 400px) {
+  .brand { font-size: 20px; }
+  .tools .icon-button, .search-button { width: 36px; }
+  .post-preview h2 { font-size: 16px; }
+  .post-card { padding: 12px; }
+  .category { padding-inline: 5px; }
+  .footer-inner .watermark { display: none; }
+}
+@media (max-width: 350px) {
+  .brand { font-size: 18px; gap: 4px; }
+  .brand img { width: 35px; }
+  .coast-links { gap: 12px; }
+  .fish-invite { padding-inline: 9px; }
+  .fish-invite .icon:last-child { display: none; }
+  .pagination a { min-width: 31px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; }
+}
+
+.friend-art { width: 100%; height: clamp(175px, 30vw, 286px); object-fit: cover; border-radius: var(--radius); margin-bottom: 22px; }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; border-top: 1px solid var(--line); padding-top: 20px; }
+.bars + .bars { margin-top: 22px; }
+.bars h3 { font-weight: 550; font-size: 16px; margin-bottom: 8px; }
+.bars a { display: grid; grid-template-columns: 37% 1fr 26px; gap: 10px; align-items: center; font-size: 14px; padding-block: 5px; border-radius: 6px; }
+.bars a:hover i i { background: var(--accent); }
+.bars i { display: block; height: 8px; border-radius: 4px; background: var(--quiet); }
+.bars i i { background: #61b4e8; min-width: 3px; }
+.bars + .bars i i { background: #55c7ae; }
+.bars b { text-align: right; font: 750 15px Nunito, sans-serif; }
+@media (max-width: 720px) {
+  .stats { grid-template-columns: minmax(0,1fr); gap: 22px; }
+  .bars a { font-size: 13px; grid-template-columns: minmax(90px, 36%) 1fr 22px; }
+}
+#progress { position: fixed; z-index: 21; inset: var(--bar) 0 auto; height: 3px; pointer-events: none; background: var(--bright); transform: scaleX(0); transform-origin: left; }
+.article-layout { margin-top: 28px; }
+.breadcrumbs, .byline, .author, .attribution, .copy-link { display: flex; align-items: center; }
+.breadcrumbs { gap: 8px; padding-bottom: 19px; font-size: 14px; color: var(--muted); }
+.breadcrumbs a { flex: none; }
+.breadcrumbs span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.breadcrumbs .icon { font-size: 13px; }
+.reader { padding: clamp(26px, 3.3vw, 50px); }
+.reader header { border-bottom: 1px solid var(--line); padding-bottom: 25px; margin-bottom: 26px; }
+.reader h1 { font-size: clamp(25px, 2.2vw, 34px); font-weight: 720; text-wrap: balance; }
+.byline { gap: 18px; margin: 14px 0 18px; flex-wrap: wrap; }
+.author { gap: 6px; color: var(--muted); font: 650 14px Nunito, sans-serif; }
+.author img { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; }
+.prose { font-size: 17px; line-height: 1.98; overflow-wrap: anywhere; }
+.prose :is(h2, h3, h4, h5, h6) { margin: 1.8em 0 .75em; text-wrap: pretty; line-height: 1.55; }
+.prose h2 { font-size: 1.45em; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.prose h3 { font-size: 1.25em; }
+.prose h4 { font-size: 1.13em; }
+.prose h5 { font-size: 1.05em; }
+.prose h6 { font-size: 1em; }
+.prose > :first-child { margin-top: 0; }
+.prose p { margin-block: .9em; }
+.prose strong { color: var(--ink); }
+.prose a, .attribution a, .copy-link { color: var(--accent); }
+.try-fishing { display: inline-flex; align-items: center; gap: 9px; padding: 9px 16px; margin-top: 6px; background: var(--tint); color: var(--accent); border-radius: 20px; font-weight: 550; font-size: 15px; }
+.try-fishing .icon:first-child { color: #ed7949; font-size: 22px; }
+.try-fishing:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.prose a { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.prose ol, .prose ul { padding-left: 1.65em; }
+.prose li { padding-left: .28em; margin: .45em 0; }
+.prose blockquote { padding: .6em 1.25em; background: var(--quiet); border-left: 4px solid var(--bright); border-radius: 0 12px 12px 0; }
+.prose hr { margin: 2em 0; height: 1px; background: var(--line); border: 0; }
+.prose img:not(.inline-image) { margin: 1.4em auto; border-radius: 7px; }
+.prose img[role="button"] { cursor: zoom-in; }
+.inline-image { display: inline-block; vertical-align: middle; }
+.prose .table-wrap { overflow: auto; margin: 24px 0; }
+.prose table { border-collapse: collapse; width: 100%; font-size: .94em; }
+.prose th { background: var(--quiet); }
+.prose th, .prose td { border: 1px solid var(--line); padding: 10px 14px; text-align: left; min-width: 120px; }
+.prose pre { position: relative; background: #122434; color: #eff7ff; padding: 22px; overflow: auto; border-radius: 13px; line-height: 1.72; }
+.prose code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .86em; }
+.prose :not(pre) > code { border-radius: 5px; padding: 2px 5px; background: var(--quiet); color: var(--accent); }
+.hljs-keyword, .hljs-built_in, .hljs-tag .hljs-name { color: #fea0b4; }
+.hljs-title, .hljs-attr, .hljs-selector-tag, .hljs-name { color: #8cd2ff; }
+.hljs-type, .hljs-literal, .hljs-number, .hljs-meta { color: #fed697; }
+.hljs-comment, .hljs-quote { color: #a1bacc; }
+.hljs-string, .hljs-selector-class, .hljs-regexp { color: #99eacb; }
+.pdf-panel { padding: 23px; margin-top: 28px; border: 1px solid var(--line); background: var(--quiet); border-radius: 15px; }
+.pdf-header { display: flex; align-items: center; gap: 15px; margin-bottom: 19px; }
+.doc-icon { display: grid; place-items: center; width: 48px; height: 53px; flex: none; background: var(--surface); border: 1px solid var(--line); color: var(--accent); font-size: 27px; border-radius: 12px; }
+.pdf-header h2 { font: 800 18px/1.45 Nunito, sans-serif; overflow-wrap: anywhere; }
+.pdf-header p { color: var(--muted); margin-top: 3px; font-size: 14px; }
+.pdf-intro { font-size: 15px; line-height: 1.85; margin: -2px 0 18px; text-wrap: pretty; }
+#viewer { margin-top: 22px; }
+#viewer iframe { display: block; width: 100%; height: min(82vh, 920px); min-height: 390px; border-radius: 10px; border: 1px solid var(--line); background: #fff; }
+.attribution { flex-wrap: wrap; justify-content: space-between; gap: 15px; font-size: 13px; line-height: 1.9; margin-top: 32px; padding-top: 21px; border-top: 1px solid var(--line); color: var(--muted); }
+.attribution p { flex: 1 1 360px; }
+.attribution p a { text-decoration: underline; text-underline-offset: 3px; }
+.post-actions { display: flex; align-items: center; gap: 18px; }
+.post-actions > :is(a, button) { min-height: 36px; }
+.post-actions > :hover { text-decoration: underline; text-underline-offset: 4px; }
+.copy-link { gap: 5px; font-size: 14px; border-radius: 10px; }
+.copy-link .icon { font-size: 18px; }
+.siblings { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin-top: 24px; }
+.siblings a { padding: 8px 4px; font-size: 15px; }
+.siblings a span { display: block; margin-bottom: 5px; color: var(--muted); font-size: 13px; }
+.siblings a:first-child .icon { margin-right: 6px; }
+.siblings a:last-child { text-align: right; }
+.siblings a:last-child .icon { margin-left: 6px; }
+.reading-sidebar { position: sticky; top: calc(var(--bar) + 24px); margin-top: 42px; }
+.related > a { display: flex; align-items: center; gap: 12px; margin-top: 19px; font-size: 14px; line-height: 1.5; font-weight: 500; }
+.related img { flex: none; width: 70px; height: 53px; object-fit: cover; border-radius: 8px; }
+.course-list summary {
+  display: flex;
+  align-items: center;
+  padding: 19px 17px;
+  gap: 12px;
+  list-style: none;
+  cursor: pointer;
+}
+.course-list summary::-webkit-details-marker { display: none; }
+.course-list summary img { flex: none; width: 48px; height: 50px; object-fit: cover; border-radius: 8px; }
+.course-list summary .icon { margin-left: auto; color: var(--muted); }
+.course-list[open] summary .icon { rotate: 90deg; }
+.course-list strong { display: block; color: var(--ink); font-size: 16px; text-wrap: balance; }
+.course-list small { display: block; color: var(--secondary); font-size: 13px; }
+.course-list ol { padding: 0 13px; margin: 0; list-style: none; }
+.course-list li { position: relative; }
+.course-list li::before {
+  content: "";
+  position: absolute;
+  left: 14px;
+  top: 0;
+  bottom: 0;
+  border-left: 1px dashed var(--line);
+  pointer-events: none;
+}
+.course-list li:first-child::before { top: 21px; }
+.course-list li:last-child::before { bottom: calc(100% - 20px); }
+.course-list li > * { display: block; padding: 9px 10px 9px 33px; border-radius: 11px; }
+.course-list li > *::before {
+  content: "";
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  top: 16px;
+  left: 10px;
+  background: var(--surface);
+  border: 2px solid var(--secondary);
+  border-radius: 50%;
+}
+.course-list b { display: block; font-size: 14px; font-weight: 540; }
+.course-list li small { margin-top: 1px; }
+.course-list [aria-current] { color: var(--accent); background: var(--tint); }
+.course-list [aria-current] b { font-weight: 650; }
+.course-list li [aria-current]::before {
+  border-color: var(--accent);
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--surface);
+}
+.course-list li a:hover { background: var(--quiet); }
+.all-courses {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+  min-height: 52px;
+  color: var(--accent);
+  font-size: 14px;
+}
+.all-courses:hover { text-decoration: underline; text-underline-offset: 4px; }
+@media (min-width: 981px) {
+  .course-list nav { max-height: calc(100dvh - var(--bar) - 177px); overflow: auto; }
+  .reading-sidebar:has(.course-list[open]) .desktop-toc { max-height: 34dvh; }
+  .desktop-toc + .course-list nav { max-height: max(146px, calc(66dvh - var(--bar) - 168px)); }
+}
+.desktop-toc { max-height: min(65vh, 670px); overflow: auto; }
+.desktop-toc + .related { display: none; }
+.toc { display: grid; gap: 5px; margin-top: 16px; }
+.toc a { font-size: 14px; padding: 8px 12px; border-radius: 8px; }
+.toc a[aria-current], .toc a:hover { background: var(--tint); color: var(--accent); }
+.compact-toc { display: none; }
+.lightbox { max-width: 100vw; max-height: 100dvh; border-radius: 0; background: transparent; box-shadow: none; cursor: zoom-out; }
+.lightbox[open] { display: grid; place-items: center; width: 100%; height: 100%; }
+.lightbox::backdrop { background: rgb(8 22 38 / 82%); }
+.lightbox img { max-width: 94vw; max-height: 88dvh; border-radius: 8px; object-fit: contain; }
+.lightbox [data-close] { position: fixed; z-index: 1; inset: 15px 18px auto auto; color: white; background: #183042bf; }
+
+.no-js [data-preview], .no-js .copy-link { display: none; }
+@media (max-width: 980px) {
+  .desktop-toc { display: none; }
+  .compact-toc { display: block; padding: 14px 18px; border-radius: 12px; background: var(--quiet); margin-bottom: 24px; color: var(--text); }
+  .compact-toc summary { color: var(--ink); font-weight: 600; cursor: pointer; }
+  .reading-sidebar { position: static; margin: 0; grid-template-columns: 1fr; }
+  .reading-sidebar .related { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+  .related h2 { grid-column: 1/-1; }
+}
+@media (max-width: 620px) {
+  .reader { padding: 22px 17px; }
+  .breadcrumbs { padding-bottom: 13px; font-size: 13px; }
+  .reader h1 { font-size: 23px; }
+  .reader header { padding-bottom: 18px; margin-bottom: 20px; }
+  .byline { margin-block: 12px; gap: 10px; }
+  .reader .chips { gap: 7px; }
+  .reader .chip { padding: 4px 7px; font-size: 12px; }
+  .prose { font-size: 16px; line-height: 1.9; }
+  .prose pre { padding: 14px; }
+  .pdf-panel { padding: 16px 14px; }
+  .pdf-header { gap: 10px; margin-bottom: 15px; }
+  .pdf-header h2 { font-size: 16px; }
+  .pdf-header p { font-size: 13px; }
+  .doc-icon { width: 40px; height: 46px; font-size: 23px; }
+  .pdf-actions { gap: 8px; }
+  .pdf-actions .btn { padding: 8px 10px; font-size: 14px; flex: 1 0 auto; gap: 5px; }
+  .pdf-actions [data-preview] { flex-basis: 100%; }
+  #viewer { margin: 14px -12px -12px; }
+  .attribution { margin-top: 22px; padding-top: 16px; }
+  .reading-sidebar .related { grid-template-columns: 1fr; }
+  .siblings { margin-top: 15px; gap: 14px; }
+  .siblings a { font-size: 14px; }
+  .compact-toc { font-size: 14px; }
+}
+@media print {
+  :root, :root[data-theme] { color-scheme: light; --surface: white; --paper: white; --ink: black; --text: #111; --accent: #222; }
+  .site-header, .site-footer, .to-top, #progress, .breadcrumbs, .sidebar, .compact-toc, .siblings, .copy-link, .pdf-actions, #viewer { display: none !important; }
+  .article-layout { width: 100%; display: block; margin: 0; }
+  .reader { padding: 0; border: 0; box-shadow: none; }
+  .prose pre { white-space: pre-wrap; background: #fff; }
+  .prose pre, .prose pre * { color: #000; }
+  .prose img { max-height: 75vh; object-fit: contain; }
+}
+
+.chapter-button, .no-js .toc-more { display: none; }
+#chapters { width: min(520px, 93vw); max-width: none; max-height: 80dvh; }
+#chapters[open] { display: flex; flex-direction: column; }
+.chapter-title { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px 16px 26px; border-bottom: 1px solid var(--line); }
+.chapter-title h2 { font-size: 18px; }
+#chapters .toc { padding: 12px 14px 18px; margin: 0; overflow: auto; overscroll-behavior: contain; }
+#chapters .toc a { font-size: 15px; font-weight: 600; }
+#chapters .toc a.subheading { font-size: 14px; padding-left: 26px; font-weight: 400; }
+@media (max-width: 980px) {
+  .chapter-button { display: grid; }
+}
+@media (max-width: 790px) and (min-width: 731px) {
+  .post #navigation { gap: 15px; }
+  .post .header-inner { gap: 12px; }
+}
+@media (max-width: 360px) {
+  .post .tools > button { width: 34px; }
+  .post .brand { font-size: 17px; }
+}
+@media print {
+  .chapter-button, #chapters { display: none !important; }
+}
+
+.toc-title { display: flex; align-items: center; gap: 8px; }
+.mark-page {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 7px;
+  min-height: 34px;
+  font-size: 13px;
+  color: var(--accent);
+  border-radius: 9px;
+  white-space: nowrap;
+}
+.mark-page .icon { font-size: 17px; }
+.mark-page:hover { background: var(--tint); }
+.mark-page.saved { color: #ad4625; }
+[data-theme=dark] .mark-page.saved { color: #ffb580; }
+.mark-page.saved .icon { fill: currentColor; }
+.chapter-title .mark-page { margin-right: 13px; }
+.byline .mark-page { margin-block: -5px; }
+.no-js .mark-page { display: none; }
+@media (max-width: 370px) {
+  .byline { gap: 7px; }
+  .byline .meta { gap: 8px; }
+  .byline .author { font-size: 0; gap: 0; }
+  .byline .mark-page { padding-inline: 2px; font-size: 12px; }
+}
+@media print { .mark-page { display: none; } }
+.compact-reading { display: none; }
+.toc-options {
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  margin-top: 12px;
+  padding-top: 12px;
+}
+.book-lamp, .toc-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--accent);
+  font-size: 14px;
+  min-height: 34px;
+  padding: 4px 9px;
+  border-radius: 9px;
+}
+.book-lamp:hover, .toc-more:hover { background: var(--tint); }
+.book-lamp .icon { font-size: 18px; }
+.toc-more + .book-lamp { position: relative; }
+.toc-more + .book-lamp::before {
+  content: "";
+  position: absolute;
+  left: -9px;
+  height: 15px;
+  border-left: 1px solid var(--line);
+}
+.chapter-title .mark-page { margin-right: 3px; }
+.chapter-title .book-lamp { margin-right: 9px; }
+#chapters[open] { height: min(710px, 80dvh); }
+#chapters .toc { flex: 1; }
+.chapter-note {
+  padding: 11px 15px; margin: 0; font-size: 13px; text-align: center;
+  color: var(--muted); border-top: 1px solid var(--line);
+}
+.prose :is(h2, h3, h4, h5, h6):target {
+  color: var(--accent);
+  position: relative;
+}
+.prose :is(h2, h3, h4, h5, h6):target::before {
+  content: "";
+  position: absolute;
+  top: .19em; left: -10px;
+  width: 3px; height: 1.16em;
+  border-radius: 3px;
+  background: currentColor;
+}
+.no-js .book-lamp, .no-js .toc-options { display: none; }
+@media (max-width: 980px) {
+  .compact-reading { display: block; position: relative; }
+  .compact-reading summary { padding-right: 76px; }
+  .compact-reading .book-lamp { position: absolute; top: 9px; right: 8px; }
+}
+@media (max-width: 380px) {
+  .chapter-title { padding: 12px 9px 12px 15px; }
+  .chapter-title h2 { font-size: 16px; }
+  .chapter-title .book-lamp { margin: 0; padding-inline: 5px; font-size: 13px; }
+}
+@media screen {
+  [data-reading] { color: var(--text); }
+  [data-reading~="pine"] {
+    --surface: #fff9e9; --quiet: #f6efd9; --line: #e8dec1; --tint: #f6ead1;
+    --ink: #453120; --text: #544334; --accent: #925028; --muted: #786044; --secondary: #795f46;
+  }
+  [data-reading~="spring"] {
+    --surface: #f0f9f1; --quiet: #e6f2ec; --line: #cde2d8; --tint: #ddf2e9;
+    --ink: #193d39; --text: #304e49; --accent: #126b5d; --muted: #426a61; --secondary: #47675d;
+  }
+  [data-theme=dark] [data-reading~="pine"] {
+    --surface: #302921; --quiet: #40352a; --line: #554433; --tint: #4a3928;
+    --ink: #fff0d6; --text: #ebdcc4; --accent: #f4bc7a; --muted: #cfbfa4; --secondary: #cfbfa4;
+  }
+  [data-theme=dark] [data-reading~="spring"] {
+    --surface: #162e2c; --quiet: #233f39; --line: #36534a; --tint: #214d42;
+    --ink: #ebfff6; --text: #d4e7de; --accent: #89debf; --muted: #a2cbbd; --secondary: #acccc1;
+  }
+  [data-reading~="song"] .prose { font-family: "Songti SC", STSong, "Source Han Serif SC", "Noto Serif CJK SC", SimSun, serif; }
+  [data-reading~="larger"] .prose { font-size: 19px; }
+  [data-reading~="big"] .prose { font-size: 21px; }
+}
+@media print { .compact-reading, .book-lamp { display: none; } }</style>
+  <link rel="stylesheet" href="/2027/01/01/unionpay-visa-mastercard/demo.css">
+  <script type="module" src="/2027/01/01/unionpay-visa-mastercard/demo.js"></script>
+  <script src="/assets/site.js" defer></script>
+  <script src="/assets/reader.js" defer></script>
+</head>
+<body class="post">
+  <a href="#main" class="skip">跳到正文</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="SealParadise 首页"><img src="/assets/seal.svg" alt="" width="46" height="43">SealParadise</a>
+      <nav id="navigation" aria-label="主导航"><a href="/">首页</a><a href="/archives/">归档</a><a href="/categories/">分类</a><a href="/tags/">标签</a><a href="/friends/">友链</a><a href="/about/">关于</a></nav>
+      <div class="tools">
+        <button class="icon-button chapter-button" data-chapters aria-label="全文目录" aria-haspopup="dialog" title="全文目录"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#list"></use></svg></button>
+        <button class="search-button" data-search aria-keyshortcuts="Meta+k Control+k" aria-haspopup="dialog"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#search"></use></svg><span>搜索文章</span><kbd>⌘ K</kbd></button>
+        <button id="theme" class="icon-button" aria-label="切换深色模式" title="切换深色模式"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#moon"></use></svg><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#sun"></use></svg></button>
+        <button id="menu" class="icon-button" aria-expanded="false" aria-controls="navigation" aria-label="打开导航"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#menu"></use></svg><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#close"></use></svg></button>
+      </div>
+    </div>
+  </header>
+  <main id="main"><div id="progress" aria-hidden="true"></div>
+  <div class="wrap two-columns article-layout">
+    <div>
+      <nav aria-label="面包屑" class="breadcrumbs"><a href="/">首页</a><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#right"></use></svg>
+        <a href="/categories/生活笔记/">生活笔记</a><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#right"></use></svg>
+        <span>银联、Visa 和万事达卡有什么区别？</span>
+      </nav>
+      <article class="reader panel">
+        <script>try {
+  const choice = localStorage.getItem('seal.reading')
+  if (/^(plain|pine|spring) (normal|larger|big) (system|song)$/.test(choice)) document.currentScript.parentElement.dataset.reading = choice
+} catch {}</script>
+        <header>
+          <h1 id="银联、Visa 和万事达卡有什么区别？"><span class="title-part">银联、Visa 和万事达卡</span><wbr><span class="title-part">有什么区别？</span></h1>
+          <div class="byline"><div class="meta">
+    <time datetime="2027-01-01"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#calendar-small"></use></svg>2027-01-01</time>
+    <a href="/categories/生活笔记/"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#folder"></use></svg>生活笔记</a>
+  </div><a class="author" href="/about/"><img alt="" src="/assets/thumbs/avatar-97a9315e-192.webp" width="24" height="24">Seal</a><button type="button" class="mark-page" aria-haspopup="dialog" title="在奚书馆夹书签"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#bookmark"></use></svg><span>夹书签</span></button></div>
+          <div class="chips"><a class="chip" href="/tags/银行卡/"><span aria-hidden="true">#</span>银行卡</a><a class="chip" href="/tags/跨境支付/"><span aria-hidden="true">#</span>跨境支付</a></div>
+        </header>
+        <div class="compact-reading">
+          <details class="compact-toc"><summary>文章目录</summary><nav class="toc" aria-label="本文目录">
+    <a href="#%E4%B8%80%E5%8F%AA%E6%B5%B7%E8%B1%B9%EF%BC%8C%E4%B8%A4%E7%A7%8D%E6%A0%87%E4%BB%B7">一只海豹，两种标价</a><a href="#%E4%B8%80%E5%BC%A0%E5%8D%A1%E5%8F%AF%E4%BB%A5%E6%9C%89%E5%A5%BD%E5%87%A0%E4%B8%AA%E5%90%8D%E5%AD%97">一张卡可以有好几个名字</a><a href="#%E9%93%B6%E8%81%94%E3%80%81Visa-%E5%92%8C%E4%B8%87%E4%BA%8B%E8%BE%BE%E6%80%8E%E4%B9%88%E9%80%89%EF%BC%9F">银联、Visa 和万事达怎么选？</a><a href="#%E8%83%BD%E5%9C%A8%E5%BA%97%E9%87%8C%E5%88%B7%EF%BC%8C%E4%B8%BA%E4%BB%80%E4%B9%88%E8%AE%A2%E9%98%85%E4%BC%9A%E8%A2%AB%E6%8B%92%EF%BC%9F">能在店里刷，为什么订阅会被拒？</a><a href="#%E5%8D%A1%E6%94%BE%E5%9C%A8%E6%8A%BD%E5%B1%89%E9%87%8C%EF%BC%8C%E4%B9%9F%E4%BC%9A%E6%89%A3%E9%92%B1%E5%90%97%EF%BC%9F">卡放在抽屉里，也会扣钱吗？</a><a href="#%E4%B8%80%E4%B8%87%E6%97%A5%E5%85%83%E6%9C%80%E5%90%8E%E6%89%A3%E4%BA%86%E5%A4%9A%E5%B0%91%E9%92%B1%EF%BC%9F">一万日元最后扣了多少钱？</a><a href="#%E4%B8%8B%E6%AC%A1%E5%8A%9E%E5%8D%A1%EF%BC%8C%E6%88%91%E4%BC%9A%E5%85%88%E6%83%B3%E5%A5%BD%E8%A6%81%E4%BB%98%E5%93%AA%E7%AC%94%E9%92%B1">下次办卡，我会先想好要付哪笔钱</a>
+  </nav></details><button type="button" class="book-lamp" aria-haspopup="dialog" title="看书灯，调整正文的字号、字体和纸色"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#lamp"></use></svg><span>书灯</span></button>
+        </div>
+        <div id="articleContent" class="prose"><h2 id="一只海豹，两种标价">一只海豹，两种标价</h2>
+<p>假设在日本旅行的最后一天，你终于在水族馆的纪念品店找到了那只跟<a href="/walk/">海风岬</a>上的小白长得一模一样的海豹玩偶。你把它抱到收银台，店员扫了一下吊牌，把刷卡机转向你。</p>
+<blockquote>
+<p>JPY 10,000　或　CNY 540</p>
+</blockquote>
+<p>办卡时，银行说你这张 Visa 信用卡是「人民币入账」。那是不是该按 CNY？</p>
+<p><strong>我会选 JPY，让店家按日元收款。</strong> 刷卡机问的是店家收什么币，卡片说明写的是银行用什么币给你记账。选了日元，最后照样可以用人民币还款。按下文的假设汇率和费率算，这一按能省下 32.50 元。</p>
+<p>还有个更奇怪的问题。白天在水族馆顺利用过的 Visa 卡，晚上拿来订阅一个海外网站，网站上明明也印着 Visa，怎么就被拒了？如果换成万事达，有用吗？</p>
+<p>先把手里的卡读一遍，再回来算这笔账。</p>
+<h2 id="一张卡可以有好几个名字">一张卡可以有好几个名字</h2>
+<p>拿中国银行在大陆发行的<a href="https://www.bankofchina.com/bcservice/bc2/202609/t20260909_25691336.html" rel="noopener noreferrer" target="_blank">万事达人民币借记卡</a>做例子。念完卡名，已经能回答四个问题。还有一个容易漏掉。</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="数据表格"><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>这张卡的答案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>哪家银行管账户、处理挂失？</td>
+<td>中国银行</td>
+</tr>
+<tr>
+<td>商户要接入哪个支付网络？</td>
+<td>万事达卡（Mastercard）</td>
+</tr>
+<tr>
+<td>消费用谁的钱？</td>
+<td>借记卡，用自己的存款</td>
+</tr>
+<tr>
+<td>从哪个币种的余额扣款？</td>
+<td>人民币，包括境外消费</td>
+</tr>
+<tr>
+<td>卡在哪里发行？</td>
+<td>中国大陆</td>
+</tr>
+</tbody>
+</table></div>
+<p>换成同一家银行的 <a href="https://www.bankofchina.com/bcservice/bc2/202609/t20260909_25691327.html" rel="noopener noreferrer" target="_blank">Visa 美元借记卡</a>，支付网络变成了 Visa，境外交易从美元账户扣款。哪怕卡里存了一万美元，发卡地依旧是中国大陆。</p>
+<p>同样，你平常用来收工资的卡，叫它「银联卡」「储蓄卡」「借记卡」都可能对。前一个名字说的是走哪个网络，后两个说的是怎么用钱。</p>
+<h3 id="储蓄卡、借记卡和信用卡">储蓄卡、借记卡和信用卡</h3>
+<p>国内日常所说的<strong>储蓄卡</strong>，通常就是银行发行的个人<strong>借记卡</strong>（Debit Card）。「借记」这两个字很容易让人会错意。往卡里存 3,000 元，刷掉 800 元，剩下的 2,200 元是你的存款。普通借记卡不能透支。<a href="https://www.ccb.com/cn/ebank/20120601_1338540566.html" rel="noopener noreferrer" target="_blank">建行的银行卡知识小课堂</a>也把这两种叫法放在了一起。</p>
+<p>换一张额度为 3,000 元的<strong>信用卡</strong>（Credit Card，日常最常见的是贷记卡），同样刷掉 800 元，银行 App 里也可能显示 2,200 元。可那是剩余的<strong>可用额度</strong>，另有 800 元要还。两张卡上的数字一样，含义差了一整笔账。</p>
+<p>银行在<strong>账单日</strong>汇总当期应还款项。普通消费想享受免息期，记得最迟在<strong>到期还款日</strong>当天按账单全额还清。只还最低还款额通常会产生利息，连最低还款额也没按时还够，还可能产生违约金。信用卡取现通常从记账日起计息，另有可能收取手续费。可以对照<a href="https://pic.bankofchina.com/bocappd/bankcards/202612/P020261201362232140245.pdf" rel="noopener noreferrer" target="_blank">中国银行信用卡章程</a>中的计息规则来看。</p>
+<p>银联、Visa 和万事达都有借记卡和信用卡。线上付款时如果还见到 Prepaid，指的是预付卡，通常要先充值，再使用里面的余额。</p>
+<h2 id="银联、Visa-和万事达怎么选？">银联、Visa 和万事达怎么选？</h2>
+<p>三家都是<strong>银行卡组织</strong>。它们制定交易规则，运营支付网络，让商户的收款机构和你的发卡银行能互相传递交易信息、完成清算。</p>
+<p>以刚才那只海豹为例。你把卡贴近刷卡机，店家的收款机构通过卡组织网络向发卡银行请求授权。银行检查余额或可用额度、交易权限和风险，再把结果沿原路传回。等到机器显示成功、吐出小票，收银员就可以把小白装进袋子了。银行之间的清算和最终入账还可能晚一些。<a href="https://stripe.com/cn/resources/more/payment-networks-101" rel="noopener noreferrer" target="_blank">Stripe 的支付网络介绍</a>里有更详细的流程。</p>
+<p>对拿卡买东西的人来说，区别最先出现在收银台。</p>
+<ul>
+<li><strong>银联（UnionPay）</strong> 在中国大陆很常见。出境也能用，买机票、订酒店或在店里刷卡，可以先看对方是否<a href="https://www.unionpayintl.com/cn/serviceCenter/questionAnswer/" rel="noopener noreferrer" target="_blank">受理银联</a>。不少<a href="https://www.unionpayintl.com/cn/servicesProducts/products/innovativeProducts/onlinePayment/" rel="noopener noreferrer" target="_blank">海外网站也接入了银联在线支付</a>。</li>
+<li><strong>Visa（维萨）和 Mastercard（万事达卡）</strong> 都有广泛的国际受理网络。到底选哪张，要看常去的店和网站。比如美国 Costco 的实体仓储门店接受普通 Visa 信用卡，普通万事达信用卡通常用不了。到了 <a href="https://customerservice.costco.com/app/answers/answer_view/a_id/719/~/what-payment-methods-are-accepted-at-costco%3F" rel="noopener noreferrer" target="_blank">Costco.com</a>，两者都在支持名单里。同一家店，换个结账方式，答案就变了。</li>
+</ul>
+<h3 id="为什么境外的-Visa-能在国内刷，我的却不行？">为什么境外的 Visa 能在国内刷，我的却不行？</h3>
+<p>假设你在上海一家酒店，前一位客人用境外银行发行的 Visa 付了房费。轮到你，拿出大陆银行发行的 Visa 单标外币卡，刷卡机却没有通过。</p>
+<p>前一笔是境外发行的卡在大陆使用，属于跨境交易。后一笔涉及大陆发行的卡在境内使用。两笔交易适用的清算安排不同。<a href="https://www.pbc.gov.cn/zhengwugongkai/attachDir/2025/11/2025111915264174415.pdf#page=3" rel="noopener noreferrer" target="_blank">《银行卡清算机构管理办法》第三条</a>就把境外发卡、境内受理，以及境内发行、仅限境外使用的外币卡这两种情形写得很清楚。</p>
+<p>读国内银行的产品说明时，可以留意这几种写法。</p>
+<ul>
+<li><strong>银联加 Visa 或万事达的双标卡</strong>有两个网络标志。在大陆日常消费通常走银联，出境后可以按商户受理情况选择网络。「双标」数的是卡组织标志，「双币」数的是币种。</li>
+<li><strong>传统单标外币卡</strong>可能仅限境外使用。比如中行曾专门公告说明<a href="https://www.bankofchina.com/bcservice/bi2/201805/t20180511_12281136.html" rel="noopener noreferrer" target="_blank">这类外币信用卡的使用范围</a>。即使银行允许你用人民币还款，也要另外看它能在哪里刷。</li>
+<li><strong>新一代中国万事达卡</strong>有境内外通用的产品。2024 年 5 月，<a href="https://jrj.wuhan.gov.cn/ztzl_57/xyrd/yxy/202405/t20240511_2400081.shtml" rel="noopener noreferrer" target="_blank">万事网联正式开业</a>。开头那张人民币借记卡就可以在境内使用，也能绑定微信、支付宝。老卡的适用范围仍要看具体条款。</li>
+</ul>
+<p>截至 2027 年 1 月 1 日，我查到的 <a href="https://www.visa.cn/about-visa/newsroom/press-releases/nr-cn-261013.html" rel="noopener noreferrer" target="_blank">Visa 中国公告</a>是 2026 年 10 月获批<strong>筹备</strong>境内银行卡清算机构。筹备和正式开业是两个阶段，判断一张卡现在能不能用，还是要看发卡行写明的受理范围。</p>
+<h2 id="能在店里刷，为什么订阅会被拒？">能在店里刷，为什么订阅会被拒？</h2>
+<p>晚上，刚刷过的 Visa 卡在订阅页面被拒了。你从钱包里翻出另一家大陆银行的万事达卡。先别急着输卡号，看看网站有没有要求<strong>付款方式的注册地与账号地区一致</strong>。</p>
+<p>以 <a href="https://support.spotify.com/hk-zh/article/failed-payment/" rel="noopener noreferrer" target="_blank">Spotify 的付款帮助</a>为例，它要求付款方式与账号的注册国家或地区相同。假如问题出在地区不匹配，换一张同地区发行的卡，多半还是会卡在这里。</p>
+<p>支付机构可以利用卡号开头通常为 6 位或 8 位的银行识别码（BIN）和更细的卡号段资料，识别发卡地区、发卡机构和卡种。<a href="https://developer.visa.com/docs/visa-bin-attribute-sharing-service" rel="noopener noreferrer" target="_blank">Visa 公布的卡片属性</a>里就有这些字段。大陆银行发的美元卡、香港银行在香港发的美元卡、美国银行在美国发的美元卡，都可以付美元，发卡地区却分别是 CN、HK 和 US。持卡人去了一趟美国，卡的发行地也不会跟着变。</p>
+<p>遇到一句笼统的「支付失败」，我会先记下<strong>商户名、交易时间、金额和币种</strong>，然后按下面的顺序查。</p>
+<ol>
+<li><strong>看商户规则。</strong> 先确认服务是否覆盖账号所在地区，是否接受这张卡的发卡地和卡种。单次购买成功，也要另外确认能否定期扣款。</li>
+<li><strong>看银行 App。</strong> 查对应币种余额或可用额度、境外线上交易开关和限额。页面跳转到 <a href="https://www.visa.cn/support.html" rel="noopener noreferrer" target="_blank">3D Secure 身份验证</a>时，留意发卡行的短信或 App 确认提示。</li>
+<li><strong>问银行有没有收到这笔授权请求。</strong> 如果银行收到后拒绝，向银行问原因。如果银行查不到记录，就回头联系商户排查。按 <a href="https://docs.stripe.com/declines/how-declines-work" rel="noopener noreferrer" target="_blank">Stripe 的说明</a>，支付平台可能在请求发给银行之前就拦下高风险交易。向客服说明情况时，不要在聊天、邮件或截图里附上完整卡号、安全码或短信验证码。</li>
+</ol>
+<p>如果原来的卡不支持定期扣款，换一张支持的卡就有可能解决。要是商户限定发卡地区，得先核对新卡的发卡地。只换卡组织，没改掉那项限制。</p>
+<p>大陆发行的卡在境外使用，还受商户类别管理。外汇局按商户类别码（MCC）区分禁止、限额和放开的交易。出境旅行中正常的吃饭、住宿、购物等刷卡消费，通常不占用个人每年等值 5 万美元的便利化购汇额度。自己提前购汇存进外币账户是另一笔业务。<a href="https://www.safe.gov.cn/safe/2024/0322/24139.html" rel="noopener noreferrer" target="_blank">外汇局的答记者问</a>讲了这条规则的适用范围。</p>
+<h2 id="卡放在抽屉里，也会扣钱吗？">卡放在抽屉里，也会扣钱吗？</h2>
+<p>要看两项费用，一项跟卡走，一项跟账户走。</p>
+<p><strong>年费</strong>是银行按年收取的卡片服务费。看到「首年免年费」，我会接着找下一行。以<a href="https://www.bankofchina.com/bcservice/bi2/202611/t20261116_25706329.html" rel="noopener noreferrer" target="_blank">中行 2027 年信用卡年费政策</a>为例，适用该政策的部分普卡、金卡主卡，在一个年费周期里消费满 5 笔可以免下一期年费。取现、转账不算，退货还会扣回笔数。年费周期也未必从元旦开始。办卡时最好记下银行实际检查达标情况的月份。</p>
+<p><strong>账户管理费</strong>是银行按约定收取的账户服务费用，常见的一种叫「小额账户管理费」。例如<a href="https://creditcard.ccb.com/chn/2025-02/18/article_2025021809370135443.shtml" rel="noopener noreferrer" target="_blank">建行公布的一项收费标准</a>是，统计期内日均余额低于 500 元且不享受减免的账户，每季度收 3 元。各地分行和具体账户的标准可能不同。</p>
+<p>日均余额怎么算？把统计期简化成 30 天。前 15 天每天存着 1,000 元，后 15 天每天为零，日均余额就是 500 元。反过来，前 29 天余额都为零，最后一天才存进 1,000 元，日均余额只有约 33.33 元。</p>
+<p>在中国大陆，有一条很实用的<a href="https://www.ndrc.gov.cn/xxgk/zcfb/ghxwj/201707/t20170710_960917.html" rel="noopener noreferrer" target="_blank">免费账户规定</a>。办理境内人民币业务时，你可以在<strong>每家商业银行</strong>申请指定一个符合条件的账户，免年费和账户管理费，包含小额账户管理费。如果在这家银行只有一个符合条件的账户，银行应主动免收。信用卡和贵宾账户不在此列。</p>
+<p>所以，在两家银行各有一张普通工资卡，两边都可以享受相应减免。还有银行免得更彻底，比如<a href="https://www.bankofchina.com/bcservice/bi2/202201/t20220125_20653786.html" rel="noopener noreferrer" target="_blank">中国银行从 2022 年 2 月起</a>就取消了个人借记卡年费和人民币个人小额活期存款账户管理费。</p>
+<h2 id="一万日元最后扣了多少钱？">一万日元最后扣了多少钱？</h2>
+<p>回到水族馆。刷卡机上那两个数，区别在于<strong>谁来换汇</strong>。</p>
+<p>选 <strong>JPY 10,000</strong>，商户收日元。接下来怎么扣钱，取决于银行卡。</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="数据表格"><table>
+<thead>
+<tr>
+<th>手里的卡</th>
+<th>这笔日元消费怎么扣</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>普通人民币银联卡</td>
+<td>通常按银联汇率折成人民币扣款或记账，<a href="https://www.unionpayintl.com/cn/serviceCenter/cardUsingInstructions/1434.shtml" rel="noopener noreferrer" target="_blank">银联网络免货币转换费</a>，另查发卡行收费</td>
+</tr>
+<tr>
+<td>美元结算的 Visa 或万事达卡</td>
+<td>一般先折成美元。如果再用人民币购汇还款，还要看购汇时的汇率</td>
+</tr>
+<tr>
+<td>万事达人民币借记卡</td>
+<td>以开头的中行产品为例，按万事达清算金额扣人民币，无需提前购汇</td>
+</tr>
+<tr>
+<td>支持日元原币扣款的多币种卡</td>
+<td>日元余额足够时直接扣 10,000 日元。提前换入这笔日元时的成本也要算进去</td>
+</tr>
+</tbody>
+</table></div>
+<p>即使写着「免货币转换费」，两张卡扣的钱也可能不同。<strong>汇率</strong>决定一万日元折合多少人民币，不同网络、不同结算时间用的汇率都可能有差别。<strong>货币转换费</strong>是按约定另收的换汇手续费，收费条件通常和交易币种、入账币种有关。</p>
+<p>比如<a href="https://pic.bankofchina.com/bocappd/pricelist/202611/P020261130355755718017.pdf#page=3" rel="noopener noreferrer" target="_blank">中行信用卡价目表第 3 页</a>列出了符合收费条件的 Visa、万事达交易 1.5% 的兑换费率。该行也有<a href="https://www.bankofchina.com/bcservice/bc1/201306/t20130609_2307142.html" rel="noopener noreferrer" target="_blank">免货币兑换手续费的全币种信用卡</a>，以及<a href="https://www.bankofchina.com/bcservice/bc2/201704/t20170426_9329829.html" rel="noopener noreferrer" target="_blank">支持多种外币直接扣款的借记卡</a>。所以看到「全币种」时，我会查它免哪些费用。看到「多币种」时，我会查余额不够时按什么顺序扣款。</p>
+<p>选 <strong>CNY 540</strong>，则是商户一侧先把日元换成人民币，给你报了一个价。这叫动态货币转换（DCC）。即使你的卡免收货币转换费，商户报出的汇率里也可能已经包含加价。<a href="https://www.visa.cn/support/consumer/travel-support.html" rel="noopener noreferrer" target="_blank">Visa 的出境用卡建议</a>是选择当地货币，避免商户换汇产生的额外费用。</p>
+<h3 id="把两张小票放在一起">把两张小票放在一起</h3>
+<p>假设每 100 日元折合 5 元人民币，按日元付款时卡片另收 1.5% 转换费，按人民币付款时商户报价 540 元。为了单独看清这项费用，先忽略其他收费和汇率变动。这里用的是演算数字，实际汇率可以查<a href="https://m.unionpayintl.com/app/cn/rate/" rel="noopener noreferrer" target="_blank">银联</a>、<a href="https://www.visa.cn/support/consumer/travel-support/exchange-rate-calculator.html" rel="noopener noreferrer" target="_blank">Visa</a>或<a href="https://www.bankofchina.com/bcservice/bc2/202609/t20260909_25691336.html" rel="noopener noreferrer" target="_blank">中行列出的万事达汇率查询入口</a>。</p>
+<ul>
+<li>选日元，先换算出 10,000 ÷ 100 × 5 = 500 元。再加 500 × 1.5% = 7.50 元，一共 <strong>507.50 元</strong>。</li>
+<li>选人民币，店家直接收 <strong>540 元</strong>。两张小票相差 <strong>32.50 元</strong>。</li>
+</ul>
+<p>换成免转换费的卡，按日元付就只花 500 元。可如果这张卡每年要多交 150 元年费，值不值？假设两张卡汇率相同，一年里原本会被收取 1.5% 转换费的消费要达到 <strong>150 ÷ 1.5% = 10,000 元人民币</strong>，省下来的手续费才刚好抵掉年费。</p>
+<h2 id="下次办卡，我会先想好要付哪笔钱">下次办卡，我会先想好要付哪笔钱</h2>
+<p>收工资、交水电费，先看手里的银联借记卡能不能免年费和管理费。出门旅行，先查目的地常去的店收什么卡，再看汇率、转换费和扣款币种。如果主要为了某个海外订阅，先去它的帮助页面查发卡地区、卡种和自动续费要求。这一步有时能省下整趟去银行的路。</p>
+<p>至于那只小白，我会把它塞进行李箱，把小票留到入账那天。对照账单，连手续费一起算，就知道换汇到底花了多少钱。</p>
+<p><strong>实际人民币总成本 ÷ 日元标价 × 100，就是这趟购物每 100 日元花了多少人民币。</strong></p>
+<p>按开头那张小票算下来，是 5.075 元。下次再看到收银台上那两个数字，心里就有数了。</p>
+</div>
+
+        <div id="reprint-statement" class="attribution">
+          <p>作者 <a href="/about/">Seal</a> · 除特别声明外，本文采用 <a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> 许可协议，转载请注明来源。</p>
+          <div class="post-actions">
+            <button class="copy-link" data-link><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#link"></use></svg><span>复制链接</span></button>
+            <a class="copy-link" href="/postcards/?post=/2027/01/01/unionpay-visa-mastercard/" aria-label="寄张明信片，附上本文"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#postcard"></use></svg>寄张明信片</a>
+          </div>
+        </div>
+      </article>
+      <nav class="siblings" aria-label="前后文章"><span></span><a href="/2026/12/28/llm-multi-agent-systems/"><span>下一篇<svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#right"></use></svg></span>基于大语言模型的多智能体系统工作流程与原理</a></nav>
+    </div>
+    <aside class="sidebar reading-sidebar">
+      <section class="side-panel panel desktop-toc"><div class="toc-title"><h2 class="side-title"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#list"></use></svg>文章目录</h2><button type="button" class="mark-page" aria-haspopup="dialog" title="在奚书馆夹书签"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#bookmark"></use></svg><span>夹书签</span></button></div><nav class="toc" aria-label="本文目录">
+    <a href="#%E4%B8%80%E5%8F%AA%E6%B5%B7%E8%B1%B9%EF%BC%8C%E4%B8%A4%E7%A7%8D%E6%A0%87%E4%BB%B7">一只海豹，两种标价</a><a href="#%E4%B8%80%E5%BC%A0%E5%8D%A1%E5%8F%AF%E4%BB%A5%E6%9C%89%E5%A5%BD%E5%87%A0%E4%B8%AA%E5%90%8D%E5%AD%97">一张卡可以有好几个名字</a><a href="#%E9%93%B6%E8%81%94%E3%80%81Visa-%E5%92%8C%E4%B8%87%E4%BA%8B%E8%BE%BE%E6%80%8E%E4%B9%88%E9%80%89%EF%BC%9F">银联、Visa 和万事达怎么选？</a><a href="#%E8%83%BD%E5%9C%A8%E5%BA%97%E9%87%8C%E5%88%B7%EF%BC%8C%E4%B8%BA%E4%BB%80%E4%B9%88%E8%AE%A2%E9%98%85%E4%BC%9A%E8%A2%AB%E6%8B%92%EF%BC%9F">能在店里刷，为什么订阅会被拒？</a><a href="#%E5%8D%A1%E6%94%BE%E5%9C%A8%E6%8A%BD%E5%B1%89%E9%87%8C%EF%BC%8C%E4%B9%9F%E4%BC%9A%E6%89%A3%E9%92%B1%E5%90%97%EF%BC%9F">卡放在抽屉里，也会扣钱吗？</a><a href="#%E4%B8%80%E4%B8%87%E6%97%A5%E5%85%83%E6%9C%80%E5%90%8E%E6%89%A3%E4%BA%86%E5%A4%9A%E5%B0%91%E9%92%B1%EF%BC%9F">一万日元最后扣了多少钱？</a><a href="#%E4%B8%8B%E6%AC%A1%E5%8A%9E%E5%8D%A1%EF%BC%8C%E6%88%91%E4%BC%9A%E5%85%88%E6%83%B3%E5%A5%BD%E8%A6%81%E4%BB%98%E5%93%AA%E7%AC%94%E9%92%B1">下次办卡，我会先想好要付哪笔钱</a>
+  </nav>
+        <div class="toc-options"><button class="toc-more" data-chapters aria-haspopup="dialog">查看全部小节</button><button type="button" class="book-lamp" aria-haspopup="dialog" title="看书灯，调整正文的字号、字体和纸色"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#lamp"></use></svg><span>书灯</span></button></div></section>
+      <section class="side-panel panel related">
+    <h2 class="side-title"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#book"></use></svg>更多文章</h2>
+    <a href="/2026/12/28/llm-multi-agent-systems/"><img src="/assets/thumbs/seal-agents-2c46e6fd-192.webp" loading="lazy" width="70" height="53" alt="">
+      <span><span class="title-part">基于大语言模型的</span><wbr><span class="title-part">多智能体系统</span><wbr><span class="title-part">工作流程与原理</span></span></a><a href="/2024/07/12/shu-zi-dong-hua-yu-you-xi-she-ji-you-xi-ce-hua-shu/"><img src="/assets/thumbs/farm-d3dbd1a7-192.webp" loading="lazy" width="70" height="53" alt="">
+      <span><span class="title-part">数字动画与游戏设计</span><wbr><span class="title-part">游戏策划书</span></span></a><a href="/2024/07/12/shu-zi-dong-hua-yu-you-xi-she-ji-you-xi-ping-ce/"><img src="/assets/thumbs/football-2e607ad4-192.webp" loading="lazy" width="70" height="53" alt="">
+      <span><span class="title-part">数字动画与游戏设计</span><wbr><span class="title-part">游戏评测</span></span></a><a href="/2024/07/12/ruan-jian-ce-shi-shi-yan/"><img src="/assets/thumbs/testing-5d6171d6-192.webp" loading="lazy" width="70" height="53" alt="">
+      <span><span class="title-part">软件测试</span><wbr><span class="title-part">实验</span></span></a>
+  </section>
+    </aside>
+  </div>
+  <dialog id="chapters" data-sample="山中何事？松花酿酒，春水煎茶。" aria-label="全文目录">
+    <div class="chapter-title"><h2>全文目录</h2><button type="button" class="mark-page" aria-haspopup="dialog" title="在奚书馆夹书签"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#bookmark"></use></svg><span>夹书签</span></button><button type="button" class="book-lamp" aria-haspopup="dialog" title="看书灯，调整正文的字号、字体和纸色"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#lamp"></use></svg><span>书灯</span></button><button class="icon-button" aria-label="关闭目录" data-close><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#close"></use></svg></button></div>
+    <nav class="toc" aria-label="全部小节"></nav>
+    <p class="chapter-note" role="status"></p>
+  </dialog>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>© 2023–2027 <a href="/about/">Seal</a></span>
+      <a href="/" aria-label="回到首页" class="watermark"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#waves"></use></svg></a>
+      <div><a href="/walk/"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#compass"></use></svg>散步图</a><a href="https://github.com/SealParadise" target="_blank" rel="noopener noreferrer">GitHub</a><a href="/atom.xml"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#rss"></use></svg>RSS</a></div>
+    </div>
+  </footer>
+  <a href="#top" class="to-top icon-button" aria-label="回到顶部" title="回到顶部" hidden><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#up"></use></svg></a>
+  <dialog id="search" aria-label="搜索文章">
+    <div class="search-line">
+      <svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#search"></use></svg><input type="search" aria-label="搜索关键词" placeholder="搜索文章、标签或正文…" autocomplete="off" autofocus>
+      <button aria-label="关闭搜索" class="icon-button" data-close><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#close"></use></svg></button>
+    </div>
+    <p class="search-info" role="status"></p>
+    <div class="results"></div>
+    <div class="shortcuts"><span><kbd>↑</kbd> <kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span></div>
+  </dialog>
+</body>
+</html>
