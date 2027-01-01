@@ -6,7 +6,7 @@ heading: "Andrade S-DES 开发手册"
 headingId: "Andrade-S-DES-开发手册"
 category: "大三上"
 tags: ["信息安全导论", "大三上", "开发手册", "S-DES"]
-cover: "computer"
+cover: "posts/clockwork-bench"
 format: "html"
 summary: "信息安全导论课程资料，Andrade S-DES 开发手册。"
 ---

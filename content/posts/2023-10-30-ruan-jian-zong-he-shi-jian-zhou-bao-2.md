@@ -4,7 +4,7 @@ date: "2023-10-30T19:15:51+08:00"
 updated: "2023-10-30T19:19:05.403+08:00"
 category: "大二下"
 tags: ["大二下", "软件综合实践", "进度周报"]
-cover: "notice"
+cover: "posts/librarian-keys"
 pdf: "SSR2.pdf"
 pages: 2
 summary: "第二周完成图书馆管理员登录和权限设置，更新主界面，并通过调整 Tomcat 编码解决中文乱码问题。"

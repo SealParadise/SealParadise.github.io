@@ -4,7 +4,7 @@ date: "2023-10-30T18:33:42+08:00"
 updated: "2023-10-30T18:35:22.588+08:00"
 category: "大二下"
 tags: ["大二下", "实验报告", "计算机网络"]
-cover: "train"
+cover: "posts/packet-bottle"
 pdf: "NetExp1.pdf"
 pages: 11
 summary: "用 Wireshark 查看浏览器的 HTTP 请求和响应，比较加载普通网页、大文件和内嵌图片时的报文。"

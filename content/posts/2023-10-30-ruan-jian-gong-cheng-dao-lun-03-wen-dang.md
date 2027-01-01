@@ -5,7 +5,7 @@ updated: "2023-10-30T18:56:11.407+08:00"
 heading: "软件工程导论-概要设计说明书"
 category: "大二下"
 tags: ["大二下", "实验报告", "软件工程导论"]
-cover: "village"
+cover: "posts/modular-town"
 pdf: "SEIExp3.pdf"
 pages: 56
 summary: "从住户查询和缴费流程出发，说明社区管理系统如何划分模块、设计内外部接口并处理运行中的错误。"

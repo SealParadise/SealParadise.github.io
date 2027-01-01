@@ -5,7 +5,7 @@ updated: "2023-10-30T18:28:00.850+08:00"
 headingId: "Java-EE程序设计实验二"
 category: "大二下"
 tags: ["Java EE程序设计", "大二下", "实验报告"]
-cover: "tree"
+cover: "posts/linked-carriages"
 pdf: "JavaExp2.pdf"
 pages: 6
 summary: "用 Java 分别封装链表和结点，调试元素读取、插入和删除操作，再统计与目标值相同的元素个数。"

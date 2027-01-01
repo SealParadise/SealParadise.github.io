@@ -5,7 +5,8 @@ updated: "2023-10-30T15:17:04.934+08:00"
 heading: "数学实验第八周实验报告"
 category: "大二上"
 tags: ["实验报告", "数学实验", "大二上"]
-cover: "library"
+cover: "posts/parcel-sorting"
+coverFocus: [92, 52]
 pdf: "MathExp8.pdf"
 pages: 33
 summary: "把一家公司的百种物品分给千名债权人，用指派模型在库存和领取数量限制下尽量满足每个人的偏好。"

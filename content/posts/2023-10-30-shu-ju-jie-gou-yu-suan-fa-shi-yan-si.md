@@ -4,7 +4,7 @@ date: "2023-10-30T15:25:15+08:00"
 updated: "2023-10-30T15:41:37.319+08:00"
 category: "大二上"
 tags: ["实验报告", "大二上", "数据结构与算法"]
-cover: "road"
+cover: "posts/merging-boats"
 pdf: "DSExp4.pdf"
 pages: 7
 summary: "对照归并排序和快速排序的关键代码，分析两种算法的时间开销，以及相同元素的先后顺序是否会改变。"

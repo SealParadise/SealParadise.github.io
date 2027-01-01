@@ -1,10 +1,12 @@
 import assert from 'node:assert/strict'
-import { readFileSync, readdirSync } from 'node:fs'
+import { hash } from 'node:crypto'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { parse, parseFragment } from 'parse5'
 import { imageSize } from 'image-size'
 import { attribute as attr, elements, textOf } from './html.mjs'
-import { read, readPosts, site } from './content.mjs'
-import { landscapes as backgrounds } from './covers.mjs'
+import { figureVariant, read, readPosts, site } from './content.mjs'
+import { landscapes as backgrounds, smallArt, variants } from './covers.mjs'
+import { pageSize } from './listings.mjs'
 import { fish } from './fishing.mjs'
 import { books, festivals, stampPath } from './festivals.mjs'
 import { scenes } from './postcards.mjs'
@@ -21,6 +23,15 @@ import { decodeCard, encodeCard, limits } from '../assets/postcard-data.js'
 import { directions } from '../assets/missing.js'
 
 const posts = readPosts()
+// A new post remains publishable before the optional encoders are installed.
+const paintings = new Map()
+for (const post of posts) {
+  const id = hash('sha256', readFileSync('.' + post.cover))
+  if (paintings.has(id)) console.warn('封面重复', post.url, paintings.get(id))
+  else paintings.set(id, post.url)
+  const missing = variants(post.cover).filter(v => !existsSync('.' + v.src))
+  if (missing.length) console.warn('可用 npm run thumbnails 补齐封面尺寸', post.url, missing.map(v => v.width))
+}
 const search = read('search.xml')
 const atom = read('atom.xml')
 const map = read('sitemap.xml')
@@ -103,13 +114,27 @@ for (const path of paths) {
       assert.deepEqual(Object.entries(names[volume.id]), volume.stamps.map(item => [item.id, item.name]))
     }
     assert(!html.includes('data-festival=') && !html.includes('/assets/festival.'), '首页应按需打开邮册')
-    const thumbnails = nodes.filter(n => attr(n, 'class') === 'thumb')
-    for (const [i, thumbnail] of thumbnails.entries()) {
-      assert.equal(thumbnail.childNodes.some(n => n.tagName === 'template'), i >= 3)
-      assert.equal(thumbnail.childNodes.some(n => n.tagName === 'noscript'), i >= 3)
-    }
     const panel = checkPath(path, new URL('/assets/festival-panel.html', url))
     nodes.push(...elements(parseFragment(read('.' + panel))))
+  }
+  if (path === '/' || /^\/page\/\d+\/$/.test(path)) {
+    const start = (Number(path.split('/')[2] || 1) - 1) * pageSize
+    const thumbnails = nodes.filter(n => attr(n, 'class') === 'thumb')
+    assert.equal(thumbnails.length, posts.slice(start, start + pageSize).length, path)
+    for (const [i, thumbnail] of thumbnails.entries()) {
+      const post = posts[start + i]
+      assert.equal(thumbnail.childNodes.some(n => n.tagName === 'template'), i >= 3)
+      assert.equal(thumbnail.childNodes.some(n => n.tagName === 'noscript'), i >= 3)
+      assert.equal(attr(thumbnail, 'data-wide') !== undefined, Boolean(post.coverWide))
+      const images = [...elements(thumbnail)].filter(n => n.tagName === 'img')
+      for (const img of images) {
+        assert.equal(attr(img, 'style'), post.coverPosition && 'object-position:' + post.coverPosition, post.url)
+      }
+      const img = images[0]
+      assert.equal(attr(img, 'src'), post.cover)
+      const largest = attr(img, 'srcset')?.split(', ').at(-1).split(' ')[0] || post.cover
+      assert.equal(largest, smallArt(post.cover, 768), post.url)
+    }
   }
   const targets = new Set()
   const refs = []
@@ -130,15 +155,20 @@ for (const path of paths) {
     if (srcset) {
       let last = 0
       for (const entry of srcset.split(',')) {
-        const figure = /^(\/assets\/figures\/[a-f0-9]+\.webp) 1x$/.exec(entry.trim())
+        const figure = /^(\/assets\/figures\/[a-f0-9]+(?:-\d+)?\.webp) 1x$/.exec(entry.trim())
         if (figure) {
           const file = checkPath(path, new URL(figure[1], url))
-          const png = readFileSync('.' + decodeURIComponent(new URL(attr(node, 'src'), url).pathname))
+          const src = decodeURIComponent(new URL(attr(node, 'src'), url).pathname)
+          const original = readFileSync('.' + src)
+          const variant = figureVariant(src, original, attr(node, 'data-photo') !== undefined)
+          assert.equal(file, variant?.src, src)
           const webp = readFileSync('.' + file)
           const { width, height } = imageSize(webp)
-          assert.equal(width, Number(attr(node, 'width')))
-          assert.equal(height, Number(attr(node, 'height')))
-          assert(webp.includes('VP8L') && webp.length <= png.length / 2, file)
+          const w = Number(attr(node, 'width')), h = Number(attr(node, 'height'))
+          assert.equal(width, variant.width || w, src)
+          assert(Math.abs(height - h * width / w) < 1, src)
+          if (!variant.width) assert(webp.includes('VP8L'), file)
+          assert(webp.length <= original.length / 2, file)
           continue
         }
         const [, src, width] = /^(.+) (\d+)w$/.exec(entry.trim())
@@ -185,7 +215,7 @@ for (const path of paths) {
       assert(qr[0] && qr.length === 1 + Math.ceil(qr[0] ** 2 / 8), '随信二维码数据不完整')
       enclosures.set(attr(node, 'value'), textOf(node))
     }
-    for (const name of ['src', 'href', 'data-preview', 'data-painting', 'poster']) {
+    for (const name of ['src', 'href', 'data-preview', 'data-preview-cover', 'data-painting', 'poster']) {
       const raw = attr(node, name)
       if (!raw) continue
       if (tag === 'link' && attr(node, 'rel') === 'icon' && (path.startsWith('/voyage/') || path === '/train/')) {

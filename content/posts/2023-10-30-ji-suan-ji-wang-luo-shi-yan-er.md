@@ -4,7 +4,8 @@ date: "2023-10-30T18:33:53+08:00"
 updated: "2023-10-30T18:36:02.559+08:00"
 category: "大二下"
 tags: ["大二下", "实验报告", "计算机网络"]
-cover: "lighthouse"
+cover: "posts/harbor-reply"
+coverFocus: [66, 10]
 pdf: "NetExp2.pdf"
 pages: 20
 summary: "在文件传输过程中，用 Wireshark 跟踪 TCP 序号和确认号，估算往返时间，观察拥塞控制的变化。"

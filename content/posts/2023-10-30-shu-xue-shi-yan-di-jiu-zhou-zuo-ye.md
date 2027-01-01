@@ -5,7 +5,7 @@ updated: "2023-10-30T15:17:17.795+08:00"
 heading: "数学实验第九周实验报告"
 category: "大二上"
 tags: ["实验报告", "数学实验", "大二上"]
-cover: "observatory"
+cover: "posts/chongqing-river"
 pdf: "MathExp9.pdf"
 pages: 10
 summary: "用最小二乘法拟合产值与资金、劳动力之间的关系，再根据历史人口数据建立重庆市人口增长模型。"

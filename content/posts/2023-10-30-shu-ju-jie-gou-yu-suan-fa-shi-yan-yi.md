@@ -4,7 +4,7 @@ date: "2023-10-30T15:24:23+08:00"
 updated: "2023-10-30T15:38:35.381+08:00"
 category: "大二上"
 tags: ["实验报告", "大二上", "数据结构与算法"]
-cover: "tree"
+cover: "posts/bead-list"
 pdf: "DSExp1.pdf"
 pages: 19
 summary: "用顺序表和链表实现同一套线性表接口，对照元素定位、插入和删除时，数组与链式结点各自怎样变化。"

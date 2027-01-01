@@ -1,6 +1,6 @@
 import { site, esc, read, taxonomy, groupBy } from './content.mjs'
 import { icon, hero, trainIcon } from './layout.mjs'
-import { coverImage, smallArt } from './covers.mjs'
+import { coverImage, coverStyle, smallArt } from './covers.mjs'
 import { festivalDialog } from './festivals.mjs'
 
 export const pageSize = 12
@@ -45,10 +45,10 @@ export function readableTitle(post, title = post.title) {
 const coverLoader = read('assets/feed.js').trim()
 
 function card(post, index) {
-  const image = coverImage(post.cover)
-  const art = index < 3 ? image : `<template>${image}</template><noscript><img src="${esc(smallArt(post.cover, 320))}" alt="" width="480" height="320"></noscript>`
+  const image = coverImage(post)
+  const art = index < 3 ? image : `<template>${image}</template><noscript><img src="${esc(smallArt(post.cover, 320))}" alt="" width="480" height="320"${coverStyle(post)}></noscript>`
   return `<article class="post-card panel">
-    <div class="thumb">${art}</div>
+    <div class="thumb"${post.coverWide ? ' data-wide' : ''}>${art}</div>
     <div class="post-preview">
       ${posted(post)}
       <h2><a href="${post.url}">${readableTitle(post)}</a></h2>
@@ -128,7 +128,7 @@ export function home(posts, n, data) {
         </div>
       </div>
       <div class="feed" id="articles">${posts.map(card).join('\n')}</div>
-      ${posts.length > 3 ? `<script>${coverLoader}</script>` : ''}
+      <script>${coverLoader}</script>
       ${pages('/', n, data.posts.length)}
     </section>
     ${sidebar(data)}

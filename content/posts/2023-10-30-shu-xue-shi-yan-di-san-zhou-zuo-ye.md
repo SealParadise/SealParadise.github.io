@@ -5,7 +5,8 @@ updated: "2023-10-30T15:17:38.552+08:00"
 heading: "数学实验第三周实验报告"
 category: "大二上"
 tags: ["实验报告", "数学实验", "大二上"]
-cover: "map"
+cover: "observatory"
+coverFocus: [100, 10]
 pdf: "MathExp3.pdf"
 pages: 8
 summary: "用插值法根据速度记录估算火车行程，从观测数据推算金星与地球的距离变化，再用高程数据绘制地貌图。"

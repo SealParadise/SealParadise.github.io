@@ -5,7 +5,8 @@ updated: "2023-10-30T18:55:00.485+08:00"
 heading: "软件工程导论-需求规格说明书"
 category: "大二下"
 tags: ["大二下", "实验报告", "软件工程导论"]
-cover: "notebook"
+cover: "posts/repair-request"
+coverFocus: [93, 46]
 pdf: "SEIExp2.pdf"
 pages: 54
 summary: "从住户和物业管理人员的不同需要出发，描述公告、缴费和报修等功能，列出数据、性能和接口要求。"

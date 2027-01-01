@@ -4,7 +4,7 @@ date: "2023-10-30T15:55:48+08:00"
 updated: "2023-10-30T16:00:55.735+08:00"
 category: "大二上"
 tags: ["实验报告", "大二上", "数据库原理与设计"]
-cover: "library"
+cover: "posts/library-backup"
 pdf: "DBExp1.pdf"
 pages: 17
 summary: "用 MySQL Workbench 和 SQL 搭建图书馆数据库，创建读者、图书与借阅关系表，练习备份和恢复。"

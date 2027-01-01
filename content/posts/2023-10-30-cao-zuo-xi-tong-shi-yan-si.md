@@ -4,7 +4,7 @@ date: "2023-10-30T18:24:50+08:00"
 updated: "2023-10-30T18:35:34.948+08:00"
 category: "大二下"
 tags: ["大二下", "实验报告", "操作系统"]
-cover: "computer"
+cover: "posts/rail-semaphore"
 pdf: "OSExp4.pdf"
 pages: 25
 summary: "在 EPOS 内核中实现信号量和 P、V 操作，改变生产者与消费者的优先级，观察线程如何等待与唤醒。"

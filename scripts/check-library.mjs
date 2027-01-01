@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { attribute as attr, elements, textOf } from './html.mjs'
 import { guides } from './library.mjs'
+import { smallArt } from './covers.mjs'
 import { course, lesson, shelves } from './shelves.mjs'
 import { esc, read, site } from './content.mjs'
 import { markPrefix, parseMark, destination, noteLimit } from '../assets/marks.js'
@@ -87,6 +88,8 @@ export function checkLibrary(nodes, posts) {
     assert(card, '馆藏缺少 ' + p.url)
     const get = name => attr(card, 'data-' + name)
     assert.equal(get('cover'), p.cover)
+    assert.equal(get('preview-cover'), smallArt(p.cover, 480))
+    assert.equal(get('focus'), p.coverPosition)
     assert.equal(get('date'), p.day)
     assert.equal(get('summary'), p.summary)
     const children = [...elements(card)]

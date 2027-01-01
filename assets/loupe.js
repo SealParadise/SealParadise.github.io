@@ -1,4 +1,4 @@
-// An ordinary click already opened the full-size picture. Add paging, zoom and
+// An ordinary click already opened the picture. Add paging, zoom and
 // a way back to this exact illustration without prefetching its neighbours.
 const icon = name => `<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#${name}"></use></svg>`
 
@@ -42,12 +42,16 @@ export function setup(dialog, photos) {
     frame.removeAttribute('tabindex')
   }
   function toggle(point) {
-    if (!picture.naturalWidth) return
+    if (zoom.disabled || !picture.naturalWidth) return
     if (frame.classList.contains('zoomed')) return fit()
     const box = picture.getBoundingClientRect()
     const x = point ? (point.clientX - box.x) / box.width : .5
     const y = point ? (point.clientY - box.y) / box.height : .5
-    const width = Math.max(picture.naturalWidth, Math.round(box.width * 2))
+    // Keep the lightweight preview until the reader asks for pixel detail.
+    const photo = photos[index]
+    const originalWidth = photo.hasAttribute('data-photo') ? Number(photo.getAttribute('width')) : 0
+    const width = Math.max(originalWidth, picture.naturalWidth, Math.round(box.width * 2))
+    if (originalWidth > picture.naturalWidth && picture.src !== original.href) picture.src = original.href
     frame.classList.add('zoomed')
     frame.tabIndex = 0
     picture.style.width = width + 'px'
@@ -73,8 +77,14 @@ export function setup(dialog, photos) {
   }
   picture.addEventListener('error', () => {
     if (!dialog.open) return
-    if (picture.src !== original.href) picture.src = original.href
-    else {
+    const preview = photos[index].currentSrc
+    if (picture.src !== original.href && !zoom.disabled) picture.src = original.href
+    else if (picture.src === original.href && preview && preview !== original.href && !zoom.disabled) {
+      fit()
+      zoom.disabled = true
+      picture.src = preview
+      caption.textContent = '原图暂时无法打开，已返回预览图'
+    } else {
       caption.textContent = '这张图片暂时没能打开'
       zoom.disabled = true
     }

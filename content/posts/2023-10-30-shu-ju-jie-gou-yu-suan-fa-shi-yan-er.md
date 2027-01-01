@@ -4,7 +4,7 @@ date: "2023-10-30T15:24:38+08:00"
 updated: "2023-10-30T15:39:23.869+08:00"
 category: "大二上"
 tags: ["实验报告", "大二上", "数据结构与算法"]
-cover: "computer"
+cover: "posts/orange-heap"
 pdf: "DSExp2.pdf"
 pages: 8
 summary: "从给定的数组开始，用向下调整法逐步建立最大堆，通过测试用例核对建堆结果，并附上两道课后题解。"

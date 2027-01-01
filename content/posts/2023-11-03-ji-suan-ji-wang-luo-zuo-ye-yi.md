@@ -4,7 +4,9 @@ date: "2023-11-03T13:52:53+08:00"
 updated: "2023-11-03T14:59:20.968+08:00"
 category: "大二下"
 tags: ["大二下", "计算机网络", "课程作业"]
-cover: "bridge"
+cover: "posts/request-reply"
+coverFocus: [50, 22]
+coverWide: true
 pdf: "NetWork1.pdf"
 pages: 2
 summary: "围绕一次 ATM 取款，列出终端与服务器之间的请求和应答，梳理登录、查询余额、提款与退出的顺序。"

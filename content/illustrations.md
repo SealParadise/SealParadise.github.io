@@ -306,3 +306,377 @@ Background: a calm peach and apricot sunset over the sea casting sparkles of ora
 Style: the same beautiful hand-painted Japanese storybook illustration in watercolor and gouache as image 1. Bright and comforting with glowing warm color but keep the fur white with cool lavender shadows.
 Constraints: only THREE white seal pups total. One single daisy on LEFT pup only. No rock, no human, no other animals, no writing, numbers or nameplates, no collars, no border, no watermark, no collage, no 3D or photorealism.
 ```
+
+## 文章独立封面
+
+这 48 张封面由内置 ImageGen 逐篇绘制，按原比例缩至 960 × 640 像素，保存为 [WebP](../assets/art/posts/)。生成每张图时，将下面的通用提示词与该篇的场景描述用一个空格连接。
+
+```text
+Use case: illustration-story. Paint a single original LANDSCAPE 3:2 horizontal cover for SealParadise, a personal blog. Full-bleed, edge to edge. Exceptional hand-painted Japanese animation background art, opaque gouache and transparent watercolor on textured paper, confident slender drawn lines, broken brushstrokes, luminous colored shadows and sunlit edges, cozy and fresh like a summer vacation postcard. Compose one memorable silhouette with the principal object large, beautifully readable at 150px and within the central square. Leave breathing room around the subject. No people, words, lettering, digits, labels, signatures, logos, watermarks or borders anywhere. No photorealism, no vector art, no render.
+```
+
+### [银联、Visa 和万事达卡有什么区别？](posts/2027-01-01-unionpay-visa-mastercard.md) · [`aquarium-checkout.webp`](../assets/art/posts/aquarium-checkout.webp)
+
+```text
+At a Japanese aquarium gift shop cashier counter, a round plush snow-white baby harbour seal with little soft flippers, visible seams and black button eyes sits beside a teal chip-and-pin card payment terminal. A coral-colored bank card with a golden chip peeks out of the terminal, a slim curling receipt with no lettering. A few little silvery fish in a turquoise aquarium glow in the background; luminous ripples across a honey-colored wooden countertop. A warmly humorous intimate close-up of the seal and the card reader, the main characters of the purchase.
+```
+
+### [信息安全导论作业四](posts/2024-02-25-xin-xi-an-quan-dao-lun-zuo-ye-si.md) · [`watchful-heron.webp`](../assets/art/posts/watchful-heron.webp)
+
+```text
+A graceful white egret standing guard on one leg on the arch of a vermilion gate at the entrance to a walled campus garden, reflected in perfectly still water. An atmospheric image of guarding access. Jade foliage, delicate iris flowers, morning sunshafts through trees. An uncluttered symmetrical portrait of the bird in profile at the threshold.
+```
+
+### [信息安全导论作业三](posts/2024-02-25-xin-xi-an-quan-dao-lun-zuo-ye-san.md) · [`sealed-letter.webp`](../assets/art/posts/sealed-letter.webp)
+
+```text
+A close, low view of an elegant cream paper envelope with an embossed scarlet wax seal of a small star, tied with a fine golden thread. A brass wax stamp rests next to it on a deep blue writing surface, one white feather and white petals caught in the breeze; an open blue window reveals sea and distant clouds. The wax medallion catches the light. Intimate and tactile.
+```
+
+### [数据科学导论实验三](posts/2024-02-25-shu-ju-ke-xue-dao-lun-shi-yan-san.md) · [`sorting-streams.webp`](../assets/art/posts/sorting-streams.webp)
+
+```text
+A whimsical riverside workshop sorting colored glass floats. Two narrow elevated wooden flumes full of clear rushing water visibly converge into a single stream at the center, carrying vivid red, turquoise and yellow balls through the junction. Overhead three-quarter view, bright warm wooden flumes above green meadow, tiny white splashes and fern leaves. A picture of merging streams of data.
+```
+
+### [数据科学导论实验二](posts/2024-02-25-shu-ju-ke-xue-dao-lun-shi-yan-er.md) · [`distributed-storage.webp`](../assets/art/posts/distributed-storage.webp)
+
+```text
+File storage imagined as a friendly hillside depot. Three sturdy separate stacks of drawers on a teal-painted shelf, one big open drawer packed with upright tabbed yellow file folders and a little cobalt blue elephant mascot with big ears on top of the files. Dappled afternoon light, a soft apricot workshop wall, vines tumbling in through a porthole. The elephant and golden files are the memorable focal point. No lettering on the files.
+```
+
+### [数据科学导论实验一](posts/2024-02-25-shu-ju-ke-xue-dao-lun-shi-yan-yi.md) · [`linux-backpack.webp`](../assets/art/posts/linux-backpack.webp)
+
+```text
+A curious young black and white penguin setting off on its first Linux expedition, wearing a sunny orange hiking backpack. A small kraft parcel tied on the pack suggests a freshly packed archive. Low angle, penguin in the middle on a coastal hiking path, blue sky, big white clouds, daisies, azure sea. Bright uplifting feeling of a first day.
+```
+
+### [人工智能导论实验二](posts/2024-02-25-ren-gong-zhi-neng-dao-lun-shi-yan-er.md) · [`silver-darkroom.webp`](../assets/art/posts/silver-darkroom.webp)
+
+```text
+Inside a photographic darkroom, two small black-and-white prints clipped to the same clothesline, front and centre. Each photograph depicts a recognisable identical gull perched on a rock: the first in graded silver greys, the other a high-contrast graphic black silhouette on white, illustrating thresholding. Big crimson safelight upper right, rust-red reflection on developing tray below, deep violet shadows. Evocative night-studio scene.
+```
+
+### [Web开发技术实验五](posts/2024-02-25-web-kai-fa-ji-zhu-shi-yan-wu.md) · [`nested-districts.webp`](../assets/art/posts/nested-districts.webp)
+
+```text
+Visualise drilling down from province to city to neighborhood as a tactile paper landscape on a desk. A delightful miniature scarlet map pin standing tall in a tiny colorful coastal village with red tiled roofs on a raised, folded paper map. Layered cut-paper green terrain and ribbons of blue river recede in the distance. Close three-quarter isometric view with warm angled afternoon sunshine on the folded edges, clean graphic forms.
+```
+
+### [Web开发技术实验四](posts/2024-02-25-web-kai-fa-ji-zhu-shi-yan-si.md) · [`sorted-pencils.webp`](../assets/art/posts/sorted-pencils.webp)
+
+```text
+For an article about numbers sorted into order. A row of seven sharpened colored pencils lying vertically side by side in a tidy progression, from very short on the left to tall on the right, all bases aligned, tips forming an ascending staircase. Close-up overhead still life on robin's-egg blue paper, a little spiral of orange pencil shaving and a small metal sharpener off to the side, distinct slanting soft lilac shadows, playful precise arrangement.
+```
+
+### [Web开发技术实验一](posts/2024-02-25-web-kai-fa-ji-zhu-shi-yan-yi.md) · [`seaside-clock.webp`](../assets/art/posts/seaside-clock.webp)
+
+```text
+Design a magical large round turquoise street clock with a cream face and two black hands on a slim ornate wrought-iron bracket above a sunny coastal town. Absolutely NO numerals, plain tick marks only. It is ten past ten. Low-angle closeup, a swallow swoops against white clouds and cerulean sky; lavender jacaranda and pantiled roofs along the lower edge. One legible beautiful clock dominates the center, evokes a ticking web clock.
+```
+
+### [计算机网络作业二](posts/2023-11-03-ji-suan-ji-wang-luo-zuo-ye-er.md) · [`atm-socket.webp`](../assets/art/posts/atm-socket.webp)
+
+```text
+Detail of a hands-on computer networking workshop. A striking sky-blue Ethernet cable curls in a loop, its large translucent RJ45 plug with golden contacts beside the matching shining jack of a tiny teal server, amber status lamps. A small simplified bank cash machine with a green screen in the soft background, sunlight through venetian blinds, blue-violet and yellow. Large diagonal plug is the hero.
+```
+
+### [计算机网络作业一](posts/2023-11-03-ji-suan-ji-wang-luo-zuo-ye-yi.md) · [`request-reply.webp`](../assets/art/posts/request-reply.webp)
+
+```text
+Two elegant paper planes flying in opposite directions across a luminous peach sunset sky above the roofs of a coastal town, a little bank with classical triangular pediment by a tree near the bottom. One close cobalt-blue plane heading left and one red plane heading right. Graceful curving dashed flight trails arch over and under each other. A poetic illustration of a bank request and response.
+```
+
+### [软件综合实践周报3](posts/2023-10-30-ruan-jian-zong-he-shi-jian-zhou-bao-3.md) · [`book-return.webp`](../assets/art/posts/book-return.webp)
+
+```text
+Evening outside a warmly lit town library. Close view of a bright tomato-red library book return box with a single blue hardback book partway inside the wide brass slot, cream pages and yellow ribbon bookmark. A classic tiny open-book pictogram is the only marking on the front of the red box. Wisteria, soft violet evening shadows and fireflies, comforting warm windows.
+```
+
+### [软件综合实践周报2](posts/2023-10-30-ruan-jian-zong-he-shi-jian-zhou-bao-2.md) · [`librarian-keys.webp`](../assets/art/posts/librarian-keys.webp)
+
+```text
+Late sun on the librarian's dark green baize desk. A bundle of three beautiful old brass keys with a distinctive large turquoise enamel owl keyring hangs from a small oak peg in the middle foreground, in front of classically bound old volumes on dark wooden shelves. Honey sparkle at the key teeth, soft shadow of leafy branches. Draw the keys and adorable owl charm large and unmistakable.
+```
+
+### [软件综合实践周报1](posts/2023-10-30-ruan-jian-zong-he-shi-jian-zhou-bao-1.md) · [`card-catalogue.webp`](../assets/art/posts/card-catalogue.webp)
+
+```text
+Very charming low view of a vintage honey-toned library card catalogue with a grid of square wooden drawers and metal handles. One central drawer pulled out, revealing many slotted index cards with little mint and coral divider tabs, absolutely blank. Little ivy vines, golden sunlight. Warm wood and cool peacock-blue shadows. Clear ordered rhythm of small drawers, one focal point.
+```
+
+### [算法设计与分析上机练习4](posts/2023-10-30-suan-fa-she-ji-yu-fen-xi-shang-ji-lian-xi-4.md) · [`garden-grid.webp`](../assets/art/posts/garden-grid.webp)
+
+```text
+Overhead bird's-eye miniature of a courtyard garden laid out as a very clear square grid of box hedges dotted with tiny orange marigolds. A single pale tiled stone path follows a distinctive staircase route turning ONLY right and down across the garden from top left to bottom right, a little bright red wheelbarrow halfway along it. Sunlight, leaf shadows, picture book atmosphere. For a minimum path problem.
+```
+
+### [算法设计与分析上机练习3](posts/2023-10-30-suan-fa-she-ji-yu-fen-xi-shang-ji-lian-xi-3.md) · [`chess-queens.webp`](../assets/art/posts/chess-queens.webp)
+
+```text
+For an article about the queens chess puzzle. Four graceful chess queens together on a dark indigo and ivory checkerboard in a violet-lit conservatory. A prominent majestic ivory queen in the center, three smaller queen silhouettes further back; recognizable crown shapes. Cream roses, quiet sunrays, deep navy shadows, hints of brass. A cinematic shallow ground-level perspective, with the queen as the main silhouette.
+```
+
+### [算法设计与分析上机练习2](posts/2023-10-30-suan-fa-she-ji-yu-fen-xi-shang-ji-lian-xi-2.md) · [`pocket-change.webp`](../assets/art/posts/pocket-change.webp)
+
+```text
+A delightful ochre yellow vintage clasp coin purse wide open, spilling several small round silver, brass and copper coins on a warm pink café cloth, afternoon light and leafy shadows. The coins show simple embossed flower and leaf motifs, no text or currency. Close, overhead, tactile shapes, a single tiny daisy and a little blue ceramic saucer at the edge, evoking counting change.
+```
+
+### [算法设计与分析上机练习1](posts/2023-10-30-suan-fa-she-ji-yu-fen-xi-shang-ji-lian-xi-1.md) · [`balance-baskets.webp`](../assets/art/posts/balance-baskets.webp)
+
+```text
+Splitting an array into two different groups: a bright old-fashioned green market balance scale with TWO suspended brass pans on a wooden counter. One pan holds a few plump red apples and is low, the other balances a single small yellow pear high in the air. Clearly uneven arms. Seaside orchard market, blue and white striped awning, sunlit green treetops and distant bay behind it. Clear elegant silhouette and warm red accents.
+```
+
+### [软件工程导论04文档](posts/2023-10-30-ruan-jian-gong-cheng-dao-lun-04-wen-dang.md) · [`inspect-cottage.webp`](../assets/art/posts/inspect-cottage.webp)
+
+```text
+Community system acceptance testing. A large circular magnifying glass with golden rim and indigo wooden handle lies over a carefully painted miniature coastal cottage with an orange roof in a model neighborhood, visibly magnifying the little round window and a flowerbox. Above the miniature are soft shadows from a potted plant. Turquoise drafting surface. Strong, simple round lens shape with a glint of sunshine.
+```
+
+### [软件工程导论03文档](posts/2023-10-30-ruan-jian-gong-cheng-dao-lun-03-wen-dang.md) · [`modular-town.webp`](../assets/art/posts/modular-town.webp)
+
+```text
+For community software architectural design: a charming pastel tabletop miniature town being assembled out of interlocking wooden jigsaw puzzle pieces. Three tiny buildings with mint walls and vermilion roofs on the pieces, a striated pale pine wood background. One tile of a little blue-roofed home sits right beside its exact open space, distinct jigsaw silhouette in the foreground. Isometric close-up, warm tones.
+```
+
+### [软件工程导论02文档](posts/2023-10-30-ruan-jian-gong-cheng-dao-lun-02-wen-dang.md) · [`repair-request.webp`](../assets/art/posts/repair-request.webp)
+
+```text
+For an article on neighborhood maintenance and repair requests. An open bright red metal toolbox with its top tray lifted, big silver spanner and a yellow handled screwdriver visible in it, on the grassy doorstep of a mint-blue residential building. A small leaky outdoor brass garden tap with one glinting water droplet to one side. Wildflowers, plump green shrubs, peaceful Sunday morning. Low angle.
+```
+
+### [软件工程导论01文档](posts/2023-10-30-ruan-jian-gong-cheng-dao-lun-01-wen-dang.md) · [`project-site.webp`](../assets/art/posts/project-site.webp)
+
+```text
+A vivid lemon-yellow tower crane framed by a bright clear sky is lifting a single neat assembly of warm beams over a small seaside residential building under construction. The skeletal floors and scaffolding are tangible and crisp below it, pines and the horizon of the sparkling ocean in the distance. Strong silhouette of cable and hook in the center, low-angle wide establishing shot. For a project plan.
+```
+
+### [计算机网络实验一](posts/2023-10-30-ji-suan-ji-wang-luo-shi-yan-yi.md) · [`packet-bottle.webp`](../assets/art/posts/packet-bottle.webp)
+
+```text
+A stoppered transparent sea-green message bottle floating horizontally at the waterline, filled with small dry cream postcards showing tiny pictures of sky, fruit and a lighthouse, held together with scarlet string. Under the surface a shoal of little silver fish and coral; above it distant sails on a glittering day. A cutaway at the surface with bubbles, sunlight and refracted light. A poetic image of transporting a webpage with its images.
+```
+
+### [操作系统实验四](posts/2023-10-30-cao-zuo-xi-tong-shi-yan-si.md) · [`rail-semaphore.webp`](../assets/art/posts/rail-semaphore.webp)
+
+```text
+A real old-fashioned mechanical railway semaphore, its red and white striped arm and jewel-like green and red signal lenses in sharp focus against the blue morning sky. Low angle looking up at one distinctive signal, with railway tracks curving past a tiny seaside station beneath. No train needed. Tall grass waves, summer sea glitters. A cheerful illustration for waiting and signaling between computer threads.
+```
+
+### [操作系统实验三](posts/2023-10-30-cao-zuo-xi-tong-shi-yan-san.md) · [`priority-runway.webp`](../assets/art/posts/priority-runway.webp)
+
+```text
+Airport runway seen from the sunlit control tower at sunset. A small orange and cream twin propeller plane is taking off, the main shape just above the runway at center, with two small blue and white planes waiting neatly at the holding line far beneath. Grassy island airfield, white dashes on the tarmac and small lights at the edges, clear rose and violet atmospheric perspective over distant ocean. Evokes priority scheduling.
+```
+
+### [Java EE程序设计实验三](posts/2023-10-30-java-ee-cheng-xu-she-ji-shi-yan-san.md) · [`student-records.webp`](../assets/art/posts/student-records.webp)
+
+```text
+School administration, looking down at a blue ring binder lying open on a light wooden school desk. The binder holds neatly slotted student identity cards, each with a charming different drawn animal portrait, a cat, a fox, and a rabbit, and a few plain colored stripes instead of lettering. A single portrait card in the foreground overlaps the larger binder. Red pencil, slightly curled page corners, green leaf shadows, a light-hearted school memory.
+```
+
+### [Java EE程序设计实验二](posts/2023-10-30-java-ee-cheng-xu-she-ji-shi-yan-er.md) · [`linked-carriages.webp`](../assets/art/posts/linked-carriages.webp)
+
+```text
+A toy wooden locomotive made of painted red and yellow beech and a chain of small blue yellow and green box wagons, linked with clearly visible hook and eye connectors. Track curves in a simple arc from foreground towards the sunlit playroom window. Close, very low angle with charming hand-painted details, warm pinewood floor and pink light; the red toy and the linked carriages dominate the scene. No full-size trains.
+```
+
+### [数据库原理与设计实验四](posts/2023-10-30-shu-ju-ku-yuan-li-yu-she-ji-shi-yan-si.md) · [`reading-medals.webp`](../assets/art/posts/reading-medals.webp)
+
+```text
+Inside a quiet dark teal library, three beautiful award ribbons in bronze, silver and gold drape out from between the pages of three thick cloth-bound books, on a slanted antique bookrest. Foreground gold medal embossed with an open book motif, tiny laurel wreath. Bright late afternoon glow on the medals, dusty emerald book spines behind. An image of recognising different levels of readership. No words.
+```
+
+### [数据库原理与设计实验三](posts/2023-10-30-shu-ju-ku-yuan-li-yu-she-ji-shi-yan-san.md) · [`reading-window.webp`](../assets/art/posts/reading-window.webp)
+
+```text
+A perfectly round white porthole-style window in a coral masonry wall, looking into the high reading room of a university library. View framed by the large round window, two jade green shaded reading lamps on wooden desks, a stack of books in a pool of light, high bookcases, sunlit ivy outside. Frontal perspective evoking a database view into the library; prominent warm coral and seafoam palette.
+```
+
+### [数据库原理与设计实验二](posts/2023-10-30-shu-ju-ku-yuan-li-yu-she-ji-shi-yan-er.md) · [`book-borrowers.webp`](../assets/art/posts/book-borrowers.webp)
+
+```text
+A visual metaphor for matching readers with their borrowed books. One friendly small round ginger kitten curled up reading an open cobalt-blue hardback picture book on a cottage library bench; a tiny pale blue sparrow beside it has no book. Leafy courtyard with sun dapples and white geraniums. The little golden-orange reader dominates the image, the book contains an illustration of a sailing ship and no text.
+```
+
+### [数据库原理与设计实验一](posts/2023-10-30-shu-ju-ku-yuan-li-yu-she-ji-shi-yan-yi.md) · [`library-backup.webp`](../assets/art/posts/library-backup.webp)
+
+```text
+Two matching golden orange floppy disks resting on a neatly tied stack of cloth-covered library books, top disk has a plain white strip with a simple blue open-book pictogram. One conch shell serves as a paperweight to the side. Background of nostalgic wood library shelves at twilight and a violet-blue evening window. Close cropped still life, for making a library database backup.
+```
+
+### [数据结构与算法实验六](posts/2023-10-30-shu-ju-jie-gou-yu-suan-fa-shi-yan-liu.md) · [`island-bridges.webp`](../assets/art/posts/island-bridges.webp)
+
+```text
+Looking straight down from a seagull's perspective over azure shallow sea, small rocky islands with exactly one miniature white house per island are connected by a branching network of slim wooden footbridges. Connected islands stretch like a tree; clear open water fills most of the frame, bridges like pale lines on an intense deep teal sea. A tiny yellow canoe off to the side, reefs and sea foam. A natural landscape picture of a spanning tree.
+```
+
+### [数据结构与算法实验四](posts/2023-10-30-shu-ju-jie-gou-yu-suan-fa-shi-yan-si.md) · [`merging-boats.webp`](../assets/art/posts/merging-boats.webp)
+
+```text
+From high above a turquoise delta, two narrow rivers join in a distinct Y shape and become one wider stream. A little fleet of yellow origami boats in one stream meets a fleet of red origami boats in the other. Below the junction the paper boats are interleaved in one neat single file. Mossy rounded rocks and flower meadows along the banks, clean composition with clear triangular folded paper sails, saturated pigments. An impression of merge sorting.
+```
+
+### [数据结构与算法实验二](posts/2023-10-30-shu-ju-jie-gou-yu-suan-fa-shi-yan-er.md) · [`orange-heap.webp`](../assets/art/posts/orange-heap.webp)
+
+```text
+For building a maximum heap: a low front view of a carefully stacked triangular pyramid of several ripe, intensely orange mandarins with a single much larger pomelo wearing two green leaves at the very top, centered on a little dark-blue wooden market crate. A blue and lilac striped market canopy filters warm light. Distinct layered pyramid silhouette, light citrus leaves, sparkling highlights and dappled shadows.
+```
+
+### [数据结构与算法实验一](posts/2023-10-30-shu-ju-jie-gou-yu-suan-fa-shi-yan-yi.md) · [`bead-list.webp`](../assets/art/posts/bead-list.webp)
+
+```text
+Close-up straight down at a handmade glass bead bracelet in progress at a seaside craft table. Large glossy differently shaped turquoise, gold, red and cobalt glass beads strung in a simple arc on one red thread. Several loose beads lie in a parallel row in a slim slotted tray. Linen cream cloth, open scissors with ivory handles, scallop shell, intense jewel-like refractions of blue light. Clarity at small size, linked list symbolism.
+```
+
+### [数学实验第九周作业](posts/2023-10-30-shu-xue-shi-yan-di-jiu-zhou-zuo-ye.md) · [`chongqing-river.webp`](../assets/art/posts/chongqing-river.webp)
+
+```text
+A magnificent dusk view of Chongqing, China's hilly city where the two rivers meet. The layered warm amber and vermilion stilt houses of Hongya Cave in the near hillside rise above the water, modern blue towers high above them, a graceful glowing bridge and little river ferry with golden reflections below. Deep indigo sky and coral clouds, painted from the opposite bank. For an article modelling population growth in Chongqing.
+```
+
+### [数学实验第八周作业](posts/2023-10-30-shu-xue-shi-yan-di-ba-zhou-zuo-ye.md) · [`parcel-sorting.webp`](../assets/art/posts/parcel-sorting.webp)
+
+```text
+Order allocation at a friendly harbor sorting depot. A festive bright mint-green conveyor belt carrying a few brown kraft parcels with vivid yellow, coral and blue ribbons. Three chutes lead into matching colored open crates. One big gift parcel with a bow in the near middle, stacked parcels and a glimpse of cargo ships at the sunlit dock in distance, clean graphic diagonal composition, warm lemon light. All packages are unmarked.
+```
+
+### [数学实验第七周作业](posts/2023-10-30-shu-xue-shi-yan-di-qi-zhou-zuo-ye.md) · [`savings-pig.webp`](../assets/art/posts/savings-pig.webp)
+
+```text
+A round rose-pink ceramic piggy bank with a cheerful, simple handpainted face and a tiny green sprout emerging from the coin slot, accompanied by a few little piles of plain golden coins and one slender hourglass, on a sunny cottage windowsill, pale blue sea and waving grass behind. The pig is the unmistakable center of this little still life about saving over time.
+```
+
+### [数学实验第六周作业](posts/2023-10-30-shu-xue-shi-yan-di-liu-zhou-zuo-ye.md) · [`lunar-voyage.webp`](../assets/art/posts/lunar-voyage.webp)
+
+```text
+A small silver and gold Apollo-era lunar module, its distinct angular body and four delicate legs clearly visible, glides above the enormous gently curved cratered moon toward a blue crescent Earth in the distance. A tiny arcing gold glint of its trajectory sweeps across a midnight indigo sky of painted stars. Sun catching the crinkled golden foil. Space exploration as a tender painted adventure.
+```
+
+### [数学实验第四周作业](posts/2023-10-30-shu-xue-shi-yan-di-si-zhou-zuo-ye.md) · [`butterfly-orbits.webp`](../assets/art/posts/butterfly-orbits.webp)
+
+```text
+Two adjacent spirals of luminous threads, turquoise on one side and fiery apricot on the other, flow seamlessly into one another at the center, like a butterfly-shaped Lorenz attractor floating above a dark, glassy mountain lake at violet dusk. The twin swirling coils with many nested elliptical paths are clearly visible against the sky. Low silhouettes of pines and the soft reflection of the colored light in the water. No actual insects, no axes or graph paper.
+```
+
+### [数学实验第二周作业](posts/2023-10-30-shu-xue-shi-yan-di-er-zhou-zuo-ye.md) · [`kite-curves.webp`](../assets/art/posts/kite-curves.webp)
+
+```text
+A large vermilion diamond kite with a pale gold cross spar soars over a bright grassy coastal hillside. Its long butter-yellow tail makes a graceful sweeping upward curve through a clear turquoise sky. An echoing dashed path of short straight chalk-white segments follows that same curve, a playful image of approximating a smooth function. The kite remains central, ocean horizon low and clouds sparse.
+```
+
+### [数学实验第一周作业](posts/2023-10-30-shu-xue-shi-yan-di-yi-zhou-zuo-ye.md) · [`daffodil-shop.webp`](../assets/art/posts/daffodil-shop.webp)
+
+```text
+A little fruit shop with a striped sage-green awning in a sunlit seaside village. Front and center a pitcher brimming with radiant white and yellow narcissus daffodils sits next to a handsome old brass cash register with unmarked round keys on a weathered wooden counter. Small crates of apples, lemons and green pears flank the edges. A nod to narcissus numbers and retail arithmetic.
+```
+
+### [S-DES开发手册](posts/2023-10-30-s-des-kai-fa-shou-ce.md) · [`clockwork-bench.webp`](../assets/art/posts/clockwork-bench.webp)
+
+```text
+A close-up at the clockmaker's bench. A circular polished brass pocket watch opened to show its intricate interlocking copper and golden gears, finely toothed wheels in harmonious motion, with one tiny blue-handled precision screwdriver lying diagonally beside it on a dusky blue work mat. Soft warm light enters from a workshop window, revealing gleaming worn brass edges, walnut drawers blur at the back. The mechanism is the subject, no watch face or markings.
+```
+
+### [信息安全导论S-DES作业](posts/2023-10-30-xin-xi-an-quan-dao-lun-s-des-zuo-ye.md) · [`locked-treasure.webp`](../assets/art/posts/locked-treasure.webp)
+
+```text
+A single closed wooden treasure chest with a grand shiny brass padlock at its center, curved lid and burnished iron bands, left on the sunlit shore. Little pink shells and one starfish lie on warm sand. Just behind the chest, lace-white flecks of foam fan across clear turquoise shallows. Distant headland, palm frond shadows, island adventure. A strong readable dark chest against sparkling light.
+```
+
+### [S-AES开发手册](posts/2023-10-30-s-aes-kai-fa-shou-ce.md) · [`jade-chip.webp`](../assets/art/posts/jade-chip.webp)
+
+```text
+A lush miniature garden on an emerald green circuit board, close overhead in dappled sunlight. The protagonist is one prominent dark jade square microchip turned like a diamond, edged in neat rows of gold contacts, with a simple raised pale-gold blank shield shape on its surface. Narrow branching golden circuit traces become winding stems bearing tender green leaves. Little dew drops, rich malachite shadows, botanical science fantasy. No brand.
+```
+
+### [S-AES用户指南](posts/2023-10-30-s-aes-yong-hu-zhi-nan.md) · [`blue-safe.webp`](../assets/art/posts/blue-safe.webp)
+
+```text
+A charming old powder-blue steel safe in a small cozy attic study at twilight. A large round golden combination dial with tiny plain tick marks and a slender brass lever on the sturdy closed door dominate the picture. A warm desk lamp from beyond the left edge catches the dial. A small sprig of dried lavender on top, slanted wooden beams in the background, a slice of purple evening sky and a crescent moon through a window. No digits or symbols.
+```
+
+### [信息安全导论S-AES作业](posts/2023-10-29-xin-xi-an-quan-dao-lun-s-aes-zuo-ye.md) · [`glass-squares.webp`](../assets/art/posts/glass-squares.webp)
+
+```text
+A sun catcher suspended by two fine chains in the open window of a seaside artist's workshop. One square mosaic made of exactly four rows and four columns of equal jewel-toned square panes of translucent handblown glass, separated by thin copper strips. Irregularly alternating coral, ultramarine, aquamarine and amber panes. Seen straight-on against a pale sky, casting luminous little colored patches on the wood below. A few tiny pieces of sea glass on the sill and sailboats far beyond. Keep the square grid bold, central and complete.
+```
+
+## 文章封面修订 · 2027 年 1 月 1 日
+
+以下 8 张图用内置 ImageGen 逐张编辑。每次以该篇原画为第一张参考图，下面的通用提示词与分篇提示词之间加一个换行。生成结果等比缩至 960 × 640 像素，使用 `cwebp -q 85 -m 6 -sharp_yuv -resize 960 0` 编码。原稿保留，文章改用新文件。手机小图的焦点和画幅由文章头部控制。
+
+```text
+Use case: precise-object-edit. Asset type: one single full-bleed LANDSCAPE 3:2 illustration, a personal blog article cover. Image 1 is the original cover to edit. Keep its lovely hand-painted Japanese picture-book background-art style, opaque gouache and transparent watercolour on textured paper, broken brushwork, slender drawn contours and coloured shadows. Keep the scene luminous, specific and charming, legible even as a tiny thumbnail. Keep the complete essential action within the middle 58% of the width and the middle 74% of the height. Extend the scenery naturally to all edges. No crop guides, border, panels, humans, writing, letters, numbers, logos or watermark, no digital UI, no 3D or photorealism.
+```
+
+### [信息安全导论作业四](posts/2024-02-25-xin-xi-an-quan-dao-lun-zuo-ye-si.md) · [`bank-messages.webp`](../assets/art/posts/bank-messages.webp)
+
+[原画](../assets/art/posts/watchful-heron.webp)
+
+```text
+Preserve the same graceful white egret, distinctive curved vermilion arch, golden sun shafts through jade leaves, purple irises and tranquil reflections. Transform the garden into a waterside exchange between two financial institutions. Recompose with a lower, shorter, arched vermilion footbridge in the middle over the canal, a single large white egret keeping watch at its crest. Just behind the bridge on opposite banks stand two clearly recognizable small neoclassical bank buildings, pale stone with triangular pediments, repeated columns and restrained gold coin medallions, both visible within the central square. They face across the water. In the water below the egret, paint two short reciprocal wakes of golden and blue glints travelling the gap between the two banks like a protected message exchanged, reflected on the rippling surface. Natural painterly subtlety, no physical text, numbers, currency symbols, arrows or floating interface. Keep the bird, the two facades and their connection the clear, uncluttered central focus of this picture. Leave sky and foliage above the head, water below.
+```
+
+### [信息安全导论作业三](posts/2024-02-25-xin-xi-an-quan-dao-lun-zuo-ye-san.md) · [`wax-seal-boats.webp`](../assets/art/posts/wax-seal-boats.webp)
+
+[原画](../assets/art/posts/sealed-letter.webp)
+
+```text
+Retain the summer coastal post-office setting of the source: the blue open window and far coast, white petals in the air, light on blue-green water and the distinctive red star wax seal. Change the single stationary letter into TWO large, beautifully folded paper boats sailing past one another on clear shallow turquoise water just outside the window. They are made of lovely cream stationery and pale sea-blue stationery. A small, crisp scarlet round wax seal on the ivory boat, a small deep blue round wax seal on the pale blue boat. Show a vivid reciprocal exchange: the ivory boat in the closer water travelling to the right, the blue boat a little farther up heading to the left, each with a short curved white wake trailing behind its stern in the opposite direction. Stagger them close together diagonally near the centre, clearly separated silhouettes at thumbnail size. The window jambs at extreme edges are framing only. Keep both entire boats and seals inside the central square. Sun-dappled translucent ripples, distant softly painted rocky promontory, summery postal storybook, no people, split screen, typography, diagrams, duplicate boats or arrows.
+```
+
+### [算法设计与分析上机练习1](posts/2023-10-30-suan-fa-she-ji-yu-fen-xi-shang-ji-lian-xi-1.md) · [`fruit-balance.webp`](../assets/art/posts/fruit-balance.webp)
+
+[原画](../assets/art/posts/balance-baskets.webp)
+
+```text
+Keep the seaside fruit stall, green and brass balance scale, striped awning, leafy apple tree, wooden counter, sunlit bay. Recompose slightly wider so both brass pans are entirely inside the central square, leaving ample scenery beyond both ends of the balance. Illustrate equal counts but very different total weights. LEFT pan is LOWER and visibly carries EXACTLY THREE large round red apples, two below and one above, all fully visible. RIGHT pan is HIGHER and holds EXACTLY THREE small golden-yellow pears, individually countable, separate little stems, no overlap. Three red apples versus three much smaller yellow pears, six fruit on the scale in total. Brass beam tilts uphill from left to right, chains vertical, dishes level. Keep any extra fruit well away from the two pans and the central square. Keep the original hand-painted airy summer feeling.
+```
+
+第二次编辑以这一版天平为第一张图，以原画为第二张图，修正两个秤盘的悬链。
+
+```text
+Use case: precise-object-edit. Image 1 is the target illustration. Image 2 shows an example of the working double suspension chains ONLY. In Image 1 fix ONLY the two pairs of brass chains holding up the scale pans. On EACH end of the tilted beam, TWO taut thin brass chains fan out in a clear inverted V shape from the single hook down to both outer edges of that pan: left edge and right edge. Please show the entire four diagonal chain runs with tiny visible links. No vertical dangling chains above the fruit; support both pans firmly and physically on BOTH sides. Change absolutely nothing else in Image 1. Keep exact positions, weights, colours, paper and brush textures, same seaside fruit stall, three large red apples in the low left pan, three small yellow pears in a line in the high right pan; both pans fully inside the central square. Full bleed 3:2 landscape, unlettered, same artwork, no added writing or fruit. Do not transfer the fruit from image 2.
+```
+
+### [计算机网络实验三](posts/2023-10-30-ji-suan-ji-wang-luo-shi-yan-san.md) · [`packet-piers.webp`](../assets/art/posts/packet-piers.webp)
+
+[原画](../assets/art/bridge.webp)
+
+```text
+Keep the blue summer bay, recognizable white suspension bridge, fluffy sea clouds and green headlands from Image 1. Recompose from a slightly higher vantage. Let the bridge cross the upper background. In the clear water beneath, make the main subject a compact S-shaped relay route of three separate, small wooden landing docks stepping into the distance, each with a tiny stack of matching orange parcels tied in white string. A small bright teal wooden launch carries two more of those parcels between the docks. A single gently curving trail of naturally sunlit pale broken wake links the three stops in clear sequence. Group the boat, cargo and all three docks within the central square. Give the nearest cargo and boat large, simple, recognizable silhouettes. Sunlit and light-hearted sea postcard, vivid sparkling water, no people, shipping labels, arrows or superimposed network diagram.
+```
+
+### [计算机网络实验二](posts/2023-10-30-ji-suan-ji-wang-luo-shi-yan-er.md) · [`harbor-reply.webp`](../assets/art/posts/harbor-reply.webp)
+
+[原画](../assets/art/lighthouse.webp)
+
+```text
+Preserve the original idyllic steep rocky headland, red-roofed white lighthouse, rolling path through daisies, bright cobalt water with distant green hills and billowing clouds. Recompose so a little cream and turquoise mail boat and the lighthouse share the central square side by side. The large mail boat in the lower right is approaching a tiny jetty, with a curling white wake. It carries a conspicuous neat bundle of cream envelopes tied with red ribbon; make a triangular flap visible on the top letter. On the rocks by the lighthouse ABOVE AND TO THE LEFT of the approaching boat, a mast carries one very clear, large red-and-white checkered maritime signal flag flying towards the boat, an acknowledgement of the incoming mail. Leave sky above the full lighthouse cap and room beneath the hull. Give the flag and the bundle graphic clarity at thumbnail size while keeping everything painterly. No people or writing, legible single scene.
+```
+
+### [数据结构与算法实验五](posts/2023-10-30-shu-ju-jie-gou-yu-suan-fa-shi-yan-wu.md) · [`lantern-paths.webp`](../assets/art/posts/lantern-paths.webp)
+
+[原画](../assets/art/tree.webp)
+
+```text
+Preserve the summer mountain valley, warm shafts of sunshine, a daisy-decked tree canopy framing only the upper LEFT corner, lush rolling hills and blue distant mountains. Recompose from a high bird's-eye hillside view looking down at a compact web of walkable forked sandy paths in a grassy clearing. Show the topic of graph traversal by a small linked network: the main path splits into two different paths which clearly join again at another junction, and a connecting shortcut crosses between them. At the 5 or 6 path junctions stand short identical dark wooden posts with large round glass lantern globes. Three consecutive lanterns on one continuous route along the left branch glow bright golden-orange and spill a little warm light onto the earth; the other globes on the alternative paths are opaque pale blue, unlit. Make the routes, the split and the rejoining junction, and the glowing sequence unmistakable even as a thumbnail. All paths and lamps fit inside the central square, perspectives and shadows consistent. A quiet storybook landscape, no prominent central tree, no map symbols or branching tree diagram.
+```
+
+### [数据结构与算法实验三](posts/2023-10-30-shu-ju-jie-gou-yu-suan-fa-shi-yan-san.md) · [`sorting-yard.webp`](../assets/art/posts/sorting-yard.webp)
+
+[原画](../assets/art/train.webp)
+
+```text
+Keep the nostalgic seaside railway with the red-and-cream vintage train, dazzling blue bay, spring-green mountains, puffy clouds and yellow and white wildflowers. Recompose from a high three-quarter view of a small coastal shunting yard to visualize sorting train cars. Near the centre is a curving Y-shaped rail switch with a short parallel siding. On the main track a charming small red and cream shunter locomotive seen from the front side, coupled to an unmistakable row of FOUR short wheeled freight wagons in a neat STEADILY INCREASING stair-step of heights from low to medium to tall to tallest. Their rectangular boxy wooden loads are painted in warm sunflower yellow, apricot, terracotta and deep red. On the joining track one separate medium-height box wagon waits to be inserted. The locomotive and orderly progression of heights are large and close together, well inside the central square. Side view enough for the sizes to be obvious at thumbnail scale. Clear rails beneath wheels, blue summer water behind, no abstract chart, no text, no numbered cars, no human figures.
+```
+
+### [数学实验第四周作业](posts/2023-10-30-shu-xue-shi-yan-di-si-zhou-zuo-ye.md) · [`rossler-lake.webp`](../assets/art/posts/rossler-lake.webp)
+
+[原画](../assets/art/posts/butterfly-orbits.webp)。第二张参考图取自本文 PDF 第 12 页的 Rössler 相图，另核对了第 13 页的视角。
+
+```text
+Replace the entire butterfly-shaped double loop in the sky. Keep the original violet dusk mountains, pine silhouettes, warm sunset clouds and calm lake with an echo of the coloured light in the water. Image 2 is a geometry reference only. Look at the thin blue Rössler trajectory inside the top RIGHT plot, and translate just that single asymmetrical shape into gracefully brushed strands of light in the sky. ONE low, gently tilted, almost horizontal oval whirl of nested turquoise coils around one eye, its outer path sweeps steeply upwards on the RIGHT side ONLY, arching high over itself and falling back down in a few slender warm-gold and apricot hairpin arcs of different heights returning into the same low whirl. A single asymmetric curling sail shape, quiet glow in gouache, suspended above the mountain ridge, generous sky above. Absolutely no second spiral centre, NO butterfly, no infinity sign, no figure eight, no mirroring, no central crossing. No chart, grid, labels or axes. This is the same beautiful hand-painted evening landscape, with this one change to its light trails.
+```

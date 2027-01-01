@@ -27,6 +27,14 @@ npm run dev
 2. 填写标题、分类、标签和摘要，正文从二级标题开始。文件名中的日期须与文章日期一致。
 3. 将写好的 Markdown 文件移入 [content/posts/](content/posts/)。插图和 PDF 放在对应的文章目录，例如 `2026-03-21-spring-walk.md` 的附件放在 `2026/03/21/spring-walk/`。在文章头部用 `pdf` 指定 PDF 文件名。
 
+### 封面与照片
+
+把横向封面放在 [assets/art/posts/](assets/art/posts/)，在文章头部填写 `cover: posts/文件名`，省略 `.webp`。默认居中裁切。可用 `coverFocus: [93, 46]` 指定横向和纵向的百分比位置，数值越大越靠右、越靠下。两侧主体都需要保留时，加上 `coverWide: true`，让手机列表和同课连读的小图采用 4∶3。选图时可参考[插画清单](content/illustrations.md)。
+
+更换封面后，在安装了 `cwebp` 的电脑上运行 `npm run thumbnails`，再构建网站。列表和网格按显示宽度选图，有 768 像素版本时最多取到这一档。借书卡预览优先用 480 像素版本，保存纸书签时读取原图。缩图按内容命名，连同原图和生成页一起发布。
+
+旧版 HTML 正文中的大幅 JPEG 照片可用 `<img src="photo.jpg" data-photo alt="照片说明">` 标记，在构建前运行 `npm run figures`。两篇文章引用同一照片时可共用一份 1280 像素预览，放大或打开原图时读取原文件。PNG 图表只做原尺寸无损转换。缺少可用缩图时，网站仍能用原文件构建。
+
 站点资料和友链在 [content/site.yml](content/site.yml)，书单和互动文案在 [content/](content/)，页面模板在 [scripts/](scripts/)，样式、前端脚本和插画在 [assets/](assets/)。直接修改生成的 HTML 会在下次构建时被覆盖。
 
 海风号的海图、回信和旧文链接都在 [content/voyages.yml](content/voyages.yml)。修改时请保留港口的 `id`，以便已有邮戳和分享链接继续生效。`npm test` 会检查每张海图能否收齐信件并抵达灯塔。
@@ -41,7 +49,7 @@ npm test
 git status --short
 ```
 
-安装 Chrome 后，还可以用 `npm run test:browser` 检查页面交互，用 `npm run speed` 测量首页加载速度。
+安装 Chrome 后，还可以用 `npm run test:browser` 检查页面交互，用 `npm run speed` 测量首页加载速度。执行 `npm run speed -- --grid --slow / /page/5/` 可以复测弱网下的首页和第 5 页网格。
 
 确认改动后，将源文件、生成的网页、资源和附件一起提交并推送到 `main`。GitHub Pages 从仓库根目录发布，请保留 [`.nojekyll`](.nojekyll)。
 

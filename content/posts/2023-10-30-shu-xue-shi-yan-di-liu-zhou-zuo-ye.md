@@ -5,7 +5,7 @@ updated: "2023-10-30T15:17:23.705+08:00"
 heading: "数学实验第六周实验报告"
 category: "大二上"
 tags: ["实验报告", "数学实验", "大二上"]
-cover: "road"
+cover: "posts/lunar-voyage"
 pdf: "MathExp6.pdf"
 pages: 11
 summary: "从绘制阿波罗卫星的运动轨迹到模拟容器里盐水的稀释过程，用微分方程描述随时间变化的系统。"

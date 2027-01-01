@@ -645,6 +645,8 @@ dialog::backdrop { background: rgb(10 31 51 / 40%); backdrop-filter: blur(5px); 
   .meta > * { gap: 4px; }
   .meta .icon { font-size: 13px; }
   .thumb { min-height: 0; aspect-ratio: 1; border-radius: 10px; }
+  .thumb[data-wide] { aspect-ratio: 4 / 3; }
+  :root[data-view="grid"] .thumb { aspect-ratio: 1.7; }
   :root[data-view="list"] .post-preview .chips { display: none; }
   :root[data-view="grid"] .post-card { align-items: stretch; gap: 12px; }
   :root[data-view="grid"] .post-preview h2 { font-size: 18px; }
@@ -1338,7 +1340,7 @@ dialog::backdrop { background: rgb(10 31 51 / 40%); backdrop-filter: blur(5px); 
         </div>
       </div>
       <div class="feed" id="articles"><article class="post-card panel">
-    <div class="thumb"><img src="/assets/art/atm.webp" width="480" height="320" alt="" decoding="async" loading="lazy" srcset="/assets/thumbs/atm-6fb2ce4e-192.webp 192w, /assets/thumbs/atm-6fb2ce4e-256.webp 256w, /assets/thumbs/atm-6fb2ce4e-320.webp 320w, /assets/thumbs/atm-6fb2ce4e-384.webp 384w, /assets/art/atm.webp 502w" sizes="auto, (max-width: 620px) 42vw, (max-width: 980px) 31vw, 240px"></div>
+    <div class="thumb"><img src="/assets/art/posts/aquarium-checkout.webp" width="480" height="320" alt="" decoding="async" loading="lazy" srcset="/assets/thumbs/aquarium-checkout-9c4e0945-192.webp 192w, /assets/thumbs/aquarium-checkout-9c4e0945-256.webp 256w, /assets/thumbs/aquarium-checkout-9c4e0945-320.webp 320w, /assets/thumbs/aquarium-checkout-9c4e0945-384.webp 384w, /assets/thumbs/aquarium-checkout-9c4e0945-480.webp 480w, /assets/thumbs/aquarium-checkout-9c4e0945-768.webp 768w" sizes="auto, (max-width: 620px) calc(28.21vw - 8px), (max-width: 730px) calc(28.21vw - 9px), (max-width: 980px) calc(26.68vw - 10.44px), (max-width: 1150px) calc(26.68vw - 91.06px), (max-width: 1288px) calc(26.1vw - 103.24px), 234px"></div>
     <div class="post-preview">
       <div class="meta">
     <time datetime="2027-01-01"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#calendar-small"></use></svg>2027-01-01</time>
@@ -1350,7 +1352,7 @@ dialog::backdrop { background: rgb(10 31 51 / 40%); backdrop-filter: blur(5px); 
     </div>
   </article>
 <article class="post-card panel">
-    <div class="thumb"><img src="/assets/art/seal-agents.webp" width="480" height="320" alt="" decoding="async" loading="lazy" srcset="/assets/thumbs/seal-agents-2c46e6fd-192.webp 192w, /assets/thumbs/seal-agents-2c46e6fd-256.webp 256w, /assets/thumbs/seal-agents-2c46e6fd-320.webp 320w, /assets/thumbs/seal-agents-2c46e6fd-384.webp 384w, /assets/thumbs/seal-agents-2c46e6fd-480.webp 480w, /assets/art/seal-agents.webp 960w" sizes="auto, (max-width: 620px) 42vw, (max-width: 980px) 31vw, 240px"></div>
+    <div class="thumb" data-wide><img src="/assets/art/seal-agents.webp" width="480" height="320" alt="" decoding="async" loading="lazy" style="object-position:50% 38%" srcset="/assets/thumbs/seal-agents-2c46e6fd-192.webp 192w, /assets/thumbs/seal-agents-2c46e6fd-256.webp 256w, /assets/thumbs/seal-agents-2c46e6fd-320.webp 320w, /assets/thumbs/seal-agents-2c46e6fd-384.webp 384w, /assets/thumbs/seal-agents-2c46e6fd-480.webp 480w, /assets/thumbs/seal-agents-2c46e6fd-768.webp 768w" sizes="auto, (max-width: 620px) calc(28.21vw - 8px), (max-width: 730px) calc(28.21vw - 9px), (max-width: 980px) calc(26.68vw - 10.44px), (max-width: 1150px) calc(26.68vw - 91.06px), (max-width: 1288px) calc(26.1vw - 103.24px), 234px"></div>
     <div class="post-preview">
       <div class="meta">
     <time datetime="2026-12-28"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#calendar-small"></use></svg>2026-12-28</time>
@@ -1362,7 +1364,7 @@ dialog::backdrop { background: rgb(10 31 51 / 40%); backdrop-filter: blur(5px); 
     </div>
   </article>
 <article class="post-card panel">
-    <div class="thumb"><img src="/assets/art/farm.webp" width="480" height="320" alt="" decoding="async" loading="lazy" srcset="/assets/thumbs/farm-d3dbd1a7-192.webp 192w, /assets/thumbs/farm-d3dbd1a7-256.webp 256w, /assets/thumbs/farm-d3dbd1a7-320.webp 320w, /assets/thumbs/farm-d3dbd1a7-384.webp 384w, /assets/thumbs/farm-d3dbd1a7-480.webp 480w, /assets/art/farm.webp 640w" sizes="auto, (max-width: 620px) 42vw, (max-width: 980px) 31vw, 240px"></div>
+    <div class="thumb"><img src="/assets/art/farm.webp" width="480" height="320" alt="" decoding="async" loading="lazy" srcset="/assets/thumbs/farm-d3dbd1a7-192.webp 192w, /assets/thumbs/farm-d3dbd1a7-256.webp 256w, /assets/thumbs/farm-d3dbd1a7-320.webp 320w, /assets/thumbs/farm-d3dbd1a7-384.webp 384w, /assets/thumbs/farm-d3dbd1a7-480.webp 480w, /assets/art/farm.webp 640w" sizes="auto, (max-width: 620px) calc(28.21vw - 8px), (max-width: 730px) calc(28.21vw - 9px), (max-width: 980px) calc(26.68vw - 10.44px), (max-width: 1150px) calc(26.68vw - 91.06px), (max-width: 1288px) calc(26.1vw - 103.24px), 234px"></div>
     <div class="post-preview">
       <div class="meta">
     <time datetime="2024-07-12"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#calendar-small"></use></svg>2024-07-12</time>
@@ -1374,7 +1376,7 @@ dialog::backdrop { background: rgb(10 31 51 / 40%); backdrop-filter: blur(5px); 
     </div>
   </article>
 <article class="post-card panel">
-    <div class="thumb"><template><img src="/assets/art/football.webp" width="480" height="320" alt="" decoding="async" loading="lazy" srcset="/assets/thumbs/football-2e607ad4-192.webp 192w, /assets/thumbs/football-2e607ad4-256.webp 256w, /assets/thumbs/football-2e607ad4-320.webp 320w, /assets/thumbs/football-2e607ad4-384.webp 384w, /assets/thumbs/football-2e607ad4-480.webp 480w, /assets/art/football.webp 640w" sizes="auto, (max-width: 620px) 42vw, (max-width: 980px) 31vw, 240px"></template><noscript><img src="/assets/thumbs/football-2e607ad4-320.webp" alt="" width="480" height="320"></noscript></div>
+    <div class="thumb"><template><img src="/assets/art/football.webp" width="480" height="320" alt="" decoding="async" loading="lazy" srcset="/assets/thumbs/football-2e607ad4-192.webp 192w, /assets/thumbs/football-2e607ad4-256.webp 256w, /assets/thumbs/football-2e607ad4-320.webp 320w, /assets/thumbs/football-2e607ad4-384.webp 384w, /assets/thumbs/football-2e607ad4-480.webp 480w, /assets/art/football.webp 640w" sizes="auto, (max-width: 620px) calc(28.21vw - 8px), (max-width: 730px) calc(28.21vw - 9px), (max-width: 980px) calc(26.68vw - 10.44px), (max-width: 1150px) calc(26.68vw - 91.06px), (max-width: 1288px) calc(26.1vw - 103.24px), 234px"></template><noscript><img src="/assets/thumbs/football-2e607ad4-320.webp" alt="" width="480" height="320"></noscript></div>
     <div class="post-preview">
       <div class="meta">
     <time datetime="2024-07-12"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#calendar-small"></use></svg>2024-07-12</time>
@@ -1386,7 +1388,7 @@ dialog::backdrop { background: rgb(10 31 51 / 40%); backdrop-filter: blur(5px); 
     </div>
   </article>
 <article class="post-card panel">
-    <div class="thumb"><template><img src="/assets/art/testing.webp" width="480" height="320" alt="" decoding="async" loading="lazy" srcset="/assets/thumbs/testing-5d6171d6-192.webp 192w, /assets/thumbs/testing-5d6171d6-256.webp 256w, /assets/thumbs/testing-5d6171d6-320.webp 320w, /assets/thumbs/testing-5d6171d6-384.webp 384w, /assets/thumbs/testing-5d6171d6-480.webp 480w, /assets/art/testing.webp 640w" sizes="auto, (max-width: 620px) 42vw, (max-width: 980px) 31vw, 240px"></template><noscript><img src="/assets/thumbs/testing-5d6171d6-320.webp" alt="" width="480" height="320"></noscript></div>
+    <div class="thumb"><template><img src="/assets/art/testing.webp" width="480" height="320" alt="" decoding="async" loading="lazy" srcset="/assets/thumbs/testing-5d6171d6-192.webp 192w, /assets/thumbs/testing-5d6171d6-256.webp 256w, /assets/thumbs/testing-5d6171d6-320.webp 320w, /assets/thumbs/testing-5d6171d6-384.webp 384w, /assets/thumbs/testing-5d6171d6-480.webp 480w, /assets/art/testing.webp 640w" sizes="auto, (max-width: 620px) calc(28.21vw - 8px), (max-width: 730px) calc(28.21vw - 9px), (max-width: 980px) calc(26.68vw - 10.44px), (max-width: 1150px) calc(26.68vw - 91.06px), (max-width: 1288px) calc(26.1vw - 103.24px), 234px"></template><noscript><img src="/assets/thumbs/testing-5d6171d6-320.webp" alt="" width="480" height="320"></noscript></div>
     <div class="post-preview">
       <div class="meta">
     <time datetime="2024-07-12"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#calendar-small"></use></svg>2024-07-12</time>
@@ -1398,7 +1400,7 @@ dialog::backdrop { background: rgb(10 31 51 / 40%); backdrop-filter: blur(5px); 
     </div>
   </article>
 <article class="post-card panel">
-    <div class="thumb"><template><img src="/assets/art/notice.webp" width="480" height="320" alt="" decoding="async" loading="lazy" srcset="/assets/thumbs/notice-f66a0dad-192.webp 192w, /assets/thumbs/notice-f66a0dad-256.webp 256w, /assets/thumbs/notice-f66a0dad-320.webp 320w, /assets/thumbs/notice-f66a0dad-384.webp 384w, /assets/thumbs/notice-f66a0dad-480.webp 480w, /assets/art/notice.webp 640w" sizes="auto, (max-width: 620px) 42vw, (max-width: 980px) 31vw, 240px"></template><noscript><img src="/assets/thumbs/notice-f66a0dad-320.webp" alt="" width="480" height="320"></noscript></div>
+    <div class="thumb"><template><img src="/assets/art/notice.webp" width="480" height="320" alt="" decoding="async" loading="lazy" srcset="/assets/thumbs/notice-f66a0dad-192.webp 192w, /assets/thumbs/notice-f66a0dad-256.webp 256w, /assets/thumbs/notice-f66a0dad-320.webp 320w, /assets/thumbs/notice-f66a0dad-384.webp 384w, /assets/thumbs/notice-f66a0dad-480.webp 480w, /assets/art/notice.webp 640w" sizes="auto, (max-width: 620px) calc(28.21vw - 8px), (max-width: 730px) calc(28.21vw - 9px), (max-width: 980px) calc(26.68vw - 10.44px), (max-width: 1150px) calc(26.68vw - 91.06px), (max-width: 1288px) calc(26.1vw - 103.24px), 234px"></template><noscript><img src="/assets/thumbs/notice-f66a0dad-320.webp" alt="" width="480" height="320"></noscript></div>
     <div class="post-preview">
       <div class="meta">
     <time datetime="2024-07-12"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#calendar-small"></use></svg>2024-07-12</time>
@@ -1410,7 +1412,7 @@ dialog::backdrop { background: rgb(10 31 51 / 40%); backdrop-filter: blur(5px); 
     </div>
   </article>
 <article class="post-card panel">
-    <div class="thumb"><template><img src="/assets/art/robot.webp" width="480" height="320" alt="" decoding="async" loading="lazy" srcset="/assets/thumbs/robot-4b943af6-192.webp 192w, /assets/thumbs/robot-4b943af6-256.webp 256w, /assets/thumbs/robot-4b943af6-320.webp 320w, /assets/thumbs/robot-4b943af6-384.webp 384w, /assets/art/robot.webp 502w" sizes="auto, (max-width: 620px) 42vw, (max-width: 980px) 31vw, 240px"></template><noscript><img src="/assets/thumbs/robot-4b943af6-320.webp" alt="" width="480" height="320"></noscript></div>
+    <div class="thumb"><template><img src="/assets/art/robot.webp" width="480" height="320" alt="" decoding="async" loading="lazy" srcset="/assets/thumbs/robot-4b943af6-192.webp 192w, /assets/thumbs/robot-4b943af6-256.webp 256w, /assets/thumbs/robot-4b943af6-320.webp 320w, /assets/thumbs/robot-4b943af6-384.webp 384w, /assets/art/robot.webp 502w" sizes="auto, (max-width: 620px) calc(28.21vw - 8px), (max-width: 730px) calc(28.21vw - 9px), (max-width: 980px) calc(26.68vw - 10.44px), (max-width: 1150px) calc(26.68vw - 91.06px), (max-width: 1288px) calc(26.1vw - 103.24px), 234px"></template><noscript><img src="/assets/thumbs/robot-4b943af6-320.webp" alt="" width="480" height="320"></noscript></div>
     <div class="post-preview">
       <div class="meta">
     <time datetime="2024-07-12"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#calendar-small"></use></svg>2024-07-12</time>
@@ -1422,7 +1424,7 @@ dialog::backdrop { background: rgb(10 31 51 / 40%); backdrop-filter: blur(5px); 
     </div>
   </article>
 <article class="post-card panel">
-    <div class="thumb"><template><img src="/assets/art/television.webp" width="480" height="320" alt="" decoding="async" loading="lazy" srcset="/assets/thumbs/television-3353bad8-192.webp 192w, /assets/thumbs/television-3353bad8-256.webp 256w, /assets/thumbs/television-3353bad8-320.webp 320w, /assets/thumbs/television-3353bad8-384.webp 384w, /assets/art/television.webp 502w" sizes="auto, (max-width: 620px) 42vw, (max-width: 980px) 31vw, 240px"></template><noscript><img src="/assets/thumbs/television-3353bad8-320.webp" alt="" width="480" height="320"></noscript></div>
+    <div class="thumb"><template><img src="/assets/art/television.webp" width="480" height="320" alt="" decoding="async" loading="lazy" srcset="/assets/thumbs/television-3353bad8-192.webp 192w, /assets/thumbs/television-3353bad8-256.webp 256w, /assets/thumbs/television-3353bad8-320.webp 320w, /assets/thumbs/television-3353bad8-384.webp 384w, /assets/art/television.webp 502w" sizes="auto, (max-width: 620px) calc(28.21vw - 8px), (max-width: 730px) calc(28.21vw - 9px), (max-width: 980px) calc(26.68vw - 10.44px), (max-width: 1150px) calc(26.68vw - 91.06px), (max-width: 1288px) calc(26.1vw - 103.24px), 234px"></template><noscript><img src="/assets/thumbs/television-3353bad8-320.webp" alt="" width="480" height="320"></noscript></div>
     <div class="post-preview">
       <div class="meta">
     <time datetime="2024-07-12"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#calendar-small"></use></svg>2024-07-12</time>
@@ -1434,7 +1436,7 @@ dialog::backdrop { background: rgb(10 31 51 / 40%); backdrop-filter: blur(5px); 
     </div>
   </article>
 <article class="post-card panel">
-    <div class="thumb"><template><img src="/assets/art/atm.webp" width="480" height="320" alt="" decoding="async" loading="lazy" srcset="/assets/thumbs/atm-6fb2ce4e-192.webp 192w, /assets/thumbs/atm-6fb2ce4e-256.webp 256w, /assets/thumbs/atm-6fb2ce4e-320.webp 320w, /assets/thumbs/atm-6fb2ce4e-384.webp 384w, /assets/art/atm.webp 502w" sizes="auto, (max-width: 620px) 42vw, (max-width: 980px) 31vw, 240px"></template><noscript><img src="/assets/thumbs/atm-6fb2ce4e-320.webp" alt="" width="480" height="320"></noscript></div>
+    <div class="thumb"><template><img src="/assets/art/atm.webp" width="480" height="320" alt="" decoding="async" loading="lazy" srcset="/assets/thumbs/atm-6fb2ce4e-192.webp 192w, /assets/thumbs/atm-6fb2ce4e-256.webp 256w, /assets/thumbs/atm-6fb2ce4e-320.webp 320w, /assets/thumbs/atm-6fb2ce4e-384.webp 384w, /assets/art/atm.webp 502w" sizes="auto, (max-width: 620px) calc(28.21vw - 8px), (max-width: 730px) calc(28.21vw - 9px), (max-width: 980px) calc(26.68vw - 10.44px), (max-width: 1150px) calc(26.68vw - 91.06px), (max-width: 1288px) calc(26.1vw - 103.24px), 234px"></template><noscript><img src="/assets/thumbs/atm-6fb2ce4e-320.webp" alt="" width="480" height="320"></noscript></div>
     <div class="post-preview">
       <div class="meta">
     <time datetime="2024-07-12"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#calendar-small"></use></svg>2024-07-12</time>
@@ -1446,7 +1448,7 @@ dialog::backdrop { background: rgb(10 31 51 / 40%); backdrop-filter: blur(5px); 
     </div>
   </article>
 <article class="post-card panel">
-    <div class="thumb"><template><img src="/assets/art/journal.webp" width="480" height="320" alt="" decoding="async" loading="lazy" srcset="/assets/thumbs/journal-ba8d21a9-192.webp 192w, /assets/thumbs/journal-ba8d21a9-256.webp 256w, /assets/thumbs/journal-ba8d21a9-320.webp 320w, /assets/thumbs/journal-ba8d21a9-384.webp 384w, /assets/art/journal.webp 502w" sizes="auto, (max-width: 620px) 42vw, (max-width: 980px) 31vw, 240px"></template><noscript><img src="/assets/thumbs/journal-ba8d21a9-320.webp" alt="" width="480" height="320"></noscript></div>
+    <div class="thumb" data-wide><template><img src="/assets/art/posts/bank-messages.webp" width="480" height="320" alt="" decoding="async" loading="lazy" srcset="/assets/thumbs/bank-messages-9af731a9-192.webp 192w, /assets/thumbs/bank-messages-9af731a9-256.webp 256w, /assets/thumbs/bank-messages-9af731a9-320.webp 320w, /assets/thumbs/bank-messages-9af731a9-384.webp 384w, /assets/thumbs/bank-messages-9af731a9-480.webp 480w, /assets/thumbs/bank-messages-9af731a9-768.webp 768w" sizes="auto, (max-width: 620px) calc(28.21vw - 8px), (max-width: 730px) calc(28.21vw - 9px), (max-width: 980px) calc(26.68vw - 10.44px), (max-width: 1150px) calc(26.68vw - 91.06px), (max-width: 1288px) calc(26.1vw - 103.24px), 234px"></template><noscript><img src="/assets/thumbs/bank-messages-9af731a9-320.webp" alt="" width="480" height="320"></noscript></div>
     <div class="post-preview">
       <div class="meta">
     <time datetime="2024-02-25"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#calendar-small"></use></svg>2024-02-25</time>
@@ -1458,7 +1460,7 @@ dialog::backdrop { background: rgb(10 31 51 / 40%); backdrop-filter: blur(5px); 
     </div>
   </article>
 <article class="post-card panel">
-    <div class="thumb"><template><img src="/assets/art/lighthouse.webp" width="480" height="320" alt="" decoding="async" loading="lazy" srcset="/assets/thumbs/lighthouse-bc4e4153-192.webp 192w, /assets/thumbs/lighthouse-bc4e4153-256.webp 256w, /assets/thumbs/lighthouse-bc4e4153-320.webp 320w, /assets/thumbs/lighthouse-bc4e4153-384.webp 384w, /assets/art/lighthouse.webp 502w" sizes="auto, (max-width: 620px) 42vw, (max-width: 980px) 31vw, 240px"></template><noscript><img src="/assets/thumbs/lighthouse-bc4e4153-320.webp" alt="" width="480" height="320"></noscript></div>
+    <div class="thumb"><template><img src="/assets/art/posts/wax-seal-boats.webp" width="480" height="320" alt="" decoding="async" loading="lazy" srcset="/assets/thumbs/wax-seal-boats-ceb38b02-192.webp 192w, /assets/thumbs/wax-seal-boats-ceb38b02-256.webp 256w, /assets/thumbs/wax-seal-boats-ceb38b02-320.webp 320w, /assets/thumbs/wax-seal-boats-ceb38b02-384.webp 384w, /assets/thumbs/wax-seal-boats-ceb38b02-480.webp 480w, /assets/thumbs/wax-seal-boats-ceb38b02-768.webp 768w" sizes="auto, (max-width: 620px) calc(28.21vw - 8px), (max-width: 730px) calc(28.21vw - 9px), (max-width: 980px) calc(26.68vw - 10.44px), (max-width: 1150px) calc(26.68vw - 91.06px), (max-width: 1288px) calc(26.1vw - 103.24px), 234px"></template><noscript><img src="/assets/thumbs/wax-seal-boats-ceb38b02-320.webp" alt="" width="480" height="320"></noscript></div>
     <div class="post-preview">
       <div class="meta">
     <time datetime="2024-02-25"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#calendar-small"></use></svg>2024-02-25</time>
@@ -1470,7 +1472,7 @@ dialog::backdrop { background: rgb(10 31 51 / 40%); backdrop-filter: blur(5px); 
     </div>
   </article>
 <article class="post-card panel">
-    <div class="thumb"><template><img src="/assets/art/bridge.webp" width="480" height="320" alt="" decoding="async" loading="lazy" srcset="/assets/thumbs/bridge-8bd0004d-192.webp 192w, /assets/thumbs/bridge-8bd0004d-256.webp 256w, /assets/thumbs/bridge-8bd0004d-320.webp 320w, /assets/thumbs/bridge-8bd0004d-384.webp 384w, /assets/art/bridge.webp 502w" sizes="auto, (max-width: 620px) 42vw, (max-width: 980px) 31vw, 240px"></template><noscript><img src="/assets/thumbs/bridge-8bd0004d-320.webp" alt="" width="480" height="320"></noscript></div>
+    <div class="thumb"><template><img src="/assets/art/posts/sorting-streams.webp" width="480" height="320" alt="" decoding="async" loading="lazy" srcset="/assets/thumbs/sorting-streams-54be965a-192.webp 192w, /assets/thumbs/sorting-streams-54be965a-256.webp 256w, /assets/thumbs/sorting-streams-54be965a-320.webp 320w, /assets/thumbs/sorting-streams-54be965a-384.webp 384w, /assets/thumbs/sorting-streams-54be965a-480.webp 480w, /assets/thumbs/sorting-streams-54be965a-768.webp 768w" sizes="auto, (max-width: 620px) calc(28.21vw - 8px), (max-width: 730px) calc(28.21vw - 9px), (max-width: 980px) calc(26.68vw - 10.44px), (max-width: 1150px) calc(26.68vw - 91.06px), (max-width: 1288px) calc(26.1vw - 103.24px), 234px"></template><noscript><img src="/assets/thumbs/sorting-streams-54be965a-320.webp" alt="" width="480" height="320"></noscript></div>
     <div class="post-preview">
       <div class="meta">
     <time datetime="2024-02-25"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#calendar-small"></use></svg>2024-02-25</time>
@@ -1485,20 +1487,49 @@ dialog::backdrop { background: rgb(10 31 51 / 40%); backdrop-filter: blur(5px); 
 // Keep the first three cards ready, then unpack covers just ahead of the reader.
 (() => {
   const pending = [...document.querySelectorAll('.thumb template')]
+  // Browsers that skip sizes="auto" still need the right fallback for the
+  // selected view, including cards that have not left their template yet.
+  const root = document.documentElement
+  const images = [...document.querySelectorAll('.thumb img'), ...pending.map(t => t.content.querySelector('img'))]
+    .filter(img => img?.srcset)
+  const listSizes = images[0]?.sizes
+  const gridSizes = 'auto, (max-width: 620px) calc(91vw - 26px), (max-width: 730px) calc(45.5vw - 39.5px), ' +
+    '(max-width: 980px) calc(46vw - 45.5px), (max-width: 1150px) calc(46vw - 182.5px), ' +
+    '(max-width: 1288px) calc(45vw - 206.5px), 374px'
+  let observer, scrolled = false
+  const sizeCovers = () => {
+    const sizes = root.dataset.view === 'grid' ? gridSizes : listSizes
+    for (const img of images) if (img.sizes !== sizes) img.sizes = sizes
+    if (scrolled) watch()
+  }
+  if (root.dataset.view === 'grid') sizeCovers()
+  new MutationObserver(sizeCovers).observe(root, { attributeFilter: ['data-view'] })
+
   const reveal = thumb => {
     const template = thumb.querySelector('template')
     if (template) template.replaceWith(template.content)
   }
   const revealAll = () => pending.forEach(t => { if (t.parentElement) reveal(t.parentElement) })
   if (!window.IntersectionObserver) return revealAll()
-  const observer = new IntersectionObserver(entries => {
-    for (const { target, isIntersecting } of entries) {
-      if (!isIntersecting) continue
-      observer.unobserve(target)
-      reveal(target)
-    }
-  }, { rootMargin: '360px 0px' })
-  for (const template of pending) observer.observe(template.parentElement)
+  // Phone grids need a longer lead for larger pictures, but only once the
+  // reader scrolls. Leave initial traffic and the smaller list unchanged.
+  const phoneGrid = () => root.dataset.view === 'grid' && matchMedia('(max-width: 620px)').matches
+  function watch() {
+    observer?.disconnect()
+    observer = new IntersectionObserver((entries, self) => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue
+        self.unobserve(target)
+        reveal(target)
+      }
+    }, { rootMargin: scrolled && phoneGrid() ? '360px 0px 640px' : '360px 0px' })
+    for (const t of pending) if (t.parentElement) observer.observe(t.parentElement)
+  }
+  watch()
+  window.addEventListener('scroll', () => {
+    scrolled = true
+    if (phoneGrid()) watch()
+  }, { once: true, passive: true })
   window.addEventListener('beforeprint', revealAll, { once: true })
 })()</script>
       <nav class="pagination" aria-label="翻页">

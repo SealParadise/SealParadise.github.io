@@ -4,7 +4,8 @@ date: "2023-10-30T15:25:27+08:00"
 updated: "2023-10-30T16:01:33.718+08:00"
 category: "大二上"
 tags: ["实验报告", "大二上", "数据结构与算法"]
-cover: "tree"
+cover: "posts/lantern-paths"
+coverFocus: [51, 55]
 pdf: "DSExp5.pdf"
 pages: 11
 summary: "用深度优先和广度优先两种方式遍历图，再用递归和队列分别实现拓扑排序，分析算法的运行时间。"

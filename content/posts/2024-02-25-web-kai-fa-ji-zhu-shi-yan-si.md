@@ -4,7 +4,7 @@ date: "2024-02-25T14:38:53+08:00"
 updated: "2024-02-25T14:43:32.175+08:00"
 category: "大三上"
 tags: ["实验报告", "大三上", "Web开发技术"]
-cover: "testing"
+cover: "posts/sorted-pencils"
 pdf: "WebExp4.pdf"
 pages: 15
 summary: "用 C# 编写一个数字排序服务，再从 ASP.NET 网页发送一组数字，接收并显示排序结果。"

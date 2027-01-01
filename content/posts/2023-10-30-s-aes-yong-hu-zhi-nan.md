@@ -6,7 +6,7 @@ heading: "Andrade S-AES 用户指南"
 headingId: "Andrade-S-AES-用户指南"
 category: "大三上"
 tags: ["信息安全导论", "S-AES", "用户指南", "大三上"]
-cover: "journal"
+cover: "posts/blue-safe"
 format: "html"
 summary: "信息安全导论课程资料，Andrade S-AES 用户指南。"
 ---

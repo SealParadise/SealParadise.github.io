@@ -4,7 +4,7 @@ date: "2023-10-30T19:15:36+08:00"
 updated: "2023-10-30T19:18:32.831+08:00"
 category: "大二下"
 tags: ["大二下", "软件综合实践", "进度周报"]
-cover: "village"
+cover: "posts/card-catalogue"
 pdf: "SSR1.pdf"
 pages: 2
 summary: "图书馆管理系统开工第一周，梳理借阅需求、搭建数据库，处理 MySQL 驱动与 Tomcat 版本差异。"

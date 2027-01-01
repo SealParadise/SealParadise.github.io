@@ -17,11 +17,18 @@ export const coverPath = name => `/assets/art/${name || 'lighthouse'}.webp`
 export const absolute = path => new URL(path, site.url).href
 const md = new MarkdownIt({ typographer: false, linkify: false })
 
-// Never shrink a diagram or substitute a stale drawing. The optional WebP
-// is a pixel-for-pixel alternative to a static, ordinary 8-bit PNG.
-export function losslessFigure(file, bytes) {
-  if (!/\.png$/i.test(file) || bytes.length < 65536 || bytes[24] > 8 || bytes.includes('acTL')) return
-  return '/assets/figures/' + hash('sha256', bytes).slice(0, 12) + '.webp'
+// Only explicitly marked photographs may be resized. PNG diagrams stay
+// pixel-for-pixel lossless. Identical images share a single cache key.
+export function figureVariant(file, bytes, photo) {
+  if (bytes.length < 65536) return
+  let width
+  if (photo && /\.jpe?g$/i.test(file)) {
+    const size = imageSize(bytes)
+    if (size.width <= 1280 || size.orientation > 1) return
+    width = 1280
+  } else if (!/\.png$/i.test(file) || bytes[24] > 8 || bytes.includes('acTL')) return
+  const id = hash('sha256', bytes).slice(0, 12)
+  return { src: '/assets/figures/' + id + (width ? '-' + width : '') + '.webp', width }
 }
 
 // The legacy articles include HTML tables, inline formatting and stable heading IDs.
@@ -43,7 +50,7 @@ function renderBody(source, post) {
       const file = decodeURIComponent(url.pathname.slice(1))
       const bytes = readFileSync(file)
       const { width, height } = imageSize(bytes)
-      const altFile = losslessFigure(file, bytes)
+      const altFile = figureVariant(file, bytes, attr(node, 'data-photo') !== undefined)?.src
       if (!attr(node, 'srcset') && altFile && existsSync('.' + altFile)) attr(node, 'srcset', altFile + ' 1x')
       const alt = attr(node, 'alt') ?? (section + ' · 图 ' + ++counter)
       const values = { width, height, alt, loading: 'lazy', decoding: 'async' }
@@ -106,10 +113,19 @@ function parsePost(file) {
   const url = `/${day.replaceAll('-', '/')}/${id}/`
   const cover = coverPath(data.cover)
   if (!existsSync(cover.slice(1))) throw Error(`封面不存在：${cover}`)
+  const focus = data.coverFocus
+  if (focus !== undefined && (!Array.isArray(focus) || focus.length !== 2 ||
+    !focus.every(n => Number.isFinite(n) && n >= 0 && n <= 100))) {
+    throw Error(`coverFocus 需要两个 0 到 100 之间的数字：${file}`)
+  }
+  if (data.coverWide !== undefined && typeof data.coverWide !== 'boolean') {
+    throw Error(`coverWide 应为 true 或 false：${file}`)
+  }
   const heading = data.heading || title
   const post = {
     ...data, heading, headingId: data.headingId || heading, date, updated, url, day,
-    tags: [...new Set(tags)], year: day.slice(0, 4), month: day.slice(5, 7), cover
+    tags: [...new Set(tags)], year: day.slice(0, 4), month: day.slice(5, 7), cover,
+    coverPosition: focus?.map(n => n + '%').join(' ')
   }
   if (pdf) {
     if (!/^[^/\\]+\.pdf$/i.test(pdf)) throw Error(`PDF 文件名有误：${pdf}`)

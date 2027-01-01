@@ -55,6 +55,7 @@ function catalogue(posts, courses) {
     <div class="catalog-list">${[...courses].map(([label, group]) =>
       `<section class="catalog-group panel"><h2>${icon('book')}<span>${esc(label)}</span></h2>
         <ul>${group.map(p => `<li data-post="${esc(p.url)}" data-cover="${esc(p.cover)}"
+            data-preview-cover="${esc(smallArt(p.cover, 480))}"${p.coverPosition ? ` data-focus="${p.coverPosition}"` : ''}
             data-summary="${esc(p.summary)}" data-category="${esc(p.category)}" data-date="${p.day}"${p.pdf
             ? ` data-pdf="${encodeURIComponent(p.pdf)}" data-pages="${p.pages || ''}" data-size="${esc(p.size)}"` : ''}>
           <a href="${esc(p.url)}">${catalogueTitle(p)}<small>${lengthLabel(p)}</small></a>

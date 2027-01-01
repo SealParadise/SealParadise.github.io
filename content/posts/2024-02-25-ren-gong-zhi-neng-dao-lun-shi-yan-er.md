@@ -4,7 +4,7 @@ date: "2024-02-25T14:44:52+08:00"
 updated: "2024-02-25T14:48:10.888+08:00"
 category: "大三上"
 tags: ["实验报告", "大三上", "人工智能导论"]
-cover: "camera"
+cover: "posts/silver-darkroom"
 pdf: "IntrAIExp2.pdf"
 pages: 7
 summary: "从图像的灰度直方图出发，用大津法评估候选阈值，观察遗传算法如何一步步找到二值化的分界线。"

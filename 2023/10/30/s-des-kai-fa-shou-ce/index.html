@@ -14,7 +14,7 @@
   <meta property="og:title" content="S-DES开发手册 · SealParadise">
   <meta property="og:description" content="信息安全导论课程资料，Andrade S-DES 开发手册。">
   <meta property="og:url" content="https://sealparadise.github.io/2023/10/30/s-des-kai-fa-shou-ce/">
-  <meta property="og:image" content="https://sealparadise.github.io/assets/art/computer.webp">
+  <meta property="og:image" content="https://sealparadise.github.io/assets/art/posts/clockwork-bench.webp">
   <link rel="canonical" href="https://sealparadise.github.io/2023/10/30/s-des-kai-fa-shou-ce/">
   <link rel="icon" type="image/svg+xml" href="/assets/seal.svg">
   <link rel="alternate" type="application/atom+xml" title="SealParadise" href="/atom.xml">
@@ -623,6 +623,8 @@ dialog::backdrop { background: rgb(10 31 51 / 40%); backdrop-filter: blur(5px); 
   .meta > * { gap: 4px; }
   .meta .icon { font-size: 13px; }
   .thumb { min-height: 0; aspect-ratio: 1; border-radius: 10px; }
+  .thumb[data-wide] { aspect-ratio: 4 / 3; }
+  :root[data-view="grid"] .thumb { aspect-ratio: 1.7; }
   :root[data-view="list"] .post-preview .chips { display: none; }
   :root[data-view="grid"] .post-card { align-items: stretch; gap: 12px; }
   :root[data-view="grid"] .post-preview h2 { font-size: 18px; }
@@ -756,6 +758,7 @@ dialog::backdrop { background: rgb(10 31 51 / 40%); backdrop-filter: blur(5px); 
 }
 .course-list summary::-webkit-details-marker { display: none; }
 .course-list summary img { flex: none; width: 48px; height: 50px; object-fit: cover; border-radius: 8px; }
+.course-list summary img[data-wide] { height: 36px; }
 .course-list summary .icon { margin-left: auto; color: var(--muted); }
 .course-list[open] summary .icon { rotate: 90deg; }
 .course-list strong { display: block; color: var(--ink); font-size: 16px; text-wrap: balance; }
@@ -2155,7 +2158,7 @@ dialog::backdrop { background: rgb(10 31 51 / 40%); backdrop-filter: blur(5px); 
         <div class="toc-options"><button class="toc-more" data-chapters aria-haspopup="dialog">查看全部小节</button><button type="button" class="book-lamp" aria-haspopup="dialog" title="看书灯，调整正文的字号、字体和纸色"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#lamp"></use></svg><span>书灯</span></button></div></section>
       <details class="panel course-list">
     <summary>
-      <img src="/assets/thumbs/computer-1b378d3f-192.webp" alt="" width="48" height="50" loading="lazy">
+      <img src="/assets/thumbs/clockwork-bench-c61363e7-192.webp" alt="" width="48" height="50" loading="lazy">
       <span><small>同课连读 · 5 / 8</small><strong>信息安全导论</strong></span>
       <svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#right"></use></svg>
     </summary>

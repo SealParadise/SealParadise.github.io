@@ -4,7 +4,8 @@ date: "2023-10-30T19:02:37+08:00"
 updated: "2023-10-30T19:17:10.539+08:00"
 category: "大二下"
 tags: ["大二下", "实验报告", "算法设计与分析"]
-cover: "map"
+cover: "posts/chess-queens"
+coverFocus: [68, 50]
 pdf: "ADExp3.pdf"
 pages: 10
 summary: "用回溯法寻找满足方程的排列，再比较普通队列和优先队列两种分枝限界法求解四皇后时生成的结点数。"

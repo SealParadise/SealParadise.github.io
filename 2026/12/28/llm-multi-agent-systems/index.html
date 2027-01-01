@@ -623,6 +623,8 @@ dialog::backdrop { background: rgb(10 31 51 / 40%); backdrop-filter: blur(5px); 
   .meta > * { gap: 4px; }
   .meta .icon { font-size: 13px; }
   .thumb { min-height: 0; aspect-ratio: 1; border-radius: 10px; }
+  .thumb[data-wide] { aspect-ratio: 4 / 3; }
+  :root[data-view="grid"] .thumb { aspect-ratio: 1.7; }
   :root[data-view="list"] .post-preview .chips { display: none; }
   :root[data-view="grid"] .post-card { align-items: stretch; gap: 12px; }
   :root[data-view="grid"] .post-preview h2 { font-size: 18px; }
@@ -756,6 +758,7 @@ dialog::backdrop { background: rgb(10 31 51 / 40%); backdrop-filter: blur(5px); 
 }
 .course-list summary::-webkit-details-marker { display: none; }
 .course-list summary img { flex: none; width: 48px; height: 50px; object-fit: cover; border-radius: 8px; }
+.course-list summary img[data-wide] { height: 36px; }
 .course-list summary .icon { margin-left: auto; color: var(--muted); }
 .course-list[open] summary .icon { rotate: 90deg; }
 .course-list strong { display: block; color: var(--ink); font-size: 16px; text-wrap: balance; }
@@ -1224,7 +1227,7 @@ return 交给人核对(记录)
         <div class="toc-options"><button class="toc-more" data-chapters aria-haspopup="dialog">查看全部小节</button><button type="button" class="book-lamp" aria-haspopup="dialog" title="看书灯，调整正文的字号、字体和纸色"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#lamp"></use></svg><span>书灯</span></button></div></section>
       <section class="side-panel panel related">
     <h2 class="side-title"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.svg#book"></use></svg>更多文章</h2>
-    <a href="/2027/01/01/unionpay-visa-mastercard/"><img src="/assets/thumbs/atm-6fb2ce4e-192.webp" loading="lazy" width="70" height="53" alt="">
+    <a href="/2027/01/01/unionpay-visa-mastercard/"><img src="/assets/thumbs/aquarium-checkout-9c4e0945-192.webp" loading="lazy" width="70" height="53" alt="">
       <span><span class="title-part">银联、Visa 和万事达卡</span><wbr><span class="title-part">有什么区别？</span></span></a><a href="/2024/07/12/shu-zi-dong-hua-yu-you-xi-she-ji-you-xi-ce-hua-shu/"><img src="/assets/thumbs/farm-d3dbd1a7-192.webp" loading="lazy" width="70" height="53" alt="">
       <span><span class="title-part">数字动画与游戏设计</span><wbr><span class="title-part">游戏策划书</span></span></a><a href="/2024/07/12/shu-zi-dong-hua-yu-you-xi-she-ji-you-xi-ping-ce/"><img src="/assets/thumbs/football-2e607ad4-192.webp" loading="lazy" width="70" height="53" alt="">
       <span><span class="title-part">数字动画与游戏设计</span><wbr><span class="title-part">游戏评测</span></span></a><a href="/2024/07/12/ruan-jian-ce-shi-shi-yan/"><img src="/assets/thumbs/testing-5d6171d6-192.webp" loading="lazy" width="70" height="53" alt="">

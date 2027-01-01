@@ -5,7 +5,7 @@ updated: "2023-10-30T15:17:52.413+08:00"
 heading: "数学实验第一周实验报告"
 category: "大二上"
 tags: ["实验报告", "数学实验", "大二上"]
-cover: "maths"
+cover: "posts/daffodil-shop"
 pdf: "MathExp1.pdf"
 pages: 7
 summary: "用 MATLAB 计算零售店九种商品的收入和利润，找出所有三位水仙花数，再统计符合条件的钥匙槽组合。"

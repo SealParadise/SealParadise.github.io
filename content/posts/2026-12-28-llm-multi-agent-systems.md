@@ -5,6 +5,8 @@ date: "2026-12-28T00:59:24+08:00"
 category: 人工智能
 tags: [大语言模型, 多智能体系统]
 cover: seal-agents
+coverFocus: [50, 38]
+coverWide: true
 summary: 东岸三只，西岸三只。两个智能体都数对了，海豹邮局该印几张明信片？翻过照片，看看它们漏掉了什么。
 demo: true
 ---

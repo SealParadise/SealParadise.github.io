@@ -5,7 +5,7 @@ updated: "2023-10-30T18:54:29.442+08:00"
 heading: "软件工程导论-项目开发计划说明书"
 category: "大二下"
 tags: ["大二下", "实验报告", "软件工程导论"]
-cover: "testing"
+cover: "posts/project-site"
 pdf: "SEIExp1.pdf"
 pages: 11
 summary: "在社区管理系统动工之前，先确定人员分工、预算和开发进度，再约定每个阶段要交付什么、如何验收。"

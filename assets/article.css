@@ -81,6 +81,7 @@
 }
 .course-list summary::-webkit-details-marker { display: none; }
 .course-list summary img { flex: none; width: 48px; height: 50px; object-fit: cover; border-radius: 8px; }
+.course-list summary img[data-wide] { height: 36px; }
 .course-list summary .icon { margin-left: auto; color: var(--muted); }
 .course-list[open] summary .icon { rotate: 90deg; }
 .course-list strong { display: block; color: var(--ink); font-size: 16px; text-wrap: balance; }

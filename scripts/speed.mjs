@@ -1,11 +1,11 @@
-// npm run speed -- [--before .cache/previous] [--runs 5] [--slow] / '/?lighthouse'
+// npm run speed -- [--before .cache/previous] [--runs 5] [--slow] [--grid] / /page/5/
 import { parseArgs } from 'node:util'
 import { launch, serve, checkRequests } from './browser.mjs'
 
 const { values, positionals } = parseArgs({ allowPositionals: true, options: {
   before: { type: 'string' }, runs: { type: 'string', default: '5' },
   'max-kib': { type: 'string' },
-  date: { type: 'string' }, slow: { type: 'boolean' }, json: { type: 'boolean' }
+  date: { type: 'string' }, slow: { type: 'boolean' }, grid: { type: 'boolean' }, json: { type: 'boolean' }
 }})
 const runs = Number(values.runs)
 const paths = positionals.length ? positionals : ['/']
@@ -52,6 +52,7 @@ async function measure(browser, { origin }, path, { width, height, scale, maxKiB
   try {
     const page = await context.newPage()
     const errors = await checkRequests(page, origin)
+    if (values.grid) await page.addInitScript(() => localStorage.setItem('seal.view', 'grid'))
     // Choose a festival date without replacing the browser's performance clock.
     if (values.date) {
       const date = Date.parse(values.date + 'T12:00:00+08:00')
@@ -128,7 +129,8 @@ try {
     }
     if (!values.json) console.log(path, width + 'px', '已测完')
   }
-  const config = { chrome: browser.version(), date: values.date || new Date().toISOString(), runs, devices, ...network }
+  const config = { chrome: browser.version(), date: values.date || new Date().toISOString(),
+    view: values.grid ? 'grid' : 'list', runs, devices, ...network }
   if (values.json) console.log(JSON.stringify({ config, summary, samples }, null, 2))
   else {
     console.log(`Chrome ${config.chrome} · ${network.kbps} kbps · 延迟 ${network.latency} ms · CPU 降速 ${network.cpu} 倍 · ${runs} 次冷启动中位数`)

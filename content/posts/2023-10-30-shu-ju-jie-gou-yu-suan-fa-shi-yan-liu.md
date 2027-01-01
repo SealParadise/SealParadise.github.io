@@ -4,7 +4,7 @@ date: "2023-10-30T15:25:40+08:00"
 updated: "2023-10-30T16:01:38.619+08:00"
 category: "大二上"
 tags: ["实验报告", "大二上", "数据结构与算法"]
-cover: "map"
+cover: "posts/island-bridges"
 pdf: "DSExp6.pdf"
 pages: 9
 summary: "对照 Dijkstra 和 Prim 算法选择顶点的依据，分别求出从起点到各点的最短路径与图的最小生成树。"

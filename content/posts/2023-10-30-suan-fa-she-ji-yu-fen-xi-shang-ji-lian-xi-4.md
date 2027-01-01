@@ -4,7 +4,7 @@ date: "2023-10-30T19:02:53+08:00"
 updated: "2023-10-30T19:17:15.702+08:00"
 category: "大二下"
 tags: ["大二下", "实验报告", "算法设计与分析"]
-cover: "tree"
+cover: "posts/garden-grid"
 pdf: "ADExp4.pdf"
 pages: 7
 summary: "先对序列排序并统计出现次数最多的元素，再用动态规划求矩阵中只能向右或向下走的最小路径和。"

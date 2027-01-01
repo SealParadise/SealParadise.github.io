@@ -1,7 +1,7 @@
 import { site, esc, taxonomy } from './content.mjs'
 import { camera, icon, external, socials } from './layout.mjs'
 import { posted, chips, titleBlock, readableTitle } from './listings.mjs'
-import { smallArt } from './covers.mjs'
+import { coverStyle, smallArt } from './covers.mjs'
 import { fishingSource } from './fishing.mjs'
 import { course, lesson } from './shelves.mjs'
 
@@ -50,7 +50,7 @@ function series(post, posts, title) {
   }).join('')
   return `<details class="panel course-list"${post.headings.length > 1 ? '' : ' open'}>
     <summary>
-      <img src="${esc(smallArt(post.cover))}" alt="" width="48" height="50" loading="lazy">
+      <img src="${esc(smallArt(post.cover))}" alt="" width="48" height="50" loading="lazy"${coverStyle(post)}${post.coverWide ? ' data-wide' : ''}>
       <span><small>同课连读 · ${position} / ${posts.length}</small><strong>${esc(title)}</strong></span>
       ${icon('right')}
     </summary>
@@ -72,7 +72,7 @@ function related(post, data) {
   if (!entries.length) return ''
   return `<section class="side-panel panel related">
     <h2 class="side-title">${icon('book')}更多文章</h2>
-    ${entries.map(p => `<a href="${p.url}"><img src="${esc(smallArt(p.cover))}" loading="lazy" width="70" height="53" alt="">
+    ${entries.map(p => `<a href="${p.url}"><img src="${esc(smallArt(p.cover))}" loading="lazy" width="70" height="53" alt=""${coverStyle(p)}>
       <span>${readableTitle(p)}</span></a>`).join('')}
   </section>`
 }

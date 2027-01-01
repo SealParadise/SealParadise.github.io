@@ -4,7 +4,7 @@ date: "2024-02-25T14:39:04+08:00"
 updated: "2024-02-25T14:44:02.828+08:00"
 category: "大三上"
 tags: ["实验报告", "大三上", "Web开发技术"]
-cover: "village"
+cover: "posts/nested-districts"
 pdf: "WebExp5.pdf"
 pages: 21
 summary: "选择省份后，城市和区县列表随之更新，通过 Ajax 异步请求和三个下拉框完成地区选择，无需刷新整页。"

@@ -4,7 +4,7 @@ date: "2023-10-30T19:16:05+08:00"
 updated: "2023-10-30T19:19:28.123+08:00"
 category: "大二下"
 tags: ["大二下", "软件综合实践", "进度周报"]
-cover: "notebook"
+cover: "posts/book-return"
 pdf: "SSR3.pdf"
 pages: 2
 summary: "图书馆管理系统进入验收阶段，回顾借阅、续借、归还等功能的实现，以及页面、请求和数据处理的分工。"

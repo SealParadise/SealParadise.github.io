@@ -4,7 +4,7 @@ date: "2024-02-25T14:58:35+08:00"
 updated: "2024-02-25T15:02:34.718+08:00"
 category: "大三上"
 tags: ["信息安全导论", "大三上", "作业"]
-cover: "lighthouse"
+cover: "posts/wax-seal-boats"
 pdf: "IntrISAss3.pdf"
 pages: 5
 summary: "《信息安全导论》第三次课程作业，收录于软件工程专业大三上学期的课程资料中。"

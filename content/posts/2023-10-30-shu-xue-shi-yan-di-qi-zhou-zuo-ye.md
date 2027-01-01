@@ -5,7 +5,7 @@ updated: "2023-10-30T15:17:29.244+08:00"
 heading: "数学实验第七周实验报告"
 category: "大二上"
 tags: ["实验报告", "数学实验", "大二上"]
-cover: "maths"
+cover: "posts/savings-pig"
 pdf: "MathExp7.pdf"
 pages: 7
 summary: "改变初值，观察 MATLAB 求出的局部最优解有何不同，再用定期存款的期限组合练习优化建模。"

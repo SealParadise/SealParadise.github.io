@@ -4,7 +4,7 @@ date: "2024-02-25T14:52:59+08:00"
 updated: "2024-02-25T14:55:08.868+08:00"
 category: "大三上"
 tags: ["实验报告", "大三上", "数据科学导论"]
-cover: "bridge"
+cover: "posts/sorting-streams"
 pdf: "IntrDSExp3.pdf"
 pages: 21
 summary: "用 MapReduce 合并文件并去重，给多份文件中的整数排序，再从亲子关系表里找出祖孙关系。"

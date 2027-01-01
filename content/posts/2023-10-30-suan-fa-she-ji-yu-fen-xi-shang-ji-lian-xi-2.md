@@ -4,7 +4,7 @@ date: "2023-10-30T19:02:26+08:00"
 updated: "2023-10-30T19:17:04.295+08:00"
 category: "大二下"
 tags: ["大二下", "实验报告", "算法设计与分析"]
-cover: "maths"
+cover: "posts/pocket-change"
 pdf: "ADExp2.pdf"
 pages: 14
 summary: "用枚举法列出一角钱的所有硬币换法，再用回溯法给九宫格填数，让相邻两格的数字之和都为素数。"

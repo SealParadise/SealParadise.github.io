@@ -6,7 +6,7 @@ heading: "Andrade S-AES 开发手册"
 headingId: "Andrade-S-AES-开发手册"
 category: "大三上"
 tags: ["信息安全导论", "S-AES", "大三上", "开发手册"]
-cover: "notebook"
+cover: "posts/jade-chip"
 format: "html"
 summary: "信息安全导论课程资料，Andrade S-AES 开发手册。"
 ---

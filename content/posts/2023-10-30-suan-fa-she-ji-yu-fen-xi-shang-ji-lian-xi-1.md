@@ -4,7 +4,8 @@ date: "2023-10-30T19:02:12+08:00"
 updated: "2023-10-30T19:16:56.348+08:00"
 category: "大二下"
 tags: ["大二下", "实验报告", "算法设计与分析"]
-cover: "road"
+cover: "posts/fruit-balance"
+coverWide: true
 pdf: "ADExp1.pdf"
 pages: 10
 summary: "用分治法寻找数组中的众数，再把数组分成大小尽量相近的两组，使两组元素之和的差值尽可能大。"

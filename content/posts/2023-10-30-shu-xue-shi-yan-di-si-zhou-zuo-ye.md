@@ -5,7 +5,8 @@ updated: "2023-10-30T15:17:45.707+08:00"
 heading: "数学实验第四周实验报告"
 category: "大二上"
 tags: ["实验报告", "数学实验", "大二上"]
-cover: "train"
+cover: "posts/rossler-lake"
+coverFocus: [50, 8]
 pdf: "MathExp4.pdf"
 pages: 15
 summary: "把向前欧拉法和改进欧拉法的数值解与解析解逐一对照，再观察参数变化时混沌系统的运动轨迹。"

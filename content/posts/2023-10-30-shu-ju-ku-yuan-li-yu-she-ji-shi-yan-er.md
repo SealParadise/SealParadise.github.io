@@ -4,7 +4,7 @@ date: "2023-10-30T15:56:05+08:00"
 updated: "2023-10-30T15:59:58.056+08:00"
 category: "大二上"
 tags: ["实验报告", "大二上", "数据库原理与设计"]
-cover: "notebook"
+cover: "posts/book-borrowers"
 pdf: "DBExp2.pdf"
 pages: 9
 summary: "用 SQL 连接读者、图书和借阅记录，既能查出谁借了哪本书，也能在结果中保留从未借过书的读者。"

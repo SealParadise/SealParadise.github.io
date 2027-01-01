@@ -4,7 +4,7 @@ titleParts: [银联、Visa 和万事达卡, 有什么区别？]
 date: 2027-01-01T20:02:14+08:00
 category: 生活笔记
 tags: [银行卡, 跨境支付]
-cover: atm
+cover: posts/aquarium-checkout
 summary: 一只海豹玩偶，付 10,000 日元还是 540 元人民币？顺着这张小票算一算换汇的成本，再看看白天刷过的卡，为什么晚上订阅海外服务却被拒了。
 demo: true
 ---

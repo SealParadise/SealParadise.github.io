@@ -4,7 +4,7 @@ date: "2023-10-30T15:56:23+08:00"
 updated: "2023-10-30T16:00:26.627+08:00"
 category: "大二上"
 tags: ["实验报告", "大二上", "数据库原理与设计"]
-cover: "village"
+cover: "posts/reading-window"
 pdf: "DBExp3.pdf"
 pages: 22
 summary: "创建借阅记录和研究生读者视图，比较加入检查选项前后，通过视图插入或修改数据时受到的限制。"

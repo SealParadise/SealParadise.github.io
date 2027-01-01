@@ -4,7 +4,9 @@ date: "2023-11-03T14:00:34+08:00"
 updated: "2023-11-03T14:59:16.096+08:00"
 category: "大二下"
 tags: ["大二下", "计算机网络", "课程作业"]
-cover: "atm"
+cover: "posts/atm-socket"
+coverFocus: [54, 40]
+coverWide: true
 pdf: "NetWork2.pdf"
 pages: 31
 summary: "用 Java 和 TCP 套接字搭建 ATM 模拟系统，跟踪客户端发起余额查询和取款后，服务器如何读写数据库。"

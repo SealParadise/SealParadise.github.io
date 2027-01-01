@@ -623,6 +623,8 @@ dialog::backdrop { background: rgb(10 31 51 / 40%); backdrop-filter: blur(5px); 
   .meta > * { gap: 4px; }
   .meta .icon { font-size: 13px; }
   .thumb { min-height: 0; aspect-ratio: 1; border-radius: 10px; }
+  .thumb[data-wide] { aspect-ratio: 4 / 3; }
+  :root[data-view="grid"] .thumb { aspect-ratio: 1.7; }
   :root[data-view="list"] .post-preview .chips { display: none; }
   :root[data-view="grid"] .post-card { align-items: stretch; gap: 12px; }
   :root[data-view="grid"] .post-preview h2 { font-size: 18px; }
@@ -756,6 +758,7 @@ dialog::backdrop { background: rgb(10 31 51 / 40%); backdrop-filter: blur(5px); 
 }
 .course-list summary::-webkit-details-marker { display: none; }
 .course-list summary img { flex: none; width: 48px; height: 50px; object-fit: cover; border-radius: 8px; }
+.course-list summary img[data-wide] { height: 36px; }
 .course-list summary .icon { margin-left: auto; color: var(--muted); }
 .course-list[open] summary .icon { rotate: 90deg; }
 .course-list strong { display: block; color: var(--ink); font-size: 16px; text-wrap: balance; }

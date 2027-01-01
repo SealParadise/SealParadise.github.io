@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { launch, serve, checkRequests } from './browser.mjs'
 import { readPosts } from './content.mjs'
+import { smallArt } from './covers.mjs'
 import { pageSize } from './listings.mjs'
 import { stars } from './constellations.mjs'
 import { places } from './walk.mjs'
@@ -53,6 +54,18 @@ try {
     assert.equal(coast.length, 1)
     assert.equal(coast[0].includes('-small'), mobile)
     assert(!files.some(file => /\/(?:festival-panel\.html|itinerary\.js|festival\.js|dawn.*\.js)$/.test(file)))
+    if (mobile) {
+      const first = posts[0].cover
+      const selected = path => page.waitForFunction(path => {
+        const img = document.querySelector('.thumb img')
+        return img.complete && img.naturalWidth && new URL(img.currentSrc).pathname === path
+      }, path)
+      await selected(smallArt(first, 320))
+      await get('button[data-view="grid"]').click()
+      await selected(smallArt(first, 768))
+      if (smallArt(first, 768) !== first) assert(!files.includes(first))
+      await get('button[data-view="list"]').click()
+    }
     await page.keyboard.press('/')
     await get('.search-filters').waitFor()
     await get('#search input').fill('合照')
@@ -84,8 +97,18 @@ try {
     await get('.directions a').first().click()
     await get('.trip-bar').waitFor()
     await page.waitForLoadState('networkidle')
+    files.length = 0
     await get('[data-draw]').click()
-    if (mobile) await print('#loan [data-print]', 600, 1800)
+    const borrowed = await get('#loan [data-read]').getAttribute('href')
+    const { cover } = posts.find(p => p.url === new URL(borrowed, site.origin).pathname)
+    const preview = smallArt(cover, 480)
+    await get('.loan-art img').evaluate(img => img.decode())
+    assert.equal(await get('.loan-art img').getAttribute('src'), preview)
+    if (preview !== cover) assert(!files.includes(cover))
+    if (mobile) {
+      await print('#loan [data-print]', 600, 1800)
+      assert(files.includes(cover))
+    }
     await page.keyboard.press('Escape')
     await get('.trip-bar li a').nth(1).click()
     await get('[data-autostar]').click()
@@ -277,6 +300,21 @@ try {
     }
     await page.keyboard.press('Escape')
     await page.waitForURL(site.origin + '/train/#stop=night')
+
+    const illustrated = posts.find(p => /<img [^>]*data-photo[^>]*srcset=/.test(p.html))
+    if (illustrated) {
+      await open(illustrated.url)
+      const photo = get('.prose img[data-photo][srcset]').first()
+      const original = await photo.evaluate(img => img.src)
+      await photo.click()
+      await get('.loupe-frame img').evaluate(img => img.decode())
+      assert.equal(await get('.loupe-tools a').evaluate(a => a.href), original)
+      assert(!files.includes(new URL(original).pathname))
+      await get('[data-zoom]').click()
+      await get('.loupe-frame img').evaluate(img => img.decode())
+      assert.equal(await get('.loupe-frame img').evaluate(img => img.currentSrc), original)
+      await page.keyboard.press('Escape')
+    }
 
     const article = posts.find(p => p.headings.length > 1)
     await open(article.url)

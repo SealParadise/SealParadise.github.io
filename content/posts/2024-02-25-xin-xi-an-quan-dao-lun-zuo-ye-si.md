@@ -4,7 +4,8 @@ date: "2024-02-25T14:58:44+08:00"
 updated: "2024-02-25T15:03:04.413+08:00"
 category: "大三上"
 tags: ["信息安全导论", "大三上", "作业"]
-cover: "journal"
+cover: "posts/bank-messages"
+coverWide: true
 pdf: "IntrISAss4.pdf"
 pages: 54
 summary: "《信息安全导论》第四次课程作业，收录于软件工程专业大三上学期的课程资料中。"

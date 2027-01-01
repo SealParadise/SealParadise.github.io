@@ -4,7 +4,7 @@ date: "2023-10-30T18:24:41+08:00"
 updated: "2023-10-30T18:35:28.451+08:00"
 category: "大二下"
 tags: ["大二下", "实验报告", "操作系统"]
-cover: "observatory"
+cover: "posts/priority-runway"
 pdf: "OSExp3.pdf"
 pages: 17
 summary: "在线程控制块中加入静态优先级，结合处理器使用情况更新动态优先级，再通过测试观察调度顺序。"

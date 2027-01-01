@@ -213,9 +213,11 @@ function draw() {
 }
 function openCard(item) {
   current = item
-  const { cover, date, size } = item.dataset
+  const { cover, previewCover, focus, date, size } = item.dataset
   find('.loan-id').textContent = 'Nº ' + String(cards.indexOf(item) + 1).padStart(3, '0')
-  find('.loan-art img').src = cover
+  const image = find('.loan-art img')
+  image.style.objectPosition = focus || ''
+  image.src = previewCover || cover
   find('.ink-seal b').textContent = day(Date.now())
   find('.loan-label').textContent = [date, labelOf(item), size].filter(Boolean).join(' · ')
   find('#loan-title').textContent = nameOf(item)

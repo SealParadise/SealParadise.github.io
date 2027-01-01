@@ -4,7 +4,9 @@ date: "2023-10-30T15:25:01+08:00"
 updated: "2023-10-30T15:40:19.659+08:00"
 category: "大二上"
 tags: ["实验报告", "大二上", "数据结构与算法"]
-cover: "train"
+cover: "posts/sorting-yard"
+coverFocus: [60, 50]
+coverWide: true
 pdf: "DSExp3.pdf"
 pages: 7
 summary: "实现插入、冒泡和希尔三种排序，比较不同初始顺序下的操作次数，讨论增量序列对希尔排序效率的影响。"

@@ -5,7 +5,7 @@ updated: "2023-10-30T15:17:11.003+08:00"
 heading: "数学实验第二周实验报告"
 category: "大二上"
 tags: ["实验报告", "数学实验", "大二上"]
-cover: "notebook"
+cover: "posts/kite-curves"
 pdf: "MathExp2.pdf"
 pages: 8
 summary: "用 MATLAB 绘制指数函数及其近似曲线，尝试迭代求平方根，并比较同一方程的不同写法能否收敛。"

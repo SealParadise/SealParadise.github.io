@@ -5,7 +5,7 @@ order: 4
 heading: "信息安全导论-作业1"
 category: "大三上"
 tags: ["信息安全导论", "大三上", "S-DES", "测试报告"]
-cover: "notice"
+cover: "posts/locked-treasure"
 format: "html"
 summary: "信息安全导论课程资料，信息安全导论-作业1。"
 ---
@@ -18,7 +18,7 @@ summary: "信息安全导论课程资料，信息安全导论-作业1。"
 <p>小组成员：徐涵浩 明子鸿</p>
 <p>联系方式：<a href="mailto:mingzihong@foxmail.com">mingzihong@foxmail.com</a></p>
 <p>单位：重庆大学大数据与软件学院</p>
-<img src="Aibo.jpg" title="Aibo">
+<img src="Aibo.jpg" title="Aibo" data-photo>
 
 <p>​	注：左起第一位为徐涵浩，第二位为明子鸿。</p>
 

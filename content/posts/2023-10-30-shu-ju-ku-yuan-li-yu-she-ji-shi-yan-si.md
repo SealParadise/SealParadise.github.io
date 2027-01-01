@@ -4,7 +4,7 @@ date: "2023-10-30T15:56:38+08:00"
 updated: "2023-10-30T16:00:52.049+08:00"
 category: "大二上"
 tags: ["实验报告", "大二上", "数据库原理与设计"]
-cover: "library"
+cover: "posts/reading-medals"
 pdf: "DBExp4.pdf"
 pages: 30
 summary: "在图书馆数据库里练习编写存储过程和自定义函数，按借书次数给读者分级，并为不同角色分配权限。"

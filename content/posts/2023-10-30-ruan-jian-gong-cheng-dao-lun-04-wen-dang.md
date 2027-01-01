@@ -5,7 +5,7 @@ updated: "2023-10-30T18:55:58.586+08:00"
 heading: "软件工程导论-测试计划说明书"
 category: "大二下"
 tags: ["大二下", "实验报告", "软件工程导论"]
-cover: "notice"
+cover: "posts/inspect-cottage"
 pdf: "SEIExp4.pdf"
 pages: 14
 summary: "为社区管理系统制定测试计划，列出功能、性能和容量测试的范围，约定通过标准与暂停、重启条件。"
